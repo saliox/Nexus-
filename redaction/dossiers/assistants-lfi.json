@@ -1,0 +1,131 @@
+{
+ "verifie_le": "2026-12-23",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "titre": "Assistants parlementaires européens de Jean-Luc Mélenchon : aucune mise en examen",
+ "domaine": "Corruption et probité",
+ "date": "2026-05-26",
+ "accroche": "Enquête terminée sans mise en examen.",
+ "procedure": "Instruction close, décision finale en cours",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "Les juges ont terminé leur enquête en mai 2026 sans mettre en examen Jean-Luc Mélenchon ni personne d’autre.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Il reste au parquet à donner son avis, puis aux juges à décider. Un non-lieu est l’issue la plus probable selon la presse.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "L’enquête cherchait à savoir si des assistants payés par le Parlement européen travaillaient pour son activité politique en France.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "L’office antifraude européen avait relevé des irrégularités pour deux assistants entre 2013 et 2017, et un préjudice de plus de 500 000 euros.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2017-09",
+   "t": "L’office antifraude européen ouvre une enquête, après le signalement d’une députée européenne du Front national.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2018",
+   "t": "L’affaire est confiée à des juges d’instruction en France.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2021-03",
+   "t": "L’office antifraude rend son rapport.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2022-05",
+   "t": "Deux anciens assistants deviennent témoins assistés, un statut qui n’est pas une mise en examen.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-05",
+   "t": "Fin de l’enquête, sans mise en examen.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA2150",
+   "nom": "Jean-Luc Mélenchon",
+   "role": "Visé par l’enquête, jamais mis en examen",
+   "etape": "information judiciaire",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "L’entourage de Jean-Luc Mélenchon",
+   "t": "estime que cette fin d’enquête confirme sa position « depuis l’origine ».",
+   "s": [
+    3
+   ]
+  }
+ ],
+ "limites": [
+  "Les deux anciens assistants ne sont pas nommés : ils n’ont pas de mandat public et ne sont pas mis en examen.",
+  "La décision finale des juges n’a pas été retrouvée. Les sources situent la fin de l’enquête le 7 ou le 26 mai 2026.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Pourquoi Jean-Luc Mélenchon était-il visé par la justice ?",
+   "editeur": "Toute l’Europe",
+   "url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/pourquoi-jean-luc-melenchon-est-lui-aussi-vise-par-une-enquete-concernant-ses-assistants-au-parlement-europeen/",
+   "primaire": false,
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 2,
+   "titre": "L’instruction est close, sans mise en examen",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/politique/la-france-insoumise/enquete-sur-les-assistants-parlementaires-de-lfi-l-instruction-est-close-sans-mise-en-examen_8029814.html",
+   "date": "2026-05-26",
+   "primaire": false,
+   "consulte_le": "2026-12-23",
+   "lecture": "extrait consulté"
+  },
+  {
+   "n": 3,
+   "titre": "La justice clôture l’instruction, sans mise en examen",
+   "editeur": "Ouest-France, avec AFP",
+   "url": "https://www.ouest-france.fr/politique/jean-luc-melenchon/assistants-parlementaires-de-jean-luc-melenchon-la-justice-cloture-linstruction-sans-mise-en-examen-7eb97420-592d-11f1-8ba2-e862963f4a46",
+   "date": "2026-05-26",
+   "primaire": false,
+   "consulte_le": "2026-12-23",
+   "lecture": "extrait consulté"
+  }
+ ]
+}

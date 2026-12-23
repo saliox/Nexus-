@@ -64,6 +64,10 @@ def recolter():
 
 
 # ---------- personnes ----------
+# même personne, mais dates de naissance écrites différemment d'une source à l'autre : cinq cas vérifiés à la main (mandats successifs connus)
+MEMES = {'pe-1977': 'senat-95064M', 'pe-1490': 'senat-96003C', 'pe-28162': 'an-PA588886', 'pe-4359': 'senat-77053G', 'pe-2319': 'senat-95066P'}
+
+
 def fusionner_personnes(F, R):
     """Même personne = même date de naissance ET même nom. Le nom seul ne suffit jamais."""
     par_naissance, alias = defaultdict(list), {}
@@ -85,6 +89,12 @@ def fusionner_personnes(F, R):
                 break
         else:
             par_naissance[f['naiss']].append(id)
+    for id, autre in MEMES.items():
+        if id in F and autre in F and id not in alias and norm(F[id]['nom'][0]) == norm(F[autre]['nom'][0]):
+            f, g = F[id], F[autre]; alias[id] = autre
+            g['mandats'], g['liens'] = g.get('mandats', []) + f.get('mandats', []), g.get('liens', []) + f.get('liens', [])
+            for k in ('prof', 'deces', 'hatvp', 'ue', 'ministres', 'siege'):
+                if f.get(k) and not g.get(k): g[k] = f[k]
     for id in alias: del F[id]
     for r in R:
         r[0], r[2] = alias.get(r[0], r[0]), alias.get(r[2], r[2])
@@ -112,6 +122,9 @@ def gouvernements(F, R, rec):
     for prenom, nom, fonction, gid, deb, fin in g['annexes']['fonctions']:
         nom_c = f'{prenom} {nom}'
         id = trouver(A, F, nom_c, deb)
+        if not id:  # ministre jamais élu : l'Assemblée a sa fiche, sans date de naissance. Même nom ET une fonction ministérielle à la même période.
+            M = [i for i in A.get(norm(nom_c), []) if not F[i].get('naiss') and any(m[0] == 'MINISTERE' and m[4] and deb and m[4] <= (fin or AUJ) and (m[5] or AUJ) >= deb for m in F[i].get('ministres', []))]
+            id = M[0] if len(M) == 1 else None
         if id:
             confirme = any(m[0] == 'MINISTERE' and m[4] and deb and abs((date.fromisoformat(m[4]) - date.fromisoformat(deb)).days) < 45 for m in F[id].get('ministres', []))
             if not confirme and not F[id].get('ministres'): F[id]['rappro'] = 1
@@ -301,7 +314,7 @@ def resumer(F, R):
         elif f.get('cand'): s = ('Candidature déclarée' if f['cand'][0] == 'declaree' else 'Candidature évoquée') + ' à la présidentielle de 2027'
         elif f.get('pres'): s = 'Proposé au parrainage présidentiel en ' + ' et '.join(str(p[0]) for p in sorted(f['pres']))
         else: s = 'Personnalité politique'
-        f['s'] = lisible.ministre(s)
+        f['s'] = (lambda x: x[:1].upper() + x[1:])(lisible.ministre(s))
         if groupe and en_cours: f['fac'] = groupe['n']
         if f.get('prof'): f['prof'] = re.sub(r'^\(\d+\)\s*-\s*', '', f['prof'])
         if f.get('naiss'): f['naiss'] = int(f['naiss'][:4])
@@ -728,6 +741,8 @@ def principal():
             else: print('fuite sans fiche :', i)
     relier.art49(F, R, rec, poser); resumer(F, R); voir_aussi(F); relier_elus.questions(F, alias, rec, poser)
     print('noms rendus lisibles :', lisible.appliquer(F, dico))
+    for id, f in F.items():  # particules : « D'Ornano », « De Chambrun » (fichier historique et Parlement européen)
+        if f['t'] == 'personne': f['n'] = re.sub(r"(?<= )D(?=['’][A-ZÉ])", 'd', f['n']); f['n'] = re.sub(r'(?<= )De(?= [A-ZÉ])', 'de', f['n']) if id.startswith('min-') else f['n']
     poids = Counter()
     for r in R: poids[r[0]] += 1; poids[r[2]] += 1
     for id, f in F.items():

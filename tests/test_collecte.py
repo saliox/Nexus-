@@ -300,6 +300,11 @@ class Deuxieme(unittest.TestCase):
         self.assertEqual(reserve.lire('Désignation du destinataire de la subvention;Montant;Sénateur;Dpt (ou pays);Ministère;Programme action;Nature;Groupe;Lien notice;\nAUMETZ;7410.00;ABATE Patrick;Moselle;Intérieur;122-01;un écran;CRC;x;'.encode('cp1252'), 2017, 'senat'), [['senat', 2017, 'ABATE Patrick', 'AUMETZ', 'un écran', 7410, 'CRC']])
         F = {'siren-1': {'t': 'organisation', 'n': 'DURAND PIERRE'}, 'siren-2': {'t': 'organisation', 'n': 'PIERRE FABRE SA'}, 'siren-3': {'t': 'representant', 'n': 'DURAND PIERRE'}}; self.assertEqual(list(particuliers.candidats(F, {'pierre'})), ['siren-1'])
 
+    def test_ministre_sans_naissance(self):
+        F = {'an-PA9': {'id': 'an-PA9', 't': 'personne', 'n': 'Pap Ndiaye', 'nom': ['Ndiaye', 'Pap'], 'ministres': [['MINISTERE', 'Éducation', '', 'Ministre', '2022-05-20', '2023-07-20']]}, 'an-PA8': {'id': 'an-PA8', 't': 'personne', 'n': 'Jean Homonyme', 'nom': ['Homonyme', 'Jean'], 'ministres': [['MINISTERE', 'X', '', 'Ministre', '2022-05-20', '2023-07-20']]}, 'g': {'t': 'institution', 'n': 'G'}}; R = []
+        construire.gouvernements(F, R, {'gouvernement': {'annexes': {'fonctions': [['Pap', 'Ndiaye', "Ministre de l'éducation", 'g', '2022-05-21', '2023-07-20'], ['Jean', 'Homonyme', 'Ministre', 'g', '1970-01-01', '1971-01-01']], 'presidents': []}}})
+        self.assertEqual([r[0] for r in R if r[2] == 'g'], ['an-PA9', 'min-jean-homonyme'])
+
     def test_questions_presences(self):
         import agenda, json, questions, zipfile
         def zipper(L):

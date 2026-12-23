@@ -1,5 +1,5 @@
 """Assemblée nationale : députés depuis 1997, groupes, rattachements, commissions, groupes d'études et d'amitié."""
-import io, json, zipfile
+import io, json, re, zipfile
 from commun import Recolte, iso, liste, nul, propre, slug, telecharger
 
 URL = ('https://data.assemblee-nationale.fr/static/openData/repository/17/amo/tous_acteurs_mandats_organes_xi_legislature/'
@@ -67,8 +67,8 @@ def collecter(octets=None):
                 r.fiche(oid, 'parti' if o['codeType'] == 'PARPOL' else 'institution', libelle, s=genre_fiche + (f', {leg}e législature' if leg and not reunir else ''),
                         al=[x for x in {nul(o.get('libelleAbrev')), nul(o.get('libelleAbrege'))} if x and x != o['libelle'] and 1 < len(x) < 40 and x not in ('GE', 'GA')],
                         fin=iso((o.get('viMoDe') or {}).get('dateFin')) if not reunir else None)
-                q = nul((m.get('infosQualite') or {}).get('libQualite'))
-                r.relation(pid, genre, oid, iso(m.get('dateDebut')), iso(m.get('dateFin')), q if q and q != 'Membre' else None)
+                q = re.sub(r" (du|de la|de l'|des|de)$", '', nul((m.get('infosQualite') or {}).get('libQualite')) or '')
+                r.relation(pid, genre, oid, iso(m.get('dateDebut')), iso(m.get('dateFin')), q if q not in ('', 'Membre', 'Député non-inscrit', 'Députée non-inscrite') else None)
     r.annexes['gouvernements'] = [[propre(o.get('libelleAbrege')), iso(o['viMoDe'].get('dateDebut')), iso(o['viMoDe'].get('dateFin'))] for o in organes.values() if o['codeType'] == 'GOUVERNEMENT']
     if len(r.fiches) < MINIMUM and octets is None:
         raise ValueError(f'Volume anormal : {len(r.fiches)} fiches')

@@ -1,4 +1,5 @@
-export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+// Échappe tout, puis pose les espaces insécables de la typographie française.
+export const esc = s => String(s ?? '').replace(/« /g, '«\u00a0').replace(/ (»|[:;?!%€])/g, '\u00a0$1').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 export const lien = u => /^https?:\/\//i.test(u || '') ? esc(u) : '#';
 export const nb = n => Number(n).toLocaleString('fr-FR');
 const M = 'janvier février mars avril mai juin juillet août septembre octobre novembre décembre'.split(' ');

@@ -71,17 +71,17 @@ async function voisinage(page, id, o) {
   function placer() {
     const L = [...N.values()], E = [...A.values()].map(e => [N.get(e.a), N.get(e.b)]);
     const larg = d => Math.max(34, court(d.n).length * 3.9 + 8); // demi-largeur de l'étiquette
-    L.forEach((d, i) => { if (!d.place && !d.fixe) { const a = i * 2.39996, r = 90 + 26 * Math.sqrt(i); d.x += Math.cos(a) * r; d.y += Math.sin(a) * r; d.place = 1; } });
+    L.forEach((d, i) => { if (!d.place && !d.fixe) { const a = i * 2.39996, r = 90 + 26 * Math.sqrt(i); d.x += Math.cos(a) * r * (petit ? 1 : 1.9); d.y += Math.sin(a) * r; d.place = 1; } });
     for (let it = 0, al = 1; it < 260; it++, al *= .985) {
       for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) {
         const a = L[i], b = L[j]; let dx = b.x - a.x, dy = b.y - a.y, d2 = dx * dx + dy * dy || 1, d = Math.sqrt(d2);
-        let F = 5200 / d2 * al, fx = dx / d * F, fy = dy / d * F;
+        let F = 5200 / d2 * al, fx = dx / d * F * (petit ? 1 : 1.7), fy = dy / d * F;
         const ox = larg(a) + larg(b) - Math.abs(dx), oy = 58 - Math.abs(dy); // étiquettes lisibles : jamais superposées
         if (ox > 0 && oy > 0) { if (ox < oy * 1.6) fx += Math.sign(dx || 1) * ox * .32; else fy += Math.sign(dy || 1) * oy * .32; }
         if (!a.fixe) { a.x -= fx; a.y -= fy; } if (!b.fixe) { b.x += fx; b.y += fy; }
       }
-      for (const [a, b] of E) { const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1, F = (d - 130) * .055 * al; if (!a.fixe) { a.x += dx / d * F; a.y += dy / d * F; } if (!b.fixe) { b.x -= dx / d * F; b.y -= dy / d * F; } }
-      for (const d of L) if (!d.fixe) { d.x -= d.x * .006 * al * (petit ? 2.2 : 1); d.y -= d.y * .006 * al * (petit ? 1 : 1.6); }
+      for (const [a, b] of E) { const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1, F = (d - (petit ? 130 : 170)) * (petit ? .055 : .03) * al; if (!a.fixe) { a.x += dx / d * F; a.y += dy / d * F; } if (!b.fixe) { b.x -= dx / d * F; b.y -= dy / d * F; } }
+      for (const d of L) if (!d.fixe) { d.x -= d.x * .006 * al * (petit ? 2.2 : .5); d.y -= d.y * .006 * al * (petit ? 1 : 3.2); }
     }
   }
   function cadrer() {

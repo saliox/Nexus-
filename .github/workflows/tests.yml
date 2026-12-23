@@ -20,3 +20,5 @@ jobs:
       - run: npm init -y >/dev/null && npm i --no-save --silent playwright@1.63.0 axe-core@4.10.3
       - run: npx playwright install --with-deps ${{ matrix.moteur }}
       - run: node tests/site.mjs ${{ matrix.moteur }}
+      - run: node tests/maj.mjs
+        if: matrix.moteur == 'chromium'

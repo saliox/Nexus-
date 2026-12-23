@@ -329,7 +329,7 @@ document.addEventListener('click', e => {
   if (e.target.closest('[data-fermer]')) location.hash = retour;
   if (e.target.closest('#allure')) { mode = mode === 'eventail' ? 'branches' : 'eventail'; try { localStorage.setItem('allure', mode); } catch { } aller(); }
   if (e.target.closest('.evite')) { e.preventDefault(); page.focus(); }
-  if (e.target.closest('[data-reessayer]')) aller();
+  if (e.target.closest('[data-reessayer]')) location.reload();
   const a = e.target.closest('[data-act]'); if (a) montrerActions(a);
   const v = e.target.closest('[data-votes]'); if (v) montrerVotes(v);
   if (e.target.id === 'theme') { const r = document.documentElement, n = r.dataset.theme === 'clair' ? 'sombre' : 'clair'; r.dataset.theme = n; try { localStorage.setItem('apparence', n); } catch { } nomTheme(); }
@@ -343,6 +343,4 @@ const alerte = $('#alerte'), dire = h => { alerte.innerHTML = h; alerte.hidden =
 addEventListener('offline', () => dire('Hors ligne. Les pages déjà ouvertes restent lisibles, sans garantie d’être à jour.'));
 addEventListener('online', () => dire(''));
 if (navigator.onLine === false) dispatchEvent(new Event('offline'));
-if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').then(r => r.addEventListener('updatefound', () => {
-  const s = r.installing; s.addEventListener('statechange', () => { if (s.state === 'installed' && navigator.serviceWorker.controller) { dire('Une nouvelle version est prête. <button type="button" id="maj">Actualiser</button>'); $('#maj').onclick = () => { s.postMessage('prendre'); navigator.serviceWorker.addEventListener('controllerchange', () => location.reload(), { once: true }); }; } });
-})).catch(() => { });
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => { });

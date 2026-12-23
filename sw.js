@@ -1,10 +1,14 @@
-// Coquille en cache, données toujours cherchées sur le réseau d'abord : une correction doit primer sur une copie locale.
-const V = 'nexus-7f8038ac50';
+// En ligne, le site et ses données viennent toujours du réseau : personne ne doit rester sur une ancienne version. Le cache sert hors ligne ou quand le réseau tarde.
+const V = 'nexus-cca1f51490';
 const COQUILLE = ['./', 'app/style.css', 'app/theme.js', 'app/app.js', 'app/donnees.js', 'app/outils.js', 'app/reseau.js', 'app/eventail.js', 'app/vues.js', 'app/vivant.js', 'app/rendu.js', 'app/votes.js', 'app/public.js', 'app/polices/source-serif.woff', 'app/polices/source-sans.woff2', 'app/icone.svg', 'pages/methode.html', 'pages/mentions.html', 'pages/corrections.html'];
-self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(COQUILLE))));
-self.addEventListener('message', e => { if (e.data === 'prendre') self.skipWaiting(); });
-self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== V && x !== 'donnees').map(x => caches.delete(x)))).then(() => self.clients.claim())));
-async function reseau(req) {
+const ATTENTE = 3500, depuisCache = new Set(); // onglets ouverts depuis le cache : tous leurs fichiers en viennent, pour ne pas mélanger deux versions
+self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(COQUILLE.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())));
+self.addEventListener('activate', e => e.waitUntil((async () => {
+  const k = await caches.keys(); await Promise.all(k.filter(x => x !== V && x !== 'donnees').map(x => caches.delete(x))); await self.clients.claim();
+  // Les versions nexus-1 à nexus-9 gardaient l'ancien site tant qu'un onglet restait ouvert : on recharge ces onglets une seule fois.
+  if (k.some(x => /^nexus-\d$/.test(x))) for (const c of await self.clients.matchAll({ type: 'window' })) c.navigate(c.url).catch(() => { });
+})()));
+async function donnees(req) {
   const c = await caches.open('donnees');
   try {
     const r = await fetch(req, { cache: 'no-cache' });
@@ -13,9 +17,19 @@ async function reseau(req) {
     return r;
   } catch (e) { const r = await c.match(req); if (r) return r; throw e; }
 }
+const copie = req => caches.match(req, { ignoreSearch: true });
+async function page(e) {
+  const secours = async () => { const r = await copie(e.request) || await copie('./'); if (r) depuisCache.add(e.resultingClientId); return r; };
+  const reseau = fetch(e.request, { cache: 'no-cache' }); let minuteur;
+  try { const r = await Promise.race([reseau, new Promise(f => { minuteur = setTimeout(f, ATTENTE); })]); if (r) return r; } catch { } finally { clearTimeout(minuteur); }
+  return await secours() || reseau;
+}
+async function fichier(e) {
+  if (depuisCache.has(e.clientId)) { const r = await copie(e.request); if (r) return r; }
+  try { return await fetch(e.request, { cache: 'no-cache' }); } catch (x) { const r = await copie(e.request); if (r) return r; throw x; }
+}
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
   if (e.request.method !== 'GET' || u.origin !== location.origin) return;
-  if (u.pathname.includes('/donnees/')) return e.respondWith(reseau(e.request));
-  e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(r => r || fetch(e.request)));
+  e.respondWith(u.pathname.includes('/donnees/') ? donnees(e.request) : e.request.mode === 'navigate' ? page(e) : fichier(e));
 });

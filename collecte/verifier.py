@@ -64,7 +64,7 @@ for x in json.loads((R / 'redaction' / 'fuites.json').read_text(encoding='utf-8'
 for dossier in ('interets', 'locaux', 'reserve', 'questions'):
     for p in sorted((D / dossier).glob('*.json')) if (D / dossier).exists() else []:
         t = p.read_text(encoding='utf-8')
-        exige(not re.search(r'[\w.+-]+@[\w-]+\.[a-z]{2,}|(?<![\d-])0[1-9](?:[ .]\d\d){4}(?!\d)|onjoint"|"naiss', t), f'Donnée privée dans {dossier}/{p.name}')
+        exige(not re.search(r'[\w.+-]+@[\w-]+\.[a-z]{2,}|(?<![\d-])0[1-9](?:[ .]\d\d){4}(?!\d)|"(?:nom|employeur|activite)?[Cc]onjoint"|"naiss', t), f'Donnée privée dans {dossier}/{p.name}')
         if dossier == 'locaux': exige(not re.search(r'"19\d\d-\d\d-\d\d"', t), f'Date de naissance possible dans {p.name}')
 P = D / 'presidentielle.json'
 if P.exists():

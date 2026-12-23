@@ -18,6 +18,7 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+        with: {ref: '${{ github.ref_name }}'}  # dernière version de la branche, même si la tâche a attendu
       - uses: actions/setup-python@v5
         with: {python-version: '3.13'}
       - uses: actions/cache/restore@v4
@@ -31,6 +32,7 @@ jobs:
         shell: bash
       - run: python3 collecte/verifier.py 2>&1 | tee -a rapport.txt
         shell: bash
+      - run: python3 collecte/pages.py
       - uses: actions/cache/save@v4
         if: always()
         with:
@@ -40,10 +42,14 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add donnees
-          git diff --cached --quiet && exit 0
-          git commit -qm "Données du $(date -u +%F)"
-          git pull -q --rebase && git push -q
+          for essai in 1 2 3; do  # seuls les fichiers générés sont publiés, par-dessus la dernière version de la branche
+            git fetch -q origin "$GITHUB_REF_NAME" && git reset -q --soft FETCH_HEAD && git reset -q
+            git add donnees dossiers atom.xml sitemap.xml
+            git diff --cached --quiet && exit 0
+            git commit -qm "Données du $(date -u +%F)"
+            git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0
+          done
+          exit 1
       - name: Demander la mise en ligne
         if: github.ref == 'refs/heads/main'
         env: {GH_TOKEN: '${{ github.token }}'}

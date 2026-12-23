@@ -88,7 +88,7 @@ export function monter(boite, { lire, fiche, ouvrir, montrerFiche, informer }) {
   }
   function titrer(P) {
     const f = P.f, h = i => '#/?de=' + encodeURIComponent(i), aller = x => !x ? null : x.startsWith('#') || x.startsWith('http') ? x : h(x);
-    $('.tete').innerHTML = `${f ? '<a class="pil retour" href="#/">‹ Réseau</a>' : ''}<h1 tabindex="-1">${e(P.nom)}</h1><p>${e(P.sous)}</p>${f ? `<p class="actions"><button type="button" class="bouton" data-fiche>Ouvrir la fiche</button><a class="bouton creux" href="#/reseau?de=${encodeURIComponent(P.id)}">Liste et chemins</a></p>` : ''}`;
+    $('.tete').innerHTML = `${f ? '<a class="pil retour" href="#/">‹ Réseau</a>' : ''}${f ? '' : '<p class="marque">Nexus</p>'}<h1 tabindex="-1">${e(P.nom)}</h1><p>${e(P.sous)}</p>${f ? `<p class="actions"><button type="button" class="bouton" data-fiche>Ouvrir la fiche</button><a class="bouton creux" href="#/reseau?de=${encodeURIComponent(P.id)}">Liste et chemins</a></p>` : ''}`;
     $('.lecteur').innerHTML = `<ul>${P.B.map(b => `<li>${b.vide ? `${e(b.nom)} : aucune donnée` : `<a href="${e(b.lien)}">${e(b.nom)}</a> : ${nb(b.q)}`}${f && b.groupes[0]?.items ? `<ul>${b.groupes[0].items.slice(0, 40).map(x => `<li>${aller(x[0]) ? `<a href="${e(aller(x[0]))}">${e(x[1])}</a>` : e(x[1])}${x[2] ? ', ' + e(x[2]) : ''}</li>`).join('')}</ul>` : b.groupes.length > 1 ? `<ul>${b.groupes.map(g => `<li>${g.lien ? `<a href="${e(g.lien)}">${e(g.nom)}</a>` : e(g.nom)} : ${nb(g.n)}</li>`).join('')}</ul>` : ''}</li>`).join('')}</ul>`;
   }
 

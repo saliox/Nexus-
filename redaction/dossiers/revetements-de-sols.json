@@ -1,0 +1,134 @@
+{
+ "verifie_le": "2026-12-23",
+ "relu": false,
+ "titre": "Sols en PVC : entente entre Forbo, Gerflor et Tarkett",
+ "domaine": "Concurrence",
+ "date": "2017-10-18",
+ "accroche": "302 M€ de sanctions. Faits non contestés, décision définitive.",
+ "procedure": "Sanction définitive, sans recours",
+ "resume": [
+  {
+   "t": "L’Autorité de la concurrence a sanctionné les trois premiers fabricants de sols en PVC et leur syndicat professionnel.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Le total est de 302 millions d’euros. Aucun recours n’a été formé : la décision est définitive.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Les trois fabricants se sont entendus sur de nombreux aspects de leur politique commerciale, dont les prix.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Une des pratiques a duré jusqu’à 23 ans.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Ces sols équipent notamment des logements sociaux, des hôpitaux et des écoles.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2013",
+   "t": "Visites et saisies dans les entreprises.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2017-10-18",
+   "t": "Sanctions de 302 millions d’euros.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-tarkett",
+   "nom": "Tarkett",
+   "role": "Fabricant sanctionné",
+   "etape": "sanction administrative définitive",
+   "type": "organisation"
+  },
+  {
+   "id": "nom-forbo-sarlino",
+   "nom": "Forbo Sarlino",
+   "role": "Fabricant sanctionné",
+   "etape": "sanction administrative définitive",
+   "type": "organisation"
+  },
+  {
+   "id": "nom-gerflor-sas",
+   "nom": "Gerflor SAS",
+   "role": "Fabricant sanctionné",
+   "etape": "sanction administrative définitive",
+   "type": "organisation"
+  },
+  {
+   "id": "nom-sfec",
+   "nom": "SFEC",
+   "role": "Syndicat professionnel sanctionné",
+   "etape": "sanction administrative définitive",
+   "type": "organisation"
+  },
+  {
+   "id": "nom-autorite-de-la-concurrence",
+   "nom": "Autorité de la concurrence",
+   "role": "Auteur de la sanction",
+   "etape": "autorité",
+   "type": "institution",
+   "qualite": "Autorité administrative indépendante"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Les trois fabricants et leur syndicat",
+   "t": "ils n’ont pas contesté les faits.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Forbo et Tarkett avaient demandé la clémence, ce qui réduit l’amende d’une entreprise qui révèle une entente.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "L’Autorité sanctionne à hauteur de 302 millions d’euros les trois principaux fabricants",
+   "editeur": "Autorité de la concurrence",
+   "url": "https://www.autoritedelaconcurrence.fr/fr/communiques-de-presse/lautorite-sanctionne-hauteur-de-302-millions-deuros-les-trois-principaux",
+   "date": "2017-10-19",
+   "primaire": true,
+   "lecture": "extrait lu",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 2,
+   "titre": "Décision 17-D-20 et ses suites",
+   "editeur": "Autorité de la concurrence",
+   "url": "https://www.autoritedelaconcurrence.fr/fr/decision/relative-des-pratiques-mises-en-oeuvre-dans-le-secteur-des-revetements-de-sols-resilients",
+   "date": "2017-10-18",
+   "primaire": true,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-23"
+  }
+ ],
+ "preuve": "Source primaire consultée"
+}

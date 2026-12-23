@@ -1,0 +1,110 @@
+{
+ "verifie_le": "2026-12-23",
+ "relu": false,
+ "titre": "HSBC : accord sur l’arbitrage de dividendes",
+ "domaine": "Fiscalité",
+ "date": "2026-01-08",
+ "accroche": "267,5 M€ d’amende. Poursuites éteintes par un accord.",
+ "procedure": "Convention judiciaire, poursuites éteintes",
+ "resume": [
+  {
+   "t": "La banque HSBC Bank Plc a conclu avec le parquet national financier une convention judiciaire d’intérêt public, validée le 8 janvier 2026.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Elle verse à l’État une amende de 267 531 000 euros.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "L’enquête portait sur des opérations entre sociétés du groupe, passées par la succursale de Paris entre 2014 et 2019.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Ces montages permettaient d’éviter l’impôt retenu sur les dividendes. Les faits étaient susceptibles d’être qualifiés de fraude fiscale aggravée.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "La banque avait déjà versé 34 464 424 euros à l’administration fiscale pour l’exercice 2019.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2014",
+   "t": "Début de la période visée par l’enquête.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2019",
+   "t": "Fin de la période visée.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-01-06",
+   "t": "Signature de la convention.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-01-08",
+   "t": "Validation par le président du tribunal judiciaire de Paris.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-hsbc",
+   "nom": "HSBC",
+   "role": "Signataire de l’accord, par sa société HSBC Bank Plc",
+   "etape": "convention judiciaire d’intérêt public",
+   "type": "organisation",
+   "montant": 267531000.0
+  },
+  {
+   "id": "nom-parquet-national-financier",
+   "nom": "Parquet national financier",
+   "role": "Autorité de poursuite",
+   "etape": "autorité",
+   "type": "institution",
+   "qualite": "Autorité judiciaire"
+  }
+ ],
+ "limites": [
+  "Une convention judiciaire n’est pas une condamnation et ne vaut pas reconnaissance de culpabilité.",
+  "Le document lu est le communiqué du parquet. Il ne donne pas la position de la banque.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Communiqué du procureur de la République financier",
+   "editeur": "Parquet national financier",
+   "url": "https://www.tribunal-de-paris.justice.fr/sites/default/files/2026-01/2026.01.08_CP%20CJIP%20HSBC.pdf",
+   "date": "2026-01-08",
+   "primaire": true,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-23"
+  }
+ ],
+ "preuve": "Source primaire consultée",
+ "reponses": []
+}

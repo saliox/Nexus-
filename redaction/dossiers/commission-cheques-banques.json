@@ -1,0 +1,211 @@
+{
+ "verifie_le": "2026-12-23",
+ "relu": false,
+ "titre": "Commission sur les chèques : la sanction des banques annulée",
+ "domaine": "Banque et finance",
+ "date": "2010-09-20",
+ "accroche": "384,9 M€ en 2010. Aucune infraction établie, décision définitive en 2023.",
+ "procedure": "Sanction annulée",
+ "resume": [
+  {
+   "t": "La cour d’appel de Paris a jugé en 2021 qu’aucune infraction n’était établie contre onze banques, sanctionnées en 2010 à hauteur de 384,9 millions d’euros.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "La Cour de cassation a rejeté le pourvoi de l’Autorité de la concurrence le 28 juin 2023. Les sommes versées doivent être rendues.",
+   "s": [
+    2,
+    3
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Les banques avaient créé en commun une commission de 4,3 centimes d’euro sur les chèques échangés entre elles, de 2002 à 2007, lors du passage au traitement par image.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "L’affaire a duré treize ans, avec six arrêts de cour d’appel ou de la Cour de cassation.",
+   "s": [
+    4
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2002-01",
+   "t": "Début de la commission.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2007-07",
+   "t": "Fin de la commission.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2010-09-20",
+   "t": "Sanction de 384,9 millions d’euros.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2012-02-23",
+   "t": "La cour d’appel de Paris réforme la décision.",
+   "s": [
+    4
+   ]
+  },
+  {
+   "d": "2015-04-14",
+   "t": "La Cour de cassation casse cet arrêt.",
+   "s": [
+    4
+   ]
+  },
+  {
+   "d": "2017-12-21",
+   "t": "Deuxième arrêt d’appel : réformation partielle.",
+   "s": [
+    4
+   ]
+  },
+  {
+   "d": "2020-01-29",
+   "t": "Deuxième cassation, partielle.",
+   "s": [
+    4
+   ]
+  },
+  {
+   "d": "2021-12-02",
+   "t": "Troisième arrêt d’appel : aucune infraction établie.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2023-06-28",
+   "t": "La Cour de cassation rejette le pourvoi de l’Autorité.",
+   "s": [
+    3
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-bnp-paribas",
+   "nom": "BNP-Paribas",
+   "role": "Banque mise hors de cause",
+   "etape": "sanction annulée",
+   "type": "organisation"
+  },
+  {
+   "id": "nom-credit-agricole",
+   "nom": "Crédit Agricole",
+   "role": "Banque mise hors de cause",
+   "etape": "sanction annulée",
+   "type": "organisation"
+  },
+  {
+   "id": "nom-societe-generale",
+   "nom": "Société Générale",
+   "role": "Banque mise hors de cause",
+   "etape": "sanction annulée",
+   "type": "organisation"
+  },
+  {
+   "id": "nom-credit-mutuel",
+   "nom": "Crédit Mutuel",
+   "role": "Banque mise hors de cause",
+   "etape": "sanction annulée",
+   "type": "organisation"
+  },
+  {
+   "id": "nom-la-banque-postale",
+   "nom": "La Banque Postale",
+   "role": "Banque mise hors de cause",
+   "etape": "sanction annulée",
+   "type": "organisation"
+  },
+  {
+   "id": "nom-lcl",
+   "nom": "LCL",
+   "role": "Banque mise hors de cause",
+   "etape": "sanction annulée",
+   "type": "organisation"
+  },
+  {
+   "id": "nom-hsbc",
+   "nom": "HSBC",
+   "role": "Banque mise hors de cause",
+   "etape": "sanction annulée",
+   "type": "organisation"
+  },
+  {
+   "id": "nom-autorite-de-la-concurrence",
+   "nom": "Autorité de la concurrence",
+   "role": "Auteur de la sanction",
+   "etape": "autorité",
+   "type": "institution",
+   "qualite": "Autorité administrative indépendante"
+  }
+ ],
+ "limites": [
+  "Sept des onze banques sont listées ici. Toutes figurent sur la fiche de la décision 10-D-28.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "L’Autorité de la concurrence sanctionne 11 banques à hauteur de 384,9 millions d’euros",
+   "editeur": "Autorité de la concurrence",
+   "url": "https://www.autoritedelaconcurrence.fr/fr/communiques-de-presse/lautorite-de-la-concurrence-sanctionne-11-banques-hauteur-de-3849-millions",
+   "date": "2010-09-20",
+   "primaire": true,
+   "lecture": "extrait lu",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 2,
+   "titre": "Arrêt de la cour d’appel de Paris, RG 20/04626",
+   "editeur": "Cour d’appel de Paris",
+   "url": "https://www.autoritedelaconcurrence.fr/sites/default/files/appealsd/2021-12/ca3_10d28_dec21.pdf",
+   "date": "2021-12-02",
+   "primaire": true,
+   "lecture": "dispositif lu",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 3,
+   "titre": "Arrêt de la Cour de cassation, pourvoi 21-26.015",
+   "editeur": "Cour de cassation",
+   "url": "https://www.autoritedelaconcurrence.fr/sites/default/files/appealsd/2024-01/pourvoi_n%C2%B021-26.015_28_06_2023.pdf",
+   "date": "2023-06-28",
+   "primaire": true,
+   "lecture": "dispositif lu",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 4,
+   "titre": "Décision 10-D-28 et ses suites",
+   "editeur": "Autorité de la concurrence",
+   "url": "https://www.autoritedelaconcurrence.fr/fr/decision/relative-aux-tarifs-et-aux-conditions-liees-appliquees-par-les-banques-et-les",
+   "date": "2010-09-20",
+   "primaire": true,
+   "lecture": "liste des recours lue",
+   "consulte_le": "2026-12-23"
+  }
+ ],
+ "preuve": "Source primaire consultée",
+ "reponses": []
+}

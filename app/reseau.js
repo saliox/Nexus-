@@ -2,7 +2,7 @@
 import { lire, fiche, index, chercher } from './donnees.js';
 import { esc, nb, periode, TYPES, NOMS, forme, formeG, ligne, REL } from './outils.js';
 const $ = (s, p = document) => p.querySelector(s), $$ = (s, p = document) => [...p.querySelectorAll(s)];
-const PRIORITE = ['dossier', 'propriete', 'gouvernement', 'sanction', 'rattachement', 'client', 'membre', 'parrainage', 'groupe', 'enquete', 'organisme', 'etudes', 'commission', 'amitie', 'commande', 'realise'];
+const PRIORITE = ['dossier', 'influence', 'voyage', 'propriete', 'gouvernement', 'sanction', 'convention', 'rattachement', 'client', 'membre', 'parrainage', 'groupe', 'enquete', 'organisme', 'etudes', 'commission', 'amitie', 'commande', 'realise'];
 
 export async function vue(page, p, o) {
   const de = p.get('de'), vers = p.get('vers');
@@ -36,14 +36,15 @@ async function voisinage(page, id, o) {
   o.titre('Réseau : ' + f.n);
   const petit = innerWidth < 700, MAX = petit ? 60 : 150, PAS = petit ? 14 : 34;
   const N = new Map(), A = new Map(), coupes = new Map(); // noeuds, arêtes, relations non affichées
-  const G = new Set((f.r || []).map(r => r[0])); let actifs = new Set(G), choisi = null, forme_ = 'schema';
+  const G = new Set((f.r || []).map(r => r[0])); const ANS = [...new Set((f.r || []).flatMap(r => [r[5], r[6]]).filter(Boolean).map(d => +d.slice(0, 4)))].filter(a => a > 1945 && a <= new Date().getFullYear()).sort((a, b) => b - a), dans = (r, a) => (!r[5] || +r[5].slice(0, 4) <= a) && (!r[6] || +r[6].slice(0, 4) >= a), periodeOk = r => !(an1 || an2) || (an1 && dans(r, an1)) || (an2 && dans(r, an2));
+  let actifs = new Set(G), choisi = null, forme_ = 'schema', an1 = 0, an2 = 0;
   const ajouter = (x, src) => {
     if (!N.has(x.id)) N.set(x.id, { id: x.id, n: x.n, t: x.t, s: x.s, x: src ? src.x + Math.random() * 60 - 30 : 0, y: src ? src.y + Math.random() * 60 - 30 : 0, fixe: !src });
     return N.get(x.id);
   };
   const etendre = (x, combien) => {
     const c = N.get(x.id), vus = new Map();
-    for (const r of x.r || []) if (actifs.has(r[0]) || x !== f) { if (!vus.has(r[2])) vus.set(r[2], []); vus.get(r[2]).push(r); }
+    for (const r of x.r || []) if ((actifs.has(r[0]) || x !== f) && periodeOk(r)) { if (!vus.has(r[2])) vus.set(r[2], []); vus.get(r[2]).push(r); }
     const L = [...vus.values()].sort((a, b) => PRIORITE.indexOf(a[0][0]) - PRIORITE.indexOf(b[0][0]) || (a[0][6] ? 1 : 0) - (b[0][6] ? 1 : 0) || (b[0][5] || '').localeCompare(a[0][5] || ''));
     // un peu de chaque type avant de remplir
     const T = {}; for (const g of L) (T[g[0][0] + g[0][1]] ||= []).push(g);
@@ -54,18 +55,18 @@ async function voisinage(page, id, o) {
       if (neuf && (n >= combien || N.size >= MAX)) { reste++; continue; }
       if (neuf) { ajouter({ id: r[2], n: r[3], t: NOMS[r[4]] }, c); n++; }
       const k = [x.id, r[2]].sort().join('|'); if (!A.has(k)) A.set(k, { a: x.id, b: r[2], L: [] });
-      for (const q of g) { const ph = phrase(x.n, q, q[3]); if (!A.get(k).L.some(z => z.ph === ph)) A.get(k).L.push({ ph, t: q[0], deb: q[5], fin: q[6] }); }
+      for (const q of g) { const ph = phrase(x.n, q, q[3]); if (!A.get(k).L.some(z => z.ph === ph)) A.get(k).L.push({ ph, t: q[0], deb: q[5], fin: q[6], e: an1 && an2 ? (dans(q, an1) ? (dans(q, an2) ? 'deux' : 'un') : 'neuf') : '' }); }
     }
     coupes.set(x.id, reste); return n;
   };
   const refaire = () => { N.clear(); A.clear(); coupes.clear(); ajouter(f); etendre(f, PAS); };
   refaire();
   page.innerHTML = `<h1 tabindex="-1">Autour de ${esc(f.n)}</h1><p class="note">${esc(f.s)}. <a href="#/fiche/${encodeURIComponent(id)}">Ouvrir la fiche</a></p>
-    <form class="filtres" id="fr"><label>Relations affichées<select name="g"><option value="">Toutes</option>${PRIORITE.filter(g => G.has(g)).map(g => `<option value="${g}">${REL[g][(f.r.find(r => r[0] === g) || [])[1] || 0]}</option>`).join('')}</select></label></form>
+    <form class="filtres" id="fr"><label>Relations affichées<select name="g"><option value="">Toutes</option>${PRIORITE.filter(g => G.has(g)).map(g => `<option value="${g}">${REL[g][(f.r.find(r => r[0] === g) || [])[1] || 0]}</option>`).join('')}</select></label>${ANS.length > 1 ? `<label>Année<select name="a1"><option value="">Toutes</option>${ANS.map(a => `<option>${a}</option>`).join('')}</select></label><label>Comparer avec<select name="a2" disabled><option value="">Aucune</option>${ANS.map(a => `<option>${a}</option>`).join('')}</select></label>` : ''}</form><p class="note" id="legende" role="status"></p>
     <div class="seg" role="group" aria-label="Affichage"><button type="button" aria-pressed="true" data-vue="schema">Schéma</button><button type="button" aria-pressed="false" data-vue="tableau">Tableau</button></div>
     <div id="zone"></div><div class="panneau" id="info" aria-live="polite"></div>
     <p class="avert">Un lien montre un fait documenté. Il ne prouve ni complicité ni faute.</p>
-    <div class="actions"><button class="bouton creux" type="button" id="csv">Exporter en CSV</button><a class="bouton creux" href="#/reseau">Autre recherche</a></div>`;
+    <div class="actions"><button class="bouton creux" type="button" id="csv">Exporter en CSV</button><button class="bouton creux" type="button" id="img">Exporter en image</button><a class="bouton creux" href="#/reseau">Autre recherche</a></div>`;
   const zone = $('#zone'), info = $('#info'); let V = { x: 0, y: 0, k: 1 }, redim;
 
   function placer() {
@@ -95,14 +96,14 @@ async function voisinage(page, id, o) {
   function schema() {
     placer();
     zone.innerHTML = `<div class="toile"><svg class="g" role="group" aria-label="Schéma des relations, ${N.size} acteurs. Le tableau donne les mêmes informations."><g id="monde">
-      ${[...A].map(([k, e]) => { const a = N.get(e.a), b = N.get(e.b); return `<line class="arete" data-arete="${esc(k)}" x1="${a.x.toFixed(1)}" y1="${a.y.toFixed(1)}" x2="${b.x.toFixed(1)}" y2="${b.y.toFixed(1)}"/>`; }).join('')}
+      ${[...A].map(([k, e]) => { const a = N.get(e.a), b = N.get(e.b); const s = new Set(e.L.map(r => r.e)), c = s.has('deux') || (s.has('un') && s.has('neuf')) ? '' : s.has('un') ? ' un' : s.has('neuf') ? ' neuf' : ''; return `<line class="arete${c}" data-arete="${esc(k)}" x1="${a.x.toFixed(1)}" y1="${a.y.toFixed(1)}" x2="${b.x.toFixed(1)}" y2="${b.y.toFixed(1)}"/>`; }).join('')}
       ${[...N.values()].map(d => `<g class="noeud" tabindex="0" role="button" data-n="${esc(d.id)}" aria-label="${esc(d.n)}, ${TYPES[d.t][1]}"><circle class="cercle" cx="${d.x.toFixed(1)}" cy="${d.y.toFixed(1)}" r="${d.fixe ? 27 : 21}"/><circle cx="${d.x.toFixed(1)}" cy="${d.y.toFixed(1)}" r="26" fill="transparent"/>${formeG(d.t, d.x, d.y, d.fixe ? 1.7 : 1.15)}<text x="${d.x.toFixed(1)}" y="${(d.y + (d.fixe ? 38 : 30)).toFixed(1)}">${esc(court(d.n))}</text></g>`).join('')}</g></svg>
       <div class="zoom"><button type="button" data-z="1.3" aria-label="Agrandir">+</button><button type="button" data-z="0.77" aria-label="Réduire">−</button><button type="button" data-z="0" aria-label="Recentrer">◎</button></div>${petit ? '<p class="aide">Deux doigts pour déplacer</p>' : ''}</div>`;
     cadrer(); gestes(zone.querySelector('svg'));
   }
   function tableau() {
     const L = [...A.values()].flatMap(e => e.L);
-    zone.innerHTML = `<div class="cadre"><table><caption>${nb(L.length)} relations affichées, identiques au schéma</caption><thead><tr><th>Relation</th></tr></thead><tbody>${[...A.values()].map(e => { const b = N.get(e.b === id ? e.a : e.b); return e.L.map(r => `<tr><td>${esc(r.ph)}. <a href="#/fiche/${encodeURIComponent(b.id)}">Fiche ${esc(b.n)}</a></td></tr>`).join(''); }).join('')}</tbody></table></div>`;
+    zone.innerHTML = `<div class="cadre"><table><caption>${nb(L.length)} relations affichées, identiques au schéma</caption><thead><tr><th>Relation</th></tr></thead><tbody>${[...A.values()].map(e => { const b = N.get(e.b === id ? e.a : e.b); return e.L.map(r => `<tr><td>${r.e === 'un' ? `<b>Seulement en ${an1}.</b> ` : r.e === 'neuf' ? `<b>Seulement en ${an2}.</b> ` : r.e === 'deux' ? '<b>Les deux années.</b> ' : ''}${esc(r.ph)}. <a href="#/fiche/${encodeURIComponent(b.id)}">Fiche ${esc(b.n)}</a></td></tr>`).join(''); }).join('')}</tbody></table></div>`;
   }
   const rendre = () => { forme_ === 'schema' ? schema() : tableau(); montrer(choisi && N.has(choisi) ? choisi : id); };
   function montrer(n) {
@@ -131,7 +132,23 @@ async function voisinage(page, id, o) {
     svg.addEventListener('keydown', e => { const g = e.target.closest('.noeud'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); montrer(g.dataset.n); } });
     $$('[data-z]', zone).forEach(b => b.onclick = () => { const r = svg.getBoundingClientRect(); +b.dataset.z ? zoomer(+b.dataset.z, r.width / 2, r.height / 2) : cadrer(); });
   }
-  $('#fr').addEventListener('change', e => { const v = e.target.value; actifs = v ? new Set([v]) : new Set(G); choisi = id; refaire(); rendre(); });
+  $('#fr').addEventListener('change', () => {
+    const F = new FormData($('#fr')), v = F.get('g'), c2 = $('[name=a2]', page); actifs = v ? new Set([v]) : new Set(G); an1 = +F.get('a1') || 0; if (c2) { c2.disabled = !an1; if (!an1) c2.value = ''; an2 = +c2.value || 0; } if (an2 === an1) an2 = 0;
+    $('#legende').textContent = an1 && an2 ? `Trait plein : lien présent les deux années. Trait à tirets : seulement en ${an1}. Trait à points : seulement en ${an2}. Une relation sans date est comptée dans les deux.` : an1 ? `Relations en cours en ${an1}. Une relation sans date reste affichée.` : '';
+    choisi = id; refaire(); rendre();
+  });
+  $('#img').onclick = async () => {
+    if (forme_ !== 'schema') $('[data-vue=schema]', page).click();
+    const s = $('svg.g', zone), L = [...N.values()], x0 = Math.min(...L.map(d => d.x)) - 110, y0 = Math.min(...L.map(d => d.y)) - 90, l = Math.max(...L.map(d => d.x)) + 110 - x0, h = Math.max(...L.map(d => d.y)) + 110 - y0, c = s.cloneNode(true), css = ['fill', 'stroke', 'stroke-width', 'stroke-dasharray', 'stroke-opacity', 'font', 'text-anchor', 'opacity', 'paint-order', 'stroke-linejoin'];
+    const A1 = [...s.querySelectorAll('*')], B1 = [...c.querySelectorAll('*')]; A1.forEach((e, i) => { const g = getComputedStyle(e); for (const k of css) B1[i].setAttribute(k === 'font' ? 'data-f' : k, g.getPropertyValue(k)); if (e.tagName === 'text') { B1[i].setAttribute('font-size', g.fontSize); B1[i].setAttribute('font-family', 'sans-serif'); } });
+    c.querySelector('#monde').removeAttribute('transform'); const fond = getComputedStyle(document.body).backgroundColor, encre = getComputedStyle(document.body).color, z = Math.min(2, 4000 / Math.max(l, h));
+    c.setAttribute('xmlns', 'http://www.w3.org/2000/svg'); c.setAttribute('viewBox', `${x0} ${y0} ${l} ${h}`); c.setAttribute('width', l * z); c.setAttribute('height', h * z);
+    c.insertAdjacentHTML('afterbegin', `<rect x="${x0}" y="${y0}" width="${l}" height="${h}" fill="${fond}"/>`);
+    c.insertAdjacentHTML('beforeend', `<text x="${x0 + 16}" y="${y0 + 30}" font-size="20" font-family="serif" fill="${encre}">${esc('Autour de ' + f.n)}</text><text x="${x0 + 16}" y="${y0 + h - 34}" font-size="12" font-family="sans-serif" fill="${encre}">${esc(`Nexus, ${new Date().toLocaleDateString('fr-FR', { dateStyle: 'long' })}. Sources sur la fiche : ${location.origin}${location.pathname}#/fiche/${id}`)}</text><text x="${x0 + 16}" y="${y0 + h - 16}" font-size="12" font-family="sans-serif" fill="${encre}">Un lien montre un fait documenté. Il ne prouve ni complicité ni faute.</text>`);
+    const im = new Image(); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(c));
+    try { await im.decode(); const k = document.createElement('canvas'); k.width = l * z; k.height = h * z; k.getContext('2d').drawImage(im, 0, 0); const b = await new Promise(r => k.toBlob(r, 'image/png')), a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(b), download: 'nexus-reseau.png' }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
+    catch { info.insertAdjacentHTML('beforeend', '<p class="note">Ce navigateur ne sait pas créer l’image. L’export CSV reste possible.</p>'); }
+  };
   $$('[data-vue]', page).forEach(b => b.onclick = () => { forme_ = b.dataset.vue; $$('[data-vue]', page).forEach(x => x.setAttribute('aria-pressed', x === b)); rendre(); });
   $('#csv').onclick = () => {
     const c = s => `"${String(s ?? '').replace(/"/g, '""').replace(/^([=+\-@])/, "'$1")}"`;

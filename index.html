@@ -9,6 +9,7 @@
 <meta name="description" content="Qui est lié à qui dans la vie publique française, et quel document le prouve. Observatoire citoyen indépendant fondé sur les registres officiels.">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F5F6F0">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#131411">
+<link rel="alternate" type="application/atom+xml" title="Nouveautés de Nexus" href="atom.xml">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="app/icone.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="app/icone-180.png">
@@ -21,7 +22,7 @@
 <body>
 <a class="evite" href="#contenu">Aller au contenu</a>
 <header class="haut">
-  <button type="button" class="enseigne" id="menu" aria-label="Nexus, ouvrir le menu" aria-expanded="false" aria-controls="volet">Nexus<svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></button>
+  <button type="button" class="enseigne" id="menu" aria-label="Réseau, ouvrir le menu" aria-expanded="false" aria-controls="volet"><span id="ici">Réseau</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></button>
   <form class="rech" role="search" id="rech"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input type="search" id="q" name="q" placeholder="Rechercher" aria-label="Rechercher une personne, une organisation ou un dossier" aria-controls="res" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button type="button" id="micro" aria-label="Dicter la recherche" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></button></form>
   <div id="res" aria-live="polite" hidden></div>
 </header>
@@ -30,24 +31,27 @@
   <p class="note">Site citoyen indépendant</p>
   <nav aria-label="Rubriques"><ul>
     <li><a href="#/" data-nav="reseau">Réseau</a></li>
-    <li><a href="#/dossiers" data-nav="dossiers">Affaires et dossiers</a></li>
-    <li><a href="#/dates" data-nav="dates">Frise des dates</a></li>
-    <li><a href="#/carte" data-nav="carte">Carte des élus</a></li>
-    <li><a href="#/presidentielle" data-nav="presidentielle">Présidentielle 2027</a></li>
-    <li><a href="#/acteurs?t=personne" data-nav="acteurs">Élus et dirigeants</a></li>
+    <li><a data-court="Affaires" href="#/dossiers" data-nav="dossiers">Affaires et dossiers</a></li>
+    <li><a data-court="Dates" href="#/dates" data-nav="dates">Frise des dates</a></li>
+    <li><a data-court="Carte" href="#/carte" data-nav="carte">Carte des élus</a></li>
+    <li><a data-court="2027" href="#/presidentielle" data-nav="presidentielle">Présidentielle 2027</a></li>
+    <li><a data-court="Élus" href="#/acteurs?t=personne" data-nav="acteurs">Élus et dirigeants</a></li>
     <li><a href="#/acteurs?t=representant">Lobbying</a></li>
-    <li><a href="#/medias" data-nav="medias">Médias et milliardaires</a></li>
+    <li><a data-court="Médias" href="#/medias" data-nav="medias">Médias et milliardaires</a></li>
     <li><a href="#/acteurs?t=parti">Partis</a></li>
-    <li><a href="#/acteurs?t=decision&amp;o=liens">Sanctions</a></li>
+    <li><a data-court="Voyages" href="#/etranger" data-nav="etranger">Voyages et cadeaux des élus</a></li>
+    <li><a data-court="Fuites" href="#/fuites" data-nav="fuites">Enquêtes et fuites de documents</a></li>
+    <li><a data-court="Décisions" href="#/autorites">Décisions des autorités</a></li>
     <li><a href="#/sondages" data-nav="sondages">Sondages</a></li>
-    <li><a href="#/votes" data-nav="votes">Votes des lois</a></li>
-    <li><a href="#/verifications" data-nav="verifications">Affirmations vérifiées</a></li>
-    <li><a href="#/force" data-nav="force">Violences policières et usage de la force</a></li>
+    <li><a data-court="Votes" href="#/votes" data-nav="votes">Votes des lois</a></li>
+    <li><a data-court="49.3" href="#/49-3" data-nav="art49">Article 49.3</a></li>
+    <li><a data-court="Vérifications" href="#/verifications" data-nav="verifications">Affirmations vérifiées</a></li>
+    <li><a data-court="Police" href="#/force" data-nav="force">Violences policières et usage de la force</a></li>
     <li class="sep"><a href="#/chiffres" data-nav="chiffres">Chiffres</a></li>
-    <li><a href="#/reseau" data-nav="chemins">Chemins entre deux acteurs</a></li>
-    <li><a href="#/methode" data-nav="methode">Méthode et sources</a></li>
+    <li><a data-court="Chemins" href="#/reseau" data-nav="chemins">Chemins entre deux acteurs</a></li>
+    <li><a data-court="Méthode" href="#/methode" data-nav="methode">Méthode et sources</a></li>
     <li><a href="#/corrections">Corrections</a></li>
-    <li><a href="#/mentions">Mentions légales</a></li>
+    <li><a data-court="Mentions" href="#/mentions">Mentions légales</a></li>
   </ul></nav>
   <button type="button" class="lien" id="theme">Thème</button>
 </aside>
@@ -62,10 +66,11 @@
   <noscript>
     <h1>Qui est lié à qui, et quel document le prouve ?</h1>
     <p>La recherche demande JavaScript. Ces pages se lisent sans :</p>
-    <ul><li><a href="pages/methode.html">Méthode et règles de vérification</a></li><li><a href="pages/mentions.html">Mentions légales et droits</a></li><li><a href="donnees/dossiers.json">Dossiers, données brutes</a></li></ul>
+    <ul><li><a href="pages/methode.html">Méthode et règles de vérification</a></li><li><a href="pages/mentions.html">Mentions légales et droits</a></li><li><a href="dossiers/">Affaires et dossiers</a></li></ul>
   </noscript>
 </main>
 <footer class="pied">
+  <p><a class="logo" href="#/">Nexus</a></p>
   <p>Site citoyen indépendant. Un lien montre un fait documenté. Il ne prouve ni complicité ni faute.</p>
   <p><a href="#/chiffres">Chiffres</a> <a href="#/corrections">Corrections</a> <a href="#/mentions">Mentions légales</a> <a href="https://github.com/saliox/Nexus-/issues/new?template=erreur.yml" rel="noopener">Signaler une erreur</a></p>
 </footer>

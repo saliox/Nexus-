@@ -2,6 +2,15 @@
 
 ## 23 décembre 2026
 
+- Votes de chaque élu, loi par loi : Assemblée, Sénat, Parlement européen. Pour chaque loi, position de chaque groupe. Filtres : séance de nuit, veille d'interruption, peu de votants, thème.
+- Article 49.3 : texte, chaque utilisation depuis 1958, rappel sur la fiche du gouvernement, du parti et du Premier ministre.
+- Voyages et cadeaux déclarés par les députés et les sénateurs, par pays et par payeur. Répertoire de l'influence étrangère (HATVP).
+- Enquêtes et fuites de documents : quatre premières fiches, avec limites et réponses.
+- Médias : décisions de l'Arcom et temps de parole par antenne, à côté du propriétaire.
+- Sondages : commanditaire en tête, noms ajoutés ou retirés d'une vague à l'autre, mises au point officielles.
+- Comptes de campagne des élus, conventions judiciaires, AMF, CNIL.
+- Pages de dossiers partageables, flux de nouveautés, plan du site.
+- Le bouton du menu porte le nom de la rubrique ouverte. La synthèse ne cite plus un seul groupe.
 - Six dossiers judiciaires sur des responsables politiques : FN-RN, MoDem, LFI, financement libyen, François Fillon, Jérôme Cahuzac.
 - Contrôle mensuel des liens morts et des dossiers à revérifier.
 - Nouveau dessin : fond clair, éventail où chaque fiche a sa case, fiche posée sur le réseau, vues Dates, Carte et Synthèse. L'ancien réseau reste disponible (« Voir en branches »).

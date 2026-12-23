@@ -1,0 +1,143 @@
+{
+ "verifie_le": "2026-12-23",
+ "relu": false,
+ "titre": "Google : injonctions non respectées face à la presse",
+ "domaine": "Concurrence",
+ "date": "2021-07-12",
+ "accroche": "500 M€ de sanction. Google s’est désisté de son recours en 2023.",
+ "procedure": "Sanction définitive, recours abandonné",
+ "resume": [
+  {
+   "t": "L’Autorité de la concurrence a infligé 500 millions d’euros à Google en 2021, pour ne pas avoir respecté des obligations envers les éditeurs et agences de presse.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Google a fait appel puis s’est désisté. La cour d’appel de Paris l’a constaté le 19 janvier 2023.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Une loi de 2019 permet aux éditeurs et agences de presse d’être payés quand leurs contenus sont repris en ligne.",
+   "s": [
+    3
+   ]
+  },
+  {
+   "t": "En avril 2020, l’Autorité avait ordonné à Google de négocier de bonne foi avec eux.",
+   "s": [
+    3
+   ]
+  },
+  {
+   "t": "Elle a jugé ensuite que plusieurs de ces ordres n’avaient pas été respectés.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2019-07-24",
+   "t": "Loi créant un droit voisin pour la presse.",
+   "s": [
+    3
+   ]
+  },
+  {
+   "d": "2020-04-09",
+   "t": "L’Autorité ordonne à Google de négocier.",
+   "s": [
+    3
+   ]
+  },
+  {
+   "d": "2021-07-12",
+   "t": "Sanction de 500 millions d’euros.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2023-01-19",
+   "t": "La cour d’appel constate que Google abandonne son recours.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-google-llc",
+   "nom": "Google LLC",
+   "role": "Sanctionnée avec deux filiales",
+   "etape": "sanction administrative définitive",
+   "type": "organisation",
+   "montant": 500000000.0
+  },
+  {
+   "id": "nom-google-ireland-ltd",
+   "nom": "Google Ireland Ltd",
+   "role": "Filiale sanctionnée solidairement",
+   "etape": "sanction administrative définitive",
+   "type": "organisation"
+  },
+  {
+   "id": "nom-google-france",
+   "nom": "Google France",
+   "role": "Filiale sanctionnée solidairement",
+   "etape": "sanction administrative définitive",
+   "type": "organisation"
+  },
+  {
+   "id": "nom-autorite-de-la-concurrence",
+   "nom": "Autorité de la concurrence",
+   "role": "Auteur de la sanction",
+   "etape": "autorité",
+   "type": "institution",
+   "qualite": "Autorité administrative indépendante"
+  }
+ ],
+ "limites": [
+  "L’Autorité a rendu d’autres décisions sur le même sujet. Ce dossier ne couvre que celle de 2021.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Droits voisins : l’Autorité sanctionne Google à hauteur de 500 millions d’euros",
+   "editeur": "Autorité de la concurrence",
+   "url": "https://www.autoritedelaconcurrence.fr/fr/communiques-de-presse/remuneration-des-droits-voisins-lautorite-sanctionne-google-hauteur-de-500",
+   "date": "2021-07-13",
+   "primaire": true,
+   "lecture": "extrait lu",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 2,
+   "titre": "Arrêt de la cour d’appel de Paris, RG 21/15387",
+   "editeur": "Cour d’appel de Paris",
+   "url": "https://www.autoritedelaconcurrence.fr/sites/default/files/appealsd/2023-02/cour-d%27appel_n%C2%B02115387_19_01_2023.pdf",
+   "date": "2023-01-19",
+   "primaire": true,
+   "lecture": "dispositif lu",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 3,
+   "titre": "Décision 21-D-17",
+   "editeur": "Autorité de la concurrence",
+   "url": "https://www.autoritedelaconcurrence.fr/fr/decision/relative-au-respect-des-injonctions-prononcees-lencontre-de-google-dans-la-decision-ndeg",
+   "date": "2021-07-12",
+   "primaire": true,
+   "lecture": "résumé lu",
+   "consulte_le": "2026-12-23"
+  }
+ ],
+ "preuve": "Source primaire consultée",
+ "reponses": []
+}

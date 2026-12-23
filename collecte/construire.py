@@ -177,7 +177,7 @@ def declarations_interets(F, rec):
 
 
 # ---------- médias, sondages, partis, votes ----------
-ALIAS_MEDIAS = {'bfm': 'BFM TV', 'bfmtv': 'BFM TV', 'jdd': 'Le Journal du dimanche', 'huffpost': 'Le HuffPost', 'huffington post': 'Le HuffPost', 'nouvel obs': 'L’Obs', 'obs': 'L’Obs', 'franceinfo': 'France Info', 'itele': 'CNews', 'i tele': 'CNews', 'tribune dimanche': 'La Tribune', 'figaro magazine': 'Le Figaro', 'vdn': 'La Voix du Nord', 'dna': 'Dernières Nouvelles d’Alsace', 'aujourd hui en france': 'Le Parisien'}
+ALIAS_MEDIAS = {'france tv': 'France Télévisions', 'france tele': 'France Télévisions', 'france2': 'France 2', 'france3': 'France 3', 'france5': 'France 5', 'c news': 'CNews', 'lopinion': 'L’Opinion', 'libe': 'Libération', 'bfm': 'BFM TV', 'bfmtv': 'BFM TV', 'jdd': 'Le Journal du dimanche', 'huffpost': 'Le HuffPost', 'huffington post': 'Le HuffPost', 'nouvel obs': 'L’Obs', 'obs': 'L’Obs', 'franceinfo': 'France Info', 'itele': 'CNews', 'i tele': 'CNews', 'tribune dimanche': 'La Tribune', 'figaro magazine': 'Le Figaro', 'vdn': 'La Voix du Nord', 'dna': 'Dernières Nouvelles d’Alsace', 'aujourd hui en france': 'Le Parisien'}
 sans_article = lambda s: re.sub(r'^(le|la|les|l|un|une) ', '', norm(s))
 
 
@@ -191,7 +191,7 @@ def relier_sondages(F, R, rec):
         id = f'sondage-{i}'
         com = s.get('commande') or s.get('pour')
         quand = s['date'] + ('-01' if len(s['date']) == 7 else '')
-        F[id] = {'id': id, 't': 'sondage', 'n': f"{s['objet'] or 'Sondage'} ({s['institut'] or 'institut non reconnu'}, {s['date'][:4]})", 's': f"Sondage {s['institut'] or ''}{' pour ' + com if com else ''}, {s['theme'].lower()}".replace('  ', ' '), 'date': s['date'], 'liens': [['Notice officielle', s['url']]], 'sd': {k: v for k, v in s.items() if k not in ('url', 'date', 'titre') and v is not None}}
+        F[id] = {'id': id, 't': 'sondage', 'n': f"{'Intentions de vote' if (s['objet'] or '').strip().upper() == 'IV' else s['objet'] or 'Sondage'} ({s['institut'] or 'institut non reconnu'}, {'/'.join(reversed(s['date'].split('-')))})", 's': f"Sondage {s['institut'] or ''}{' pour ' + com if com else ''}, {s['theme'].lower()}".replace('  ', ' '), 'date': s['date'], 'liens': [['Notice officielle', s['url']]], 'sd': {k: v for k, v in s.items() if k not in ('url', 'date', 'titre') and v is not None}}
         if s['institut']:
             iid = 'institut-' + slug(s['institut'])
             F.setdefault(iid, {'id': iid, 't': 'organisation', 'n': s['institut'], 's': 'Institut de sondage'})

@@ -9,7 +9,7 @@ const nav = await pw[nom].launch();
 const ouvrir = async (o = {}) => { const c = await nav.newContext({ viewport: { width: 390, height: 844 }, ...o }), p = await c.newPage(); p.erreurs = []; p.on('pageerror', e => p.erreurs.push(e.message)); p.on('console', m => m.type() === 'error' && p.erreurs.push(m.text())); p.on('response', r => r.status() > 399 && p.erreurs.push(r.status() + ' ' + r.url())); return p; };
 const aller = async (p, u) => { await p.goto(base + u); await p.waitForFunction(() => document.querySelector('#contenu h1') && !document.querySelector('#contenu .squelette'), null, { timeout: 30000 }); };
 const elu = 'an-PA720614', orga = 'siren-542051180', dossier = 'dossier-materiel-electrique';
-const PAGES = { accueil: '#/', dossiers: '#/dossiers', dossier: `#/fiche/${dossier}`, élu: `#/fiche/${elu}`, organisation: `#/fiche/${orga}`, acteurs: '#/acteurs', réseau: `#/reseau?de=${orga}`, 'choix réseau': '#/reseau', chiffres: '#/chiffres', méthode: '#/methode', mentions: '#/mentions' };
+const PAGES = { accueil: '#/', dossiers: '#/dossiers', dossier: `#/fiche/${dossier}`, élu: `#/fiche/${elu}`, organisation: `#/fiche/${orga}`, acteurs: '#/acteurs', réseau: `#/reseau?de=${orga}`, 'choix réseau': '#/reseau', chiffres: '#/chiffres', sondages: '#/sondages', médias: '#/medias', sondage: '#/fiche/sondage-2470', propriétaire: '#/fiche/prop-bernard-arnault', média: '#/fiche/media-l-opinion', parti: '#/fiche/an-rattachement-rassemblement-national', méthode: '#/methode', mentions: '#/mentions' };
 
 for (const w of nom === 'chromium' ? [320, 390, 768, 1280, 1920, 3440] : [320, 1280]) {
   const p = await ouvrir({ viewport: { width: w, height: 800 } }); const mal = [];

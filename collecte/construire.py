@@ -4,14 +4,14 @@ from collections import Counter, defaultdict
 from datetime import date
 from pathlib import Path
 
-import amf, assemblee, campagnes, carte, cjip, cnil, concurrence, declarations, entreprises, europe, gouvernement, lobbying, marches, medias, parrainages, partis, presidentielle, senat, sondages, verifications, votes
+import agenda, amf, arcom, art49, assemblee, cadeaux, campagnes, carte, cjip, cnil, concurrence, declarations, entreprises, europe, europe_votes, gouvernement, lobbying, marches, medias, parole, parrainages, partis, presidentielle, relier, senat, senat_votes, sondages, verifications, votes
 from commun import iso, maintenant, norm, propre, slug, titre_nom
 
 RACINE = Path(__file__).resolve().parents[1]
 SORTIE, CACHE = RACINE / 'donnees', RACINE / '.cache-collecte'
 SOURCES = {'assemblee': assemblee, 'senat': senat, 'gouvernement': gouvernement, 'europe': europe, 'lobbying': lobbying, 'concurrence': concurrence, 'parrainages': parrainages, 'declarations': declarations,
-           'medias': medias, 'sondages': sondages, 'partis': partis, 'votes': votes, 'presidentielle': presidentielle, 'verifications': verifications, 'entreprises': entreprises, 'marches': marches, 'carte': carte, 'campagnes': campagnes, 'cjip': cjip, 'amf': amf, 'cnil': cnil}
-AVEC_CACHE, AVEC_RECOLTES = {'europe', 'sondages', 'votes', 'verifications', 'campagnes', 'cjip', 'amf'}, {'entreprises', 'marches'}  # ces deux-là partent des acteurs déjà récoltés
+           'medias': medias, 'sondages': sondages, 'partis': partis, 'votes': votes, 'presidentielle': presidentielle, 'verifications': verifications, 'entreprises': entreprises, 'marches': marches, 'carte': carte, 'campagnes': campagnes, 'cjip': cjip, 'amf': amf, 'cnil': cnil, 'parole': parole, 'europe_votes': europe_votes, 'senat_votes': senat_votes, 'art49': art49, 'cadeaux': cadeaux, 'arcom': arcom, 'agenda': agenda}
+AVEC_CACHE, AVEC_RECOLTES = {'europe', 'sondages', 'votes', 'verifications', 'campagnes', 'cjip', 'amf', 'europe_votes', 'senat_votes', 'arcom', 'agenda'}, {'entreprises', 'marches'}  # ces deux-là partent des acteurs déjà récoltés
 TYPES = ['personne', 'representant', 'organisation', 'parti', 'institution', 'decision', 'dossier', 'proprietaire', 'media', 'sondage']
 AUJ = date.today().isoformat()
 PARTS = 256
@@ -470,6 +470,23 @@ def relier_campagnes(F, rec):
 FAMILLES = {'rassemblement national': ('rassemblement national',), 'la france insoumise': ('la france insoumise',), 'parti socialiste': ('socialiste', 'nouvelle gauche'), 'les republicains': ('les republicains', 'droite republicaine', 'union pour un mouvement populaire', 'rassemblement union pour un mouvement populaire'),
             'renaissance': ('renaissance', 'la republique en marche', 'ensemble pour la republique'), 'la republique en marche': ('la republique en marche', 'renaissance'), 'mouvement democrate': ('mouvement democrate', 'democrate', 'les democrates'), 'horizons': ('horizons',), 'parti communiste francais': ('gauche democrate et republicaine',),
             'europe ecologie les verts': ('ecologiste',), 'les ecologistes': ('ecologiste',)}
+PARTIS_UE = {'rassemblement national': ('RN',), 'la france insoumise': ('LFI', 'FI'), 'parti socialiste': ('PS', 'PS-PP'), 'les republicains': ('LR',), 'renaissance': ('REN', 'RE', 'LREM', 'Renaissance'), 'la republique en marche': ('LREM', 'REN', 'RE'), 'mouvement democrate': ('MoDem', 'MD'), 'horizons': ('HOR', 'Horizons'),
+             'europe ecologie les verts': ('EELV', 'LE', 'LÉ'), 'les ecologistes': ('EELV', 'LE', 'LÉ'), 'parti communiste francais': ('PCF',), 'reconquete': ('REC', 'Reconquête', 'R!')}
+def votes_europe(F, alias, rec):
+    """Un fichier commun et un ruban par élu. Un parti est reconnu par son sigle officiel, table publiée ici."""
+    C = (rec.get('europe_votes') or {'annexes': {}})['annexes'].get('cache') or {}
+    if not C.get('votes'): return 0
+    T = C.get('titres', {}); ecrire(SORTIE / 'votes' / 'europe.json', {'votes': [[v[0], v[1], T.get(v[3]) or v[2], v[3], v[4], v[5], v[6], v[7], v[8], 0 if T.get(v[3]) else 1] for v in C['votes']], 'partis': C['partis'], 'noms': C['noms']})
+    n = 0
+    for m, ruban in C['elus'].items():
+        if (id := alias.get(m, m)) in F: F[id]['veu'] = 1; n += 1; ecrire(SORTIE / 'votes' / 'europe' / f'{id}.json', ruban)
+    for f in F.values():
+        if f['t'] == 'parti' and (S := next((v for k, v in PARTIS_UE.items() if norm(f['n']).startswith(k)), None)):
+            if P := [p for p, (_, sigle) in C['noms'].items() if sigle in S and p in C['partis']]: f['gpe'] = P
+    print('votes européens :', n, 'élus ;', {v[1] for v in C['noms'].values()})
+    return n
+
+
 def groupes_des_partis(F, V):
     """Groupe de l'Assemblée correspondant à chaque parti, par une table écrite à la main et publiée ici."""
     G = {g[0] for x in V.values() for s in x.get('groupes', []) for g in s if g[0] in F}
@@ -676,10 +693,12 @@ def principal():
     gouvernements(F, R, rec); totaux = presidentielles(F, R, rec); declarations_interets(F, rec)
     tab_sondages = relier_sondages(F, R, rec); relier_partis(F, rec); V, par_elu = relier_votes(F, rec)
     P27 = presidentielle_2027(F, rec, tab_sondages); verifs = relier_verifications(F, rec); relier_marches(F, R, rec); print('comptes de campagne rattachés :', relier_campagnes(F, rec))
-    testes(F, tab_sondages)
+    testes(F, tab_sondages); relier.vagues(tab_sondages)
     D = dossiers(F, R)
+    attente = {}; poser = attente.__setitem__  # fichiers calculés maintenant, écrits une fois le dossier de sortie vidé
+    relier.votes_senat(F, alias, rec, poser); relier.cadeaux(F, annuaire(F), alias, rec, trouver, poser); relier.medias(F, rec, poser)
     R = consolider([r for r in R if r[0] in F and r[2] in F])
-    resumer(F, R); voir_aussi(F)
+    relier.art49(F, R, rec, poser); resumer(F, R); voir_aussi(F)
     poids = Counter()
     for r in R: poids[r[0]] += 1; poids[r[2]] += 1
     for id, f in F.items():
@@ -688,6 +707,7 @@ def principal():
             f['s'] = 'Citée dans le répertoire des représentants d’intérêts'
 
     if SORTIE.exists(): shutil.rmtree(SORTIE)
+    for chemin, objet in attente.items(): ecrire(SORTIE / chemin, objet)
     rel = defaultdict(list)
     for de, t, vers, deb, fin, det, url in R:
         rel[de].append([t, 0, vers, F[vers]['n'], TYPES.index(F[vers]['t']), deb, fin, det, url])
@@ -695,7 +715,7 @@ def principal():
     _, feuilles = voisinage(F, rel, poids)
     for id, f in F.items():  # peu de relations : on joint aussi celles des voisins, pour montrer la chaîne entière
         if f['t'] in ('proprietaire', 'media', 'dossier') and len(rel[id]) < 13: f['v2'] = {r[2]: L for r in rel[id] if (L := [x for x in feuilles(r[2], 7) if x[0] != id])}
-    groupes_des_partis(F, V)
+    groupes_des_partis(F, V); votes_europe(F, alias, rec)
     parts, gros = defaultdict(dict), 0
     for id, f in F.items():
         L = sorted(rel[id], key=lambda r: (r[0], r[5] or '', r[3]), reverse=True)
@@ -739,7 +759,8 @@ def principal():
             blocs[s[0] // 100][s[0]] = [k, s, ''.join(x['votes'][i][k] for i in E), [[rang_g[g[0]], *g[1:]] for g in x['groupes'][k]]]
         for b, c in blocs.items(): ecrire(SORTIE / 'votes' / 'detail' / f'{leg}-{b}.json', c)
     LL, rangs, PG = lois(V), {k: {s[0]: i for i, s in enumerate(x['scrutins'])} for k, x in V.items()}, defaultdict(list)
-    for l in LL: l[4] = [[*v, rangs[str(l[0])][v[0]]] for v in l[4]]  # rang du scrutin : lit le vote d'un élu sans charger tous les scrutins
+    Q = relier.calendrier(V, rec); marque = lambda leg, k: Q[leg][k] if leg in Q else 0
+    for l in LL: l[4] = [[*v, k := rangs[str(l[0])][v[0]], marque(str(l[0]), k)] for v in l[4]]  # rang du scrutin : lit le vote d'un élu sans charger tous les scrutins
     ecrire(SORTIE / 'votes' / 'lois.json', LL)
     for i, l in enumerate(LL):  # position de chaque groupe au dernier vote sur l'ensemble du texte
         if l[4] and (x := V.get(str(l[0]))) and x.get('groupes'):

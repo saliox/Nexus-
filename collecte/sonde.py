@@ -27,8 +27,8 @@ def pdf(u, mot, n=6000):
     with tempfile.NamedTemporaryFile(suffix='.pdf') as f:
         f.write(telecharger(u)); f.flush(); x = subprocess.run(['pdftotext', '-layout', f.name, '-'], capture_output=True, text=True).stdout
     i = x.find(mot); return [len(x), x[max(i, 0):max(i, 0) + n]]
-for n in ('dons', 'voyages'):
-    essai('an ' + n, lambda: (lambda h: [len(h), len(re.findall('<tr', h)), re.sub(r'\s+', ' ', h[max(h.find('<table'), 0):][:3500]), sorted(set(re.findall(r'href="([^"]*(?:page|export|csv|legislature|donsetvoyages)[^"]*)"', h)))[:25]])(lire(f'https://www.assemblee-nationale.fr/dyn/donsetvoyages/{n}')))
-essai('49-3', lambda: [re.sub(r'\s+', ' ', x)[:900] for x in re.findall(r'(?s)(<h[2-4][^>]*>.*?</h[2-4]>|<tr.*?</tr>)', lire('https://www.assemblee-nationale.fr/connaissance/engagements-49-3.asp'))][-25:])
-essai('49-3 n', lambda: [len(re.findall('<table', h := lire('https://www.assemblee-nationale.fr/connaissance/engagements-49-3.asp'))), len(re.findall('<tr', h)), [net(x) for x in re.findall(r'(?s)<h[1-5][^>]*>(.*?)</h[1-5]>', h)][:40]])
+lk = lambda h, m='': sorted({(net(b)[:120], a) for a, b in re.findall(r'(?s)<a[^>]+href="([^"]+)"[^>]*>(.*?)</a>', h) if re.search(m, a + b, re.I)})[:60]
+essai('cds accueil', lambda: lk(lire('https://www.commission-des-sondages.fr/')))
+for u in ('https://www.commission-des-sondages.fr/communiques/', 'https://www.commission-des-sondages.fr/hist/communiques/', 'https://www.commission-des-sondages.fr/mises-au-point/', 'https://www.commission-des-sondages.fr/oblig/oblig-legales.htm'): essai(u, lambda: net(lire(u))[:1500])
+essai('rapport ingerences', lambda: [m for m in re.findall(r'[^.]{0,300}(?:9,4 millions|emprunt russe|FCRB|First Czech)[^.]{0,300}\.', net(lire('https://www.assemblee-nationale.fr/dyn/16/rapports/ceingeren/l16b1311-t1_rapport-enquete')))][:25])
 Path('sonde.json').write_text(json.dumps(S, ensure_ascii=False, indent=0), encoding='utf-8')

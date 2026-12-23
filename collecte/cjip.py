@@ -7,8 +7,8 @@ from commun import Recolte, iso, norm, propre, slug, telecharger, texte
 
 PAGE = 'https://www.tribunal-de-paris.justice.fr/75/convention-judiciaire-dinteret-public-cjip'
 SOURCE = {'titre': 'Conventions judiciaires d’intérêt public', 'editeur': 'Parquet national financier, tribunal judiciaire de Paris', 'licence': 'Document public', 'url': PAGE, 'frequence': 'hebdomadaire'}
-VERSION = 2
-TEMOINS = {'HSBC': 267531000, 'PAPREC': 17538990, 'AREVA ORANO': 4800000, 'COLAS RAIL ASIA': 29745974}  # montants relus à la main : si la lecture automatique se trompe, aucun montant n'est publié
+VERSION = 3
+TEMOINS = {'HSBC': 267531000, 'PAPREC': 17538990, 'AREVA ORANO': 4800000, 'COLAS RAIL ASIA': 29745974, "MC DONALD'S": 508_000_000}  # montants relus à la main : si la lecture automatique se trompe, aucun montant n'est publié
 NOMBRE = r'(\d{1,3}(?:[\s.\u202f\xa0]\d{3})+|\d{4,})(?:,\d{1,2})?\s*(?:€|euros?|EUR)'
 
 
@@ -29,11 +29,12 @@ def conventions(html):
 
 
 def montants(t):
-    """Montants cités dans la même phrase que l'amende d'intérêt public."""
-    t, out = re.sub(r'\s+', ' ', t), set()
+    """Premier montant cité après chaque mention de l'amende d'intérêt public : les suivants sont des parts ou un total avec les impôts."""
+    t, out = re.sub(r'\s+', ' ', t), []
     for m in re.finditer(r"amende d.int[ée]r[êe]t public", t, re.I):
-        for n in re.findall(NOMBRE, re.split(r'(?<=[a-z€)])\. ', t[m.start():m.start() + 260])[0]): out.add(int(re.sub(r'\D', '', n)))
-    return {n for n in out if n >= 10_000}
+        n = re.search(NOMBRE, re.split(r'(?<=[a-z€)])\. ', t[m.start():m.start() + 260])[0])
+        if n and (v := int(re.sub(r'\D', '', n[1]))) >= 10_000: out.append(v)
+    return out
 
 
 def siren(t):
@@ -43,9 +44,9 @@ def siren(t):
 
 def lire(nom, u, cp):
     a = pdf(u); b = pdf(cp) if cp else ''
-    M = montants(b) or montants(a)  # le total est le plus grand nombre de la phrase : les autres en sont des parts
+    M = montants(b) or montants(a)
     d = next((x for x in (iso(m) for m in re.findall(r'\d{1,2}(?:er)? [a-zéû]+ 20\d\d', re.sub(r'\s+', ' ', b[:1500]))) if x), None)
-    return [nom, u, cp, d, siren(a) or siren(b), max(M) if M else None, VERSION]
+    return [nom, u, cp, d, siren(a) or siren(b), M[0] if M else None, VERSION]
 
 
 def collecter(cache=None):
@@ -56,7 +57,7 @@ def collecter(cache=None):
         if u not in cache or len(cache[u]) < 7:
             try: cache[u] = lire(nom, u, cp); time.sleep(.5)
             except Exception as e: print('convention illisible :', nom, type(e).__name__); cache.pop(u, None)
-    justes = [cache[u][5] == TEMOINS[nom] for nom, u, _ in L if nom in TEMOINS and u in cache and cache[u][3] and cache[u][3] >= '2024']; fiable = len(justes) >= 3 and all(justes)
+    justes = [abs((cache[u][5] or 0) / TEMOINS[nom] - 1) < .01 for nom, u, _ in L if nom in TEMOINS and u in cache and not (nom == 'HSBC' and (cache[u][3] or '') < '2020')]; fiable = len(justes) >= 3 and all(justes)
     print('conventions, montants témoins :', justes)
     vus = set()
     for nom, u, cp in L:

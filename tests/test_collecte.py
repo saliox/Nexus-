@@ -192,7 +192,7 @@ class Deuxieme(unittest.TestCase):
         self.assertEqual(amf.lire(f'<h1>{t}de la société Alpha Gestion et de M. Yves Fictif</h1><p>a formé un recours</p>'), ['2099-01-20', ['Alpha Gestion'], 1, 1])
 
     def test_cjip(self):
-        self.assertEqual(cjip.montants('L’amende d’intérêt public est fixée à 1 234 567 euros. Le chiffre d’affaires : 99 000 000 euros.'), {1234567})
+        self.assertEqual(cjip.montants('L’amende d’intérêt public est fixée à 1 234 567 euros. Le chiffre d’affaires : 99 000 000 euros.'), [1234567])
         self.assertEqual(cjip.siren('ALPHA, immatriculée au RCS de Nanterre sous le numéro 552 100 554, dont le siège'), '552100554')
         self.assertEqual([x[0] for x in cjip.conventions('<a href="/a b.pdf">CJIP ALPHA</a><a href="/c.pdf">Communiqué de presse</a>')], ['ALPHA'])
 
@@ -214,6 +214,40 @@ class Deuxieme(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             n = pages.publier(Path(d)); xml.dom.minidom.parse(f'{d}/atom.xml'); xml.dom.minidom.parse(f'{d}/sitemap.xml')
             self.assertEqual(len(list(Path(d, 'dossiers').glob('*.html'))), n + 1); self.assertNotIn('<script', Path(d, 'dossiers', 'index.html').read_text())
+
+    def test_arcom(self):
+        import arcom
+        self.assertEqual((arcom.genre('Décision du 2 mai 2030 portant sanction à l’encontre de la société TMC', []), arcom.antenne('Décision du 2 mai 2030 portant sanction à l’encontre de la société TMC')), ('sanction', 'TMC'))
+        self.assertIsNone(arcom.antenne('Décision mettant en demeure la société Exemple Fictif'))
+
+    def test_senat_votes(self):
+        import senat_votes as s
+        self.assertEqual(s.liste('<p><a href="2030/scr2030-7.html">Scrutin</a>&nbsp;: sur l\'ensemble du projet de loi fictif - <a href="/d">dossier</a>. <span>Adoption</span></p><p><a href="2030/scr2030-6.html">Scrutin</a>: sur l\'amendement 3 <span>Rejet</span></p>', 2030), [[7, 'projet de loi fictif', 1]])
+        h = '<h1>Scrutin n°7 - séance du 1er mai 2030</h1><section>Analyse par groupes<h3>Groupe Fictif : 3 sénateurs</h3><span class="fw-semibold">2</span><span class="fw-semibold">1</span><span class="fw-semibold">0</span></section><section>Analyse détaillée<h3>Ont voté pour</h3><a href="/senateur/dupont_a12345x.html">A</a><h3>Ont voté contre</h3><a href="/senateur/durand_b54321y.html">B</a></section>'
+        self.assertEqual(s.scrutin(h), ['2030-05-01', {'senat-12345X': 'p', 'senat-54321Y': 'c'}, [['Groupe Fictif', 2, 1, 0]]])
+
+    def test_49(self):
+        import art49, relier
+        h = '<table><tr><td rowspan="2">Borne</td><td>Texte A</td><td>19.10.22</td><td>20.10.22</td><td>24.10.22</td><td>289</td><td>239</td></tr><tr><td>Texte B</td><td>20.10.22</td><td></td><td></td><td></td><td></td></tr></table>'
+        L = art49.lire(h); self.assertEqual([(x[0], x[1], x[2], x[5]) for x in L], [('Borne', 'Texte B', '2022-10-20', 0), ('Borne', 'Texte A', '2022-10-19', 0)]); out = {}
+        F = {'gouv-1': {'id': 'gouv-1', 't': 'institution', 'n': 'Gouvernement Élisabeth Borne', 'debut': '2022-05-20'}, 'an-r': {'id': 'an-r', 't': 'parti', 'n': 'Renaissance'}}
+        relier.art49(F, [['p', 'gouvernement', 'gouv-1', None, None, 'Première ministre', None]] , {'art49': {'annexes': {'art49': L}}}, out.__setitem__) if F.setdefault('p', {'id': 'p', 't': 'personne', 'n': 'X'}) else None
+        self.assertEqual((F['gouv-1']['a49'], F['an-r']['a49'], F['p']['a49']), ([0, 1], [0, 1], [0, 1]))
+
+    def test_calendrier(self):
+        import relier
+        V = {'17': {'scrutins': [[1, '2030-02-01'], [2, '2030-02-02'], [3, '2030-03-01']], 'seances': ['a', 'b', 'c']}}
+        self.assertEqual(relier.calendrier(V, {'agenda': {'annexes': {'cache': {'17': {'a': '2030-02-01T09:00', 'b': '2030-02-02T21:30', 'c': '2030-03-01T15:00'}}}}}), {'17': [2, 3, 0]})
+
+    def test_pays(self):
+        import relier
+        self.assertEqual([relier.pays(x) for x in ('New-York (USA)', 'FRANCE - SAINT-MALO', 'Doha (QATAR)', 'Paris', 'ISRAËL - TEL AVIV', 'Jérusalem (ISRAËL)', '')], ['États-Unis', 'France', 'Qatar', 'France', 'Israël', 'Israël', None])
+
+    def test_vagues(self):
+        import relier
+        l = lambda i, d, h: [i, d, 'Présidentielle', 'Ifop', 'Journal', 1000, 2, [h], 0, []]
+        T = {'lignes': [l('2', '2030-02-01', [0, 1, 2, 3, 4, 6]), l('1', '2030-01-01', [0, 1, 2, 3, 4, 5])]}; relier.vagues(T)
+        self.assertEqual(T['lignes'][0][10], ['1', [6], [5], 1, 1]); self.assertIsNone(T['lignes'][1][10])
 
     def test_sans_contact(self):
         from commun import sans_contact

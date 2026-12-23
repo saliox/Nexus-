@@ -10,22 +10,41 @@ const largeurs = () => { for (const i of document.querySelectorAll('[style-w]'))
 export const THEMES = { 'Agriculture et alimentation': 'agricol|agricultur|alimenta|eleveur|pesticid', 'Budget et impôts': 'finances|budget|fiscal|impot|taxe|comptes', 'École et recherche': 'ecole|educati|enseign|universit|recherche|etudiant', 'Égalité et familles': 'femmes|hommes|famil|enfan|parent|violences|discriminat|handicap', 'Énergie et climat': 'energ|climat|nucleaire|ecolog|environnement|electri|eau\\b', 'Immigration et asile': 'immigr|asile|etranger|nationalite|frontier|sejour', 'Institutions et élections': 'electora|constitution|elus|scrutin|communes|collectivites|referendum', 'Justice et police': 'securite interieure|police|gendarm|justice|penal|terroris|delinquan|narcotrafic|prison|detention|securite globale', 'Logement': 'logement|locat|habitat|immobili', 'Médias et numérique': 'numerique|audiovisuel|presse|medias|reseaux sociaux|internet|information', 'Retraites': 'retraite', 'Santé et fin de vie': 'sante|hopita|medec|soin|malad|securite sociale|fin de vie|aide a mourir', 'Surveillance et libertés': 'videosurveillance|videoprotection|algorithm|renseignement|biometri|reconnaissance facial|surveillance|donnees personnelles|jeux olympiques|etat d urgence|messagerie|cyber|securite globale|narcotrafic|haineux', 'Travail et pouvoir d’achat': 'travail|pouvoir d achat|salair|chomage|emploi|apprentissage|vie chere' };
 const duTheme = th => { const r = THEMES[th] && new RegExp(THEMES[th]); return r ? t => r.test(t) : () => true; }, choixTheme = v => `<label>Thème<select name="th"><option value="">Tous</option>${Object.keys(THEMES).map(x => `<option${x === v ? ' selected' : ''}>${x}</option>`).join('')}</select></label>`;
 
-/* ---------- votes d'une personne ou d'un groupe, loi par loi ---------- */
+/* ---------- votes d'une personne, d'un groupe ou d'un parti, loi par loi, dans les trois chambres ---------- */
+const ETAT = { p: 'Pour', c: 'Contre', a: 'Abstention', n: 'N’a pas pris part', x: 'Aucune majorité' };
+const decompte = n => `${n[0]} pour, ${n[1]} contre, ${n[2]} ${n[2] > 1 ? 'abstentions' : 'abstention'}`, majorite = n => n[0] > n[1] && n[0] > n[2] ? 'p' : n[1] > n[0] && n[1] > n[2] ? 'c' : n[2] > n[0] && n[2] > n[1] ? 'a' : 'x';
+const CHAMBRES = {
+  async an(o, f) {
+    const L0 = await o.lire('votes/lois.json'), T = [], fait = (l, v, c, plus) => T.push({ titre: l[1], date: v[1], ok: v[2], c, href: `#/vote/${l[0]}-${v[0]}`, off: officiel(l[0], v[0]), nuit: v[7] & 1, veille: v[7] & 2, ...plus });
+    if (f.votes) {
+      const { part } = await import('./donnees.js'), V = (await o.lire(`votes/${part(f.id)}.json`))[f.id], siege = d => (f.mandats || []).some(m => /^Député/.test(m[0]) && m[2] <= d && (!m[3] || m[3] >= d));
+      for (const l of L0) { const v = l[4].at(-1); if (!v || !V[l[0]]) continue; const c = V[l[0]][v[6]] || '.'; if (c === '.' && !siege(v[1])) continue; fait(l, v, /[pca]/i.test(c) ? c.toLowerCase() : 'n', { d: /[PCA]/.test(c) }); }
+    } else { const G = await o.lire('votes/groupes.json'); for (const [g, nom] of f.gpv) for (const [i, c, ...n] of G.groupes[g] || []) fait(L0[i], L0[i][4].at(-1), 'pca'.includes(c) ? c : 'x', { g: f.gpv.length > 1 ? nom : '', n }); }
+    return T;
+  },
+  async ue(o, f) {
+    const E = await o.lire('votes/europe.json'), T = [], fait = (v, c, plus) => T.push({ titre: v[2], en: v[9], date: v[1], ok: v[4], c, off: `https://howtheyvote.eu/votes/${v[0]}`, ...plus });
+    if (f.veu) { const r = await o.lire(`votes/europe/${f.id}.json`); E.votes.forEach((v, i) => { const c = r[i]; if (c && c !== '.') fait(v, c); }); }
+    else for (const g of f.gpe) for (const [i, n] of Object.entries(E.partis[g] || {})) fait(E.votes[i], majorite(n), { n });
+    return T;
+  },
+  async senat(o, f) {
+    const E = await o.lire('votes/senat.json'), T = [], fait = (v, c, plus) => T.push({ titre: v[2], date: v[1], ok: v[3], c, off: v[4], ...plus });
+    if (f.vse) { const r = await o.lire(`votes/senat/${f.id}.json`); E.votes.forEach((v, i) => { const c = r[i]; if (c && c !== '.') fait(v, c); }); }
+    else for (const [i, n] of Object.entries(E.groupes[f.id] || {})) fait(E.votes[i], majorite(n), { n });
+    return T;
+  }
+};
 export async function parActeur(o, f, z) {
-  const encore = o.actuel(), elu = !!f.votes, L0 = await o.lire('votes/lois.json'), T = [], ETAT = { p: 'Pour', c: 'Contre', a: 'Abstention', n: 'N’a pas pris part', x: 'Aucune majorité' };
-  if (elu) {
-    const { part } = await import('./donnees.js'), V = (await o.lire(`votes/${part(f.id)}.json`))[f.id];
-    const siege = d => (f.mandats || []).some(m => /^Député/.test(m[0]) && m[2] <= d && (!m[3] || m[3] >= d));
-    L0.forEach((l, i) => { const v = l[4].at(-1); if (!v || !V[l[0]]) return; const c = V[l[0]][v[6]] || '.'; if (c === '.' && !siege(v[1])) return; T.push({ i, l, v, c: /[pca]/i.test(c) ? c.toLowerCase() : 'n', d: /[PCA]/.test(c) }); });
-  } else { const G = await o.lire('votes/groupes.json'); for (const [g, nom] of f.gpv) for (const [i, c, a, b, d] of G.groupes[g] || []) { const l = L0[i], v = l[4].at(-1); T.push({ i, l, v, c: { p: 'p', c: 'c', a: 'a' }[c] || 'x', g: f.gpv.length > 1 ? nom : '', n: [a, b, d] }); } }
+  const encore = o.actuel(), ou = z.dataset.chambre, T = await CHAMBRES[ou](o, f), elu = ou === 'an' ? !!f.votes : ou === 'ue' ? !!f.veu : !!f.vse;
   if (!encore() || !z.isConnected) return;
-  T.sort((a, b) => b.v[1].localeCompare(a.v[1])); const et = elu ? ['p', 'c', 'a', 'n'] : ['p', 'c', 'a', 'x'];
-  if (!T.length) { z.innerHTML = '<p>Aucun vote public sur une loi entière dans la période couverte.</p>'; return; }
-  z.innerHTML = `<form class="filtres">${choixTheme('')}<label>Position<select name="c"><option value="">Toutes</option>${et.map(c => `<option value="${c}">${ETAT[c]}</option>`).join('')}${elu ? '<option value="d">Différente de son groupe</option>' : ''}</select></label><label>Mot du titre<input class="texte" name="q" autocomplete="off" placeholder="retraites, budget…"></label></form><p class="note" role="status"></p><ul class="liste votes"></ul><p class="actions"><button class="bouton creux" type="button" hidden>Afficher la suite</button></p>`;
+  T.sort((a, b) => b.date.localeCompare(a.date)); const et = elu ? ['p', 'c', 'a', 'n'] : ['p', 'c', 'a', 'x'], mot = ou === 'ue' ? ['texte', 'textes'] : ['loi', 'lois'];
+  if (!T.length) { z.innerHTML = '<p>Aucun vote public sur un texte entier dans la période couverte.</p>'; return; }
+  z.innerHTML = `<form class="filtres">${choixTheme('')}<label>Position<select name="c"><option value="">Toutes</option>${et.map(c => `<option value="${c}">${ETAT[c]}</option>`).join('')}${elu && ou === 'an' ? '<option value="d">Différente de son groupe</option>' : ''}</select></label><label>Mot du titre<input class="texte" name="q" autocomplete="off" placeholder="retraites, budget…"></label></form><p class="note" role="status"></p><ul class="liste votes"></ul><p class="actions"><button class="bouton creux" type="button" hidden>Afficher la suite</button></p>`;
   const F = z.querySelector('form'), U = z.querySelector('ul'), S = z.querySelector('[role=status]'), B = z.querySelector('button'); let n = 12;
-  const voir = () => { const D = new FormData(F), m = norm(D.get('q')).split(' ').filter(Boolean), th = duTheme(D.get('th')), c = D.get('c'), L = T.filter(t => (t.m ??= norm(t.l[1]), th(t.m) && m.every(w => t.m.includes(w)) && (!c || (c === 'd' ? t.d : t.c === c))));
-    S.textContent = `${o.plusieurs(L.length, 'loi', 'lois')} : ${et.map(e => `${nb(L.filter(t => t.c === e).length)} ${ETAT[e].toLowerCase()}`).join(', ')}`; B.hidden = L.length <= n;
-    U.innerHTML = L.slice(0, n).map(t => `<li class="act v-${t.c}"><p class="gp"><a href="#/vote/${t.l[0]}-${t.v[0]}">${esc(t.l[1])}</a><b>${ETAT[t.c]}</b></p><p class="etiq">${jour(t.v[1])}. ${t.v[2] ? 'Adopté' : 'Rejeté'}${t.n ? `. Dans le groupe : ${t.n[0]} pour, ${t.n[1]} contre, ${t.n[2]} ${t.n[2] > 1 ? 'abstentions' : 'abstention'}` : ''}${t.g ? `. ${esc(t.g)}` : ''}${t.d ? '. <b>Différent de la majorité de son groupe</b>' : ''}. <a href="${officiel(t.l[0], t.v[0])}" rel="noopener">Scrutin officiel</a></p></li>`).join(''); };
+  const voir = () => { const D = new FormData(F), m = norm(D.get('q')).split(' ').filter(Boolean), th = duTheme(D.get('th')), c = D.get('c'), L = T.filter(t => (t.m ??= norm(t.titre), th(t.m) && m.every(w => t.m.includes(w)) && (!c || (c === 'd' ? t.d : t.c === c))));
+    S.textContent = `${o.plusieurs(L.length, ...mot)} : ${et.map(e => `${nb(L.filter(t => t.c === e).length)} ${ETAT[e].toLowerCase()}`).join(', ')}`; B.hidden = L.length <= n;
+    U.innerHTML = L.slice(0, n).map(t => `<li class="act v-${t.c}"><p class="gp">${t.href ? `<a href="${t.href}">${esc(t.titre)}</a>` : `<span${t.en ? ' lang="en"' : ''}>${esc(t.titre)}</span>`}<b>${ETAT[t.c]}</b></p><p class="etiq">${jour(t.date)}. ${t.ok ? 'Adopté' : 'Rejeté'}${t.nuit ? '. Séance de nuit' : ''}${t.veille ? '. Derniers jours avant une interruption' : ''}${t.n ? `. Dans le groupe : ${decompte(t.n)}` : ''}${t.g ? `. ${esc(t.g)}` : ''}${t.d ? '. <b>Différent de la majorité de son groupe</b>' : ''}. <a href="${lien(t.off)}" rel="noopener">${ou === 'ue' ? 'Détail du vote' : 'Scrutin officiel'}</a></p></li>`).join(''); };
   F.addEventListener('input', () => { n = 12; voir(); }); F.addEventListener('submit', e => e.preventDefault()); B.addEventListener('click', () => { n += 40; voir(); }); voir();
 }
 

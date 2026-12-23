@@ -735,7 +735,7 @@ def principal():
     dico = lisible.apprendre([x for f in F.values() for x in (f['n'], f.get('s'))] + [x for L in rec['lobbying']['annexes']['activites'].values() for a in L for x in a if isinstance(x, str)] + [x for l in (rec.get('reserve') or {'annexes': {'cache': {}}})['annexes']['cache'].values() for y in l for x in y[3:5]])
     relier_elus.interets(F, R, rec, dico, poser); relier_elus.locaux(F, rec, dico, poser); relier_elus.reserve(F, annuaire(F), trouver, alias, rec, dico, poser); relier_elus.presences(F, alias, rec)
     nommer = lambda n: lisible.lisible(n, dico)
-    relier_textes.constitution(F, annuaire(F), rec, V, lois, poser); relier_textes.presse(F, rec, nommer, poser); relier_textes.associations(F, rec, nommer, poser); relier_textes.conseil(F, rec, poser); relier_textes.exception(rec, poser); relier_textes.amendements(F, alias, rec, nommer, poser)
+    relier_textes.constitution(F, annuaire(F), rec, V, lois, poser); relier_textes.presse(F, rec, nommer, poser); relier_textes.associations(F, rec, nommer, poser); relier_textes.conseil(F, rec, nommer, poser); relier_textes.exception(rec, poser); relier_textes.amendements(F, alias, rec, nommer, poser)
     R = consolider([r for r in R if r[0] in F and r[2] in F])
     for x in json.loads((RACINE / 'redaction' / 'fuites.json').read_text(encoding='utf-8'))['lignes']:
         for i, role in x['acteurs']:

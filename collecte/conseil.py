@@ -13,8 +13,9 @@ CABINETS = {'722055738': ('Boston Consulting Group (BCG)', S), '332642214': ('Ba
 
 def mckinsey():
     """La filiale française n'apparaît pas en tête des réponses : on retient la seule entité active qui déclare des salariés."""
-    L = json.loads(texte(telecharger('https://recherche-entreprises.api.gouv.fr/search?' + urllib.parse.urlencode({'q': 'mckinsey company france', 'per_page': 25, 'etat_administratif': 'A'}))))['results']
-    L = [x for x in L if x['nom_complet'].upper().startswith(('MCKINSEY', 'MC KINSEY')) and x.get('tranche_effectif_salarie') not in (None, 'NN', '00')]
+    L = [json.loads(texte(telecharger('https://recherche-entreprises.api.gouv.fr/search?' + urllib.parse.urlencode({'q': 'mckinsey company inc france', 'per_page': 25, 'page': n, 'etat_administratif': 'A'}))))['results'] for n in (1, 2, 3)]
+    L = [x for P in L for x in P if x['nom_complet'].upper().startswith(('MCKINSEY', 'MC KINSEY')) and x.get('tranche_effectif_salarie') not in (None, 'NN', '00')]
+    if len(L) != 1: print('McKinsey :', [(x['siren'], x['nom_complet'], x.get('tranche_effectif_salarie')) for x in L])
     return {L[0]['siren']: ('McKinsey & Company France', S)} if len(L) == 1 else {}
 
 

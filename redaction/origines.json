@@ -1,10 +1,10 @@
 {
-"explication": "Organisations citées par les députés dans l’exposé de leurs amendements. Le motif est cherché dans le texte sans accents ni ponctuation. Troisième champ : fiche du répertoire des représentants d’intérêts, quand l’organisation y figure sous ce numéro. Les associations d’élus et les syndicats de salariés, en partie dispensés d’inscription, n’en ont pas toujours.",
+"explication": "Organisations citées par les députés dans l’exposé de leurs amendements. Le motif est cherché dans le texte sans accents ni ponctuation. Troisième champ : fiche du répertoire des représentants d’intérêts, quand l’organisation y figure sous ce numéro. Les associations d’élus et les syndicats de salariés, en partie dispensés d’inscription, n’en ont pas toujours. La fiche nommée « FNSEA » au répertoire (781565825) est celle du département de la Vienne : la fédération nationale n’y a pas été retrouvée, elle n’est donc reliée à aucune fiche.",
 "organisations": [
 [
 "FNSEA",
 "(?<!ja )fnsea(?! (?:\\d|centre|cvl|nouvelle|auvergne|eure|de |du |des ))|federation nationale des syndicats d exploitants agricoles",
-"siren-781565825"
+null
 ],
 [
 "Jeunes Agriculteurs",

@@ -325,7 +325,7 @@ class Deuxieme(unittest.TestCase):
         for t in ("Cet amendement a été travaillé avec des associations de terrain.", "Cet amendement est proposé par le Gouvernement.", "Cet amendement a été travaillé avec Mme Fictive.", "Cet amendement est issu d’une proposition de nos collègues du groupe Test.", "Le programme agit en lien avec le HCR.", "Propositions formulées par les Socialistes. Cet amendement vise à aider."): self.assertEqual(dit(t), [], t)
         F = {'siren-781565825': {'t': 'representant', 'n': 'FNSEA'}, 'siren-1': {'t': 'representant', 'n': 'Fédération locale', 'al': ["Fédération Nationale des Syndicats d'Exploitants Agricoles"]}, 'siren-2': {'t': 'representant', 'n': 'Armateurs de Fiction'}}
         lire = relier_textes.lecteur(F, lambda n: n)
-        self.assertEqual(lire(["la Fédération nationale des syndicats d'exploitants agricoles (FNSEA)"]), {'FNSEA': 'siren-781565825'})  # jamais la fédération locale
+        self.assertEqual(lire(["la Fédération nationale des syndicats d'exploitants agricoles (FNSEA)"]), {'FNSEA': None})  # jamais une fédération locale, même si le registre lui donne ce nom
         self.assertEqual(lire(['les Armateurs de Fiction et la CFDT']), {'CFDT': None, 'Armateurs de Fiction': 'siren-2'}); self.assertEqual(lire(['la mobilisation de tous']), {})
         self.assertEqual(relier_textes.lien_amendement('AMANR5L17PO1', '1906A', 'CION_FIN', 'I-CF308'), '17/amendements/1906A/CION_FIN/CF308')
 

@@ -53,6 +53,9 @@ def reunir(noms):
 
 
 # ---------- amendements ----------
+MUETS = {'R', 'A discuter', 'À discuter', 'En traitement', 'Discuté', '', None}  # l'Assemblée n'a pas publié de résultat
+
+
 def lien_amendement(uid, code, organe, numero):
     leg = (re.search(r'R5L(\d+)', uid) or ['', '17'])[1]
     return f"{leg}/amendements/{code}/{organe}/{re.sub(r'^(?:I{1,3}|IV)-', '', numero)}" if code and organe and numero else None
@@ -104,7 +107,7 @@ def amendements(F, alias, rec, nommer, ecrire):
             nb += 1; g = F.get('an-' + (grp or ''), {}).get('n') or 'Groupe non indiqué'
             t = dossiers.get(doss) or 'Texte non précisé'
             if t not in rang: rang[t] = len(titres); titres.append(t)
-            l = [quand, id, g, rang[t], art, sort or 'Sort non publié', lien_amendement(uid, code, organe, num), phrase, sorted(T, key=norm)]
+            l = [quand, id, g, rang[t], art, 'Résultat non publié' if sort in MUETS else sort, lien_amendement(uid, code, organe, num), phrase, sorted(T, key=norm)]
             P[id].append(l); G[g][0] += 1; G[g][1] += sort == 'Adopté'
             for n, i in T.items(): O[n].append(l); ids[n] = i
     if not nb: return
@@ -126,7 +129,7 @@ def amendements(F, alias, rec, nommer, ecrire):
     for k, X in sorted(C.items(), reverse=True):
         for h, n, gr, (uid, doss, art, code, organe, num, quand), sorts, elus in X['identiques']:
             E = [i for a in elus if (i := alias.get('an-' + a, 'an-' + a)) in F]
-            I.append([X['dossiers'].get(doss) or 'Texte non précisé', art, quand, lien_amendement(uid, code, organe, num), n, [[F.get('an-' + g, {}).get('n') or 'Autre groupe', c] for g, c in gr if g], [s for s in sorts if s[0]], sorted(([i, F[i]['n']] for i in E), key=lambda x: norm(x[1])), k[:2]])
+            I.append([X['dossiers'].get(doss) or 'Texte non précisé', art, quand, lien_amendement(uid, code, organe, num), n, [[F.get('an-' + g, {}).get('n') or 'Autre groupe', c] for g, c in gr if g], [s for s in Counter({k: sum(n for x, n in sorts if ('Résultat non publié' if x in MUETS else x) == k) for k in {'Résultat non publié' if x in MUETS else x for x, _ in sorts}}).most_common()], sorted(([i, F[i]['n']] for i in E), key=lambda x: norm(x[1])), k[:2]])
     ecrire('amendements-identiques.json', sorted(I, key=lambda x: (-len(x[5]), -x[4], x[2]))[:300])
     print('amendements :', comptes, '; origine reconnue', nb, 'pour', len(P), 'députés et', len(orgs), 'organisations, dont', sum(1 for x in orgs if x[1]), 'du répertoire'); print('  ', [(x[0], x[2]) for x in orgs[:25]]); print('   sans fiche :', [(x[0], x[2]) for x in orgs if not x[1]][:60])
 
@@ -204,7 +207,7 @@ def presse(F, rec, nommer, ecrire):
     for nom, L in T.items():
         ids = M.get(cle(nom), []); id = ids[0] if len(ids) == 1 else None; joli = nommer(nom)
         if id: F[id].setdefault('aidp', []).extend(L); n += 1
-        lignes.append([id, F[id]['n'] if id else joli, [[l[0], l[1]] for l in L], next((l[4] for l in L if l[4]), None), next((l[2] for l in L if l[0] == der), []), next((l[3] for l in L if l[0] == der), None)])
+        lignes.append([id, F[id]['n'] if id else joli, [[l[0], l[1]] for l in L], next((nommer(l[4].upper()) for l in L if l[4]), None), next((l[2] for l in L if l[0] == der), []), next((l[3] for l in L if l[0] == der), None)])
     for f in F.values():
         if 'aidp' in f:
             S = defaultdict(lambda: [0, Counter()])
@@ -213,10 +216,10 @@ def presse(F, rec, nommer, ecrire):
     val = lambda x: next((v for a, v in x[2] if a == der), 0); G = defaultdict(lambda: [0, 0])
     for x in lignes:
         if val(x): g = G[x[3] or 'Groupe non indiqué']; g[0] += val(x); g[1] += 1
-    ans = Counter()
+    ans, nt = Counter(), Counter()
     for x in lignes:
-        for a, v in x[2]: ans[a] += v
-    ecrire('aides-presse.json', {'der': der, 'annees': sorted(ans.items()), 'titres': sorted(lignes, key=lambda x: (-val(x), -sum(v for _, v in x[2]), norm(x[1]))), 'groupes': sorted(([g, *v] for g, v in G.items()), key=lambda x: -x[1])[:60]})
+        for a, v in x[2]: ans[a] += v; nt[a] += 1
+    ecrire('aides-presse.json', {'der': der, 'annees': [[a, v, nt[a]] for a, v in sorted(ans.items())], 'titres': sorted(lignes, key=lambda x: (-val(x), -sum(v for _, v in x[2]), norm(x[1]))), 'groupes': sorted(([g, *v] for g, v in G.items()), key=lambda x: -x[1])[:60]})
     print('aides à la presse :', len(lignes), 'titres,', n, 'rattachés à un média ; dernière année', der)
 
 
@@ -230,18 +233,18 @@ def associations(F, rec, nommer, ecrire):
             id = f'siren-{s}'
             if id in F and v > 0: F[id].setdefault('sub', []).append([an, v, prog(P), c]); n += 1
     L = sorted(X[der]['A'].items(), key=lambda x: -x[1][1])[:400]
-    ecrire('subventions.json', {'der': der, 'annees': [[a, x['total'], x['n'], len(x['A'])] for a, x in sorted(X.items())], 'L': [[f'siren-{s}' if f'siren-{s}' in F else None, F[f'siren-{s}']['n'] if f'siren-{s}' in F else nommer(nom), v, prog(P)[:3], [[a, X[a]['A'][s][1]] for a in sorted(X) if s in X[a]['A']], s] for s, (nom, v, P, c) in L if v > 0],
-                                'lobby': sorted(([id, f['n'], f['sub'][0][1], f.get('nact') or 0, f['sub'][0][2][:2]] for id, f in F.items() if f['t'] == 'representant' and f.get('sub') and f['sub'][0][0] == der), key=lambda x: -x[2])[:300]})
+    ecrire('subventions.json', {'der': der, 'annees': [[a, x['total'], x['n'], len(x['A'])] for a, x in sorted(X.items())], 'L': [[f'siren-{s}' if f'siren-{s}' in F else None, nommer(F[f'siren-{s}']['n']) if f'siren-{s}' in F else nommer(nom), v, prog(P)[:3], [[a, X[a]['A'][s][1]] for a in sorted(X) if s in X[a]['A']], s] for s, (nom, v, P, c) in L if v > 0],
+                                'lobby': sorted(([id, nommer(f['n']), f['sub'][0][1], f.get('nact') or 0, f['sub'][0][2][:2]] for id, f in F.items() if f['t'] == 'representant' and f.get('sub') and f['sub'][0][0] == der), key=lambda x: -x[2])[:300]})
     print('subventions de l’État :', {a: len(x['A']) for a, x in X.items()}, 'organismes,', n, 'montants posés sur des fiches')
 
 
-def conseil(F, rec, ecrire):
+def conseil(F, rec, nommer, ecrire):
     C = annexe(rec, 'conseil', 'cabinets'); L = []
     for s, (n, g) in C.items():
         f = F.get(f'siren-{s}')
         if not f: continue
         f['cab'] = g; m = f.get('marches') or {}
-        L.append([f['id'] if 'id' in f else f'siren-{s}', n, g, m.get('n', 0), m.get('cadres', 0), [[a[1], a[2]] for a in m.get('acheteurs', [])[:6]], m.get('ans', []), (m.get('derniers') or [])[:3], f.get('nact') or 0])
+        L.append([f['id'] if 'id' in f else f'siren-{s}', n, g, m.get('n', 0), m.get('cadres', 0), [[nommer(a[1].upper()), a[2]] for a in m.get('acheteurs', []) if a[1]][:6], m.get('ans', []), (m.get('derniers') or [])[:3], f.get('nact') or 0])
     if L: ecrire('conseil.json', sorted(L, key=lambda x: norm(x[1])))
     print('cabinets de conseil :', len(L), 'dont', sum(1 for x in L if x[3]), 'avec des marchés publics')
 

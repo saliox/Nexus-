@@ -2,7 +2,7 @@
 import { lire, fiche, index, chercher } from './donnees.js';
 import { esc, nb, periode, TYPES, NOMS, forme, formeG, ligne, REL } from './outils.js';
 const $ = (s, p = document) => p.querySelector(s), $$ = (s, p = document) => [...p.querySelectorAll(s)];
-const PRIORITE = ['dossier', 'influence', 'voyage', 'propriete', 'gouvernement', 'sanction', 'convention', 'rattachement', 'client', 'membre', 'parrainage', 'groupe', 'enquete', 'organisme', 'etudes', 'commission', 'amitie', 'commande', 'realise'];
+const PRIORITE = ['dossier', 'influence', 'voyage', 'propriete', 'detient', 'gouvernement', 'sanction', 'convention', 'rattachement', 'client', 'membre', 'parrainage', 'groupe', 'enquete', 'organisme', 'etudes', 'commission', 'amitie', 'commande', 'realise'];
 
 export async function vue(page, p, o) {
   const de = p.get('de'), vers = p.get('vers');

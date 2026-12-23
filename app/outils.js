@@ -21,6 +21,7 @@ export const symbole = e => {
 };
 // [titre vu depuis l'origine, titre vu depuis la cible, phrase]
 export const REL = {
+  detient: ['Actions déclarées dans de grandes sociétés', 'Élus qui déclarent des actions', (a, b, d) => `${a} a déclaré détenir des actions de ${b}${d ? ` (${d})` : ''}`],
   voyage: ['Voyages et cadeaux offerts par', 'Élus ayant déclaré un voyage ou un cadeau', (a, b, d) => `${a} a déclaré un ${d || 'voyage ou un cadeau'} offert par ${b}`],
   influence: ['États étrangers représentés', 'Agissent en France pour ce pays', (a, b) => `${a} a déclaré agir en France pour le compte de : ${b}`],
   dossier: ['Dossiers', 'Acteurs du dossier', (a, b, d) => `${a}, ${d || 'cité'} dans « ${b} »`],

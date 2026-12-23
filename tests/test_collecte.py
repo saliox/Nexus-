@@ -277,5 +277,37 @@ class Deuxieme(unittest.TestCase):
         M, n = marches.agreger(io.StringIO(t + l + l + m + v + l.replace('a1', 'a3').replace('true', 'false') + l.replace('123456789', '111111111')), {'123456789'})
         x = M['123456789']; self.assertEqual(n, 6); self.assertEqual((x['n'], x['sans'], list(M)), (2, 1, ['123456789'])); self.assertEqual(x['ans'], [['2023', 1], ['2024', 1]]); self.assertEqual(x['acheteurs'], [['987654321', 'Mairie', 2]]); self.assertNotIn('total', x)
 
+    def test_lisible(self):
+        import lisible
+        D = lisible.apprendre(['La Fédération du crédit en Hérault', 'crédit et industrie', 'réponse de la SNCF', 'la SNCF', 'Conseil et ingénierie'])
+        for a, b in {'FEDERATION DU CREDIT DE L INDUSTRIE': "Fédération du Crédit de l'Industrie", 'SNCF CONSEIL SAS': 'SNCF Conseil SAS', 'Déjà lisible': 'Déjà lisible', 'EDF': 'EDF', 'HERAULT 34': 'Hérault 34'}.items(): self.assertEqual(lisible.lisible(a, D), b)
+        self.assertEqual(lisible.ministre("Ministre délégué, Ministère délégué auprès du ministre de l'intérieur, chargé de la citoyenneté"), 'Ministre délégué, chargé de la citoyenneté'); self.assertEqual(lisible.ministre('Ministre, Ministère des outre-mer'), 'Ministre des outre-mer'); self.assertEqual(lisible.ministre('Premier ministre'), 'Premier ministre')
+
+    def test_interets(self):
+        import interets
+        d = lambda typ, corps, jour='29/11/2024': f"<declaration><dateDepot>{jour} 18:54:22</dateDepot><general><typeDeclaration><id>{typ}</id></typeDeclaration><qualiteMandat><codCategorieMandat>PAR</codCategorieMandat></qualiteMandat><declarant><nom>DUPONT</nom><prenom>JEANNE</prenom><dateNaissance>05/04/1980</dateNaissance></declarant></general>{corps}</declaration>"
+        pf = lambda *N: '<participationFinanciereDto><items>' + ''.join(f'<items><nomSociete>{n}</nomSociete><evaluation>1 921</evaluation><nombreParts>10</nombreParts></items>' for n in N) + '</items></participationFinanciereDto>'
+        conjoint, ben = '<activProfConjointDto><items><items><nomConjoint>Paul</nomConjoint><employeurConjoint>SECRET</employeurConjoint></items></items></activProfConjointDto>', '<fonctionBenevoleDto><items><items><nomStructure>Loge X</nomStructure></items><items><nomStructure>Club de judo</nomStructure></items></items></fonctionBenevoleDto>'
+        r = interets.collecter(('<declarations>' + d('DIA', pf('SANOFI', 'SCI FAMILIALE', '[Données non publiées]', 'néant') + conjoint + ben) + d('DI', pf('ANCIENNE'), '01/02/2020') + d('DSP', '<immeubleDto><items><items><valeurVenale>1</valeurVenale></items></items></immeubleDto>') + '</declarations>').encode())
+        x = r.annexes['interets']['jeanne dupont|1980-04-05']; self.assertEqual(x['pf'], [['SANOFI', 1921, None, 10]]); self.assertEqual(x['ben'], [['Club de judo', '']]); self.assertNotIn('SECRET', str(r.annexes)); self.assertEqual(len(r.annexes['interets']), 1); self.assertEqual(x['depot'], '2024-11-29')
+
+    def test_locaux_reserve_particuliers(self):
+        import elus_locaux, particuliers, relier_elus, reserve
+        t = "Code du département;Libellé du département;Code de la collectivité à statut particulier;Libellé de la collectivité à statut particulier;Code de la commune;Libellé de la commune;Nom de l'élu;Prénom de l'élu;Code sexe;Date de naissance;Date de début du mandat;Date de début de la fonction\n01;Ain;;;01002;L'Abergement-De-Varey;MARTIN;Anne Marie;F;1967-07-22;2026-03-15;2026-03-23"
+        self.assertEqual(elus_locaux.lire('maires', t.encode()), [['01', "L'Abergement-de-Varey", 'Anne Marie Martin', '1967-07-22', 'Maire', '2026-03-23']])
+        N = relier_elus.par_naissance({'a': {'t': 'personne', 'n': 'Anne Martin', 'naiss': '1967-07-22', 'nom': ['Martin', 'Anne']}}); self.assertEqual(relier_elus.reconnaitre(N, 'Anne Marie Martin', '1967-07-22'), 'a'); self.assertIsNone(relier_elus.reconnaitre(N, 'Anne Martin', '1967-07-23'))
+        self.assertEqual(reserve.lire('nom;prenom;groupe;beneficiaire;adresse;descriptif;programme_budgetaire;montant\nABAD;Damien;LR;Club;Ici;Aide;1;3000.00'.encode(), 2016, 'an'), [['an', 2016, 'Damien Abad', 'Club', 'Aide', 3000, 'LR']])
+        F = {'siren-1': {'t': 'organisation', 'n': 'DURAND PIERRE'}, 'siren-2': {'t': 'organisation', 'n': 'PIERRE FABRE SA'}, 'siren-3': {'t': 'representant', 'n': 'DURAND PIERRE'}}; self.assertEqual(list(particuliers.candidats(F, {'pierre'})), ['siren-1'])
+
+    def test_questions_presences(self):
+        import agenda, json, questions, zipfile
+        def zipper(L):
+            b = io.BytesIO(); z = zipfile.ZipFile(b, 'w'); [z.writestr(f'json/{i}.json', json.dumps(x)) for i, x in enumerate(L)]; z.close(); return b.getvalue()
+        corps = 'M. X attire l’attention de Mme la ministre sur ' + 'la situation des artisans du bâtiment ' * 20
+        q = lambda n, a, t: {'question': {'uid': f'QANR5L17QE{n}', 'auteur': {'identite': {'acteurRef': a}}, 'indexationAN': {'rubrique': 'artisanat', 'analyses': {'analyse': 'Aides'}}, 'textesQuestion': {'texteQuestion': {'infoJO': {'dateJO': '2025-03-25'}, 'texte': t}}, 'textesReponse': None, 'minInt': {'abrege': 'Économie'}}}
+        D = questions.lire(zipper([q(1, 'PA1', corps), q(2, 'PA2', corps.replace('M. X', 'Mme Y'))])); self.assertEqual(D['PA1'][0][:7], ['QANR5L17QE1', 'QE', '2025-03-25', 'artisanat', 'Aides', 'Économie', 0]); self.assertEqual(D['PA1'][0][7], D['PA2'][0][7]); self.assertTrue(D['PA1'][0][7])
+        r = {'reunion': {'@xsi:type': 'reunionCommission_type', 'cycleDeVie': {'etat': 'Confirmé'}, 'participants': {'participantsInternes': {'participantInterne': [{'acteurRef': 'PA1', 'presence': 'présent'}, {'acteurRef': 'PA2', 'presence': 'excusé'}]}}}}
+        self.assertEqual(agenda.presences(zipper([r, r])), {'reunions': 2, 'elus': {'PA1': [2, 0, 0], 'PA2': [0, 2, 0]}})
+
 
 if __name__ == '__main__': unittest.main()

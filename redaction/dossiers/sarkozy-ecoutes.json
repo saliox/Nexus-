@@ -1,0 +1,108 @@
+{
+ "verifie_le": "2026-12-23",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "UMP et Les Républicains"
+ ],
+ "titre": "Affaire des écoutes (Bismuth) : condamnation définitive de Nicolas Sarkozy",
+ "domaine": "Corruption et probité",
+ "date": "2024-12-18",
+ "accroche": "Trois ans de prison, dont un an ferme sous bracelet, pour corruption et trafic d’influence.",
+ "procedure": "Condamnation définitive",
+ "resume": [
+  {
+   "t": "La Cour de cassation a rejeté le pourvoi de Nicolas Sarkozy en décembre 2024. Sa condamnation pour corruption et trafic d’influence est définitive.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "La peine est de trois ans de prison, dont un an ferme sous bracelet électronique.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Il a porté ce bracelet de février à mai 2025, avant une libération conditionnelle accordée notamment en raison de son âge.",
+   "s": [
+    3
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2024-12-18",
+   "t": "La Cour de cassation rejette le pourvoi.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2025-05",
+   "t": "Fin du bracelet électronique, après une libération conditionnelle.",
+   "s": [
+    3
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "pe-4339",
+   "nom": "Nicolas Sarkozy",
+   "role": "Condamné à trois ans de prison, dont un an ferme sous bracelet électronique",
+   "etape": "condamnation définitive",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Nicolas Sarkozy",
+   "t": "a annoncé, par son avocat, saisir la Cour européenne des droits de l’homme.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Le résultat du recours devant la Cour européenne n’a pas été cherché.",
+  "Les autres personnes jugées dans cette affaire ne sont pas citées dans les sources lues.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Nicolas Sarkozy est condamné définitivement à un an sous bracelet électronique",
+   "editeur": "Le Temps",
+   "url": "https://www.letemps.ch/articles/nicolas-sarkozy-est-condamne-definitivement-a-un-an-sous-bracelet-electronique",
+   "date": "2024-12-18",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 2,
+   "titre": "La condamnation de Sarkozy confirmée, sa deuxième définitive",
+   "editeur": "RTBF, avec AFP",
+   "url": "https://www.rtbf.be/article/affaire-bygmalion-la-condamnation-de-sarkozy-confirmee-sa-deuxieme-definitive-11637952",
+   "date": "2025-11-26",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 3,
+   "titre": "Nicolas Sarkozy condamné définitivement dans l’affaire Bygmalion",
+   "editeur": "RCI, avec AFP",
+   "url": "https://rci.fm/deuxiles/infos/Justice/Nicolas-Sarkozy-condamne-definitivement-dans-laffaire-Bygmalion",
+   "date": "2025-11-26",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  }
+ ],
+ "preuve": "Recoupé par des sources indépendantes"
+}

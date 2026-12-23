@@ -1,0 +1,152 @@
+{
+ "verifie_le": "2026-12-23",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "UMP et Les Républicains"
+ ],
+ "titre": "Campagne de 2012 (Bygmalion) : condamnation définitive de Nicolas Sarkozy",
+ "domaine": "Financement politique",
+ "date": "2025-11-26",
+ "accroche": "Un an de prison, dont six mois avec sursis, pour financement illégal de campagne.",
+ "procedure": "Condamnation définitive",
+ "resume": [
+  {
+   "t": "La Cour de cassation a rejeté le pourvoi de Nicolas Sarkozy le 26 novembre 2025. Sa condamnation pour financement illégal de campagne est définitive.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Il est condamné à un an de prison, dont six mois avec sursis.",
+   "s": [
+    2,
+    3
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "L’affaire porte sur les dépenses de sa campagne présidentielle de 2012, au-dessus du plafond légal.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "La Cour a aussi rendu définitives les condamnations du directeur de sa campagne et de deux directeurs de son parti.",
+   "s": [
+    4
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2024-02-14",
+   "t": "La cour d’appel de Paris le condamne à un an de prison, dont six mois ferme.",
+   "s": [
+    3
+   ]
+  },
+  {
+   "d": "2025-10-08",
+   "t": "Audience devant la Cour de cassation.",
+   "s": [
+    3
+   ]
+  },
+  {
+   "d": "2025-11-26",
+   "t": "La Cour de cassation rejette les pourvois.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "pe-4339",
+   "nom": "Nicolas Sarkozy",
+   "role": "Condamné à un an de prison, dont six mois avec sursis",
+   "etape": "condamnation définitive",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Nicolas Sarkozy",
+   "t": "« prend acte » du rejet de son recours, selon ses avocats. Il a contesté sa responsabilité tout au long de la procédure.",
+   "s": [
+    5,
+    6
+   ]
+  }
+ ],
+ "limites": [
+  "Les trois autres condamnés ne sont pas nommés ici : les sources lues dans ce dossier ne donnent que leur fonction.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Affaire Bygmalion : une nouvelle condamnation définitive pour Nicolas Sarkozy",
+   "editeur": "Public Sénat",
+   "url": "https://www.publicsenat.fr/actualites/politique/affaire-bygmalion-vers-une-nouvelle-condamnation-definitive-pour-nicolas-sarkozy",
+   "date": "2025-11-26",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 2,
+   "titre": "Nicolas Sarkozy définitivement condamné (pourvoi 24-82.486)",
+   "editeur": "Le Monde du droit",
+   "url": "https://www.lemondedudroit.fr/judiciaire/326-droit-penal/101842-affaire-bygmalion-nicolas-sarkozy-definitivement-condamne.html",
+   "date": "2025-11-26",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 3,
+   "titre": "La Cour de cassation rejette le pourvoi de Nicolas Sarkozy",
+   "editeur": "Le Club des juristes",
+   "url": "https://www.leclubdesjuristes.com/en-bref/affaire-bygmalion-la-cour-de-cassation-rejette-le-pourvoi-de-nicolas-sarkozy-13123/",
+   "date": "2025-11-26",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 4,
+   "titre": "Nicolas Sarkozy condamné définitivement",
+   "editeur": "RCI, avec AFP",
+   "url": "https://rci.fm/deuxiles/infos/Justice/Nicolas-Sarkozy-condamne-definitivement-dans-laffaire-Bygmalion",
+   "date": "2025-11-26",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 5,
+   "titre": "Nicolas Sarkozy définitivement condamné",
+   "editeur": "Blick, avec AFP",
+   "url": "https://www.blick.ch/fr/monde/france/sarkozy-condamnation-definitive-dans-laffaire-bygmalion-id21459087.html",
+   "date": "2025-11-26",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 6,
+   "titre": "Affaire Bygmalion : condamnation définitive",
+   "editeur": "Hespress, avec AFP",
+   "url": "https://fr.hespress.com/451406-451406.html",
+   "date": "2025-11-26",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  }
+ ],
+ "preuve": "Recoupé par des sources indépendantes"
+}

@@ -1,0 +1,138 @@
+{
+ "verifie_le": "2026-12-23",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "Les Écologistes"
+ ],
+ "titre": "Julien Bayou : enquête classée sans suite pour « absence d’infraction »",
+ "domaine": "Vie politique",
+ "date": "2025-01-30",
+ "accroche": "Accusé par une ancienne compagne. Deux enquêtes du parti et une enquête judiciaire closes sans faute établie.",
+ "procedure": "Classement sans suite",
+ "resume": [
+  {
+   "t": "Le parquet de Paris a classé sans suite, le 30 janvier 2025, l’enquête visant Julien Bayou. Motif : « absence d’infraction ».",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Il était visé par une plainte d’une ancienne compagne pour harcèlement moral et abus de faiblesse.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "L’affaire avait commencé en 2022 et l’avait conduit à quitter la direction des Écologistes et la coprésidence du groupe à l’Assemblée.",
+   "s": [
+    3
+   ]
+  },
+  {
+   "t": "Un cabinet spécialisé, mandaté par le parti, avait aussi clos son enquête sans preuve de délit.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Le parti a ensuite regretté les « souffrances » et les conséquences de l’affaire pour lui.",
+   "s": [
+    3
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2022",
+   "t": "Premières accusations, démission de ses fonctions au parti.",
+   "s": [
+    3
+   ]
+  },
+  {
+   "d": "2024-03",
+   "t": "Plainte et ouverture de deux enquêtes à Paris.",
+   "s": [
+    4
+   ]
+  },
+  {
+   "d": "2025-01-30",
+   "t": "Classement sans suite.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA795058",
+   "nom": "Julien Bayou",
+   "role": "Mis hors de cause : enquête classée pour absence d’infraction",
+   "etape": "classement sans suite",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Julien Bayou",
+   "t": "se dit « triplement innocenté » et a porté plainte contre X pour harcèlement et escroquerie au jugement.",
+   "s": [
+    4,
+    2
+   ]
+  }
+ ],
+ "limites": [
+  "La plaignante n’est pas nommée ici : elle est une personne privée dans cette affaire.",
+  "La suite de la plainte de Julien Bayou n’a pas été cherchée.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Harcèlement moral : l’enquête visant Julien Bayou classée sans suite",
+   "editeur": "Europe 1",
+   "url": "https://www.europe1.fr/node/452118",
+   "date": "2025-02-20",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 2,
+   "titre": "Les plaintes contre Julien Bayou classées sans suite",
+   "editeur": "Reporterre",
+   "url": "https://reporterre.net/Les-plaintes-contre-Julien-Bayou-classees-sans-suite",
+   "date": "2025-02",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 3,
+   "titre": "Les Écologistes déplorent les souffrances de l’affaire Bayou",
+   "editeur": "Europe 1",
+   "url": "https://www.europe1.fr/node/515747",
+   "date": "2025-02-22",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 4,
+   "titre": "Julien Bayou dit ne plus rien attendre de son ex-parti",
+   "editeur": "Europe 1",
+   "url": "https://www.europe1.fr/node/485628",
+   "date": "2025-02-21",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  }
+ ],
+ "preuve": "Recoupé par des sources indépendantes"
+}

@@ -313,7 +313,7 @@ def resumer(F, R):
             s = ', '.join(noms[:2]) + (f' ({duree(deb, fin)})' if deb else '')
         elif f.get('cand'): s = ('Candidature déclarée' if f['cand'][0] == 'declaree' else 'Candidature évoquée') + ' à la présidentielle de 2027'
         elif f.get('pres'): s = 'Proposé au parrainage présidentiel en ' + ' et '.join(str(p[0]) for p in sorted(f['pres']))
-        else: s = 'Personnalité politique'
+        else: s = f.get('s') or 'Personnalité politique'  # qualité écrite dans un dossier
         f['s'] = (lambda x: x[:1].upper() + x[1:])(lisible.ministre(s))
         if groupe and en_cours: f['fac'] = groupe['n']
         if f.get('prof'): f['prof'] = re.sub(r'^\(\d+\)\s*-\s*', '', f['prof'])

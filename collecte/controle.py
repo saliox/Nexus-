@@ -8,7 +8,7 @@ from urllib.request import Request, urlopen
 from commun import UA
 
 R = Path(__file__).resolve().parents[1]
-EN_COURS = ('cours', 'appel', 'contest', 'annonc')
+EN_COURS = ('cours', 'appel', 'contest', 'annonc', 'enquête', 'examen', 'inconnue', 'renvoi', 'information judiciaire', 'jugement attendu')
 
 
 def etat(url):

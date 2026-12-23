@@ -1,0 +1,121 @@
+"""Outils partagés par les collecteurs. Bibliothèque standard uniquement."""
+import csv, io, json, re, time, unicodedata
+from datetime import date, datetime, timezone
+from urllib.error import HTTPError
+from urllib.request import Request, urlopen
+
+UA = {'User-Agent': 'NexusFrance/1.0 (+https://github.com/saliox/Nexus-)'}
+MOIS = {m: i + 1 for i, m in enumerate('janvier février mars avril mai juin juillet août septembre octobre novembre décembre'.split())}
+
+
+def telecharger(url, essais=3, accept=None, delai=300):
+    """Télécharge en HTTPS, trois tentatives au plus."""
+    if not url.startswith('https://'):
+        raise ValueError(f'HTTPS exigé : {url}')
+    for n in range(essais):
+        try:
+            with urlopen(Request(url, headers={**UA, **({'Accept': accept} if accept else {})}), timeout=delai) as r:
+                return r.read()
+        except HTTPError as e:
+            if e.code in (400, 401, 403, 404, 410) or n == essais - 1:
+                raise
+        except OSError:
+            if n == essais - 1:
+                raise
+        time.sleep(4 * (n + 1))
+
+
+def texte(octets):
+    try:
+        return octets.decode('utf-8-sig')
+    except UnicodeDecodeError:
+        return octets.decode('cp1252', 'replace')
+
+
+def lire_csv(octets, sep, attendues):
+    """Lit un CSV et échoue si une colonne attendue a disparu."""
+    lignes = [l for l in texte(octets).splitlines() if not l.startswith('%')]
+    lecteur = csv.DictReader(io.StringIO('\n'.join(lignes)), delimiter=sep)
+    manque = set(attendues) - set(lecteur.fieldnames or [])
+    if manque:
+        raise ValueError(f'Colonnes disparues : {sorted(manque)}')
+    return list(lecteur)
+
+
+def norm(s):
+    s = unicodedata.normalize('NFD', (s or '').replace('œ', 'oe').replace('Œ', 'OE').replace('æ', 'ae'))
+    return re.sub(r'[^a-z0-9]+', ' ', ''.join(c for c in s if unicodedata.category(c) != 'Mn').lower()).strip()
+
+
+def slug(s):
+    return norm(s).replace(' ', '-')[:80]
+
+
+def propre(s):
+    """Nettoie un libellé : espaces, retours à la ligne. Le HTML reste du texte inerte."""
+    return re.sub(r'\s+', ' ', str(s)).strip() if s else ''
+
+
+def titre_nom(s):
+    """DE LA TOUR -> de la Tour. Ne touche pas aux noms déjà en casse mixte."""
+    s = propre(s)
+    if not s or s != s.upper():
+        return s
+    s = re.sub(r"[^\W\d_]+", lambda m: m.group(0).capitalize(), s.lower())
+    return re.sub(r"\b(De|Du|Des|La|Le|Les|D|Et)\b(?=[ '’])", lambda m: m.group(0).lower(), s)
+
+
+def iso(s):
+    """Accepte 2024-06-30, 30/06/2024, 30-06-2024, 2024/06/30 ou « jeudi 8 janvier 1959 »."""
+    s = propre(s)
+    if not s:
+        return None
+    if m := re.match(r'(\d{4})[-/](\d{2})[-/](\d{2})', s):
+        a = m.groups()
+    elif m := re.match(r'(\d{2})[-/](\d{2})[-/](\d{4})', s):
+        a = m.groups()[::-1]
+    elif m := re.match(r'(?:\w+ )?(\d{1,2})(?:er)? ([^\W\d_]+) (\d{4})', s):
+        if m[2].lower() not in MOIS:
+            return None
+        a = (m[3], MOIS[m[2].lower()], m[1])
+    else:
+        return None
+    try:
+        return date(*map(int, a)).isoformat()
+    except ValueError:
+        return None
+
+
+def liste(x):
+    return x if isinstance(x, list) else [] if x is None else [x]
+
+
+def nul(x):
+    """Les champs vides de l'Assemblée sont des objets {'@xsi:nil': 'true'}."""
+    if isinstance(x, dict):
+        return x.get('#text')
+    return propre(x) or None
+
+
+def maintenant():
+    return datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%MZ')
+
+
+class Recolte:
+    """Ce que rend un collecteur : fiches, relations, et compte rendu."""
+
+    def __init__(self):
+        self.fiches, self.relations, self.notes, self.annexes = {}, [], [], {}
+
+    def fiche(self, id, type, nom, **champs):
+        f = self.fiches.setdefault(id, {'id': id, 't': type, 'n': propre(nom)})
+        for k, v in champs.items():
+            if v not in (None, '', [], {}):
+                f[k] = v
+        return f
+
+    def relation(self, de, type, vers, debut=None, fin=None, detail=None, url=None):
+        self.relations.append([de, type, vers, debut, fin, propre(detail) or None, url])
+
+    def etat(self):
+        return {'fiches': self.fiches, 'relations': self.relations, 'notes': self.notes, 'annexes': self.annexes}

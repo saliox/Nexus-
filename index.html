@@ -7,12 +7,12 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Nexus</title>
 <meta name="description" content="Qui est lié à qui dans la vie publique française, et quel document le prouve. Observatoire citoyen indépendant fondé sur les registres officiels.">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#EEF0ED">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#191624">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#05060C">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#05060C">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="app/icone.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="app/icone-180.png">
-<link rel="preload" href="app/polices/bitter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="app/polices/source-serif.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="app/polices/source-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="app/style.css">
 <script src="app/theme.js"></script>
@@ -21,16 +21,35 @@
 <body>
 <a class="evite" href="#contenu">Aller au contenu</a>
 <header class="haut">
+  <button type="button" class="rond" id="menu" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="volet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h11M4 17h16"/></svg></button>
   <a class="logo" href="#/">Nexus</a>
-  <span class="indep">Site citoyen indépendant</span>
+  <form class="rech" role="search" id="rech"><input type="search" id="q" name="q" placeholder="Nom, entreprise, affaire" aria-label="Rechercher une personne, une organisation ou un dossier" aria-controls="res" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button type="button" id="micro" aria-label="Dicter la recherche" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></button></form>
+  <div id="res" aria-live="polite" hidden></div>
 </header>
-<nav class="barre" aria-label="Navigation principale">
-  <a href="#/" data-nav="chercher"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg>Chercher</a>
-  <a href="#/dossiers" data-nav="dossiers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19V6h7l2 3h9v10z"/></svg>Dossiers</a>
-  <a href="#/acteurs" data-nav="acteurs"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M16 5h5v6h-5z"/></svg>Acteurs</a>
-  <a href="#/reseau" data-nav="reseau"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M7.3 11l8.4-4.7M7.3 13l8.4 4.7"/></svg>Réseau</a>
-  <a href="#/methode" data-nav="methode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM9 9h6M9 13h6"/></svg>Méthode</a>
-</nav>
+<aside class="volet" id="volet" aria-label="Menu" inert>
+  <div class="volet-t"><a class="logo" href="#/">Nexus</a><button type="button" class="rond" id="fermer" aria-label="Fermer le menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+  <p class="note">Site citoyen indépendant</p>
+  <nav aria-label="Rubriques"><ul>
+    <li><a href="#/" data-nav="reseau">Réseau</a></li>
+    <li><a href="#/dossiers" data-nav="dossiers">Affaires et dossiers</a></li>
+    <li><a href="#/acteurs?t=personne" data-nav="acteurs">Élus et dirigeants</a></li>
+    <li><a href="#/acteurs?t=representant">Lobbying</a></li>
+    <li><a href="#/medias" data-nav="medias">Médias et milliardaires</a></li>
+    <li><a href="#/acteurs?t=parti">Partis</a></li>
+    <li><a href="#/acteurs?t=decision&amp;o=liens">Sanctions</a></li>
+    <li><a href="#/sondages" data-nav="sondages">Sondages</a></li>
+    <li><a href="#/votes" data-nav="votes">Votes des lois</a></li>
+    <li class="sep"><a href="#/chiffres" data-nav="chiffres">Chiffres</a></li>
+    <li><a href="#/reseau" data-nav="chemins">Chemins entre deux acteurs</a></li>
+    <li><a href="#/methode" data-nav="methode">Méthode et sources</a></li>
+    <li><a href="#/corrections">Corrections</a></li>
+    <li><a href="#/mentions">Mentions légales</a></li>
+  </ul></nav>
+  <button type="button" class="lien" id="theme">Thème</button>
+</aside>
+<button type="button" class="voile" id="voile" tabindex="-1" aria-label="Fermer le menu"></button>
+<div class="vivant" id="vivant" hidden></div>
+<p class="mot" id="mot" role="status" hidden></p>
 <p class="alerte" id="alerte" role="status" hidden></p>
 <main id="contenu" tabindex="-1">
   <noscript>
@@ -40,8 +59,8 @@
   </noscript>
 </main>
 <footer class="pied">
-  <p>Un lien montre un fait documenté. Il ne prouve ni complicité ni faute.</p>
-  <p><a href="#/chiffres">Chiffres</a> <a href="#/corrections">Corrections</a> <a href="#/mentions">Mentions légales</a> <a href="https://github.com/saliox/Nexus-/issues/new?template=erreur.yml" rel="noopener">Signaler une erreur</a> <button type="button" id="theme">Thème</button></p>
+  <p>Site citoyen indépendant. Un lien montre un fait documenté. Il ne prouve ni complicité ni faute.</p>
+  <p><a href="#/chiffres">Chiffres</a> <a href="#/corrections">Corrections</a> <a href="#/mentions">Mentions légales</a> <a href="https://github.com/saliox/Nexus-/issues/new?template=erreur.yml" rel="noopener">Signaler une erreur</a></p>
 </footer>
 </body>
 </html>

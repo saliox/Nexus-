@@ -1,2423 +1,1824 @@
 {
- "sources": [
-  {
-   "url": "https://www.hatvp.fr/agora/opendata/agora_repertoire_opendata.json",
-   "statut": 200,
-   "type": "application/json",
-   "modifie": "Wed, 23 Dec 2026 01:10:31 GMT",
-   "octets": 139669763,
-   "squelette": {
-    "publications": [
-     "x4140",
+ "csv": {
+  "gouv": {
+   "enc": "utf-8",
+   "lignes": 2112,
+   "tete": [
+    "id;gouvernement;code_fonction;prenom;nom;fonction;date_debut_fonction;date_fin_fonction",
+    "51;Michel Debré;PM;Michel;Debré;Premier ministre;jeudi 8 janvier 1959;samedi 14 avril 1962",
+    "51;Michel Debré;ME;André;Malraux;Ministre d'État;jeudi 8 janvier 1959;mercredi 22 juillet 1959",
+    "51;Michel Debré;ME;Félix;Houphouët-Boigny;Ministre d'État;jeudi 8 janvier 1959;mercredi 20 mai 1959"
+   ],
+   "fin": "546;François Bayrou;MD;Thani;Mohamed Soilihi;Ministre délégué auprès du ministre de l'Europe et des affaires étrangères, chargé de la francophonie et des partenariats internationaux;vendredi 13 décembre 2024;"
+  },
+  "pm": {
+   "enc": "utf-8",
+   "lignes": 47,
+   "tete": [
+    "id;prenom;nom;date_debut_fonction;date_fin_fonction;duree",
+    "51;Michel;Debré;jeudi 8 janvier 1959;samedi 14 avril 1962;1192",
+    "52;Georges;Pompidou;samedi 14 avril 1962;mercredi 28 novembre 1962;228",
+    "53;Georges;Pompidou;mercredi 28 novembre 1962;samedi 8 janvier 1966;1137"
+   ],
+   "fin": "546;François;Bayrou;vendredi 13 décembre 2024;;"
+  },
+  "presidents": {
+   "enc": "utf-8",
+   "lignes": 15,
+   "tete": [
+    "id;prenom;nom;date_debut_mandat;date_fin_mandat",
+    "51;Charles ;de Gaulle;jeudi 8 janvier 1959;mardi 28 décembre 1965",
+    "52;Charles ;de Gaulle;mardi 28 décembre 1965;lundi 28 avril 1969",
+    "53;Alain;Poher;lundi 28 avril 1969;jeudi 19 juin 1969"
+   ],
+   "fin": "514;Emmanuel;Macron;samedi 14 mai 2022;"
+  },
+  "adlc_sanctions": {
+   "enc": "utf-8",
+   "lignes": 1209,
+   "tete": [
+    "id_decision,Entreprise,Montant individuel,Montant total,Annee",
+    "26-D-05,Synadis Bio,10000000.0,12670000,2026",
+    "26-D-05,Greenweez,1850000.0,12670000,2026",
+    "26-D-05,Carrefour SA,1850000.0,12670000,2026"
+   ],
+   "fin": "09-D-03,Les Transports Bec et Caball,11000.0,357000,2009"
+  },
+  "adlc_meta": {
+   "enc": "utf-8",
+   "lignes": 6758,
+   "tete": [
+    "id_decision,sous_titre,date_decision_year,date_decision_datetime,liste_secteurs,entreprises_concernees,url_site,Montant sanction",
+    "26-DCC-235,relative à la prise de contrôle conjoint des sociétés RING Megève et RGST Megève par les sociétés Newstem et ITM Entreprises,2026,2026-11-26,\"['Distribution', 'Grande consommation']\",\"['société RGST Megeve', 'société RING Megeve', 'société Newstem et ITM Entreprises']\",https://www.autoritedelaconcurrence.fr/fr/decision-de-controle-des-concentrations/relative-la-prise-de-controle-conjoint-des-societes-ring-5,",
+    "26-DCC-211,relative à la prise de contrôle exclusif de la société Federation Studios par la société Montefiore Investment,2026,2026-10-29,['Presse / Médias'],\"['Société Federation Studios', 'Société Montefiore Investment']\",https://www.autoritedelaconcurrence.fr/fr/decision-de-controle-des-concentrations/relative-la-prise-de-controle-exclusif-de-la-societe-503,",
+    "26-DCC-192,relative à la prise de contrôle exclusif de la société Toys Motors Rouen par le groupe GCA,2026,2026-10-07,\"['Distribution', 'Grande consommation']\",\"['Société Toys Motors Rouen', 'groupe GCA']\",https://www.autoritedelaconcurrence.fr/fr/decision-de-controle-des-concentrations/relative-la-prise-de-controle-exclusif-de-la-societe-toys,"
+   ],
+   "fin": "92-MC-09,relative à une demande de mesures conservatoires présentée par la Confédération européenne des travailleurs indépendants,1992,1992-06-23,['Services'],[],https://www.autoritedelaconcurrence.fr/fr/decision/relative-une-demande-de-mesures-conservatoires-presentee-par-la-confederation-europeenn"
+  },
+  "parrainages22": {
+   "enc": "utf-8",
+   "lignes": 13428,
+   "tete": [
+    "Civilité;Nom;Prénom;Mandat;Circonscription;Département;Candidat;\"Date de publication\"",
+    "M.;CORDIVAL;Gilles;Maire;Mont-Saint-Père;Aisne;\"ARTHAUD Nathalie\";01/02/2022",
+    "Mme;VALLIET;Odile;Maire;Crupilly;Aisne;\"ARTHAUD Nathalie\";01/02/2022",
+    "M.;GUEYRAUD;Jean-Marie;Maire;Saint-Auban-d'Oze;Hautes-Alpes;\"ARTHAUD Nathalie\";01/02/2022"
+   ],
+   "fin": "M.;LETANCHE;Hugues;\"Président du conseil consulaire\";\"Arabie saoudite - 2e circonscription(avec Koweït)\";\"Français de l'étranger\";\"ZEMMOUR Éric\";07/03/2022"
+  },
+  "parrainages17": {
+   "enc": "utf-8",
+   "lignes": 14297,
+   "tete": [
+    "Civilité;Nom;Prénom;Mandat;Circonscription;Département;Candidat-e parrainé-e;Date de publication",
+    "M;BARIOD;Maurice;Maire;Saint-Maurice-Crillat;Jura;ALLIOT-MARIE Michèle;01/03/2017",
+    "Mme;LARSONNEUR-MOREL;Dominique;Conseiller/ère départemental-e;;Manche;ALLIOT-MARIE Michèle;01/03/2017",
+    "M;MEIRE;Étienne;Maire;Raon-lès-Leau;Meurthe-et-Moselle;ALLIOT-MARIE Michèle;01/03/2017"
+   ],
+   "fin": "M;WIEDERKEHR;Denis;Maire;Attenschwiller;Haut-Rhin;YADE Rama;18/03/2017"
+  },
+  "rne_regions": {
+   "enc": "utf-8",
+   "lignes": 1750,
+   "tete": [
+    "Code de la région;Libellé de la région;Code de la section départementale;Libellé de la section départementale;Nom de l'élu;Prénom de l'élu;Code sexe;Date de naissance;Code de la catégorie socio-professionnelle;Libellé de la catégorie socio-professionnelle;Date de début du mandat;Libellé de la fonction;Date de début de la fonction",
+    "01;Guadeloupe;971;Guadeloupe;ARMOUGOM;Betty Véronique;F;1965-07-09;23;Chef d'entreprise de 10 salariés ou plus;2021-07-02;;",
+    "01;Guadeloupe;971;Guadeloupe;BAILLET;Patricia;F;1970-06-17;37;Cadre administratif et commercial d'entreprise;2021-07-02;;",
+    "01;Guadeloupe;971;Guadeloupe;BARDAIL;Jean;M;1951-05-30;74;Ancien cadre;2021-07-02;3ème Vice-président du conseil régional;2021-07-02"
+   ],
+   "fin": "93;Provence-Alpes-Cote D'Azur;84;Vaucluse;VIALA;Sylvie;F;1954-07-07;34;Professeur, profession scientifique;2024-03-06;;"
+  },
+  "pres1969": {
+   "enc": "cp1252",
+   "lignes": 106,
+   "tete": [
+    "Département;Participation;Pompidou;Poher;Duclos;Defferre;Rocard;Ducatel;Krivine",
+    "AIN;73.2;46.4;26.1;18.0;4.0;3.3;1.3;0.9",
+    "AISNE;80.6;40.6;21.4;27.7;4.1;3.4;1.6;1.2",
+    "ALLIER;77.7;38.5;19.4;31.9;5.1;3.1;1.2;0.9"
+   ],
+   "fin": "AFARS ET ISSAS;81.7;76.8;21.7;0.2;0.4;0.3;0.2;0.4"
+  },
+  "candidats2027": {
+   "enc": "utf-8",
+   "lignes": 41,
+   "tete": [
+    "nom,parti,famille_politique,statut,date_annonce,source,mis_a_jour",
+    "Jean-Luc Mélenchon,La France insoumise,Gauche et écologistes,Candidature déclarée,Fin mai 2026 ; programme présenté au Bourget le 7 novembre 2026 ; soutien du mouvement Génération·s le 23 novembre 2026 ; ralliement des Écologistes le 13 décembre 2026 (accord de coalition approuvé à 67 % par leurs adhérents) ; appel à voter pour lui du mouvement L’Après le 17 décembre 2026 (décision prise à plus de 67 % de ses adhérents),https://www.bfmtv.com/politique/elections/presidentielle/presidentielle-2027-sans-taire-leurs-critiques-les-ex-insoumis-de-l-apres-appellent-a-voter-jean-luc-melenchon_AD-202612170707.html,2026-12-21",
+    "Raphaël Glucksmann,Place publique,Gauche et écologistes,Candidature déclarée,Désigné par la primaire de la gauche sociale-démocrate (9-10 octobre 2026) ; soutien de Karim Bouamrane le 3 décembre 2026 ; soutien de Bernard Cazeneuve le 18 décembre 2026,https://lcp.fr/actualites/presidentielle-bernard-cazeneuve-officialise-son-soutien-a-la-candidature-de-raphael,2026-12-21",
+    "Fabien Roussel,Parti communiste français,Gauche et écologistes,Candidature déclarée,6 septembre 2026 ; maintient sa candidature le 8 novembre 2026 malgré le ralliement de neuf députés communistes à Jean-Luc Mélenchon,https://www.lemonde.fr/election-presidentielle-2027/article/2026/11/08/presidentielle-2027-fabien-roussel-ira-jusqu-au-bout-malgre-le-ralliement-de-deputes-communistes-a-melenchon_6808471_6205049.html,2026-12-21"
+   ],
+   "fin": "Thierry Breton,Ancien commissaire européen,Centre et majorité sortante,Candidature pressentie,Début novembre 2026 : dit ne pas fermer la porte,https://lcp.fr/actualites/presidentielle-2027-la-liste-des-candidats-declares-et-potentiels-444932,2026-12-21"
+  },
+  "elusen": {
+   "enc": "cp1252",
+   "lignes": 3736,
+   "tete": [
+    "Matricule,Qualité,Nom usuel,Prénom usuel,État Sénateur,Identifiant mandat,Date d'élection,Date de début de mandat,Année de début de mandat,Motif début de mandat,Date de fin de mandat,Année de fin de mandat,Motif fin de mandat,Commentaire",
+    "83008P,M.,Abadie,François,ANCIEN,1,1983-09-25 00:00:00.0,1983-10-03 00:00:00.0,,Election,1992-10-01 00:00:00.0,,Fin de mandat,",
+    "83008P,M.,Abadie,François,ANCIEN,2,1992-09-27 00:00:00.0,1992-10-02 00:00:00.0,,Renouvellement 1,2001-03-02 00:00:00.0,2001,Décédé,",
+    "14263U,M.,Abate,Patrick,ANCIEN,14390,,2014-12-22 00:00:00.0,,Remplace,2017-06-17 00:00:00.0,,Reprise mandat d'ancien membre du Gvt,\"en remplacement de M. Jean-Marc Todeschini, devenu membre du Gouvernement\""
+   ],
+   "fin": "58655W,M.,Zwickert,Charles,ANCIEN,4137,1977-09-25 00:00:00.0,1977-10-03 00:00:00.0,,Renouvellement 2,1986-10-01 00:00:00.0,,Non réélu,"
+  },
+  "histo": {
+   "enc": "cp1252",
+   "lignes": 3751,
+   "tete": [
+    "Matricule,Id appartenance,Id fonction occupée,Nom,Prénom,Code du groupe politique,Nom court du groupe politique,Date de début d'appartenance,Date de fin d'appartenance,Nom court fonction,Date de début de la fonction,Date de fin de la fonction",
+    "83008P,208,208,Abadie,François,RDSE,Groupe du RDSE,,2001-03-02 00:00:00.0,Membre,,2001-03-02 00:00:00.0",
+    "14263U,2623,2974,Abate,Patrick,CRC,Groupe CRCE - Kanaky,2014-12-22 00:00:00.0,2017-06-17 00:00:00.0,Membre,2014-12-22 00:00:00.0,2017-06-17 00:00:00.0",
+    "57316A,918,1178,Abdellatif,Mohamed,RI,Groupe des RI,,1962-07-04 00:00:00.0,Membre,,1962-07-04 00:00:00.0"
+   ],
+   "fin": "58655W,1424,1684,Zwickert,Charles,UC,Groupe Union Centriste et Indépendants,,1986-10-01 00:00:00.0,Membre,,1986-10-01 00:00:00.0"
+  },
+  "elueur": {
+   "enc": "cp1252",
+   "lignes": 42,
+   "tete": [
+    "Matricule,Qualité,Nom usuel,Prénom usuel,État Sénateur,Identifiant mandat,Date d'élection,Date de début de mandat,Année de début de mandat,Date de fin de mandat,Année de fin de mandat,Libellé",
+    "01065W,M.,Alfonsi,Nicolas,ANCIEN,6654,,1981-09-04 00:00:00.0,1981,1984-06-17 00:00:00.0,1984,Député européen",
+    "000465,Mme,Anglade,Magdeleine,ANCIEN,9671,,,,1998-03-25 00:00:00.0,1998,",
+    "11055M,Mme,Archimbaud,Aline,ANCIEN,12783,,1992-07-01 00:00:00.0,,1994-07-01 00:00:00.0,,Députée européenne"
+   ],
+   "fin": "04082L,Mme,Voynet,Dominique,ANCIEN,10973,,1991-11-13 00:00:00.0,1989,1991-12-10 00:00:00.0,1991,Député au Parlement européen"
+  }
+ },
+ "hatvp": {
+  "categories": [
+   [
+    "Société commerciale et civile (autre que cabinet d’avocats et société de conseil)",
+    1181
+   ],
+   [
+    "Association",
+    849
+   ],
+   [
+    "Organisation syndicale et professionnelle",
+    827
+   ],
+   [
+    "Cabinet de conseil",
+    289
+   ],
+   [
+    "Fédération professionnelle",
+    252
+   ],
+   [
+    "Chambre consulaire",
+    252
+   ],
+   [
+    "Autre organisation",
+    111
+   ],
+   [
+    "Société commerciale",
+    107
+   ],
+   [
+    "Travailleur indépendant",
+    66
+   ],
+   [
+    "Cabinet d'avocats",
+    36
+   ],
+   [
+    "Organisation professionnelle",
+    33
+   ],
+   [
+    "Fondation",
+    33
+   ],
+   [
+    "Cabinet de conseils",
+    21
+   ],
+   [
+    "Établissement public exerçant une activité industrielle et commerciale",
+    21
+   ],
+   [
+    "Groupe de réflexion (think tank)",
+    12
+   ],
+   [
+    "Syndicat",
+    12
+   ],
+   [
+    "Consultant indépendant",
+    9
+   ],
+   [
+    "Coopérative agricole",
+    7
+   ],
+   [
+    "Société civile (autre que cabinet d’avocats)",
+    7
+   ],
+   [
+    "Organisme de recherche",
+    4
+   ],
+   [
+    "Autres organisations",
+    4
+   ],
+   [
+    "Cabinet d’avocats",
+    3
+   ],
+   [
+    "Organisme de recherche ou de réflexion",
+    2
+   ],
+   [
+    "Avocat indépendant",
+    1
+   ],
+   [
+    "Etablissement public exerçant une activité industrielle et commerciale",
+    1
+   ]
+  ],
+  "types": [
+   [
+    "SIREN",
+    3810
+   ],
+   [
+    "HATVP",
+    205
+   ],
+   [
+    "RNA",
+    125
+   ]
+  ],
+  "cles": [
+   [
+    "typeIdentifiantNational",
+    4140
+   ],
+   [
+    "denomination",
+    4140
+   ],
+   [
+    "categorieOrganisation",
+    4140
+   ],
+   [
+    "publierMonAdressePhysique",
+    4140
+   ],
+   [
+    "codePostal",
+    4140
+   ],
+   [
+    "ville",
+    4140
+   ],
+   [
+    "publierMonAdresseEmail",
+    4140
+   ],
+   [
+    "publierMonTelephoneDeContact",
+    4140
+   ],
+   [
+    "dirigeants",
+    4140
+   ],
+   [
+    "collaborateurs",
+    4140
+   ],
+   [
+    "declarationTiers",
+    4140
+   ],
+   [
+    "clients",
+    4140
+   ],
+   [
+    "declarationOrgaAppartenance",
+    4140
+   ],
+   [
+    "affiliations",
+    4140
+   ],
+   [
+    "activites",
+    4140
+   ],
+   [
+    "exercices",
+    4140
+   ],
+   [
+    "isActivitesPubliees",
+    4140
+   ],
+   [
+    "identifiantNational",
+    4140
+   ],
+   [
+    "datePremierePublication",
+    4140
+   ],
+   [
+    "dateCreation",
+    4140
+   ],
+   [
+    "pays",
+    4139
+   ],
+   [
+    "dateDernierePublicationActivite",
+    3497
+   ],
+   [
+    "lienSiteWeb",
+    3186
+   ],
+   [
+    "adresse",
+    3154
+   ],
+   [
+    "nomUsage",
+    1977
+   ],
+   [
+    "lienPageLinkedin",
+    1800
+   ],
+   [
+    "emailDeContact",
+    1704
+   ],
+   [
+    "telephoneDeContact",
+    1551
+   ],
+   [
+    "lienPageTwitter",
+    1516
+   ],
+   [
+    "lienPageFacebook",
+    1166
+   ],
+   [
+    "sigleHatvp",
+    707
+   ],
+   [
+    "nomUsageHatvp",
+    681
+   ],
+   [
+    "dateCessation",
+    416
+   ],
+   [
+    "motifDesinscription",
+    416
+   ],
+   [
+    "lienListeTiers",
+    252
+   ],
+   [
+    "motivationDesinscription",
+    103
+   ],
+   [
+    "ancienNomHatvp",
+    14
+   ]
+  ],
+  "client": {
+   "typeIdentifiantNational": "SIREN",
+   "denomination": "UNION FRANCAIS INDUSTRIE HABILLEMENT",
+   "categorieOrganisation": {
+    "code": "ORGSYN",
+    "label": "Organisation syndicale et professionnelle",
+    "categorie": "GROUP_PRO",
+    "notifSansChiffreAffaire": true
+   },
+   "adresse": "UNION FRANCAISE DES INDUSTRIE MODE \nET HABILLEMENT\n8 RUE MONTESQUIEU ",
+   "publierMonAdressePhysique": true,
+   "codePostal": "75001",
+   "ville": "PARIS",
+   "pays": "FRANCE",
+   "publierMonAdresseEmail": true,
+   "emailDeContact": "secretariat@lamodefrancaise.org",
+   "publierMonTelephoneDeContact": true,
+   "telephoneDeContact": "0144556660",
+   "lienSiteWeb": "http://ufimh.fr/",
+   "lienPageTwitter": "https://twitter.com/UfimhF",
+   "lienPageLinkedin": "https://fr.linkedin.com/in/communication-u-358981207",
+   "dirigeants": [
+    "x4",
+    {
+     "civilite": "M",
+     "nom": "GUERIN",
+     "prenom": "Lionel",
+     "fonction": "CO-PRESIDENT"
+    },
+    {
+     "civilite": "M",
+     "nom": "LE LOUET",
+     "prenom": "Pierre-François",
+     "fonction": "CO-PRESIDENT"
+    },
+    {
+     "civilite": "M",
+     "nom": "GRUSON",
+     "prenom": "Dominique",
+     "fonction": "VICE-PRESIDENT-TRESORIER"
+    }
+   ],
+   "collaborateurs": [
+    "x2",
+    {
+     "civilite": "M",
+     "nom": "GRAU",
+     "prenom": "Francois-Marie",
+     "fonction": "Délégué Général Adjoint chargé des questions économiques et internationales"
+    },
+    {
+     "civilite": "M",
+     "nom": "GUERIN",
+     "prenom": "Lionel",
+     "fonction": "Co-Président chargé des questions sociales et juridiques"
+    }
+   ],
+   "declarationTiers": true,
+   "clients": [
+    "x11",
+    {
+     "denomination": "CHAMBRE SYNDICALE CONFECTIONNEURS",
+     "dateAjout": "20-12-2017 17:53",
+     "ancienClient": false,
+     "identifiantNational": "784178998",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "FED FRANCAISE DU PRET A PORTER FEMININ",
+     "dateAjout": "20-12-2017 17:53",
+     "ancienClient": false,
+     "identifiantNational": "784204919",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "FEDER INDUST DE L HABILLEMEN",
+     "dateAjout": "20-12-2017 17:53",
+     "ancienClient": false,
+     "identifiantNational": "784178774",
+     "typeIdentifiantNational": "SIREN"
+    }
+   ],
+   "declarationOrgaAppartenance": true,
+   "affiliations": [
+    "x2",
+    {
+     "denomination": "MOUVEMENT DES ENTREPRISES DE FRANCE",
+     "identifiantNational": "784668618",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "FRANCE INDUSTRIE",
+     "identifiantNational": "840718597",
+     "typeIdentifiantNational": "SIREN"
+    }
+   ],
+   "activites": {
+    "listSecteursActivites": [
+     "x5",
      {
-      "typeIdentifiantNational": "SIREN",
-      "denomination": "SUNROCK",
-      "categorieOrganisation": {
-       "code": "SCOMCIV",
-       "label": "Société commerciale et civile (autre que cabinet d’avocats et société de conseil",
-       "categorie": "ENTREPRISE",
-       "notifSansChiffreAffaire": false
-      },
-      "adresse": "SUNROCK\n1 AVENUE D'ISLANDE",
-      "publierMonAdressePhysique": true,
-      "codePostal": "91170",
-      "ville": "VILLEBON S/ YVETTE",
-      "pays": "FRANCE",
-      "publierMonAdresseEmail": false,
-      "publierMonTelephoneDeContact": true,
-      "telephoneDeContact": "01 83 62 12 46",
-      "lienSiteWeb": "http://www.sunrock.fr",
-      "dirigeants": [
-       "x1",
+      "code": "ETRANGER",
+      "label": "Coopération internationale",
+      "categorie": null,
+      "ordre": 1
+     },
+     {
+      "code": "CONSO",
+      "label": "Concurrence, consommation",
+      "categorie": null,
+      "ordre": 6
+     },
+     {
+      "code": "SECURITE",
+      "label": "Défense, sécurité",
+      "categorie": null,
+      "ordre": 7
+     }
+    ],
+    "listNiveauIntervention": [
+     "x1",
+     {
+      "code": "NATIONAL",
+      "label": "National",
+      "categorie": null,
+      "ordre": 2
+     }
+    ]
+   },
+   "exercices": [
+    "x8",
+    {
+     "publicationCourante": {
+      "dateDebut": "01-01-2026",
+      "dateFin": "31-12-2026",
+      "exerciceId": 40229,
+      "noActivite": false,
+      "nombreActivite": 0,
+      "dispenseDeclaration": false,
+      "activitesRIE": false,
+      "defautDeclaration": false
+     }
+    },
+    {
+     "publicationCourante": {
+      "publicationDate": "19/03/2026 à 10:23:58",
+      "dateDebut": "01-01-2025",
+      "dateFin": "31-12-2025",
+      "hasNotChiffreAffaire": true,
+      "montantDepense": "> = 100 000 euros et < 200 000 euros",
+      "nombreSalaries": 2.0,
+      "activites": [
+       "x6",
        {
-        "civilite": "M",
-        "nom": "DRUON",
-        "prenom": "Damien",
-        "fonction": "Gérant"
-       }
-      ],
-      "collaborateurs": [
-       "x2",
-       {
-        "civilite": "M",
-        "nom": "DURBIANO",
-        "prenom": "Richard",
-        "fonction": "Directeur Développement"
-       }
-      ],
-      "declarationTiers": false,
-      "clients": [
-       "x0"
-      ],
-      "declarationOrgaAppartenance": true,
-      "affiliations": [
-       "x1",
-       {
-        "denomination": "GROUPE INDUSTRIE MATERIEL DEFENSE TERRES",
-        "identifiantNational": "344322722",
-        "typeIdentifiantNational": "SIREN"
-       }
-      ],
-      "activites": {
-       "listSecteursActivites": [
-        "x1",
-        {
-         "code": "SECURITE",
-         "label": "Défense, sécurité",
-         "categorie": null,
-         "ordre": 7
+        "publicationCourante": {
+         "publicationDate": "19/03/2026 à 08:22:24",
+         "identifiantFiche": "O386528H",
+         "objet": "Harmoniser les systèmes de Responsabilité Elargie du Producteur à l'échelle européenne (recyclage textile)",
+         "domainesIntervention": [
+          "x1",
+          "Environnement"
+         ],
+         "actionsRepresentationInteret": [
+          "x1",
+          {
+           "reponsablesPublics": [
+            "x2",
+            "Membre du Gouvernement ou membre de cabinet ministériel - Environnement, énergie et mer",
+            "Agent de l’État - Agent d’administration centrale de l’État"
+           ],
+           "decisionsConcernees": [
+            "x1",
+            "Autres décisions publiques"
+           ],
+           "actionsMenees": [
+            "x4",
+            "Organiser des discussions informelles ou des réunions en tête-à-tête",
+            "Transmettre aux décideurs publics des informations, expertises dans un objectif de conviction",
+            "Organiser des débats publics, des marches, des stratégies d'influence sur internet"
+           ],
+           "tiers": [
+            "x1",
+            "UNION FRANCAIS INDUSTRIE HABILLEMENT (en propre)"
+           ]
+          }
+         ]
         }
-       ],
-       "listNiveauIntervention": [
-        "x2",
-        {
-         "code": "LOCAL",
-         "label": "Local",
-         "categorie": null,
-         "ordre": 1
+       },
+       {
+        "publicationCourante": {
+         "publicationDate": "19/03/2026 à 08:08:40",
+         "identifiantFiche": "O3WI2E1H",
+         "objet": "\tObtenir une refonte complète du cahier des charges de Refashion",
+         "domainesIntervention": [
+          "x1",
+          "Environnement"
+         ],
+         "actionsRepresentationInteret": [
+          "x1",
+          {
+           "reponsablesPublics": [
+            "x3",
+            "Député, sénateur, collaborateur du Président de l'Assemblée nationale ou du Président du Sénat, d’un député, d'un sénateur ou d'un groupe parlementaire, agents des services des assemblées parlementaires",
+            "Membre du Gouvernement ou membre de cabinet ministériel - Environnement, énergie et mer",
+            "Agent de l’État - Agent d’administration centrale de l’État"
+           ],
+           "decisionsConcernees": [
+            "x1",
+            "Décisions d'espèce"
+           ],
+           "actionsMenees": [
+            "x6",
+            "Organiser des discussions informelles ou des réunions en tête-à-tête",
+            "Transmettre aux décideurs publics des informations, expertises dans un objectif de conviction",
+            "Transmettre des suggestions afin d'influencer la rédaction d'une décision publique"
+           ],
+           "tiers": [
+            "x1",
+            "UNION FRANCAIS INDUSTRIE HABILLEMENT (en propre)"
+           ]
+          }
+         ]
         }
-       ]
-      },
-      "exercices": [
+       },
+       {
+        "publicationCourante": {
+         "publicationDate": "19/03/2026 à 08:04:57",
+         "identifiantFiche": "C34W5RSV",
+         "objet": "\tObtenir l'adoption définitive par le Parlement de la proposition de loi sur l'impact environnemental ",
+         "domainesIntervention": [
+          "x2",
+          "Economie",
+          "Concurrence, consommation"
+         ],
+         "actionsRepresentationInteret": [
+          "x1",
+          {
+           "reponsablesPublics": [
+            "x3",
+            "Député, sénateur, collaborateur du Président de l'Assemblée nationale ou du Président du Sénat, d’un député, d'un sénateur ou d'un groupe parlementaire, agents des services des assemblées parlementaires",
+            "Membre du Gouvernement ou membre de cabinet ministériel - Economie et finances, Environnement, énergie et mer",
+            "Agent de l’État - Agent d’administration centrale de l’État"
+           ],
+           "decisionsConcernees": [
+            "x1",
+            "Lois, y compris constitutionnelles"
+           ],
+           "actionsMenees": [
+            "x6",
+            "Organiser des discussions informelles ou des réunions en tête-à-tête",
+            "Transmettre aux décideurs publics des informations, expertises dans un objectif de conviction",
+            "Transmettre des suggestions afin d'influencer la rédaction d'une décision publique"
+           ],
+           "tiers": [
+            "x1",
+            "UNION FRANCAIS INDUSTRIE HABILLEMENT (en propre)"
+           ]
+          }
+         ]
+        }
+       }
+      ],
+      "exerciceId": 35789,
+      "noActivite": false,
+      "nombreActivite": 6,
+      "dateLd": "01-10-2023",
+      "dispenseDeclaration": false,
+      "activitesRIE": false,
+      "defautDeclaration": false
+     }
+    },
+    {
+     "publicationCourante": {
+      "publicationDate": "26/02/2025 à 15:23:19",
+      "dateDebut": "01-01-2024",
+      "dateFin": "31-12-2024",
+      "hasNotChiffreAffaire": true,
+      "montantDepense": "< 10 000 euros",
+      "nombreSalaries": 2.0,
+      "activites": [
+       "x5",
+       {
+        "publicationCourante": {
+         "publicationDate": "27/02/2025 à 10:41:44",
+         "identifiantFiche": "SVFQ6BKH",
+         "objet": "Inscrire le renouvellement du crédit d'impôt collection pour 3 ans dans le PLF 2025",
+         "domainesIntervention": [
+          "x1",
+          "Finances publiques"
+         ],
+         "actionsRepresentationInteret": [
+          "x1",
+          {
+           "reponsablesPublics": [
+            "x2",
+            "Député, sénateur, collaborateur du Président de l'Assemblée nationale ou du Président du Sénat, d’un député, d'un sénateur ou d'un groupe parlementaire, agents des services des assemblées parlementaires",
+            "Agent de l’État - Agent d’administration centrale de l’État"
+           ],
+           "decisionsConcernees": [
+            "x1",
+            "Lois, y compris constitutionnelles"
+           ],
+           "actionsMenees": [
+            "x2",
+            "Organiser des discussions informelles ou des réunions en tête-à-tête",
+            "Etablir une correspondance régulière (par courriel, par courrier…)"
+           ],
+           "tiers": [
+            "x1",
+            "UNION FRANCAIS INDUSTRIE HABILLEMENT (en propre)"
+           ]
+          }
+         ]
+        }
+       },
+       {
+        "publicationCourante": {
+         "publicationDate": "27/02/2025 à 10:55:12",
+         "identifiantFiche": "C34EA4KV",
+         "objet": "Obtenir le renouvellement des crédits EPV dans le PLF 2025",
+         "domainesIntervention": [
+          "x1",
+          "Finances publiques"
+         ],
+         "actionsRepresentationInteret": [
+          "x1",
+          {
+           "reponsablesPublics": [
+            "x2",
+            "Député, sénateur, collaborateur du Président de l'Assemblée nationale ou du Président du Sénat, d’un député, d'un sénateur ou d'un groupe parlementaire, agents des services des assemblées parlementaires",
+            "Membre du Gouvernement ou membre de cabinet ministériel - Culture et communication, Economie et finances"
+           ],
+           "decisionsConcernees": [
+            "x1",
+            "Lois, y compris constitutionnelles"
+           ],
+           "actionsMenees": [
+            "x2",
+            "Organiser des discussions informelles ou des réunions en tête-à-tête",
+            "Etablir une correspondance régulière (par courriel, par courrier…)"
+           ],
+           "tiers": [
+            "x1",
+            "UNION FRANCAIS INDUSTRIE HABILLEMENT (en propre)"
+           ]
+          }
+         ]
+        }
+       },
+       {
+        "publicationCourante": {
+         "publicationDate": "27/02/2025 à 10:52:21",
+         "identifiantFiche": "DVSJPE7V",
+         "objet": "Obtenir une refonte complète du cahier des charges de Refashion",
+         "domainesIntervention": [
+          "x1",
+          "Environnement"
+         ],
+         "actionsRepresentationInteret": [
+          "x1",
+          {
+           "reponsablesPublics": [
+            "x3",
+            "Député, sénateur, collaborateur du Président de l'Assemblée nationale ou du Président du Sénat, d’un député, d'un sénateur ou d'un groupe parlementaire, agents des services des assemblées parlementaires",
+            "Membre du Gouvernement ou membre de cabinet ministériel - Environnement, énergie et mer",
+            "Agent de l’État - Agent d’administration centrale de l’État"
+           ],
+           "decisionsConcernees": [
+            "x1",
+            "Autres décisions publiques"
+           ],
+           "actionsMenees": [
+            "x5",
+            "Organiser des discussions informelles ou des réunions en tête-à-tête",
+            "Transmettre aux décideurs publics des informations, expertises dans un objectif de conviction",
+            "Transmettre des suggestions afin d'influencer la rédaction d'une décision publique"
+           ],
+           "tiers": [
+            "x1",
+            "UNION FRANCAIS INDUSTRIE HABILLEMENT (en propre)"
+           ]
+          }
+         ]
+        }
+       }
+      ],
+      "exerciceId": 29895,
+      "noActivite": false,
+      "nombreActivite": 5,
+      "dateLd": "01-10-2023",
+      "dispenseDeclaration": false,
+      "activitesRIE": false,
+      "defautDeclaration": false
+     }
+    }
+   ],
+   "nomUsageHatvp": "UNION FRANÇAISE DES INDUSTRIES MODE & HABILLEMENT",
+   "sigleHatvp": "UFIMH",
+   "isActivitesPubliees": true,
+   "identifiantNational": "784178493",
+   "datePremierePublication": "20/12/2017 17:53:33",
+   "dateCreation": "26/02/2025 15:19:38",
+   "dateDernierePublicationActivite": "19/03/2026 08:50:42"
+  },
+  "activites": {
+   "typeIdentifiantNational": "RNA",
+   "denomination": "MOUVEMENT DES ENTREPRISES DE FRANCE EN COTE D'OR (MEDEF COTE D'OR)",
+   "nomUsage": "MEDEF COTE D'OR",
+   "categorieOrganisation": {
+    "code": "ORGSYN",
+    "label": "Organisation syndicale et professionnelle",
+    "categorie": "GROUP_PRO",
+    "notifSansChiffreAffaire": true
+   },
+   "adresse": "Immeuble Marbotte Plaza - 2 B avenue de Marbotte",
+   "publierMonAdressePhysique": true,
+   "codePostal": "21000",
+   "ville": "DIJON",
+   "pays": "FRANCE",
+   "publierMonAdresseEmail": true,
+   "emailDeContact": "contact@medef21.fr",
+   "publierMonTelephoneDeContact": true,
+   "telephoneDeContact": "0777767499",
+   "dirigeants": [
+    "x2",
+    {
+     "civilite": "M",
+     "nom": "PORCHEROT",
+     "prenom": "Jean-Philippe",
+     "fonction": "Président"
+    },
+    {
+     "civilite": "MME",
+     "nom": "KOLB",
+     "prenom": "Audrey",
+     "fonction": "Déléguée Générale"
+    }
+   ],
+   "collaborateurs": [
+    "x2",
+    {
+     "civilite": "M",
+     "nom": "PORCHEROT",
+     "prenom": "Jean-Philippe"
+    },
+    {
+     "civilite": "MME",
+     "nom": "KOLB",
+     "prenom": "Audrey",
+     "fonction": "Déléguée Générale"
+    }
+   ],
+   "declarationTiers": false,
+   "clients": [
+    "x0"
+   ],
+   "declarationOrgaAppartenance": true,
+   "affiliations": [
+    "x2",
+    {
+     "denomination": "MOUVEMENT DES ENTREPRISES DE FRANCE",
+     "identifiantNational": "784668618",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "MOUVEMENT DES ENTREPRISES DE FRANCE BFC (MEDEF BFC)",
+     "dateCessation": "07/06/2019",
+     "identifiantNational": "O823117510",
+     "typeIdentifiantNational": "SIREN"
+    }
+   ],
+   "activites": {
+    "listSecteursActivites": [
+     "x13",
+     {
+      "code": "AGRI",
+      "label": "Agriculture, agroalimentaire",
+      "categorie": null,
+      "ordre": 2
+     },
+     {
+      "code": "ECONOMIE",
+      "label": "Economie",
+      "categorie": null,
+      "ordre": 8
+     }
+    ],
+    "listNiveauIntervention": [
+     "x1",
+     {
+      "code": "LOCAL",
+      "label": "Local",
+      "categorie": null,
+      "ordre": 1
+     }
+    ]
+   },
+   "exercices": [
+    "x2",
+    {
+     "publicationCourante": {
+      "dateDebut": "01-01-2026",
+      "dateFin": "31-12-2026",
+      "exerciceId": 40211,
+      "noActivite": false,
+      "nombreActivite": 0,
+      "dispenseDeclaration": false,
+      "activitesRIE": false,
+      "defautDeclaration": false
+     }
+    },
+    {
+     "publicationCourante": {
+      "publicationDate": "05/03/2026 à 11:31:08",
+      "dateDebut": "01-01-2025",
+      "dateFin": "31-12-2025",
+      "hasNotChiffreAffaire": true,
+      "montantDepense": "> = 10 000 euros et < 25 000 euros",
+      "nombreSalaries": 0.07,
+      "activites": [
        "x2",
        {
         "publicationCourante": {
-         "dateDebut": "01-01-2026",
-         "dateFin": "31-12-2026",
-         "exerciceId": 40191,
-         "noActivite": false,
-         "nombreActivite": 0,
-         "dispenseDeclaration": false,
-         "activitesRIE": false,
-         "defautDeclaration": false
-        }
-       }
-      ],
-      "isActivitesPubliees": false,
-      "identifiantNational": "497632109",
-      "datePremierePublication": "13/02/2025 09:39:12",
-      "dateCreation": "20/02/2025 14:55:17"
-     }
-    ]
-   }
-  },
-  {
-   "url": "https://www.hatvp.fr/livraison/opendata/liste.csv",
-   "statut": 200,
-   "type": "application/octet-stream",
-   "modifie": "Wed, 02 Dec 2026 15:10:08 GMT",
-   "octets": 3413515,
-   "debut": "civilite;prenom;nom;classement;type_mandat;qualite;type_document;departement;date_publication;date_depot;nom_fichier;url_dossier;open_data;statut_publication;id_origine;url_photo\nM.;Abdel Kader;CHEKHEMANI;chekhemaniaaaabdelkader1679;commune;Adjoint au maire de Rouen;di;76;;2026-05-24;;/pages_nominatives/chekhemani-abdel-kader;;Déclaration déposée - publication à venir;;\nM.;Abdelatif;CHAARI;CHAARI Abdelatif30619;epci;Vice-Président de la Métropole du Grand Nancy;di;54;;;;/pages_nominatives/chaari-abdelatif-30619;;En cours;;\nM.;Abdelaziz;CHOUKRI;CHOUKRI Abdelaziz32827;epci;Vice-Président de l'Eurométropole de Strasbourg;di;67;;2026-07-30;;/pages_nominatives/choukri-abdelaziz-32827;;Déclaration déposée - publication à venir;;\nM.;Abdelaziz;HAMIDA;HAMIDA Abdelaziz18939;commune;Maire de Goussainville;di;95;;2026-06-09;;/pages_nominatives/hamida-abdelaziz-18939;;Déclaration déposée - publication à venir;;\nM.;Abdelaziz;HAMIDA;HAMIDA Abdelaziz18939;epci;Vice-Président de la communauté d'agglomération Roissy Pays de France;di;;;;;/pages_nominatives/hamida-abdelaziz-18939;;En cours;;\nM.;Abdelkader;LAHMAR;LAHMAR Abdelkader27452;depute;Député du Rhône;dia;69;2025-06-17;2024-08-04;lahmar-abdelkader-dia31320-depute-69.pdf;/pages_nominatives/lahmar-abdelkader-27452;lahmar-abdelkader-dia31320-depute-69.xml;Livrée;841729;https://www.assemblee-nationale.fr/dyn/static/tribun/17/photos/841729.jpg\nM.;Abdelkader;LAHMAR;LAHMAR Abdelkader27452;depute;Député du Rhône;diam;69;2025-06-18;2024-12-18;lahmar-abdelkader-diam31323-depute-69.pdf;/pages_nominatives/lahmar-abdelkader-27452;lahmar-abdelkader-diam31323-depute-69.xml;Livrée;841729;https://www.assemblee-nationale.fr/dyn/static/tribun/17/photos/841729.jpg\nM.;Abdelkader;LAHMAR;LAHMAR Abdelkader27452;depute;Député du Rhône;dsp;69;2025-06-23;2024-08-04;lahmar-abdelkader-dsp31970-depute-69.pdf;/pages_nominatives/lahmar-abdelkader-27452;lahmar-abdelkader-dsp31970-depute-69.xml;Livrée;841729;https://www.assemblee-nationale.fr/dyn/static/tribun/17/photos/841729.jpg\nM.;Abdelkader;LAHMAR;LAHMAR Abdelkader27452;depute;Député du Rhône;dspm;69;2025-06-24;2024-12-18;lahmar-abdelkader-dspm31971-depute-69.pdf;/pages_nominatives/lahmar-abdelkader-27452;lahmar-abdelkader-dspm31971-depute-69.xml;Livrée;841729;https://www.assemblee-nationale.fr/dyn/static/tribun/17/photos/841729.jpg\nM.;Abdelkrim;MARCHANI;MARCHANI Abdelkrim20665;epci;Vice-Président de la Métropole Rouen Normandie;di;76;;2026-06-09;;/pages_nominatives/marchani-abdelkrim-20665;;Déclaration déposée - publication à venir;;\nM.;Abdel-Madjid;SADI;sadiaaaabdelmadjid8238;commune;Maire de Bobigny;di;93;;2026-05-28;;/pages_nominatives/sadi-abdel-madjid-8238;;Déclaration déposée - publication à venir;;\nM.;Abdel-Madjid;SADI;sadiaaaabdelmadjid8238;departement;Conseiller départemental de la Seine-Saint-Denis;di;93;2022-04-06;2021-06-28;sadi-abdel-madjid-di19909-departement-93.pdf;/pages_nominatives/sadi-abdel-madjid-8238;sadi-abdel-madjid-di19909-departement-93.xml;Livrée;;\nM.;Abdel-Madj"
-  },
-  {
-   "url": "https://data.assemblee-nationale.fr/static/openData/repository/17/amo/deputes_actifs_mandats_actifs_organes/AMO10_deputes_actifs_mandats_actifs_organes.json.zip",
-   "statut": 200,
-   "type": "application/zip",
-   "modifie": "Tue, 22 Dec 2026 02:50:42 GMT",
-   "octets": 4894101,
-   "dossiers": {
-    "json/acteur": 574,
-    "json/deport": 30,
-    "json/organe": 7132
-   },
-   "exemples": {
-    "json/acteur/PA719286.json": {
-     "acteur": {
-      "@xmlns": "http://schemas.assemblee-nationale.fr/referentiel",
-      "uid": {
-       "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
-       "@xsi:type": "IdActeur_type",
-       "#text": "PA719286"
-      },
-      "etatCivil": {
-       "ident": {
-        "civ": "M.",
-        "prenom": "Paul-André",
-        "nom": "Colombani",
-        "alpha": "Colombani",
-        "trigramme": "PCO"
-       },
-       "infoNaissance": {
-        "dateNais": "1967-08-17",
-        "villeNais": "Bastia",
-        "depNais": "Corse",
-        "paysNais": "France"
-       },
-       "dateDeces": {
-        "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
-        "@xsi:nil": "true"
-       }
-      },
-      "profession": {
-       "libelleCourant": "Médecin",
-       "socProcINSEE": {
-        "catSocPro": "Professions libérales",
-        "famSocPro": "Cadres et professions intellectuelles supérieures"
-       }
-      },
-      "uri_hatvp": "https://www.hatvp.fr/pages_nominatives/colombani-paul-andre",
-      "adresses": {
-       "adresse": [
-        "x5",
-        {
-         "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
-         "@xsi:type": "AdressePostale_Type",
-         "uid": "AD719288",
-         "type": "0",
-         "typeLibelle": "Adresse officielle",
-         "poids": "1",
-         "adresseDeRattachement": null,
-         "intitule": "Assemblée nationale,",
-         "numeroRue": "126",
-         "nomRue": "Rue de l'Université,",
-         "complementAdresse": null,
-         "codePostal": "75355",
-         "ville": "Paris 07 SP"
-        }
-       ]
-      },
-      "mandats": {
-       "mandat": [
-        "x19",
-        {
-         "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
-         "@xsi:type": "MandatSimple_Type",
-         "uid": "PM847502",
-         "acteurRef": "PA719286",
-         "legislature": "17",
-         "typeOrgane": "DELEG",
-         "dateDebut": "2024-09-20",
-         "datePublication": "2024-09-20",
-         "dateFin": null,
-         "preseance": "20",
-         "nominPrincipale": "1",
-         "infosQualite": {
-          "codeQualite": "Membre",
-          "libQualite": "Membre",
-          "libQualiteSex": "Membre"
-         },
-         "organes": {
-          "organeRef": "PO675659"
-         }
-        }
-       ]
-      }
-     }
-    },
-    "json/deport/DPTR5L16PA793992D0002.json": {
-     "deport": {
-      "@xmlns": "http://schemas.assemblee-nationale.fr/referentiel",
-      "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
-      "uid": "DPTR5L16PA793992D0002",
-      "chronotag": "4",
-      "legislature": "16",
-      "refActeur": "PA793992",
-      "dateCreation": "2023-06-12T07:36:44.495465+00:00",
-      "datePublication": "2023-06-12T07:58:02.191656+00:00",
-      "portee": {
-       "code": "DELIB",
-       "libelle": "Être présent sans prendre la parole ni voter"
-      },
-      "lecture": {
-       "code": "TL",
-       "libelle": "Toutes lectures restantes"
-      },
-      "instance": {
-       "code": "SEA",
-       "libelle": "Séance publique"
-      },
-      "cible": {
-       "type": {
-        "code": "ART",
-        "libelle": "Article(s)"
-       },
-       "referenceTextuelle": "Article 1er, Article 2, Article 2 bis, Article 2 ter, Article 2 quater, Article ",
-       "references": null
-      },
-      "explication": null
-     }
-    },
-    "json/organe/PO715104.json": {
-     "organe": {
-      "@xmlns": "http://schemas.assemblee-nationale.fr/referentiel",
-      "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
-      "@xsi:type": "OrganeCirconscription_type",
-      "uid": "PO715104",
-      "codeType": "CIRCONSCRIPTION",
-      "libelle": "5ème circonscription de la Moselle",
-      "libelleEdition": "de la circonscription",
-      "libelleAbrege": "57 Moselle (° 5°)",
-      "libelleAbrev": "CIRCO",
-      "viMoDe": {
-       "dateDebut": "1967-04-03",
-       "dateAgrement": null,
-       "dateFin": "1968-05-30"
-      },
-      "organeParent": null,
-      "chambre": null,
-      "regime": "5ème République",
-      "legislature": "3",
-      "numero": "5",
-      "lieu": {
-       "region": {
-        "type": "Métropolitain",
-        "libelle": "Grand Est"
-       },
-       "departement": {
-        "codeNatureDep": "M",
-        "code": "57",
-        "libelle": "Moselle"
-       }
-      }
-     }
-    }
-   }
-  },
-  {
-   "url": "https://data.assemblee-nationale.fr/static/openData/repository/17/amo/tous_acteurs_mandats_organes_xi_legislature/AMO30_tous_acteurs_tous_mandats_tous_organes_historique.json.zip",
-   "statut": 200,
-   "type": "application/zip",
-   "modifie": "Wed, 23 Dec 2026 01:34:44 GMT",
-   "octets": 13795671,
-   "dossiers": {
-    "json/acteur": 3178,
-    "json/deport": 59,
-    "json/organe": 10838
-   },
-   "exemples": {
-    "json/acteur/PA304108.json": {
-     "acteur": {
-      "@xmlns": "http://schemas.assemblee-nationale.fr/referentiel",
-      "uid": {
-       "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
-       "@xsi:type": "IdActeur_type",
-       "#text": "PA304108"
-      },
-      "etatCivil": {
-       "ident": {
-        "civ": "Mme",
-        "prenom": "Joëlle",
-        "nom": "Garriaud-Maylam",
-        "alpha": "Garriaud-maylam joëlle",
-        "trigramme": {
-         "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
-         "@xsi:nil": "true"
+         "publicationDate": "17/02/2026 à 09:30:40",
+         "identifiantFiche": "2VRNGQBH",
+         "objet": "Projet de loi de simplification de la vie économique : demander des actions sur la base d'un recueil de propositions Medef",
+         "domainesIntervention": [
+          "x1",
+          "Entreprises et professions libérales"
+         ],
+         "actionsRepresentationInteret": [
+          "x1",
+          {
+           "reponsablesPublics": [
+            "x1",
+            "Député, sénateur, collaborateur du Président de l'Assemblée nationale ou du Président du Sénat, d’un député, d'un sénateur ou d'un groupe parlementaire, agents des services des assemblées parlementaires"
+           ],
+           "decisionsConcernees": [
+            "x1",
+            "Lois, y compris constitutionnelles"
+           ],
+           "actionsMenees": [
+            "x1",
+            "Transmettre des suggestions afin d'influencer la rédaction d'une décision publique"
+           ],
+           "tiers": [
+            "x1",
+            "MOUVEMENT DES ENTREPRISES DE FRANCE EN COTE D'OR (MEDEF COTE D'OR) (en propre)"
+           ],
+           "observation": "Envoi d'un courrier aux députés de la Côte-d'Or"
+          }
+         ]
         }
        },
-       "infoNaissance": {
-        "dateNais": "1955-03-20",
-        "villeNais": {
-         "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
-         "@xsi:nil": "true"
-        },
-        "depNais": {
-         "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
-         "@xsi:nil": "true"
-        },
-        "paysNais": {
-         "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
-         "@xsi:nil": "true"
-        }
-       },
-       "dateDeces": {
-        "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
-        "@xsi:nil": "true"
-       }
-      },
-      "profession": {
-       "libelleCourant": {
-        "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
-        "@xsi:nil": "true"
-       },
-       "socProcINSEE": {
-        "catSocPro": {
-         "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
-         "@xsi:nil": "true"
-        },
-        "famSocPro": {
-         "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
-         "@xsi:nil": "true"
-        }
-       }
-      },
-      "uri_hatvp": {
-       "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
-       "@xsi:nil": "true"
-      },
-      "adresses": {
-       "adresse": {
-        "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
-        "@xsi:type": "AdresseSiteWeb_Type",
-        "uid": "AD317039",
-        "type": "23",
-        "typeLibelle": "Url sénateur",
-        "poids": null,
-        "adresseDeRattachement": null,
-        "valElec": "https://www.senat.fr/senateur/garriaud_maylam_joelle04035d.html"
-       }
-      },
-      "mandats": {
-       "mandat": [
-        "x36",
-        {
-         "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
-         "@xsi:type": "MandatSimple_Type",
-         "uid": "PM759698",
-         "acteurRef": "PA304108",
-         "legislature": null,
-         "typeOrgane": "COMSPSENAT",
-         "dateDebut": "2018-10-10",
-         "datePublication": null,
-         "dateFin": "2019-01-19",
-         "preseance": null,
-         "nominPrincipale": "1",
-         "infosQualite": {
-          "codeQualite": null,
-          "libQualite": "Membre",
-          "libQualiteSex": null
-         },
-         "organes": {
-          "organeRef": "PO759364"
-         }
-        }
-       ]
-      }
-     }
-    },
-    "json/deport/DPTR5L16PA720560D0002.json": {
-     "deport": {
-      "@xmlns": "http://schemas.assemblee-nationale.fr/referentiel",
-      "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
-      "uid": "DPTR5L16PA720560D0002",
-      "chronotag": "4",
-      "legislature": "16",
-      "refActeur": "PA720560",
-      "dateCreation": "2023-02-07T18:39:12.955397+00:00",
-      "datePublication": "2023-02-07T18:48:21.880203+00:00",
-      "portee": {
-       "code": "DELIB",
-       "libelle": "Être présent sans prendre la parole ni voter"
-      },
-      "lecture": {
-       "code": "TL",
-       "libelle": "Toutes lectures restantes"
-      },
-      "instance": {
-       "code": "SEA",
-       "libelle": "Séance publique"
-      },
-      "cible": {
-       "type": {
-        "code": "ART",
-        "libelle": "Article(s)"
-       },
-       "referenceTextuelle": "760- Projet de loi de financement rectificative de la sécurité sociale pour 2023",
-       "references": null
-      },
-      "explication": "<p>L&#39;article 1 concernant les r&eacute;gimes sp&eacute;ciaux or je suis d&ea"
-     }
-    },
-    "json/organe/PO50817.json": {
-     "organe": {
-      "@xmlns": "http://schemas.assemblee-nationale.fr/referentiel",
-      "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
-      "@xsi:type": "OrganeCirconscription_type",
-      "uid": "PO50817",
-      "codeType": "CIRCONSCRIPTION",
-      "libelle": "1ère circonscription de la Creuse",
-      "libelleEdition": "de la circonscription",
-      "libelleAbrege": "23 Creuse (° 1°)",
-      "libelleAbrev": "CIRCO",
-      "viMoDe": {
-       "dateDebut": "1988-06-05",
-       "dateAgrement": null,
-       "dateFin": "1993-04-01"
-      },
-      "organeParent": null,
-      "chambre": null,
-      "regime": "5ème République",
-      "legislature": "9",
-      "numero": "1",
-      "lieu": {
-       "region": {
-        "type": "Métropolitain",
-        "libelle": "Nouvelle-Aquitaine"
-       },
-       "departement": {
-        "codeNatureDep": "M",
-        "code": "23",
-        "libelle": "Creuse"
-       }
-      }
-     }
-    }
-   }
-  },
-  {
-   "url": "https://data.assemblee-nationale.fr/acteurs/historique-des-deputes",
-   "statut": 200,
-   "type": "text/html; charset=UTF-8",
-   "modifie": null,
-   "octets": 23028,
-   "titre": "Historique des députés - Assemblée nationale",
-   "liens": [
-    "/static/openData/repository/17/amo/tous_acteurs_mandats_organes_xi_legislature/AMO30_tous_acteurs_tous_mandats_tous_organes_historique.json.zip",
-    "/static/openData/repository/17/amo/tous_acteurs_mandats_organes_xi_legislature/AMO30_tous_acteurs_tous_mandats_tous_organes_historique.xml.zip"
-   ]
-  },
-  {
-   "url": "https://data.assemblee-nationale.fr/acteurs/deputes-en-exercice",
-   "statut": 200,
-   "type": "text/html; charset=UTF-8",
-   "modifie": null,
-   "octets": 61043,
-   "titre": "Députés en exercice - Assemblée nationale",
-   "liens": [
-    " /static/openData/repository/17/amo/collaborateurs_csv_opendata/liste_collaborateurs_excel.csv",
-    "/static/openData/repository/17/amo/acteurs_mandats_organes_divises/AMO50_acteurs_mandats_organes_divises.csv.zip",
-    "/static/openData/repository/17/amo/acteurs_mandats_organes_divises/AMO50_acteurs_mandats_organes_divises.json.zip",
-    "/static/openData/repository/17/amo/acteurs_mandats_organes_divises/AMO50_acteurs_mandats_organes_divises.xml.zip",
-    "/static/openData/repository/17/amo/collaborateurs_csv_opendata/liste_collaborateurs_libre_office.csv",
-    "/static/openData/repository/17/amo/deputes_actifs_mandats_actifs_organes/AMO10_deputes_actifs_mandats_actifs_organes.json.zip",
-    "/static/openData/repository/17/amo/deputes_actifs_mandats_actifs_organes/AMO10_deputes_actifs_mandats_actifs_organes.xml.zip",
-    "/static/openData/repository/17/amo/deputes_actifs_mandats_actifs_organes_divises/AMO40_deputes_actifs_mandats_actifs_organes_divises.csv.zip",
-    "/static/openData/repository/17/amo/deputes_actifs_mandats_actifs_organes_divises/AMO40_deputes_actifs_mandats_actifs_organes_divises.json.zip",
-    "/static/openData/repository/17/amo/deputes_actifs_mandats_actifs_organes_divises/AMO40_deputes_actifs_mandats_actifs_organes_divises.xml.zip",
-    "https://data.assemblee-nationale.fr/static/openData/repository/17/amo/deputes_actifs_csv_opendata/liste_deputes_excel.csv",
-    "https://data.assemblee-nationale.fr/static/openData/repository/17/amo/deputes_actifs_csv_opendata/liste_deputes_libre_office.csv"
-   ]
-  },
-  {
-   "url": "https://data.senat.fr/data/senateurs/ODSEN_GENERAL.json",
-   "statut": 200,
-   "type": "application/json; charset=utf-8",
-   "modifie": "Wed, 23 Dec 2026 02:51:45 GMT",
-   "octets": 1135887,
-   "squelette": {
-    "results": [
-     "x2012",
-     {
-      "Matricule": "83008P",
-      "Qualite": "M.",
-      "Nom_usuel": "Abadie",
-      "Prenom_usuel": "François",
-      "Etat": "ANCIEN",
-      "Date_naissance": "1930/06/19 00:00:00",
-      "Date_de_deces": "2001/03/02 00:00:00",
-      "Groupe_politique": "RDSE",
-      "Type_d_app_au_grp_politique": null,
-      "Commission_permanente": "commission de la culture",
-      "Circonscription": "Hautes-Pyrénées",
-      "Fonction_au_Bureau_du_Senat": null,
-      "Courrier_electronique": "Non public",
-      "PCS_INSEE": "Cadres d'entreprise",
-      "Categorie_professionnelle": "Salariés (Cadres divers)",
-      "Description_de_la_profession": "Directeur commercial"
-     }
-    ]
-   }
-  },
-  {
-   "url": "https://data.senat.fr/data/senateurs/ODSEN_ELUSEN.csv",
-   "statut": 200,
-   "type": "text/csv",
-   "modifie": "Wed, 23 Dec 2026 02:51:45 GMT",
-   "octets": 513351,
-   "encodage": "cp1252",
-   "debut": "% Requête :select s.senmat as \"Matricule\", s.quacod as \"Qualité\", s.sennomuse as \"Nom usuel\", s.senprenomuse as \"Prénom usuel\", s.etasencod as \"État Sénateur\",\r\n%   es.eluid as \"Identifiant mandat\", \r\n%   es.eludatelu as \"Date d'élection\", es.eludatdeb as \"Date de début de mandat\", es.eluanndeb as \"Année de début de mandat\", edm.ETADEBMANLIC as \"Motif début de mandat\",\r\n%   es.eludatfin as \"Date de fin de mandat\", es.eluannfin as \"Année de fin de mandat\", efm.ETAFINMANLIC as \"Motif fin de mandat\",\r\n%   es.evelil as \"Commentaire\"\r\n% from senateurs.sen s\r\n% inner join senateurs.elusen es ON s.senmat = es.senmat\r\n% inner join senateurs.etadebman edm on es.ETADEBMANCOD = edm.ETADEBMANCOD\r\n% inner join senateurs.etafinman efm on es.etafinmancod = efm.etafinmancod\r\n% where s.etasencod in ('ACTIF', 'ANCIEN') and es.TEMVALCOD <> 'FUTUR'\r\n% order by s.sennomuse, s.senprenomuse, s.senmat, es.eluid\r\n% \r\n% Aucun paramètre\r\n% 3735 ligne(s) de résultat\r\nMatricule,Qualité,Nom usuel,Prénom usuel,État Sénateur,Identifiant mandat,Date d'élection,Date de début de mandat,Année de début de mandat,Motif début de mandat,Date de fin de mandat,Année de fin de mandat,Motif fin de mandat,Commentaire\r\n83008P,M.,Abadie,François,ANCIEN,1,1983-09-25 00:00:00.0,1983-10-03 00:00:00.0,,Election,1992-10-01 00:00:00.0,,Fin de mandat,\r\n83008P,M.,Abadie,François,ANCIEN,2,1992-09-27 00:00:00.0,1992-10-02 00:00:00.0,,Renouvellement 1,2001-03-02 00:00:00.0,2001,Décédé,\r\n14263U,M.,Abate,Patrick,ANCIEN,14390,,2014-12-22 00:00:00.0,,Remplace,2017-06-17 00:00:00.0,,Reprise mandat d'ancien membre du Gvt,\"en remplacement de M. Jean-Marc Todeschini, devenu membre du Gouvernement\"\r\n57316A,M.,Abdellatif,Mohamed,ANCIEN,9484,1959-05-31 00:00:00.0,1959-05-31 00:00:00.0,,Election,1962-07-04 00:00:00.0,,Cessation de mandat (1962),\r\n95004Y,M.,About,Nicolas,ANCIEN,3,1995-09-24 00:00:00.0,1995-10-02 00:00:00.0,,Election,2004-09-30 00:00:00.0,,Fin de mandat,\r\n95004Y,M.,About,Nicolas,ANCIEN,10857,2004-09-26 00:00:00.0,2004-10-01 00:00:00.0,,Renouvellement 1,2011-01-23 00:00:00.0,,Cessation de mandat,\r\n000346,M.,Achour,Youssef,ANCIEN,9486,1959-05-31 00:00:00.0,1959-05-31 00:00:00.0,,Election,1962-07-04 00:00:00.0,,Cessation de mandat (1962),\r\n08008S,M.,Ackermann,Yves,ANCIEN,11464,2008-09-08 00:00:00.0,2008-09-08 00:00:00.0,,Remplace,2008-09-30 00:00:00.0,,Non réélu,\"En remplacement de M. Dreyfus-Schmidt, décédé\"\r\n89017R,M.,Adnot,Philippe,ANCIEN,4,1989-09-24 00:00:00.0,1989-10-02 00:00:00.0,,Election,1998-09-30 00:00:00.0,,Fin de mandat,\r\n89017R,M.,Adnot,Philippe,ANCIEN,5027,1998-09-27 00:00:00.0,1998-10-01 00:00:00.0,,Renouvellement 1,2008-09-30 00:00:00.0,,Fin de mandat,\r\n89017R,M.,Adnot,Philippe,ANCIEN,11494,2008-09-21 00:00:00.0,2008-10-01 00:00:00.0,,Renouvellement 2,2014-09-30 00:00:00.0,,Fin de mandat,\r\n89017R,M.,Adnot,Philippe,ANCIEN,14062,2014-09-28 00:00:00.0,2014-10-01 00:00:00.0,,Renouvellement,2020-09-30 00:00:00.0,,Ne se représente pas,\r\n21071F,Mme,Aeschlimann,Marie-Do,ACTIF,53297,2023-09-24 0"
-  },
-  {
-   "url": "https://data.senat.fr/data/senateurs/ODSEN_HISTOGROUPES.csv",
-   "statut": 200,
-   "type": "text/csv",
-   "modifie": "Wed, 23 Dec 2026 02:51:45 GMT",
-   "octets": 567797,
-   "encodage": "cp1252",
-   "debut": "% Requête :select s.senmat \"Matricule\", mg.memgrppolid \"Id appartenance\", fmg.fonmemgrppolid \"Id fonction occupée\", s.sennomuse \"Nom\", s.senprenomuse \"Prénom\", g.grppolcod \"Code du groupe politique\", g.grppollibcou \"Nom court du groupe politique\", mg.memgrppoldatdeb \"Date de début d'appartenance\", mg.memgrppoldatfin \"Date de fin d'appartenance\", f.fongrppollic \"Nom court fonction\", fmg.fonmemgrppoldatdeb \"Date de début de la fonction\", fmg.fonmemgrppoldatfin \"Date de fin de la fonction\"\r\n% from sen s, grppol g, memgrppol mg, fonmemgrppol fmg, fongrppol f\r\n% where s.senmat = mg.senmat\r\n% and mg.memgrppolid = fmg.memgrppolid\r\n% and g.grppolcod = mg.grppolcod\r\n% and fmg.fongrppolcod = f.fongrppolcod\r\n% order by s.sennomtec, mg.memgrppoldatdeb, fmg.fonmemgrppoldatdeb\r\n% Aucun paramètre\r\n% 3750 ligne(s) de résultat\r\nMatricule,Id appartenance,Id fonction occupée,Nom,Prénom,Code du groupe politique,Nom court du groupe politique,Date de début d'appartenance,Date de fin d'appartenance,Nom court fonction,Date de début de la fonction,Date de fin de la fonction\r\n83008P,208,208,Abadie,François,RDSE,Groupe du RDSE,,2001-03-02 00:00:00.0,Membre,,2001-03-02 00:00:00.0\r\n14263U,2623,2974,Abate,Patrick,CRC,Groupe CRCE - Kanaky,2014-12-22 00:00:00.0,2017-06-17 00:00:00.0,Membre,2014-12-22 00:00:00.0,2017-06-17 00:00:00.0\r\n57316A,918,1178,Abdellatif,Mohamed,RI,Groupe des RI,,1962-07-04 00:00:00.0,Membre,,1962-07-04 00:00:00.0\r\n95004Y,636,632,About,Nicolas,RI,Groupe des RI,2001-10-02 00:00:00.0,2002-12-10 00:00:00.0,Membre,2001-10-02 00:00:00.0,2002-12-10 00:00:00.0\r\n95004Y,797,793,About,Nicolas,UMP,Groupe Les Républicains,2002-12-11 00:00:00.0,2003-08-01 00:00:00.0,Membre,2002-12-11 00:00:00.0,2003-08-01 00:00:00.0\r\n95004Y,1626,1888,About,Nicolas,UC,Groupe Union Centriste et Indépendants,2003-08-02 00:00:00.0,2011-01-23 00:00:00.0,Membre,2003-08-02 00:00:00.0,2009-07-06 00:00:00.0\r\n95004Y,1626,2356,About,Nicolas,UC,Groupe Union Centriste et Indépendants,2003-08-02 00:00:00.0,2011-01-23 00:00:00.0,Président,2009-07-07 00:00:00.0,2011-01-23 00:00:00.0\r\n95004Y,289,289,About,Nicolas,RI,Groupe des RI,,2001-10-01 00:00:00.0,Membre,,2001-10-01 00:00:00.0\r\n000346,919,1179,Achour,Youssef,GD,Gauche Démocratique,,1962-07-04 00:00:00.0,Membre,,1962-07-04 00:00:00.0\r\n08008S,1889,2173,Ackermann,Yves,NI,Réunion administrative des non-inscrits,2008-09-08 00:00:00.0,2008-09-10 00:00:00.0,Membre,2008-09-08 00:00:00.0,2008-09-10 00:00:00.0\r\n08008S,1890,2174,Ackermann,Yves,SOC,\"Groupe Socialiste, Écologiste et Républicain\",2008-09-11 00:00:00.0,2008-09-30 00:00:00.0,Membre,2008-09-11 00:00:00.0,2008-09-30 00:00:00.0\r\n89017R,19,424,Adnot,Philippe,NI,Réunion administrative des non-inscrits,,2020-09-30 00:00:00.0,Délégué,1998-10-05 00:00:00.0,2020-09-30 00:00:00.0\r\n89017R,19,19,Adnot,Philippe,NI,Réunion administrative des non-inscrits,,2020-09-30 00:00:00.0,Membre,,1998-10-04 00:00:00.0\r\n21071F,3405,3826,Aeschlimann,Marie-Do,AUCUN,Sénateurs n'appartenant à aucun groupe,2023-10-02 00:00:00."
-  },
-  {
-   "url": "https://data.senat.fr/les-senateurs/",
-   "statut": 200,
-   "type": "text/html; charset=UTF-8",
-   "modifie": "Wed, 16 Dec 2026 09:29:44 GMT",
-   "octets": 35643,
-   "titre": "Les sénateurs : data.senat.fr",
-   "liens": [
-    "/data/senateurs/ODSEN_COMS.csv",
-    "/data/senateurs/ODSEN_COMS.json",
-    "/data/senateurs/ODSEN_CUR_COMS.csv",
-    "/data/senateurs/ODSEN_CUR_COMS.json",
-    "/data/senateurs/ODSEN_CUR_OFFDEL.csv",
-    "/data/senateurs/ODSEN_CUR_OFFDEL.json",
-    "/data/senateurs/ODSEN_ELUDEP.csv",
-    "/data/senateurs/ODSEN_ELUDEP.json",
-    "/data/senateurs/ODSEN_ELUEUR.csv",
-    "/data/senateurs/ODSEN_ELUEUR.json",
-    "/data/senateurs/ODSEN_ELUSEN.csv",
-    "/data/senateurs/ODSEN_ELUSEN.json",
-    "/data/senateurs/ODSEN_ETUDES.csv",
-    "/data/senateurs/ODSEN_ETUDES.json",
-    "/data/senateurs/ODSEN_GENERAL.csv",
-    "/data/senateurs/ODSEN_GENERAL.json",
-    "/data/senateurs/ODSEN_GIA.csv",
-    "/data/senateurs/ODSEN_GIA.json",
-    "/data/senateurs/ODSEN_HISTOGROUPES.csv",
-    "/data/senateurs/ODSEN_HISTOGROUPES.json",
-    "/data/senateurs/ODSEN_MANDAT_LOCAL.csv",
-    "/data/senateurs/ODSEN_MANDAT_LOCAL.json",
-    "/data/senateurs/ODSEN_MEMOEP.csv",
-    "/data/senateurs/ODSEN_MEMOEP.json",
-    "/data/senateurs/ODSEN_OEP.csv",
-    "/data/senateurs/ODSEN_OEP.json",
-    "/data/senateurs/ODSEN_OFFDEL.csv",
-    "/data/senateurs/ODSEN_OFFDEL.json",
-    "/data/senateurs/export_sens.zip",
-    "http://data.senat.fr/feed/actualites-atom.xml",
-    "http://data.senat.fr/feed/actualites-rss.xml",
-    "https://data.senat.fr/feed/actualites-rss.xml",
-    "https://www.senat.fr/api-senat/senateurs.json"
-   ]
-  },
-  {
-   "url": "https://www.senat.fr/api-senat/senateurs.json",
-   "erreur": "URLError: <urlopen error [Errno 101] Network is unreachable>"
-  },
-  {
-   "url": "https://www.europarl.europa.eu/meps/fr/full-list/xml?country=FR",
-   "erreur": "HTTPError: HTTP Error 403: Forbidden"
-  },
-  {
-   "url": "https://data.europarl.europa.eu/api/v2/meps?country-of-representation=FR&format=application%2Fld%2Bjson&offset=0&limit=5",
-   "statut": 200,
-   "type": "application/ld+json;charset=UTF-8",
-   "modifie": null,
-   "octets": 863,
-   "squelette": {
-    "data": [
-     "x5",
-     {
-      "id": "person/36",
-      "type": "Person",
-      "identifier": "36",
-      "label": "Emile VANRULLEN",
-      "familyName": "Vanrullen",
-      "givenName": "Emile",
-      "sortLabel": "VANRULLEN"
-     }
-    ],
-    "@context": [
-     "x2",
-     {
-      "data": "@graph",
-      "@base": "https://data.europarl.europa.eu/"
-     }
-    ]
-   }
-  },
-  {
-   "url": "https://recherche-entreprises.api.gouv.fr/search?q=nestle&per_page=2",
-   "statut": 200,
-   "type": "application/json",
-   "modifie": null,
-   "octets": 7306,
-   "squelette": {
-    "results": [
-     "x2",
-     {
-      "siren": "316700319",
-      "siren_conserve": null,
-      "nom_complet": "NESTLE",
-      "nom_raison_sociale": "NESTLE",
-      "sigle": null,
-      "nombre_etablissements": 1,
-      "nombre_etablissements_ouverts": 0,
-      "siege": {
-       "a_opco": false,
-       "activite_principale": "00.98",
-       "activite_principale_naf25": null,
-       "activite_principale_registre_metier": null,
-       "annee_tranche_effectif_salarie": null,
-       "adresse": "17 QUAI DU PRESIDENT PAUL DOUMER 92400 COURBEVOIE",
-       "caractere_employeur": "N",
-       "cedex": null,
-       "code_pays_etranger": null,
-       "code_postal": "92400",
-       "commune": "92026",
-       "complement_adresse": null,
-       "coordonnees": "48.8909664680442,2.25706551716701",
-       "date_creation": null,
-       "date_debut_activite": null,
-       "date_fermeture": "1989-01-01",
-       "date_mise_a_jour": null,
-       "date_mise_a_jour_insee": "2024-03-30T07:54:37",
-       "departement": "92",
-       "distribution_speciale": null,
-       "epci": "200054781",
-       "est_siege": true,
-       "etat_administratif": "F",
-       "geo_adresse": null,
-       "geo_id": null,
-       "indice_repetition": null,
-       "latitude": "48.8909664680442",
-       "libelle_cedex": null,
-       "libelle_commune": "COURBEVOIE",
-       "libelle_commune_etranger": null,
-       "libelle_pays_etranger": null,
-       "libelle_voie": "DU PRESIDENT PAUL DOUMER",
-       "liste_enseignes": null,
-       "liste_finess": null,
-       "liste_id_bio": null,
-       "liste_idcc": null,
-       "liste_id_organisme_formation": null,
-       "liste_rge": null,
-       "liste_uai": null,
-       "longitude": "2.25706551716701",
-       "nom_commercial": null,
-       "numero_voie": "17",
-       "dernier_numero_voie": null,
-       "region": "11",
-       "siret": "31670031900015",
-       "statut_diffusion_etablissement": "O",
-       "tranche_effectif_salarie": "NN",
-       "type_voie": "QUAI"
-      },
-      "activite_principale": "00.98",
-      "activite_principale_naf25": null,
-      "categorie_entreprise": null,
-      "caractere_employeur": null,
-      "annee_categorie_entreprise": null,
-      "date_creation": "1979-01-01",
-      "date_fermeture": null,
-      "date_mise_a_jour": "2026-12-21T09:40:55",
-      "date_mise_a_jour_insee": "2024-03-22T14:26:06",
-      "date_mise_a_jour_rne": "2024-12-19T18:00:28",
-      "dirigeants": [
-       "x0"
-      ],
-      "etat_administratif": "C",
-      "nature_juridique": "5499",
-      "section_activite_principale": null,
-      "tranche_effectif_salarie": "NN",
-      "annee_tranche_effectif_salarie": null,
-      "statut_diffusion": "O",
-      "opposition_diffusion_commerciale": false,
-      "matching_etablissements": [
-       "x1",
        {
-        "a_opco": false,
-        "activite_principale": "00.98",
-        "activite_principale_naf25": null,
-        "ancien_siege": false,
-        "annee_tranche_effectif_salarie": null,
-        "adresse": "17 QUAI DU PRESIDENT PAUL DOUMER 92400 COURBEVOIE",
-        "caractere_employeur": "N",
-        "code_postal": "92400",
-        "commune": "92026",
-        "date_creation": null,
-        "date_debut_activite": null,
-        "date_fermeture": "1989-01-01",
-        "epci": "200054781",
-        "est_siege": true,
-        "etat_administratif": "F",
-        "geo_id": null,
-        "latitude": "48.8909664680442",
-        "libelle_commune": "COURBEVOIE",
-        "liste_enseignes": null,
-        "liste_finess": null,
-        "liste_id_bio": null,
-        "liste_idcc": null,
-        "liste_id_organisme_formation": null,
-        "liste_rge": null,
-        "liste_uai": null,
-        "longitude": "2.25706551716701",
-        "nom_commercial": null,
-        "region": "11",
-        "siret": "31670031900015",
-        "statut_diffusion_etablissement": "O",
-        "tranche_effectif_salarie": "NN"
+        "publicationCourante": {
+         "publicationDate": "17/02/2026 à 09:29:49",
+         "identifiantFiche": "EHL7LFKH",
+         "objet": "Mobilité douce : demande de sécurisation de l'accessibilité piétons et cyclistes sur une zone de la métropole",
+         "domainesIntervention": [
+          "x1",
+          "Transports, logistique"
+         ],
+         "actionsRepresentationInteret": [
+          "x1",
+          {
+           "reponsablesPublics": [
+            "x1",
+            "Élu ou membre de cabinet d'une collectivité territoriale - Dijon Métropole"
+           ],
+           "decisionsConcernees": [
+            "x1",
+            "Autres décisions publiques"
+           ],
+           "actionsMenees": [
+            "x1",
+            "Envoyer des pétitions, lettres ouvertes, tracts"
+           ],
+           "tiers": [
+            "x1",
+            "MOUVEMENT DES ENTREPRISES DE FRANCE EN COTE D'OR (MEDEF COTE D'OR) (en propre)"
+           ],
+           "observation": "Envoi d'un courrier"
+          }
+         ]
+        }
        }
       ],
-      "finances": null,
-      "complements": {
-       "collectivite_territoriale": null,
-       "convention_collective_renseignee": false,
-       "liste_idcc": null,
-       "liste_finess_juridique": null,
-       "numero_rnf": null,
-       "egapro_renseignee": false,
-       "est_achats_responsables": false,
-       "est_alim_confiance": false,
-       "est_association": false,
-       "est_avocat": false,
-       "est_bio": false,
-       "est_entrepreneur_individuel": false,
-       "est_entrepreneur_spectacle": false,
-       "est_ess": false,
-       "est_finess": false,
-       "est_organisme_formation": false,
-       "est_qualiopi": false,
-       "liste_id_organisme_formation": null,
-       "est_rge": false,
-       "est_siae": false,
-       "est_societe_mission": false,
-       "est_uai": false,
-       "est_patrimoine_vivant": false,
-       "bilan_ges_renseigne": false,
-       "identifiant_association": null,
-       "statut_entrepreneur_spectacle": null,
-       "type_siae": null,
-       "a_aide_minimis": false,
-       "a_aide_ademe": false,
-       "est_administration": false,
-       "est_service_public": null,
-       "est_l100_3": null
-      },
-      "tva": null
+      "exerciceId": 39649,
+      "noActivite": false,
+      "nombreActivite": 2,
+      "dateLd": "01-10-2023",
+      "dispenseDeclaration": false,
+      "activitesRIE": false,
+      "defautDeclaration": false
      }
-    ],
-    "total_results": 159,
-    "page": 1,
-    "per_page": 2,
-    "total_pages": 80
+    }
+   ],
+   "isActivitesPubliees": true,
+   "identifiantNational": "W212006848",
+   "datePremierePublication": "02/09/2025 14:22:32",
+   "dateCreation": "02/09/2025 14:22:32",
+   "dateDernierePublicationActivite": "17/02/2026 09:30:40"
+  }
+ },
+ "an": {
+  "types_organes": [
+   [
+    "CIRCONSCRIPTION",
+    6555
+   ],
+   [
+    "GA",
+    937
+   ],
+   [
+    "MINISTERE",
+    759
+   ],
+   [
+    "GE",
+    637
+   ],
+   [
+    "CMP",
+    570
+   ],
+   [
+    "MISINFO",
+    487
+   ],
+   [
+    "ORGEXTPARL",
+    334
+   ],
+   [
+    "CNPE",
+    88
+   ],
+   [
+    "GP",
+    63
+   ],
+   [
+    "PARPOL",
+    59
+   ],
+   [
+    "DELEGBUREAU",
+    48
+   ],
+   [
+    "GEVI",
+    47
+   ],
+   [
+    "MISINFOCOM",
+    45
+   ],
+   [
+    "MISINFOPRE",
+    40
+   ],
+   [
+    "CNPS",
+    32
+   ],
+   [
+    "COMSPSENAT",
+    24
+   ],
+   [
+    "GOUVERNEMENT",
+    17
+   ],
+   [
+    "BUREAU",
+    11
+   ],
+   [
+    "GROUPESENAT",
+    11
+   ],
+   [
+    "COMPER",
+    10
+   ],
+   [
+    "DELEGSENAT",
+    10
+   ],
+   [
+    "OFFPAR",
+    9
+   ],
+   [
+    "API",
+    9
+   ],
+   [
+    "COMSENAT",
+    8
+   ],
+   [
+    "DELEG",
+    7
+   ],
+   [
+    "ASSEMBLEE",
+    6
+   ],
+   [
+    "COMNL",
+    4
+   ],
+   [
+    "CONFPT",
+    4
+   ],
+   [
+    "PRESREP",
+    3
+   ],
+   [
+    "CONSTITU",
+    1
+   ],
+   [
+    "HCJ",
+    1
+   ],
+   [
+    "SENAT",
+    1
+   ],
+   [
+    "CJR",
+    1
+   ]
+  ],
+  "types_mandats": [
+   [
+    "GA",
+    39865
+   ],
+   [
+    "GE",
+    37743
+   ],
+   [
+    "COMPER",
+    27322
+   ],
+   [
+    "CMP",
+    17737
+   ],
+   [
+    "GP",
+    7786
+   ],
+   [
+    "PARPOL",
+    4242
+   ],
+   [
+    "ORGEXTPARL",
+    3996
+   ],
+   [
+    "ASSEMBLEE",
+    3964
+   ],
+   [
+    "MISINFO",
+    3689
+   ],
+   [
+    "CNPE",
+    3672
+   ],
+   [
+    "COMSENAT",
+    3127
+   ],
+   [
+    "API",
+    2840
+   ],
+   [
+    "CNPS",
+    2762
+   ],
+   [
+    "COMNL",
+    1981
+   ],
+   [
+    "GEVI",
+    1916
+   ],
+   [
+    "SENAT",
+    1911
+   ],
+   [
+    "GROUPESENAT",
+    1651
+   ],
+   [
+    "MISINFOPRE",
+    1625
+   ],
+   [
+    "DELEGSENAT",
+    1513
+   ],
+   [
+    "COMSPSENAT",
+    1414
+   ],
+   [
+    "MINISTERE",
+    1177
+   ],
+   [
+    "DELEG",
+    1160
+   ],
+   [
+    "MISINFOCOM",
+    708
+   ],
+   [
+    "OFFPAR",
+    701
+   ],
+   [
+    "GOUVERNEMENT",
+    660
+   ],
+   [
+    "DELEGBUREAU",
+    522
+   ],
+   [
+    "BUREAU",
+    315
+   ],
+   [
+    "CONFPT",
+    178
+   ],
+   [
+    "CJR",
+    107
+   ],
+   [
+    "HCJ",
+    31
+   ],
+   [
+    "CONSTITU",
+    6
+   ],
+   [
+    "PRESREP",
+    3
+   ]
+  ],
+  "legislatures": [
+   [
+    "15",
+    663
+   ],
+   [
+    "13",
+    658
+   ],
+   [
+    "17",
+    658
+   ],
+   [
+    "14",
+    651
+   ],
+   [
+    "16",
+    618
+   ],
+   [
+    "12",
+    572
+   ]
+  ],
+  "ex": {
+   "MINISTERE": {
+    "@xsi:type": "OrganeExterne_Type",
+    "uid": "PO834722",
+    "codeType": "MINISTERE",
+    "libelle": "Ministère de la transformation et fonction publiques",
+    "libelleEdition": "de la transformation et de la fonction publiques",
+    "libelleAbrege": "Transformation et de la fonction publiques",
+    "libelleAbrev": "TFP",
+    "viMoDe": {
+     "dateDebut": "2024-02-09",
+     "dateAgrement": null,
+     "dateFin": "2024-09-05"
+    },
+    "organeParent": "PO833673",
+    "preseance": "12",
+    "organePrecedentRef": "PO791615"
+   },
+   "PARPOL": {
+    "@xsi:type": "OrganeExterne_Type",
+    "uid": "PO685806",
+    "codeType": "PARPOL",
+    "libelle": "Le Centre pour la France",
+    "libelleEdition": "Le Centre pour la France",
+    "libelleAbrege": "Le Centre pour la France",
+    "libelleAbrev": "CPF",
+    "viMoDe": {
+     "dateDebut": null,
+     "dateAgrement": null,
+     "dateFin": "2025-12-03"
+    },
+    "organeParent": null,
+    "preseance": null,
+    "organePrecedentRef": null
+   },
+   "GP": {
+    "@xsi:type": "GroupePolitique_type",
+    "uid": "PO845401",
+    "codeType": "GP",
+    "libelle": "Rassemblement National",
+    "libelleEdition": "du groupe Rassemblement National",
+    "libelleAbrege": "RN",
+    "libelleAbrev": "RN",
+    "viMoDe": {
+     "dateDebut": "2024-07-18",
+     "dateAgrement": null,
+     "dateFin": null
+    },
+    "organeParent": null,
+    "chambre": null,
+    "regime": "5ème République",
+    "legislature": "17",
+    "secretariat": {
+     "secretaire01": null,
+     "secretaire02": null
+    },
+    "positionPolitique": null,
+    "preseance": "1",
+    "couleurAssociee": "#313567"
+   },
+   "ASSEMBLEE": {
+    "@xsi:type": "OrganeParlementaire_Type",
+    "uid": "PO717460",
+    "codeType": "ASSEMBLEE",
+    "libelle": "Assemblée nationale de la 15ème législature",
+    "libelleEdition": "de l'Assemblée",
+    "libelleAbrege": "Assemblée",
+    "libelleAbrev": "AN",
+    "viMoDe": {
+     "dateDebut": "2017-06-21",
+     "dateAgrement": null,
+     "dateFin": "2022-06-21"
+    },
+    "organeParent": null,
+    "chambre": null,
+    "regime": "5ème République",
+    "legislature": "15",
+    "secretariat": {
+     "secretaire01": null,
+     "secretaire02": null
+    }
+   },
+   "COMPER": {
+    "@xsi:type": "OrganeParlementaire_Type",
+    "uid": "PO59047",
+    "codeType": "COMPER",
+    "libelle": "Commission des affaires étrangères",
+    "libelleEdition": "de la commission des affaires étrangères",
+    "libelleAbrege": "Affaires étrangères",
+    "libelleAbrev": "CION_AFETR",
+    "viMoDe": {
+     "dateDebut": "1958-12-09",
+     "dateAgrement": null,
+     "dateFin": null
+    },
+    "organeParent": null,
+    "chambre": null,
+    "regime": "5ème République",
+    "legislature": null,
+    "secretariat": {
+     "secretaire01": "M. Guillaume Bazin",
+     "secretaire02": null
+    }
+   },
+   "GOUVERNEMENT": {
+    "@xsi:type": "OrganeExterne_Type",
+    "uid": "PO382939",
+    "codeType": "GOUVERNEMENT",
+    "libelle": "Gouvernement",
+    "libelleEdition": "du Gouvernement",
+    "libelleAbrege": "FILLON 1",
+    "libelleAbrev": "GVT",
+    "viMoDe": {
+     "dateDebut": "2007-05-17",
+     "dateAgrement": null,
+     "dateFin": "2007-06-18"
+    },
+    "organeParent": null,
+    "preseance": null,
+    "organePrecedentRef": null
    }
   },
-  {
-   "url": "https://www.autoritedelaconcurrence.fr/fr/liste-des-decisions-et-avis",
-   "statut": 200,
-   "type": "text/html; charset=UTF-8",
-   "modifie": "Tue, 22 Dec 2026 23:10:07 GMT",
-   "octets": 96279,
-   "titre": "Liste des avis et décisions | Autorité de la concurrence",
-   "liens": []
-  },
-  {
-   "url": "https://www.cnil.fr/fr/les-sanctions-prononcees-par-la-cnil",
-   "statut": 200,
-   "type": "text/html; charset=UTF-8",
-   "modifie": "Wed, 23 Dec 2026 04:56:24 GMT",
-   "octets": 281501,
-   "titre": "Les sanctions prononcées par la CNIL | CNIL",
-   "liens": []
-  }
- ],
- "data_gouv": [
-  {
-   "recherche": "gouvernements Vème République",
-   "jeux": [
-    {
-     "titre": "Historique des Gouvernements de la Vème République",
-     "org": null,
-     "maj": "2025-03-13",
-     "licence": "lov2",
-     "id": "67d2b9587c6fbd1ee4372b27",
-     "fichiers": [
-      [
-       "liste-membres-gouvernements-5eme-republique.csv",
-       "csv",
-       345470,
-       "https://static.data.gouv.fr/resources/historique-des-gouvernements-de-la-veme-republique/20250313-105416/liste-membres-gouvernements-5eme-republique.csv"
-      ],
-      [
-       "liste-premiers-ministres-5eme-republique.csv",
-       "csv",
-       3090,
-       "https://static.data.gouv.fr/resources/historique-des-gouvernements-de-la-veme-republique/20250313-105416/liste-premiers-ministres-5eme-republique.csv"
-      ],
-      [
-       "liste-presidents-5eme-republique.csv",
-       "csv",
-       900,
-       "https://static.data.gouv.fr/resources/historique-des-gouvernements-de-la-veme-republique/20250313-105416/liste-presidents-5eme-republique.csv"
-      ]
-     ]
+  "acteur": {
+   "@xmlns": "http://schemas.assemblee-nationale.fr/referentiel",
+   "uid": {
+    "@xsi:type": "IdActeur_type",
+    "#text": "PA1592"
+   },
+   "etatCivil": {
+    "ident": {
+     "civ": "M.",
+     "prenom": "David",
+     "nom": "Habib",
+     "alpha": "HabibD",
+     "trigramme": {
+      "@xsi:nil": "true"
+     }
     },
+    "infoNaissance": {
+     "dateNais": "1961-03-16",
+     "villeNais": "Paris",
+     "depNais": "Paris",
+     "paysNais": "France"
+    },
+    "dateDeces": "2026-11-19"
+   },
+   "profession": {
+    "libelleCourant": "Cadre",
+    "socProcINSEE": {
+     "catSocPro": "Cadres des services administratifs et commerciaux d’entreprise",
+     "famSocPro": "Cadres et professions intellectuelles supérieures"
+    }
+   },
+   "uri_hatvp": {
+    "@xsi:nil": "true"
+   },
+   "adresses": {
+    "adresse": [
+     "x8",
+     {
+      "@xsi:type": "AdressePostale_Type",
+      "uid": "AD386910",
+      "type": "0",
+      "typeLibelle": "Adresse officielle",
+      "poids": "1",
+      "adresseDeRattachement": null,
+      "intitule": "Assemblée nationale,",
+      "numeroRue": "126",
+      "nomRue": "Rue de l'Université,",
+      "complementAdresse": null,
+      "codePostal": "75355",
+      "ville": "Paris 07 SP"
+     },
+     {
+      "@xsi:type": "AdresseMail_Type",
+      "uid": "AD700907",
+      "type": "15",
+      "typeLibelle": "Mèl",
+      "poids": null,
+      "adresseDeRattachement": null,
+      "valElec": "dhabib.jurancon@orange.fr"
+     },
+     {
+      "@xsi:type": "AdresseSiteWeb_Type",
+      "uid": "AD728640",
+      "type": "22",
+      "typeLibelle": "Site internet",
+      "poids": null,
+      "adresseDeRattachement": null,
+      "valElec": "www.david-habib.fr"
+     }
+    ]
+   }
+  },
+  "mandats": [
+   {
+    "@xsi:type": "MandatSimple_Type",
+    "uid": "PM745927",
+    "acteurRef": "PA1592",
+    "legislature": null,
+    "typeOrgane": "PARPOL",
+    "dateDebut": "2017-12-01",
+    "datePublication": null,
+    "dateFin": "2022-06-21",
+    "preseance": "5",
+    "nominPrincipale": "1",
+    "infosQualite": {
+     "codeQualite": "Membre",
+     "libQualite": "Membre",
+     "libQualiteSex": "Membre"
+    },
+    "organes": {
+     "organeRef": "PO684932"
+    }
+   },
+   {
+    "@xsi:type": "MandatSimple_Type",
+    "uid": "PM876457",
+    "acteurRef": "PA1592",
+    "legislature": null,
+    "typeOrgane": "PARPOL",
+    "dateDebut": "2025-12-03",
+    "datePublication": "2025-12-03",
+    "dateFin": null,
+    "preseance": "5",
+    "nominPrincipale": "1",
+    "infosQualite": {
+     "codeQualite": "Membre",
+     "libQualite": "Membre",
+     "libQualiteSex": "Membre"
+    },
+    "organes": {
+     "organeRef": "PO744858"
+    }
+   },
+   {
+    "@xsi:type": "MandatSimple_Type",
+    "uid": "PM806690",
+    "acteurRef": "PA1592",
+    "legislature": null,
+    "typeOrgane": "PARPOL",
+    "dateDebut": "2022-12-02",
+    "datePublication": null,
+    "dateFin": "2024-06-09",
+    "preseance": "5",
+    "nominPrincipale": "1",
+    "infosQualite": {
+     "codeQualite": "Membre",
+     "libQualite": "Membre",
+     "libQualiteSex": "Membre"
+    },
+    "organes": {
+     "organeRef": "PO684934"
+    }
+   },
+   {
+    "@xsi:type": "MandatSimple_Type",
+    "uid": "PM685771",
+    "acteurRef": "PA1592",
+    "legislature": null,
+    "typeOrgane": "PARPOL",
+    "dateDebut": "2012-12-01",
+    "datePublication": null,
+    "dateFin": "2017-06-20",
+    "preseance": "5",
+    "nominPrincipale": "1",
+    "infosQualite": {
+     "codeQualite": "Membre",
+     "libQualite": "Membre",
+     "libQualiteSex": "Membre"
+    },
+    "organes": {
+     "organeRef": "PO684932"
+    }
+   }
+  ]
+ },
+ "pe": {
+  "courants": {
+   "n": 81,
+   "ex": [
+    "x1",
     {
-     "titre": "Composition des gouvernements de la Vème République (1959 - 2014)",
-     "org": "Premier ministre",
-     "maj": "2014-06-18",
-     "licence": "fr-lo",
-     "id": "5369912ca3a729239d203bb9",
-     "fichiers": [
-      [
-       "Composition des gouvernements de la Vème République (1959 - 2014)",
-       "rtf",
-       3266655,
-       "https://static.data.gouv.fr/resources/composition-des-gouvernements-de-la-veme-republique-1959-2014/e36b3e72-5d21-4098-90b9-e265249799fd/20140507-034932/composition-des-gouvernements-veme-republique-1959-2014.rtf"
-      ]
-     ]
+     "id": "person/124760",
+     "type": "Person",
+     "identifier": "124760",
+     "label": "Nicolas BAY",
+     "familyName": "Bay",
+     "givenName": "Nicolas",
+     "sortLabel": "BAY",
+     "api:country-of-representation": "FR",
+     "api:political-group": "ECR"
     }
    ]
   },
-  {
-   "recherche": "élection présidentielle résultats",
-   "jeux": [
+  "tous": {
+   "n": 781,
+   "ex": [
+    "x1",
     {
-     "titre": "Résultats des élections présidentielles",
-     "org": "Dijon métropole",
-     "maj": "2023-10-13",
-     "licence": "lov2",
-     "id": "662156ed4252003d5036e16d",
-     "fichiers": [
-      [
-       "presidentielles.csv",
-       "csv",
-       null,
-       "https://data.metropole-dijon.fr/api/explore/v2.1/catalog/datasets/presidentielles/exports/csv?use_labels=true"
-      ],
-      [
-       "presidentielles.json",
-       "json",
-       null,
-       "https://data.metropole-dijon.fr/api/explore/v2.1/catalog/datasets/presidentielles/exports/json"
-      ]
-     ]
-    },
-    {
-     "titre": " Résultats des élections présidentielles",
-     "org": "Mairie de Boé",
-     "maj": "2020-10-07",
-     "licence": "fr-lo",
-     "id": "5970b9bdc751df3b7f78d33a",
-     "fichiers": [
-      [
-       "Résultats du 2ème tour des élections présidentielles 2017",
-       "json",
-       6418,
-       "https://static.data.gouv.fr/resources/resultats-des-elections-presidentielles/20201007-175229/resultats-elections-legislatives-tour2.json"
-      ],
-      [
-       "Résultats du 2ème tour des élections présidentielles 2017",
-       "csv",
-       2780,
-       "https://static.data.gouv.fr/resources/resultats-des-elections-presidentielles/20201007-175213/resultats-elections-legislatives-tour2.csv"
-      ],
-      [
-       "Résultats du 2ème tour des élections présidentielles 2017 ",
-       "xls",
-       23552,
-       "https://static.data.gouv.fr/resources/resultats-des-elections-presidentielles/20201007-175156/resultats-elections-legislatives-tour2.xls"
-      ],
-      [
-       "Résultats du 1er tour des élections présientielles 2017 ",
-       "json",
-       35046,
-       "https://static.data.gouv.fr/resources/resultats-du-1er-tour-des-elections-presidentielles-2017/20171012-112439/resultats-elections-presidentielles-tour1.json"
-      ],
-      [
-       "Résultats du 1er tour des élections présientielles 2017",
-       "csv",
-       15461,
-       "https://static.data.gouv.fr/resources/resultats-du-1er-tour-des-elections-presidentielles-2017/20170720-161840/resultats-elections-legislatives-tour1.csv"
-      ],
-      [
-       " Résultats du 1er tour des élections présidentielles 2017",
-       "xls",
-       34816,
-       "https://static.data.gouv.fr/resources/resultats-du-1er-tour-des-elections-presientielles-2017/20170720-161037/resultats-elections-presidentielles-tour1.xls"
-      ]
-     ]
-    },
-    {
-     "titre": "Résultats élections présidentielles depuis 2002",
-     "org": "Ville d'Onet-le-Château",
-     "maj": "2018-11-15",
-     "licence": "notspecified",
-     "id": "5bed3457634f4118f82f23c1",
-     "fichiers": [
-      [
-       "resultats-elections-presidentielles-depuis-2002.csv",
-       "csv",
-       2975,
-       "https://static.data.gouv.fr/resources/resultats-elections-presidentielles-depuis-2002/20181115-095451/resultats-elections-presidentielles-depuis-2002.csv"
-      ]
-     ]
-    },
-    {
-     "titre": "Élection présidentielle 2012 - Résultats par département",
-     "org": null,
-     "maj": "2016-08-21",
-     "licence": "cc-by",
-     "id": "57ba042b88ee384dd3b627ac",
-     "fichiers": [
-      [
-       "France-politique.fr_Presidentielle_2012.csv",
-       "csv",
-       33352,
-       "https://static.data.gouv.fr/resources/election-presidentielle-2012-resultats-par-departement/20160821-230542/France-politique.fr_Presidentielle_2012.csv"
-      ],
-      [
-       "France-politique.fr_Presidentielle_2012.xlsx",
-       "xlsx",
-       84021,
-       "https://static.data.gouv.fr/resources/election-presidentielle-2012-resultats-par-departement/20160821-214241/France-politique.fr_Presidentielle_2012.xlsx"
-      ]
-     ]
-    },
-    {
-     "titre": "Élection présidentielle 1981 - Résultats par département",
-     "org": null,
-     "maj": "2016-08-21",
-     "licence": "cc-by",
-     "id": "57ba027788ee384dd3b627a9",
-     "fichiers": [
-      [
-       "France-politique.fr_Presidentielle_1981.csv",
-       "csv",
-       6512,
-       "https://static.data.gouv.fr/resources/election-presidentielle-1981-resultats-par-departement/20160821-230326/France-politique.fr_Presidentielle_1981.csv"
-      ],
-      [
-       "France-politique.fr_Presidentielle_1981.xlsx",
-       "xlsx",
-       17875,
-       "https://static.data.gouv.fr/resources/election-presidentielle-1981-resultats-par-departement/20160821-213523/France-politique.fr_Presidentielle_1981.xlsx"
-      ]
-     ]
-    },
-    {
-     "titre": "Élection présidentielle 1974 - Résultats par département",
-     "org": null,
-     "maj": "2016-08-21",
-     "licence": "cc-by",
-     "id": "57ba000188ee382395b627a9",
-     "fichiers": [
-      [
-       "France-politique.fr_Presidentielle_1974.csv",
-       "csv",
-       7234,
-       "https://static.data.gouv.fr/resources/election-presidentielle-1974-resultats-par-departement/20160821-230252/France-politique.fr_Presidentielle_1974.csv"
-      ],
-      [
-       "France-politique.fr_Presidentielle_1974.xlsx",
-       "xlsx",
-       18899,
-       "https://static.data.gouv.fr/resources/election-presidentielle-1974-resultats-par-departement/20160821-213008/France-politique.fr_Presidentielle_1974.xlsx"
-      ]
-     ]
-    },
-    {
-     "titre": "Élection présidentielle 2002 - Résultats par département",
-     "org": null,
-     "maj": "2016-08-21",
-     "licence": "cc-by",
-     "id": "57ba036d88ee384dd3b627ab",
-     "fichiers": [
-      [
-       "France-politique.fr_Presidentielle_2002.csv",
-       "csv",
-       9017,
-       "https://static.data.gouv.fr/resources/election-presidentielle-2002-resultats-par-departement/20160821-230441/France-politique.fr_Presidentielle_2002.csv"
-      ],
-      [
-       "France-politique.fr_Presidentielle_2002.xlsx",
-       "xlsx",
-       21005,
-       "https://static.data.gouv.fr/resources/election-presidentielle-2002-resultats-par-departement/20160821-213930/France-politique.fr_Presidentielle_2002.xlsx"
-      ]
-     ]
-    },
-    {
-     "titre": "Élection présidentielle 1969 - Résultats par département",
-     "org": null,
-     "maj": "2022-04-19",
-     "licence": "cc-by",
-     "id": "57b9ff9388ee3846a0b627a9",
-     "fichiers": [
-      [
-       "France-politique.fr_Presidentielle_1969.csv",
-       "csv",
-       5068,
-       "https://static.data.gouv.fr/resources/election-presidentielle-1969-resultats-par-departement/20160821-230214/France-politique.fr_Presidentielle_1969.csv"
-      ],
-      [
-       "france-politique.fr-presidentielle-1969.xlsx",
-       "xlsx",
-       23804,
-       "https://static.data.gouv.fr/resources/election-presidentielle-1969-resultats-par-departement/20220419-000314/france-politique.fr-presidentielle-1969.xlsx"
-      ]
-     ]
+     "id": "person/107",
+     "type": "Person",
+     "identifier": "107",
+     "label": "Roger DE SAIVRE",
+     "familyName": "de Saivre",
+     "givenName": "Roger",
+     "sortLabel": "SAIVRE"
     }
    ]
   },
-  {
-   "recherche": "candidats élection présidentielle",
-   "jeux": [
+  "un": {
+   "n": 1,
+   "ex": [
+    "x1",
     {
-     "titre": "Élection présidentielle 2027 : programmes des candidats, mesures, sources et chiffrage budgétaire",
-     "org": "chiffrage2027",
-     "maj": "2026-12-19",
-     "licence": "cc-by",
-     "id": "6b22b19bb9d482561688febd",
-     "fichiers": [
-      [
-       "Grille calculée",
-       "json",
-       null,
-       "https://chiffrage2027.fr/donnees/grille.json"
-      ],
-      [
-       "Sources lues",
-       "csv",
-       null,
-       "https://chiffrage2027.fr/donnees/tables/sources.csv"
-      ],
-      [
-       "Repères de chiffrage",
-       "csv",
-       null,
-       "https://chiffrage2027.fr/donnees/tables/reperes.csv"
-      ],
-      [
-       "Mesures des candidats (lignes de la grille)",
-       "csv",
-       null,
-       "https://chiffrage2027.fr/donnees/tables/mesures.csv"
-      ],
-      [
-       "Candidats",
-       "csv",
-       null,
-       "https://chiffrage2027.fr/donnees/tables/candidats.csv"
-      ],
-      [
-       "Schéma des tables",
-       "json",
-       null,
-       "https://chiffrage2027.fr/donnees/tables/schema.json"
-      ],
-      [
-       "Mode d'emploi des données (LISEZ-MOI)",
-       "md",
-       null,
-       "https://chiffrage2027.fr/donnees/LISEZ-MOI.md"
-      ],
-      [
-       "Index des fichiers (tailles et empreintes)",
-       "json",
-       null,
-       "https://chiffrage2027.fr/donnees/index.json"
-      ]
-     ]
-    },
-    {
-     "titre": "Débats de l’élection présidentielle française 2027 : mesures annoncées et positions des candidats",
-     "org": null,
-     "maj": "2026-12-14",
-     "licence": "lov2",
-     "id": "6b13c86dc683a5972aff810a",
-     "fichiers": [
-      [
-       "Débats : document complet par débat (JSON)",
-       "json",
-       373985,
-       "https://static.data.gouv.fr/resources/debats-de-lelection-presidentielle-francaise-2027-mesures-annoncees-et-positions-des-candidats/6f4d8209-bb9f-4072-9857-4808b1b0f8ac/20261214-230314/debats-2027.json"
-      ],
-      [
-       "Débats : mesures annoncées, positions, attributions (CSV)",
-       "csv",
-       538126,
-       "https://static.data.gouv.fr/resources/debats-de-lelection-presidentielle-francaise-2027-mesures-annoncees-et-positions-des-candidats/93465600-b580-4a60-a1be-15e378d8f02f/20261214-230313/debats-2027.csv"
-      ]
-     ]
-    },
-    {
-     "titre": "Temps de parole des candidats - Election présidentielle 2022",
-     "org": "Arcom - Autorité de Régulation de la Communication Audiovisuelle et Numérique",
-     "maj": "2025-10-09",
-     "licence": "lov2",
-     "id": "67ee89ca16ae74bc0756195c",
-     "fichiers": [
-      [
-       "TP-TA_Presidentielle_2022__1er au 16 janvier 2022",
-       "csv",
-       106375,
-       "https://static.data.gouv.fr/resources/temps-de-parole-des-candidats-election-presidentielle-2022/20251009-142025/tp-ta-presidentielle-2022-1er-au-16-janvier-2022-v5.csv"
-      ],
-      [
-       "TP-TA_Presidentielle_2022__1er au 30 janvier 2022",
-       "csv",
-       135687,
-       "https://static.data.gouv.fr/resources/temps-de-parole-des-candidats-election-presidentielle-2022/20251009-142001/tp-ta-presidentielle-2022-1er-au-30-janvier-2022-v5.csv"
-      ],
-      [
-       "TP-TA_Presidentielle_2022__1er janvier au 13 février 2022",
-       "csv",
-       151397,
-       "https://static.data.gouv.fr/resources/temps-de-parole-des-candidats-election-presidentielle-2022/20251009-141942/tp-ta-presidentielle-2022-1er-janvier-au-13-fevrier-2022-v3.csv"
-      ],
-      [
-       "TP-TA_Presidentielle_2022__1er janvier au 27 février 2022",
-       "csv",
-       166445,
-       "https://static.data.gouv.fr/resources/temps-de-parole-des-candidats-election-presidentielle-2022/20251009-141925/tp-ta-presidentielle-2022-1er-janvier-au-27-fevrier-2022-v2.csv"
-      ],
-      [
-       "TP-TA_Presidentielle_2022__1er janvier au 7 mars 2022",
-       "csv",
-       174281,
-       "https://static.data.gouv.fr/resources/temps-de-parole-des-candidats-election-presidentielle-2022/20251009-141859/tp-ta-presidentielle-2022-1er-janvier-au-7-mars-2022-v2.csv"
-      ],
-      [
-       "TP-TA_Presidentielle_2022__8 au 13 mars 2022",
-       "csv",
-       143094,
-       "https://static.data.gouv.fr/resources/temps-de-parole-des-candidats-election-presidentielle-2022/20251009-141828/tp-ta-presidentielle-2022-8-au-13-mars-2022-v3.csv"
-      ],
-      [
-       "TP-TA_Presidentielle_2022__8 au 20 mars 2022",
-       "csv",
-       169876,
-       "https://static.data.gouv.fr/resources/temps-de-parole-des-candidats-election-presidentielle-2022/20251009-141808/tp-ta-presidentielle-2022-8-au-20-mars-2022-v3.csv"
-      ],
-      [
-       "TP-TA_Presidentielle_2022__8 au 27 mars 2022",
-       "csv",
-       176362,
-       "https://static.data.gouv.fr/resources/temps-de-parole-des-candidats-election-presidentielle-2022/20251009-141746/tp-ta-presidentielle-2022-8-au-27-mars-2022-v2.csv"
-      ]
-     ]
-    },
-    {
-     "titre": "Mesures fiscales des candidats à l'élection présidentielle 2027",
-     "org": null,
-     "maj": "2026-12-16",
-     "licence": "lov2",
-     "id": "6aa851cabcb8ded10bde097a",
-     "fichiers": [
-      [
-       "Mesures fiscales des candidats (JSON)",
-       "json",
-       null,
-       "https://lafacture2027.fr/api/donnees"
-      ]
-     ]
-    },
-    {
-     "titre": "Parrainages des candidats à l'élection présidentielle française de 2017",
-     "org": "Conseil constitutionnel",
-     "maj": "2017-06-08",
-     "licence": "other-pd",
-     "id": "58b9774c88ee3824533614cb",
-     "fichiers": [
-      [
-       "Les parrainages au 18 mars 2017",
-       "csv",
-       1169916,
-       "https://static.data.gouv.fr/resources/parrainages/20170320-103202/parrainagestotal.csv"
-      ],
-      [
-       "Les parrainages au 18 mars 2017",
-       "json",
-       2500186,
-       "https://static.data.gouv.fr/resources/parrainages/20170320-103248/parrainagestotal.json"
-      ],
-      [
-       "Les parrainages au 14 mars 2017",
-       "csv",
-       963988,
-       "https://static.data.gouv.fr/resources/parrainages/20170320-103016/Parrainages_au_14-03-2017.csv"
-      ],
-      [
-       "Les parrainages au 14 mars 2017",
-       "json",
-       2061893,
-       "https://static.data.gouv.fr/resources/parrainages/20170320-103043/Parrainages_au_14-03-2017.json"
-      ],
-      [
-       "Les parrainages au 10 mars 2017",
-       "csv",
-       749875,
-       "https://static.data.gouv.fr/resources/parrainages/20170314-160525/Parrainages_au_10-03-2017.csv"
-      ],
-      [
-       "Les parraianges au 10 mars 2017",
-       "json",
-       1606688,
-       "https://static.data.gouv.fr/resources/parrainages/20170314-160658/Parrainages_au_10-03-2017.json"
-      ],
-      [
-       "Les parrainages au 7 mars 2017",
-       "csv",
-       630569,
-       "https://static.data.gouv.fr/resources/parrainages/20170310-190111/Parraianges_au_07-03-2017.csv"
-      ],
-      [
-       "Les parrainages au 7 mars 2017",
-       "json",
-       1352757,
-       "https://static.data.gouv.fr/resources/parrainages/20170310-190021/Parraianges_au_07-03-2017.json"
-      ]
-     ]
-    },
-    {
-     "titre": "Parrainages des candidats à l'élection présidentielle française de 2022",
-     "org": "Conseil constitutionnel",
-     "maj": "2022-03-07",
-     "licence": "other-pd",
-     "id": "61f109d1fdf76c4be0604d0c",
-     "fichiers": [
-      [
-       "Les parrainages au 07 mars 2022 au format JSON",
-       "json",
-       3520700,
-       "https://static.data.gouv.fr/resources/parrainages-des-candidats-a-lelection-presidentielle-francaise-de-2022/20220307-183354/parrainagestotal.json"
-      ],
-      [
-       "Les parrainages au 07 mars 2022 au format XLSX",
-       "xlsx",
-       653438,
-       "https://static.data.gouv.fr/resources/parrainages-des-candidats-a-lelection-presidentielle-francaise-de-2022/20220307-183333/parrainagestotal.xlsx"
-      ],
-      [
-       "Les parrainages au 07 mars 2022 au format CSV",
-       "csv",
-       1171235,
-       "https://static.data.gouv.fr/resources/parrainages-des-candidats-a-lelection-presidentielle-francaise-de-2022/20220307-183308/parrainagestotal.csv"
-      ],
-      [
-       "Les parrainages au 03 mars 2022 au format JSON",
-       "json",
-       3340667,
-       "https://static.data.gouv.fr/resources/parrainages-des-candidats-a-lelection-presidentielle-francaise-de-2022/20220303-192108/parrainagestotal.json"
-      ],
-      [
-       "Les parrainages au 03 mars 2022 au format XSLX",
-       "xlsx",
-       647221,
-       "https://static.data.gouv.fr/resources/parrainages-des-candidats-a-lelection-presidentielle-francaise-de-2022/20220303-192048/parrainagestotal.xlsx"
-      ],
-      [
-       "Les parrainages au 03 mars 2022 au format CSV",
-       "csv",
-       1071582,
-       "https://static.data.gouv.fr/resources/parrainages-des-candidats-a-lelection-presidentielle-francaise-de-2022/20220303-192022/parrainagestotal.csv"
-      ],
-      [
-       "Les parrainages au 01 mars 2022 au format JSON",
-       "json",
-       3085179,
-       "https://static.data.gouv.fr/resources/parrainages-des-candidats-a-lelection-presidentielle-francaise-de-2022/20220301-180939/parrainagestotal.json"
-      ],
-      [
-       "Les parrainages au 01 mars 2022 au format XSLX",
-       "xlsx",
-       597777,
-       "https://static.data.gouv.fr/resources/parrainages-des-candidats-a-lelection-presidentielle-francaise-de-2022/20220301-180908/parrainagestotal.xlsx"
-      ]
-     ]
-    },
-    {
-     "titre": "Positions sourcées des candidats à l'élection présidentielle 2027 (A voté !)",
-     "org": "A voté !",
-     "maj": "2026-12-22",
-     "licence": "lov2",
-     "id": "6b19843041618a3e3e2dc042",
-     "fichiers": [
-      [
-       "A voté 2027",
-       "csv",
-       null,
-       "https://avote2027.fr/donnees/positions.csv"
-      ]
-     ]
-    },
-    {
-     "titre": "Candidats à l'élection présidentielle 2027 : liste, partis et sources",
-     "org": "Hémicycle",
-     "maj": "2026-12-15",
-     "licence": "lov2",
-     "id": "6aedb27c8aebf1c8891ade0e",
-     "fichiers": [
-      [
-       "Candidats à la présidentielle 2027",
-       "csv",
-       null,
-       "https://hemicycle-france.fr/data/export/candidatures-presidentielle-2027.csv"
-      ]
-     ]
-    }
-   ]
-  },
-  {
-   "recherche": "comptes partis politiques CNCCFP",
-   "jeux": []
-  },
-  {
-   "recherche": "comptes de campagne",
-   "jeux": [
-    {
-     "titre": "Comptes de campagne – Élections aux élections régionales et des conseillers aux assemblées de Corse, de Guyane et de Martinique des 20 et 27 juin 2021",
-     "org": "Commission Nationale des Comptes de Campagne et des Financements Politiques (CNCCFP)",
-     "maj": "2023-04-07",
-     "licence": "lov2",
-     "id": "642fbe553746df3192e1ff75",
-     "fichiers": [
-      [
-       "regionales-2021.xlsx",
-       "xlsx",
-       71584,
-       "https://static.data.gouv.fr/resources/comptes-de-campagne-elections-aux-elections-regionales-et-des-conseillers-aux-assemblees-de-corse-de-guyane-et-de-martinique-des-20-et-27-juin-2021/20230407-085604/regionales-2021.xlsx"
-      ]
-     ]
-    },
-    {
-     "titre": "Comptes de campagne – Élection des conseillers à l’Assemblée de Corse générale",
-     "org": "Commission Nationale des Comptes de Campagne et des Financements Politiques (CNCCFP)",
-     "maj": "2019-04-12",
-     "licence": "notspecified",
-     "id": "5cb07e1a8b4c41548c2b2b12",
-     "fichiers": [
-      [
-       "publication-comptes-2017-20190312141136.csv",
-       "csv",
-       1594,
-       "https://static.data.gouv.fr/resources/comptes-de-campagne-election-des-conseillers-a-lassemblee-de-corse-generale/20190412-140219/publication-comptes-2017-20190312141136.csv"
-      ]
-     ]
-    },
-    {
-     "titre": "Départementales 2015 : comptes de campagne du canton de Fresnes-L'Haÿ-les-Roses",
-     "org": null,
-     "maj": "2015-12-18",
-     "licence": "cc-by-sa",
-     "id": "567346a588ee386675af0bf5",
-     "fichiers": [
-      [
-       "Départementales 2015- Canton de Fresnes-L'Haÿ-les-Roses , comptes de c",
-       "ods",
-       16508,
-       "https://static.data.gouv.fr/resources/departementales-2015-comptes-de-campagne-du-canton-de-fresnes-lhay-les-roses/20151218-003616/comptes-departementales-2015.ods"
-      ]
-     ]
-    },
-    {
-     "titre": "Comptes de campagne – Élections territoriales de Saint-Martin et Saint-Barthélemy des 20 et 27 mars 2022",
-     "org": "Commission Nationale des Comptes de Campagne et des Financements Politiques (CNCCFP)",
-     "maj": "2023-11-30",
-     "licence": "notspecified",
-     "id": "64faea8c338c2652a554a8d4",
-     "fichiers": [
-      [
-       "Données relatives aux comptes de campagne déposés par les candidats au",
-       "csv",
-       18784,
-       "https://static.data.gouv.fr/resources/comptes-de-campagne-elections-territoriales-de-saint-martin-et-saint-barthelemy-des-20-et-27-mars-2022/20231130-110512/publications-2022-mp.csv"
-      ],
-      [
-       "publications-2022-lp.csv",
-       "csv",
-       5155,
-       "https://static.data.gouv.fr/resources/comptes-de-campagne-elections-territoriales-de-saint-martin-et-saint-barthelemy-des-20-et-27-mars-2022/20231130-110512/publications-2022-lp.csv"
-      ],
-      [
-       "publications-2022-dp.csv",
-       "csv",
-       10255,
-       "https://static.data.gouv.fr/resources/comptes-de-campagne-elections-territoriales-de-saint-martin-et-saint-barthelemy-des-20-et-27-mars-2022/20231130-110512/publications-2022-dp.csv"
-      ],
-      [
-       "publications-2022-territoriales-v3.csv",
-       "csv",
-       5202,
-       "https://static.data.gouv.fr/resources/comptes-de-campagne-elections-territoriales-de-saint-martin-et-saint-barthelemy-des-20-et-27-mars-2022/20230908-093417/publications-2022-territoriales-v3.csv"
-      ]
-     ]
-    },
-    {
-     "titre": "Comptes de campagnes - Elections partielles pour l'année 2016",
-     "org": "Commission Nationale des Comptes de Campagne et des Financements Politiques (CNCCFP)",
-     "maj": "2019-03-27",
-     "licence": "notspecified",
-     "id": "59848b4ec751df72f1012615",
-     "fichiers": []
-    },
-    {
-     "titre": "Comptes de campagne - Elections partielles pour l'année 2016",
-     "org": "Commission Nationale des Comptes de Campagne et des Financements Politiques (CNCCFP)",
-     "maj": "2019-03-27",
-     "licence": "notspecified",
-     "id": "59848d5fc751df68019a68b0",
-     "fichiers": [
-      [
-       "Legislatives_partielles_2016_LP_20170725171705.csv",
-       "csv",
-       9555,
-       "https://static.data.gouv.fr/resources/comptes-de-campagne-elections-partielles-pour-lannee-2016-2/20170804-170619/Legislatives_partielles_2016_LP_20170725171705.csv"
-      ]
-     ]
-    },
-    {
-     "titre": "Comptes de campagne - élections partielles pour l'année 2016 ",
-     "org": "Commission Nationale des Comptes de Campagne et des Financements Politiques (CNCCFP)",
-     "maj": "2019-03-27",
-     "licence": "notspecified",
-     "id": "59847830c751df556bf78845",
-     "fichiers": [
-      [
-       "departementale_uninominale_partielle_2016_Trevieres_Calvados.csv",
-       "csv",
-       829,
-       "https://static.data.gouv.fr/resources/comptes-de-campagne-elections-partielles-pour-lannee-2016/20170804-153811/departementale_uninominale_partielle_2016.csv"
-      ],
-      [
-       "departementales_partielles_2016.csv",
-       "csv",
-       10476,
-       "https://static.data.gouv.fr/resources/comptes-de-campagne-elections-partielles-pour-lannee-2016/20170804-153639/departementales_partielles_2016.csv"
-      ]
-     ]
-    },
-    {
-     "titre": "Comptes de campagne - Elections partielles pour l'année 2016",
-     "org": "Commission Nationale des Comptes de Campagne et des Financements Politiques (CNCCFP)",
-     "maj": "2019-03-27",
-     "licence": "notspecified",
-     "id": "59848cb2c751df74d4875afe",
-     "fichiers": [
-      [
-       "municipales_partielles_2016.csv",
-       "csv",
-       2754,
-       "https://static.data.gouv.fr/resources/comptes-de-campagne-elections-partielles-pour-lannee-2016-1/20170804-170326/municipales_partielles_2016.csv"
-      ]
-     ]
-    }
-   ]
-  },
-  {
-   "recherche": "aide publique partis politiques",
-   "jeux": []
-  },
-  {
-   "recherche": "réserve parlementaire",
-   "jeux": [
-    {
-     "titre": "Réserve parlementaire ",
-     "org": "Assemblée nationale",
-     "maj": "2015-11-04",
-     "licence": "fr-lo",
-     "id": "558837cfc751df7991a453bc",
-     "fichiers": [
-      [
-       "Réserve parlementaire 2014",
-       "csv",
-       458576,
-       "http://data.assemblee-nationale.fr/static/openData/repository/RESERVE_PARLEMENTAIRE/2014_reserve_parlementaire.csv.zip"
-      ],
-      [
-       "Réserve parlementaire 2014",
-       "json",
-       601555,
-       "http://data.assemblee-nationale.fr/static/openData/repository/RESERVE_PARLEMENTAIRE/2014_reserve_parlementaire.json.zip"
-      ],
-      [
-       "Réserve parlementaire 2013",
-       "csv",
-       458182,
-       "http://data.assemblee-nationale.fr/static/openData/repository/RESERVE_PARLEMENTAIRE/2013_reserve_parlementaire.csv.zip"
-      ],
-      [
-       "Réserve parlementaire 2013",
-       "json",
-       601555,
-       "http://data.assemblee-nationale.fr/static/openData/repository/RESERVE_PARLEMENTAIRE/2013_reserve_parlementaire.json.zip"
-      ]
-     ]
-    },
-    {
-     "titre": "Réserve parlementaire - Gilles Carrez - 2014",
-     "org": "ACTION Nogent-sur-Marne",
-     "maj": "2015-02-14",
-     "licence": "fr-lo",
-     "id": "54df66d7c751df149e467389",
-     "fichiers": [
-      [
-       "Fichier au format ODS",
-       "ods",
-       76845,
-       "https://static.data.gouv.fr/resources/reserve-parlementaire-gilles-carrez-2014/20150214-161705/Reserve_parlementaire_Carrez_2014.ods"
-      ],
-      [
-       "Fichier au format CSV",
-       "csv",
-       5162,
-       "https://static.data.gouv.fr/resources/reserve-parlementaire-gilles-carrez-2014/20150214-161745/Reserve_parlementaire_Carrez_2014.csv"
-      ]
-     ]
-    },
-    {
-     "titre": "Réserve parlementaire 2013 publiée par Bercy",
-     "org": null,
-     "maj": "2014-09-21",
-     "licence": "odc-odbl",
-     "id": "541eafe388ee38091e191eda",
-     "fichiers": [
-      [
-       "Données tableur intégrales Assemblée + Sénat",
-       "csv",
-       null,
-       "https://raw.githubusercontent.com/regardscitoyens/Reserve-parlementaire-Bercy/master/data/1409-r%C3%A9serve-parlementaire-2013-Bercy.csv"
-      ],
-      [
-       "Données tableur agrégées par groupe politique",
-       "csv",
-       null,
-       "https://raw.githubusercontent.com/regardscitoyens/Reserve-parlementaire-Bercy/master/data/1409-r%C3%A9serve-parlementaire-2013-Bercy-agr%C3%A9g%C3%A9.csv"
-      ]
-     ]
-    },
-    {
-     "titre": "2014- Réserve parlementaire du député Jean-Jacques Bridey",
-     "org": null,
-     "maj": "2015-02-18",
-     "licence": "fr-lo",
-     "id": "54e323fac751df1635467389",
-     "fichiers": [
-      [
-       "2014 - Bridey - réserve parlementaire (ods)",
-       "ods",
-       30986,
-       "https://static.data.gouv.fr/resources/2014-reserve-parlementaire-du-depute-jean-jacques-bridey/community/20150218-173508/Bridey-reserve-2014.ods"
-      ],
-      [
-       "2014 - Bridey - réserve parlementaire (csv)",
-       "csv",
-       2608,
-       "https://static.data.gouv.fr/resources/2014-reserve-parlementaire-du-depute-jean-jacques-bridey/community/20150218-173526/Bridey-reserve-2014.csv"
-      ]
-     ]
-    },
-    {
-     "titre": "Subventions allouées au titre de la \"réserve parlementaire\"",
-     "org": "Ministère de l'intérieur",
-     "maj": "2014-07-23",
-     "licence": "fr-lo",
-     "id": "5369a10fa3a729239d2064ee",
-     "fichiers": [
-      [
-       "Subventions 2011",
-       "pdf",
-       3024407,
-       "https://static.data.gouv.fr/resources/subventions-allouees-au-titre-de-la-reserve-parlementai-0/65e55ecf-addd-4ff5-9444-52057b92a35d/20140507-045719/3d7a725fb1c1ea1d6f66be06bbb5aa9532938a6a5d8f3241894e298cafaecd.pdf"
-      ],
-      [
-       "Subventions 2012",
-       "pdf",
-       4660193,
-       "https://static.data.gouv.fr/resources/subventions-allouees-au-titre-de-la-reserve-parlementai-0/544f346b-5ee3-402a-bed4-178c79cf272b/20140724-025642/subventions-reserve-parlementaire-2012.pdf"
-      ]
-     ]
-    },
-    {
-     "titre": "Réserve parlementaire attribuée au communes par leur député-maire en 2013",
-     "org": null,
-     "maj": "2015-03-18",
-     "licence": "cc-by-sa",
-     "id": "550961cbc751df03b6882844",
-     "fichiers": []
-    },
-    {
-     "titre": "Utilisation de la réserve parlementaire du député Jean-Jacques Bridey 2013-2016",
-     "org": null,
-     "maj": "2017-03-03",
-     "licence": "fr-lo",
-     "id": "58b94b41c751df4ac40dd9a4",
-     "fichiers": [
-      [
-       "Réserve parlementaire de JJ Bridey 2013-2016",
-       "ods",
-       30010,
-       "https://static.data.gouv.fr/resources/utilisation-de-la-reserve-parlementaire-du-depute-jean-jacques-bridey-2013-2016/20170303-115503/reserve-parlementaire-bridey.ods"
-      ]
-     ]
-    }
-   ]
-  },
-  {
-   "recherche": "sanctions CNIL",
-   "jeux": [
-    {
-     "titre": "Sanctions prononcées par la CNIL",
-     "org": "CNIL",
-     "maj": "2026-11-06",
-     "licence": "fr-lo",
-     "id": "591af43d88ee3826b379093a",
-     "fichiers": [
-      [
-       "opencnil-sanctions-montant-amendes-par-annee.csv",
-       "csv",
-       430,
-       "https://static.data.gouv.fr/resources/sanctions-prononcees-par-la-cnil/20261106-163603/opencnil-sanctions-montant-amendes-par-annee-20261106.csv"
-      ],
-      [
-       "opencnil-sanctions-montant-amendes-par-annee.xlsx",
-       "xlsx",
-       10867,
-       "https://static.data.gouv.fr/resources/sanctions-prononcees-par-la-cnil/20261106-163640/opencnil-sanctions-montant-amendes-par-annee-20261106.xlsx"
-      ],
-      [
-       "opencnil-sanctions-depuis-2019-maj-sept-2024.csv",
-       "csv",
-       848,
-       "https://static.data.gouv.fr/resources/sanctions-prononcees-par-la-cnil/20241001-091930/opencnil-sanctions-depuis-2019-maj-sept-2024.csv"
-      ],
-      [
-       "opencnil-sanctions-depuis-2019-maj-sept-2024.xlsx",
-       "xlsx",
-       11522,
-       "https://static.data.gouv.fr/resources/sanctions-prononcees-par-la-cnil/20241001-091916/opencnil-sanctions-depuis-2019-maj-sept-2024.xlsx"
-      ],
-      [
-       "open-cnil-ventilation-sanctions-depuis-2014-vd.csv",
-       "csv",
-       247,
-       "https://static.data.gouv.fr/resources/sanctions-prononcees-par-la-cnil/20190514-165447/open-cnil-ventilation-sanctions-depuis-2014-vd.csv"
-      ],
-      [
-       "open-cnil-ventilation-sanctions-depuis-2014-vd.xlsx",
-       "xlsx",
-       10266,
-       "https://static.data.gouv.fr/resources/sanctions-prononcees-par-la-cnil/20190514-165405/open-cnil-ventilation-sanctions-depuis-2014-vd.xlsx"
-      ]
-     ]
-    },
-    {
-     "titre": "Observatoire SansTrace des fuites de données et des sanctions de la CNIL",
-     "org": "SansTrace",
-     "maj": "2026-12-22",
-     "licence": "cc-by",
-     "id": "6ac8e7b54d369d9dc95c2c7b",
-     "fichiers": [
-      [
-       "Baromètre des fuites de données en France — novembre 2026 (CSV)",
-       "csv",
-       null,
-       "https://sanstrace.fr/observatoire/barometre/2026-11/barometre.csv"
-      ],
-      [
-       "Relevé figé de novembre 2026 (JSON)",
-       "json",
-       null,
-       "https://sanstrace.fr/observatoire/releve/2026-11/fuites.json"
-      ],
-      [
-       "Relevé figé de novembre 2026 (CSV)",
-       "csv",
-       null,
-       "https://sanstrace.fr/observatoire/releve/2026-11/fuites.csv"
-      ],
-      [
-       "Baromètre des fuites de données en France — octobre 2026 (CSV)",
-       "csv",
-       null,
-       "https://sanstrace.fr/observatoire/barometre/2026-10/barometre.csv"
-      ],
-      [
-       "Relevé figé d'octobre 2026 (JSON)",
-       "json",
-       null,
-       "https://sanstrace.fr/observatoire/releve/2026-10/fuites.json"
-      ],
-      [
-       "Relevé figé d'octobre 2026 (CSV)",
-       "csv",
-       null,
-       "https://sanstrace.fr/observatoire/releve/2026-10/fuites.csv"
-      ],
-      [
-       "Observatoire SansTrace — fuites et sanctions (JSON, mis à jour chaque ",
-       "json",
-       null,
-       "https://sanstrace.fr/observatoire/fuites.json"
-      ],
-      [
-       "Observatoire SansTrace — fuites et sanctions (CSV, mis à jour chaque j",
-       "csv",
-       null,
-       "https://sanstrace.fr/observatoire/fuites.csv"
-      ]
-     ]
-    }
-   ]
-  },
-  {
-   "recherche": "autorité de la concurrence",
-   "jeux": [
-    {
-     "titre": "Décisions publiées par l'Autorité de la Concurrence depuis 1988",
-     "org": "Autorité de la concurrence",
-     "maj": "2026-12-20",
-     "licence": "lov2",
-     "id": "6571e9dd597d4ef5ee64a1a8",
-     "fichiers": [
-      [
-       "adlc-texte-complet-publications.json",
-       "json",
-       222853965,
-       "https://static.data.gouv.fr/resources/decisions-publiees-par-lautorite-de-la-concurrence-depuis-1988/be23f793-a37b-4613-8a80-c6b4116058fb/20261220-110016/adlc-texte-complet-publications.json"
-      ],
-      [
-       "metadata-publications-adlc.csv",
-       "csv",
-       2449746,
-       "https://static.data.gouv.fr/resources/decisions-publiees-par-lautorite-de-la-concurrence-depuis-1988/f5311517-e389-4951-9196-3daf3f3a7193/20261220-110023/metadata-publications-adlc.csv"
-      ],
-      [
-       "adlc-texte-complet-publications-en.json",
-       "json",
-       8779981,
-       "https://static.data.gouv.fr/resources/decisions-publiees-par-lautorite-de-la-concurrence-depuis-1988/0274f7a6-5c25-4524-9253-48cca4bc36b7/20261220-110021/adlc-texte-complet-publications-en.json"
-      ]
-     ]
-    },
-    {
-     "titre": "Entreprises sanctionnées financièrement par l'Autorité de la Concurrence depuis 2009",
-     "org": "Autorité de la concurrence",
-     "maj": "2026-12-20",
-     "licence": "lov2",
-     "id": "6137832b5c047eb2ea6c9a34",
-     "fichiers": [
-      [
-       "sanctions-depuis-2009.csv",
-       "csv",
-       63943,
-       "https://static.data.gouv.fr/resources/entreprises-sanctionnees-financierement-par-lautorite-de-la-concurrence-depuis-2009/4a21efdb-e11b-4f5e-9b77-df5790899453/20261220-110024/sanctions-depuis-2009.csv"
-      ],
-      [
-       "listeentreprisessanctionnees.xlsx",
-       "xlsx",
-       80418,
-       "https://static.data.gouv.fr/resources/entreprises-sanctionnees-financierement-par-lautorite-de-la-concurrence-entre-2009-et-2020/20210907-172048/listeentreprisessanctionnees.xlsx"
-      ]
-     ]
-    }
-   ]
-  },
-  {
-   "recherche": "sanctions AMF",
-   "jeux": []
-  },
-  {
-   "recherche": "répertoire national des élus",
-   "jeux": [
-    {
-     "titre": "Répertoire national des élus",
-     "org": "Ministère de l'intérieur",
-     "maj": "2026-12-16",
-     "licence": "lov2",
-     "id": "5c34c4d1634f4173183a64f1",
-     "fichiers": [
-      [
-       "elus-conseillers-darrondissements-ca.csv",
-       "csv",
-       153450,
-       "https://static.data.gouv.fr/resources/repertoire-national-des-elus-1/20261120-103617/elus-conseiller-darrondissement-ca.csv"
-      ],
-      [
-       "elus-conseillers-municipaux-cm.csv",
-       "csv",
-       65177762,
-       "https://static.data.gouv.fr/resources/repertoire-national-des-elus-1/20261120-105204/elus-conseiller-municipal-cm.csv"
-      ],
-      [
-       "elus-conseillers-communautaires-epci.csv",
-       "csv",
-       10284927,
-       "https://static.data.gouv.fr/resources/repertoire-national-des-elus-1/20261120-104541/elus-conseiller-communautaire-epci.csv"
-      ],
-      [
-       "elus-conseillers-departementaux-cd.csv",
-       "csv",
-       536491,
-       "https://static.data.gouv.fr/resources/repertoire-national-des-elus-1/20261120-104558/elus-conseiller-departemental-cd.csv"
-      ],
-      [
-       "elus-conseillers-regionaux-cr.csv",
-       "csv",
-       220053,
-       "https://static.data.gouv.fr/resources/repertoire-national-des-elus-1/20261120-104618/elus-conseiller-regional-cr.csv"
-      ],
-      [
-       "elus-membres-assemblee-ma.csv",
-       "csv",
-       86155,
-       "https://static.data.gouv.fr/resources/repertoire-national-des-elus-1/20261120-104635/elus-membre-dune-assemblee-ma.csv"
-      ],
-      [
-       "elus-representants-Parlement-européen-rpe.csv",
-       "csv",
-       6574,
-       "https://static.data.gouv.fr/resources/repertoire-national-des-elus-1/20261120-104651/elus-representant-parlement-europeen-rpe.csv"
-      ],
-      [
-       "elus-senateurs-sen.csv",
-       "csv",
-       34033,
-       "https://static.data.gouv.fr/resources/repertoire-national-des-elus-1/20261120-104706/elus-senateur-sen.csv"
-      ]
-     ]
-    },
-    {
-     "titre": "Répertoire national des élus locaux  : Municipaux des 40 communes membres de Grand Poitiers CU",
-     "org": "Grand Poitiers Open Data",
-     "maj": "2022-03-10",
-     "licence": "lov2",
-     "id": "5faa10c2aab85bf4631963e6",
-     "fichiers": [
-      [
-       "Export au format CSV",
-       "csv",
-       null,
-       "https://data.grandpoitiers.fr/api/explore/v2.1/catalog/datasets/donnees-du-repertoire-national-des-elus-locaux-municipaux-communautaires-epci-d1/exports/csv"
-      ],
-      [
-       "Export au format JSON",
-       "json",
-       null,
-       "https://data.grandpoitiers.fr/api/explore/v2.1/catalog/datasets/donnees-du-repertoire-national-des-elus-locaux-municipaux-communautaires-epci-d1/exports/json"
-      ]
-     ]
-    },
-    {
-     "titre": "Répertoire national des élus : Députés et sénateurs",
-     "org": "Conseil départemental de l'Isère",
-     "maj": "2025-02-17",
-     "licence": "lov2",
-     "id": "5f031c02702819a523d05fff",
-     "fichiers": [
-      [
-       "repertoire-national-des-elus-deputes-et-senateurs.csv",
-       "csv",
-       null,
-       "https://opendata.isere.fr/api/explore/v2.1/catalog/datasets/repertoire-national-des-elus-deputes-et-senateurs/exports/csv?use_labels=true"
-      ],
-      [
-       "repertoire-national-des-elus-deputes-et-senateurs.json",
-       "json",
-       null,
-       "https://opendata.isere.fr/api/explore/v2.1/catalog/datasets/repertoire-national-des-elus-deputes-et-senateurs/exports/json"
-      ]
-     ]
-    },
-    {
-     "titre": "Répertoire national des élus locaux - Communautaires de Grand Poitiers CU",
-     "org": "Grand Poitiers Open Data",
-     "maj": "2022-07-15",
-     "licence": "lov2",
-     "id": "5faa10c1add575fc841963e6",
-     "fichiers": [
-      [
-       "Export au format CSV",
-       "csv",
-       null,
-       "https://data.grandpoitiers.fr/api/explore/v2.1/catalog/datasets/donnees-du-repertoire-national-des-elus-locaux-municipaux-communautaires-epci-d0/exports/csv"
-      ],
-      [
-       "Export au format JSON",
-       "json",
-       null,
-       "https://data.grandpoitiers.fr/api/explore/v2.1/catalog/datasets/donnees-du-repertoire-national-des-elus-locaux-municipaux-communautaires-epci-d0/exports/json"
-      ]
-     ]
-    },
-    {
-     "titre": "Conseillers municipaux du Morbihan (Données du Répertoire national des élus locaux  : Municipaux)",
-     "org": "Ville de Lanester",
-     "maj": "2020-11-27",
-     "licence": "lov2",
-     "id": "66feb371978e150450436daf",
-     "fichiers": [
-      [
-       "donnees-du-repertoire-national-des-elus-locaux-municipaux-communautair",
-       "csv",
-       null,
-       "https://www.opendata56.fr/api/explore/v2.1/catalog/datasets/donnees-du-repertoire-national-des-elus-locaux-municipaux-communautaires-epci-de/exports/csv?use_labels=true"
-      ],
-      [
-       "donnees-du-repertoire-national-des-elus-locaux-municipaux-communautair",
-       "json",
-       null,
-       "https://www.opendata56.fr/api/explore/v2.1/catalog/datasets/donnees-du-repertoire-national-des-elus-locaux-municipaux-communautaires-epci-de/exports/json"
-      ]
-     ]
-    },
-    {
-     "titre": "Données du Répertoire national des élus locaux  : Municipaux, Communautaires (EPCI) , Départementaux, Régionaux",
-     "org": "Conseil départemental de l'Isère",
-     "maj": "2026-07-08",
-     "licence": "lov2",
-     "id": "5f031c028311b793c86dcf0d",
-     "fichiers": [
-      [
-       "donnees-du-repertoire-national-des-elus-locaux-municipaux-communautair",
-       "csv",
-       null,
-       "https://opendata.isere.fr/api/explore/v2.1/catalog/datasets/donnees-du-repertoire-national-des-elus-locaux-municipaux-communautaires-epci-de/exports/csv?use_labels=true"
-      ],
-      [
-       "donnees-du-repertoire-national-des-elus-locaux-municipaux-communautair",
-       "json",
-       null,
-       "https://opendata.isere.fr/api/explore/v2.1/catalog/datasets/donnees-du-repertoire-national-des-elus-locaux-municipaux-communautaires-epci-de/exports/json"
-      ]
-     ]
-    },
-    {
-     "titre": "Données du Répertoire National des Élus locaux : Municipaux, Communautaires (EPCI), Départementaux en Seine-Saint-Denis",
-     "org": "Seine-Saint-Denis - Le Département",
-     "maj": "2026-12-01",
-     "licence": "lov2",
-     "id": "6a0eba0d4780a16c39e21bad",
-     "fichiers": [
-      [
-       "donnees-du-repertoire-national-des-elus-locaux-municipaux-communautair",
-       "csv",
-       null,
-       "https://data.seinesaintdenis.fr/api/explore/v2.1/catalog/datasets/donnees-du-repertoire-national-des-elus-locaux-municipaux-communautaires-epci-de/exports/csv?use_labels=true"
-      ],
-      [
-       "donnees-du-repertoire-national-des-elus-locaux-municipaux-communautair",
-       "json",
-       null,
-       "https://data.seinesaintdenis.fr/api/explore/v2.1/catalog/datasets/donnees-du-repertoire-national-des-elus-locaux-municipaux-communautaires-epci-de/exports/json"
-      ]
-     ]
-    }
-   ]
-  },
-  {
-   "recherche": "HATVP",
-   "jeux": [
-    {
-     "titre": "Répertoire des représentants d'intérêts en Haute-Garonne (source HATVP)",
-     "org": "Conseil départemental de la Haute-Garonne - Haute-Garonne Open Data",
-     "maj": "2024-08-08",
-     "licence": "lov2",
-     "id": "66b44391aa492985b0a06f06",
-     "fichiers": [
-      [
-       "repertoire-representants-interets-haute-garonne.csv",
-       "csv",
-       null,
-       "https://data.haute-garonne.fr/api/explore/v2.1/catalog/datasets/repertoire-representants-interets-haute-garonne/exports/csv?use_labels=false"
-      ],
-      [
-       "repertoire-representants-interets-haute-garonne.json",
-       "json",
-       null,
-       "https://data.haute-garonne.fr/api/explore/v2.1/catalog/datasets/repertoire-representants-interets-haute-garonne/exports/json"
-      ],
-      [
-       "20240716-notice-open-data-repertoire-representants-interets-hatvp.pdf",
-       "pdf",
-       null,
-       "https://data.haute-garonne.fr/api/v2/catalog/datasets/repertoire-representants-interets-haute-garonne/attachments/20240716_notice_open_data_repertoire_representants_interets_hatvp_pdf"
-      ],
-      [
-       "Pour un meilleur encadrement du lobbying (2019) - Rapport Transparency",
-       "pdf",
-       null,
-       "https://data.haute-garonne.fr/api/v2/catalog/datasets/repertoire-representants-interets-haute-garonne/attachments/pour_un_meilleur_encadrement_du_lobbying_2019_rapport_transparency_international_france_pdf"
-      ],
-      [
-       "Lignes directrices Répertoire des représentants intérêts (2023-10) - H",
-       "pdf",
-       null,
-       "https://data.haute-garonne.fr/api/v2/catalog/datasets/repertoire-representants-interets-haute-garonne/attachments/lignes_directrices_repertoire_des_representants_interets_2023_10_hatvp_pdf"
-      ],
-      [
-       "repertoire-representants-interets-haute-garonne.csv",
-       "csv",
-       null,
-       "https://data.haute-garonne.fr/api/explore/v2.1/catalog/datasets/repertoire-representants-interets-haute-garonne/exports/csv?use_labels=true"
-      ]
-     ]
-    },
-    {
-     "titre": "Rendez-vous des représentants d'intérêts inscrits au répertoire de la HATVP avec les élus de la Ville de Nantes et Nantes Métropole",
-     "org": "Nantes Métropole",
-     "maj": "2026-12-22",
-     "licence": "lov2",
-     "id": "67c643f1919c789e46e26094",
-     "fichiers": [
-      [
-       "244400404_rdv-representants-interets-et-elus-nantes-metropole.csv",
-       "csv",
-       null,
-       "https://data.nantesmetropole.fr/api/explore/v2.1/catalog/datasets/244400404_rdv-representants-interets-et-elus-nantes-metropole/exports/csv?use_labels=true"
-      ],
-      [
-       "244400404_rdv-representants-interets-et-elus-nantes-metropole.json",
-       "json",
-       null,
-       "https://data.nantesmetropole.fr/api/explore/v2.1/catalog/datasets/244400404_rdv-representants-interets-et-elus-nantes-metropole/exports/json"
-      ]
-     ]
-    }
-   ]
-  },
-  {
-   "recherche": "cour des comptes rapports",
-   "jeux": [
-    {
-     "titre": "Rapports publiés par la Cour des comptes",
-     "org": "Cour des comptes",
-     "maj": "2017-06-22",
-     "licence": "odc-odbl",
-     "id": "57470e8688ee38574dd1b934",
-     "fichiers": [
-      [
-       "Rapports publiés par la Cour des comptes et métadonnées (2016)",
-       "zip",
-       2079894,
-       "https://static.data.gouv.fr/resources/rapports-publies-par-la-cour-des-comptes/20170622-221002/Rapports_publics_de_la_Cour_et_metadonnees_-_2016.zip"
-      ],
-      [
-       "Rapports publiés par la Cour des comptes et métadonnées (2013)",
-       "zip",
-       9228219,
-       "https://static.data.gouv.fr/resources/rapports-publies-par-la-cour-des-comptes/20160526-175931/Rapports_publics_de_la_Cour_et_metadonnees_-_2013.zip"
-      ],
-      [
-       "Rapports publiés par la Cour des comptes et métadonnées (2014)",
-       "zip",
-       5293307,
-       "https://static.data.gouv.fr/resources/rapports-publies-par-la-cour-des-comptes/20160526-175236/Rapports_publics_de_la_Cour_et_metadonnees_-_2014.zip"
-      ],
-      [
-       "Rapports publiés par la Cour des comptes et métadonnées (2015)",
-       "zip",
-       4627625,
-       "https://static.data.gouv.fr/resources/rapports-publies-par-la-cour-des-comptes/20160526-174842/Rapports_publics_de_la_Cour_et_metadonnees_-_2015.zip"
-      ]
-     ]
-    },
-    {
-     "titre": "Rapports publiés par la Cour des comptes (2017, semestre 1 2018)",
-     "org": "Cour des comptes",
-     "maj": "2018-09-27",
-     "licence": "odc-odbl",
-     "id": "5afe90abc751df5c1416afe5",
-     "fichiers": [
-      [
-       "Rapports publiés par la Cour des comptes (semestre 1 2018)",
-       "zip",
-       274348795,
-       "https://static.data.gouv.fr/resources/rapports-publies-par-la-cour-des-comptes-2017-semestre-1-2018/20180927-193741/rapports-public-s1-2018.zip"
-      ],
-      [
-       "Rapports publiés par la Cour des comptes (2017)",
-       "zip",
-       278373897,
-       "https://static.data.gouv.fr/resources/rapports-publies-par-la-cour-des-comptes-2017/20180927-173755/rapportpublics2017-v2.zip"
-      ]
-     ]
-    }
-   ]
-  },
-  {
-   "recherche": "convention judiciaire intérêt public",
-   "jeux": []
-  },
-  {
-   "recherche": "marchés publics données essentielles",
-   "jeux": [
-    {
-     "titre": "Publication des données essentielles - marchés publics",
-     "org": null,
-     "maj": "2023-06-02",
-     "licence": "notspecified",
-     "id": "647a15967aadd09329cfb6a8",
-     "fichiers": []
-    },
-    {
-     "titre": "Publication des données essentielles des marchés publics MAJ 18_06_20",
-     "org": "Syndicat Mixte des Stations du Mercantour",
-     "maj": "2020-06-22",
-     "licence": "notspecified",
-     "id": "5eeb75b6525ac81acb314c4d",
-     "fichiers": [
-      [
-       "publication-donnees-essentielles-marches-marches-notifies-depuis-le-1-",
-       "xls",
-       79872,
-       "https://static.data.gouv.fr/resources/publication-des-donnees-essentielles-des-marches-publics-maj-18-06-20/20200622-112701/publication-donnees-essentielles-marches-marches-notifies-depuis-le-1-10-18-au-17-06-20.cvs.xls"
-      ],
-      [
-       "publication-donnees-essentielles-marches-marches-notifies-depuis-le-1-",
-       "xls",
-       79872,
-       "https://static.data.gouv.fr/resources/publication-des-donnees-essentielles-des-marches-publics-maj-18-06-20/20200618-161056/publication-donnees-essentielles-marches-marches-notifies-depuis-le-1-10-18-au-17-06-20.xls"
-      ]
-     ]
-    },
-    {
-     "titre": "Marchés 2017-2023 (Archive) - Données essentielles des marchés publics de GPSO",
-     "org": "Grand Paris Seine Ouest",
-     "maj": "2026-12-11",
-     "licence": "fr-lo",
-     "id": "6603644eaf895536bb8c8f69",
-     "fichiers": [
-      [
-       "donnees-essentielles-des-marches-publics-gpso.csv",
-       "csv",
-       null,
-       "https://data.seineouest.fr/api/explore/v2.1/catalog/datasets/donnees-essentielles-des-marches-publics-gpso/exports/csv?use_labels=true"
-      ],
-      [
-       "donnees-essentielles-des-marches-publics-gpso.json",
-       "json",
-       null,
-       "https://data.seineouest.fr/api/explore/v2.1/catalog/datasets/donnees-essentielles-des-marches-publics-gpso/exports/json"
-      ],
-      [
-       "GPSO données essentielles MP.xlsx",
-       "vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-       null,
-       "https://data.seineouest.fr/api/v2/catalog/datasets/donnees-essentielles-des-marches-publics-gpso/alternative_exports/gpso_donnees_essentielles_mp_xlsx"
-      ]
-     ]
-    },
-    {
-     "titre": "Données essentielles des marchés publics publiés sur marches-publics.info (AWS)",
-     "org": "Ministères économiques et financiers",
-     "maj": "2023-02-19",
-     "licence": "lov2",
-     "id": "5cdb1722634f41416ffe90e2",
-     "fichiers": [
-      [
-       "aws-marchespublics-annee-2022.json",
-       "json",
-       102836571,
-       "https://static.data.gouv.fr/resources/donnees-essentielles-des-marches-publics-publies-sur-marches-publics-info-aws/20230219-042540/aws-marchespublics-annee-2022.json"
-      ],
-      [
-       "aws-marchespublics-annee-2021.json",
-       "json",
-       114380529,
-       "https://static.data.gouv.fr/resources/donnees-essentielles-des-marches-publics-publies-sur-marches-publics-info-aws/20221225-042350/aws-marchespublics-annee-2021.json"
-      ],
-      [
-       "2021-05-02.json",
-       "json",
-       689195,
-       "https://static.data.gouv.fr/resources/donnees-essentielles-des-marches-publics-publies-sur-marches-publics-info-aws/20210524-200301/2021-05-02.json"
-      ],
-      [
-       "2021-05-01.json",
-       "json",
-       1116256,
-       "https://static.data.gouv.fr/resources/donnees-essentielles-des-marches-publics-publies-sur-marches-publics-info-aws/20210524-200246/2021-05-01.json"
-      ],
-      [
-       "2021-04-04.json",
-       "json",
-       1284951,
-       "https://static.data.gouv.fr/resources/donnees-essentielles-des-marches-publics-publies-sur-marches-publics-info-aws/20210516-115044/2021-04-04.json"
-      ],
-      [
-       "2021-04-03.json",
-       "json",
-       1091602,
-       "https://static.data.gouv.fr/resources/donnees-essentielles-des-marches-publics-publies-sur-marches-publics-info-aws/20210514-115401/2021-04-03.json"
-      ],
-      [
-       "2021-04-02.json",
-       "json",
-       1174841,
-       "https://static.data.gouv.fr/resources/donnees-essentielles-des-marches-publics-publies-sur-marches-publics-info-aws/20210514-115348/2021-04-02.json"
-      ],
-      [
-       "2021-04-01.json",
-       "json",
-       1300363,
-       "https://static.data.gouv.fr/resources/donnees-essentielles-des-marches-publics-publies-sur-marches-publics-info-aws/20210516-115031/2021-04-01.json"
-      ]
-     ]
-    },
-    {
-     "titre": "Marchés 2017-2023 (Archive) - Données essentielles des marchés publics de GPSO - modifications",
-     "org": "Grand Paris Seine Ouest",
-     "maj": "2026-04-07",
-     "licence": "fr-lo",
-     "id": "66036447af895536bb8c8f68",
-     "fichiers": [
-      [
-       "donnees-essentielles-des-marches-publics-gpso-modification.csv",
-       "csv",
-       null,
-       "https://data.seineouest.fr/api/explore/v2.1/catalog/datasets/donnees-essentielles-des-marches-publics-gpso-modification/exports/csv?use_labels=true"
-      ],
-      [
-       "donnees-essentielles-des-marches-publics-gpso-modification.json",
-       "json",
-       null,
-       "https://data.seineouest.fr/api/explore/v2.1/catalog/datasets/donnees-essentielles-des-marches-publics-gpso-modification/exports/json"
-      ]
-     ]
-    },
-    {
-     "titre": "Données essentielles marchés publics",
-     "org": "SYNDICAT MIXTE E-COLLECTIVITES",
-     "maj": "2025-08-20",
-     "licence": "lov2",
-     "id": "68a5cfa0663bbbe518f2db15",
-     "fichiers": [
-      [
-       "decp.xlsx",
-       "csv",
-       188,
-       "https://static.data.gouv.fr/resources/donnees-essentielles-marches-publics-6/20250820-134109/decp.csv"
-      ]
-     ]
-    },
-    {
-     "titre": "Données essentielles marchés publics",
-     "org": null,
-     "maj": "2024-04-15",
-     "licence": "lov2",
-     "id": "661d4a0caf0b1530a0dd6b64",
-     "fichiers": []
-    },
-    {
-     "titre": "Données essentielles marchés-publics",
-     "org": null,
-     "maj": "2019-07-16",
-     "licence": "notspecified",
-     "id": "5d2d9082634f4114c5e71bb4",
-     "fichiers": [
-      [
-       "ccpr-decp.csv",
-       "csv",
-       147,
-       "https://static.data.gouv.fr/resources/donnees-essentielles-marches-publics-1/20190716-105329/ccpr-decp.csv"
-      ]
-     ]
-    }
-   ]
-  },
-  {
-   "recherche": "députés depuis 1789",
-   "jeux": []
-  },
-  {
-   "recherche": "parrainages présidentielle",
-   "jeux": [
-    {
-     "titre": "Parrainages des candidats à l'élection présidentielle française de 2022",
-     "org": "Conseil constitutionnel",
-     "maj": "2022-03-07",
-     "licence": "other-pd",
-     "id": "61f109d1fdf76c4be0604d0c",
-     "fichiers": [
-      [
-       "Les parrainages au 07 mars 2022 au format JSON",
-       "json",
-       3520700,
-       "https://static.data.gouv.fr/resources/parrainages-des-candidats-a-lelection-presidentielle-francaise-de-2022/20220307-183354/parrainagestotal.json"
-      ],
-      [
-       "Les parrainages au 07 mars 2022 au format XLSX",
-       "xlsx",
-       653438,
-       "https://static.data.gouv.fr/resources/parrainages-des-candidats-a-lelection-presidentielle-francaise-de-2022/20220307-183333/parrainagestotal.xlsx"
-      ],
-      [
-       "Les parrainages au 07 mars 2022 au format CSV",
-       "csv",
-       1171235,
-       "https://static.data.gouv.fr/resources/parrainages-des-candidats-a-lelection-presidentielle-francaise-de-2022/20220307-183308/parrainagestotal.csv"
-      ],
-      [
-       "Les parrainages au 03 mars 2022 au format JSON",
-       "json",
-       3340667,
-       "https://static.data.gouv.fr/resources/parrainages-des-candidats-a-lelection-presidentielle-francaise-de-2022/20220303-192108/parrainagestotal.json"
-      ],
-      [
-       "Les parrainages au 03 mars 2022 au format XSLX",
-       "xlsx",
-       647221,
-       "https://static.data.gouv.fr/resources/parrainages-des-candidats-a-lelection-presidentielle-francaise-de-2022/20220303-192048/parrainagestotal.xlsx"
-      ],
-      [
-       "Les parrainages au 03 mars 2022 au format CSV",
-       "csv",
-       1071582,
-       "https://static.data.gouv.fr/resources/parrainages-des-candidats-a-lelection-presidentielle-francaise-de-2022/20220303-192022/parrainagestotal.csv"
-      ],
-      [
-       "Les parrainages au 01 mars 2022 au format JSON",
-       "json",
-       3085179,
-       "https://static.data.gouv.fr/resources/parrainages-des-candidats-a-lelection-presidentielle-francaise-de-2022/20220301-180939/parrainagestotal.json"
-      ],
-      [
-       "Les parrainages au 01 mars 2022 au format XSLX",
-       "xlsx",
-       597777,
-       "https://static.data.gouv.fr/resources/parrainages-des-candidats-a-lelection-presidentielle-francaise-de-2022/20220301-180908/parrainagestotal.xlsx"
-      ]
-     ]
-    },
-    {
-     "titre": "Parrainages des candidats à l'élection présidentielle française de 2017",
-     "org": "Conseil constitutionnel",
-     "maj": "2017-06-08",
-     "licence": "other-pd",
-     "id": "58b9774c88ee3824533614cb",
-     "fichiers": [
-      [
-       "Les parrainages au 18 mars 2017",
-       "csv",
-       1169916,
-       "https://static.data.gouv.fr/resources/parrainages/20170320-103202/parrainagestotal.csv"
-      ],
-      [
-       "Les parrainages au 18 mars 2017",
-       "json",
-       2500186,
-       "https://static.data.gouv.fr/resources/parrainages/20170320-103248/parrainagestotal.json"
-      ],
-      [
-       "Les parrainages au 14 mars 2017",
-       "csv",
-       963988,
-       "https://static.data.gouv.fr/resources/parrainages/20170320-103016/Parrainages_au_14-03-2017.csv"
-      ],
-      [
-       "Les parrainages au 14 mars 2017",
-       "json",
-       2061893,
-       "https://static.data.gouv.fr/resources/parrainages/20170320-103043/Parrainages_au_14-03-2017.json"
-      ],
-      [
-       "Les parrainages au 10 mars 2017",
-       "csv",
-       749875,
-       "https://static.data.gouv.fr/resources/parrainages/20170314-160525/Parrainages_au_10-03-2017.csv"
-      ],
-      [
-       "Les parraianges au 10 mars 2017",
-       "json",
-       1606688,
-       "https://static.data.gouv.fr/resources/parrainages/20170314-160658/Parrainages_au_10-03-2017.json"
-      ],
-      [
-       "Les parrainages au 7 mars 2017",
-       "csv",
-       630569,
-       "https://static.data.gouv.fr/resources/parrainages/20170310-190111/Parraianges_au_07-03-2017.csv"
-      ],
-      [
-       "Les parrainages au 7 mars 2017",
-       "json",
-       1352757,
-       "https://static.data.gouv.fr/resources/parrainages/20170310-190021/Parraianges_au_07-03-2017.json"
-      ]
-     ]
+     "id": "person/96742",
+     "type": "Person",
+     "identifier": "96742",
+     "label": "Jean-Luc MÉLENCHON",
+     "notation_codictPersonId": "96742",
+     "bday": "1951-08-19",
+     "hasGender": "http://publications.europa.eu/resource/authority/human-sex/MALE",
+     "hasHonorificPrefix": "http://publications.europa.eu/resource/authority/honorific/MR",
+     "hasMembership": [
+      "x23",
+      {
+       "id": "membership/96742-f-134551",
+       "type": "Membership",
+       "identifier": "96742-f-134551",
+       "notation_codictFunctionId": "134551",
+       "memberDuring": {
+        "id": "time-period/20090716-20100117",
+        "type": "PeriodOfTime",
+        "endDate": "2010-01-17",
+        "startDate": "2009-07-16"
+       },
+       "organization": "org/2879",
+       "role": "def/ep-roles/MEMBER",
+       "membershipClassification": "def/ep-entities/COMMITTEE_PARLIAMENTARY_SUB"
+      },
+      {
+       "id": "membership/96742-f-133049",
+       "type": "Membership",
+       "identifier": "96742-f-133049",
+       "notation_codictFunctionId": "133049",
+       "memberDuring": {
+        "id": "time-period/20090916-20140630",
+        "type": "PeriodOfTime",
+        "endDate": "2014-06-30",
+        "startDate": "2009-09-16"
+       },
+       "organization": "org/2891",
+       "role": "def/ep-roles/MEMBER_SUBSTITUTE",
+       "membershipClassification": "def/ep-entities/DELEGATION_PARLIAMENTARY"
+      },
+      {
+       "id": "membership/96742-f-132000",
+       "type": "Membership",
+       "identifier": "96742-f-132000",
+       "notation_codictFunctionId": "132000",
+       "memberDuring": {
+        "id": "time-period/20090716-20120118",
+        "type": "PeriodOfTime",
+        "endDate": "2012-01-18",
+        "startDate": "2009-07-16"
+       },
+       "organization": "org/2872",
+       "role": "def/ep-roles/MEMBER_SUBSTITUTE",
+       "membershipClassification": "def/ep-entities/COMMITTEE_PARLIAMENTARY_STANDING"
+      }
+     ],
+     "citizenship": "http://publications.europa.eu/resource/authority/country/FRA",
+     "placeOfBirth": "Tanger",
+     "familyName": "Mélenchon",
+     "givenName": "Jean-Luc",
+     "img": "https://www.europarl.europa.eu/mepphoto/96742.jpg",
+     "sortLabel": "MELENCHON",
+     "upperFamilyName": "MÉLENCHON",
+     "upperGivenName": "JEAN-LUC"
     }
    ]
   }
+ },
+ "cnccfp": [
+  [
+   "Elections législatives générales des 30 juin et 7 juillet 2024",
+   "6888e3794b617d420f807630",
+   "2025-07-29"
+  ],
+  [
+   "Comptes de campagne – Élection des représentants au Parlement européen des 8 et 9 juin 2024",
+   "68186b2cf4452b5949728079",
+   "2025-05-05"
+  ],
+  [
+   "Comptes de campagne – Élections sénatoriales générales du 24 septembre 2023",
+   "66d6bb99dc9fabe64358b755",
+   "2024-09-03"
+  ],
+  [
+   "Comptes de campagne – Élections territoriales de Saint-Martin et Saint-Barthélemy des 20 et 27 mars 2022",
+   "64faea8c338c2652a554a8d4",
+   "2023-11-30"
+  ],
+  [
+   "Comptes de campagne – Élections législatives générales des 12 et 19 juin 2022",
+   "64fae920331f58ede55b479e",
+   "2023-10-12"
+  ],
+  [
+   "Comptes de campagne – Élections aux élections départementales des 20 et 27 juin 2021",
+   "64355e6eea19cd729c707cdc",
+   "2023-04-11"
+  ],
+  [
+   "Comptes de campagne – Élections aux élections régionales et des conseillers aux assemblées de Corse, de Guyane et de Martinique des 20 et 27 juin 2021",
+   "642fbe553746df3192e1ff75",
+   "2023-04-07"
+  ],
+  [
+   "Elections sénatoriales des 27 septembre 2020 et 26 septembre 2021",
+   "63a1e59857aa3b1a046d9d08",
+   "2022-12-20"
+  ],
+  [
+   "Comptes de campagne – Élections municipales générales des 15 mars et 28 juin 2020",
+   "628b5221b091b92192a61152",
+   "2022-05-23"
+  ],
+  [
+   "Comptes de campagne – Élection des représentants au Parlement européen du 26 mai 2019",
+   "614c4ecb4c3251b9724b3eec",
+   "2021-09-23"
+  ],
+  [
+   "Comptes de campagne – Élection des conseillers à l’Assemblée de Corse générale",
+   "5cb07e1a8b4c41548c2b2b12",
+   "2019-04-12"
+  ],
+  [
+   "Comptes de campagne - Elections sénatoriales du 24 septembre 2017",
+   "5bee813e8b4c41676c51fc8e",
+   "2018-11-16"
+  ],
+  [
+   "Comptes de campagne – Élections législatives des 11 et 18 juin 2017",
+   "5b645c528b4c414d40af517e",
+   "2018-08-03"
+  ],
+  [
+   "Comptes de campagne - Elections partielles pour l'année 2016",
+   "59848d5fc751df68019a68b0",
+   "2019-03-27"
+  ],
+  [
+   "Comptes de campagne - Elections partielles pour l'année 2016",
+   "59848cb2c751df74d4875afe",
+   "2019-03-27"
+  ],
+  [
+   "Compte de campagne - Elections partielles pour l'année 2016",
+   "59848c13c751df68019a68af",
+   "2019-03-27"
+  ],
+  [
+   "Comptes de campagnes - Elections partielles pour l'année 2016",
+   "59848b4ec751df72f1012615",
+   "2019-03-27"
+  ],
+  [
+   "Comptes de campagne - élections partielles pour l'année 2016 ",
+   "59847830c751df556bf78845",
+   "2019-03-27"
+  ],
+  [
+   "Elections régionales des 6 et 13 décembre 2015",
+   "5819ed5288ee383645c65bb3",
+   "2016-11-02"
+  ],
+  [
+   "Comptes de campagne – Elections départementales des 22 et 29 mars 2015",
+   "575a925dc751df1d45ac31a1",
+   "2016-06-10"
+  ],
+  [
+   "Comptes de campagne – Elections départementales des 22 et 29 mars 2015",
+   "575a7a9588ee381899640390",
+   "2016-06-10"
+  ],
+  [
+   "Comptes de campagne – Election des représentants au Parlement européen du 25 mai 2014",
+   "568f7829c751df18cfc664bc",
+   "2016-01-08"
+  ],
+  [
+   "Comptes de campagne - Elections municipales des 23 et 30 mars 2014",
+   "568f7708c751df0fe6c664bc",
+   "2016-01-08"
+  ],
+  [
+   "Comptes de campagne - Elections sénatoriales du 28 septembre 2014",
+   "568141c988ee38427faf0bf7",
+   "2015-12-29"
+  ],
+  [
+   "Tableau général des élections législatives des 10 et 17 juin 2012",
+   "537d6f18a3a72973a2dc028a",
+   "2014-05-20"
+  ],
+  [
+   "Comptes des partis et groupements politiques",
+   "53699158a3a729239d203c2f",
+   "2026-11-19"
+  ]
  ]
 }

@@ -4,14 +4,14 @@ from collections import Counter, defaultdict
 from datetime import date
 from pathlib import Path
 
-import assemblee, concurrence, declarations, europe, gouvernement, lobbying, medias, parrainages, partis, presidentielle, senat, sondages, verifications, votes
+import assemblee, concurrence, declarations, entreprises, europe, gouvernement, lobbying, marches, medias, parrainages, partis, presidentielle, senat, sondages, verifications, votes
 from commun import iso, maintenant, norm, propre, slug, titre_nom
 
 RACINE = Path(__file__).resolve().parents[1]
 SORTIE, CACHE = RACINE / 'donnees', RACINE / '.cache-collecte'
 SOURCES = {'assemblee': assemblee, 'senat': senat, 'gouvernement': gouvernement, 'europe': europe, 'lobbying': lobbying, 'concurrence': concurrence, 'parrainages': parrainages, 'declarations': declarations,
-           'medias': medias, 'sondages': sondages, 'partis': partis, 'votes': votes, 'presidentielle': presidentielle, 'verifications': verifications}
-AVEC_CACHE = {'europe', 'sondages', 'votes', 'verifications'}
+           'medias': medias, 'sondages': sondages, 'partis': partis, 'votes': votes, 'presidentielle': presidentielle, 'verifications': verifications, 'entreprises': entreprises, 'marches': marches}
+AVEC_CACHE, AVEC_RECOLTES = {'europe', 'sondages', 'votes', 'verifications'}, {'entreprises', 'marches'}  # ces deux-là partent des acteurs déjà récoltés
 TYPES = ['personne', 'representant', 'organisation', 'parti', 'institution', 'decision', 'dossier', 'proprietaire', 'media', 'sondage']
 AUJ = date.today().isoformat()
 PARTS = 256
@@ -38,7 +38,8 @@ def recolter():
         e = {'nom': nom, **mod.SOURCE, 'releve': None, 'etat': 'ok', 'notes': []}
         ancien = json.loads(gzip.decompress(f.read_bytes())) if f.exists() else None
         try:
-            r = (mod.collecter(ancien['annexes'].get('cache') if ancien else None) if nom in AVEC_CACHE else mod.collecter()).etat()
+            memoire = ancien['annexes'].get('cache') if ancien else None
+            r = (mod.collecter(memoire, recoltes) if nom in AVEC_RECOLTES else mod.collecter(memoire) if nom in AVEC_CACHE else mod.collecter()).etat()
             r['releve'] = maintenant()
             f.write_bytes(gzip.compress(json.dumps(r, ensure_ascii=False).encode()))
         except Exception as x:
@@ -403,6 +404,22 @@ def relier_verifications(F, rec):
     return sorted(out, key=lambda v: (v[5], v[6]), reverse=True)
 
 
+def relier_marches(F, R, rec):
+    """Montants par entreprise, et une relation avec ses cinq premiers acheteurs publics."""
+    M = (rec.get('marches') or {'annexes': {}})['annexes'].get('marches', {})
+    euros = lambda v: f'{v / 1e9:.1f} Md€'.replace('.', ',') if v >= 1e9 else f'{v / 1e6:.1f} M€'.replace('.', ',') if v >= 1e6 else f'{v / 1e3:.0f} k€'
+    for s, m in M.items():
+        id = f'siren-{s}'
+        if id not in F: continue
+        F[id]['marches'] = m
+        for a, nom, n, total in m['acheteurs'][:5]:
+            if not nom or a == s or not a.isdigit() or total < 1e5: continue
+            aid = f'siren-{a}'
+            F.setdefault(aid, {'id': aid, 't': 'institution', 'n': titre_nom(nom), 's': 'Acheteur public', 'liens': [['Annuaire des entreprises', f'https://annuaire-entreprises.data.gouv.fr/entreprise/{a}']]})
+            R.append([id, 'marche', aid, None, None, f"{n} marché{'s' if n > 1 else ''}, {euros(total)}", None])
+    return len(M)
+
+
 def testes(F, tab):
     """Rattache à chaque personnalité les sondages où son nom figure parmi les hypothèses."""
     noms = defaultdict(list)
@@ -511,7 +528,7 @@ def principal():
     alias = fusionner_personnes(F, R)
     gouvernements(F, R, rec); totaux = presidentielles(F, R, rec); declarations_interets(F, rec)
     tab_sondages = relier_sondages(F, R, rec); relier_partis(F, rec); V, par_elu = relier_votes(F, rec)
-    P27 = presidentielle_2027(F, rec, tab_sondages); verifs = relier_verifications(F, rec)
+    P27 = presidentielle_2027(F, rec, tab_sondages); verifs = relier_verifications(F, rec); relier_marches(F, R, rec)
     testes(F, tab_sondages)
     D = dossiers(F, R)
     R = consolider([r for r in R if r[0] in F and r[2] in F])

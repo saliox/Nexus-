@@ -28,7 +28,7 @@ etapes = {'enquête', 'information judiciaire', 'témoin assisté', 'mise en exa
 for p in sorted((D / 'fiches').glob('*.json')):
     for id, f in json.loads(p.read_text(encoding='utf-8')).items():
         # chaque information vient d'un registre nommé ou d'un lien : une fiche sans relation ni lien ni source est refusée
-        exige(f.get('liens') or f.get('r') or f.get('gros') or f.get('comptes') or f.get('dossier') or f.get('mandats') or f.get('pres'), f'Fiche sans aucune source : {id}')
+        exige(f.get('liens') or f.get('r') or f.get('gros') or f.get('comptes') or f.get('dossier') or f.get('mandats') or f.get('pres') or f.get('marches'), f'Fiche sans aucune source : {id}')
 for p in sorted((R / 'redaction' / 'dossiers').glob('*.json')):
     d = json.loads(p.read_text(encoding='utf-8')); S = {s['n'] for s in d['sources']}
     for k in ('titre', 'domaine', 'date', 'accroche', 'resume', 'procedure', 'chronologie', 'acteurs', 'sources', 'limites', 'verifie_le'): exige(d.get(k), f'{p.name} : champ {k} manquant')

@@ -2,7 +2,7 @@
 import io, json, sys, unittest, zipfile
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'collecte'))
-import assemblee, commun, concurrence, construire, declarations, lobbying, medias, partis, presidentielle, senat, sondages, verifications, votes  # noqa: E402
+import assemblee, commun, concurrence, construire, declarations, entreprises, lobbying, marches, medias, partis, presidentielle, senat, sondages, verifications, votes  # noqa: E402
 
 NUL = {'@xsi:nil': 'true'}
 
@@ -146,10 +146,10 @@ class Deuxieme(unittest.TestCase):
 
     def test_presidentielle(self):
         c = 'nom,parti,famille_politique,statut,date_annonce,source,mis_a_jour\n' + ''.join(f'Zoé Fictive{i},Parti {i},X,Candidature déclarée,récit,https://exemple.fr/{i},2026-12-21\n' for i in range(12))
-        t = 'cand_nom,cand_prenom,cand_nb_voix,cand_rapport_exprim\nFICTIVE1,Zoé,100,12.50\n'
-        r = presidentielle.collecter(c.encode(), {1: t.encode(), 2: t.encode()}); C = r.annexes['candidats']
-        self.assertEqual(C[1], ['Zoé Fictive1', 'Parti 1', 'declaree', 'https://exemple.fr/1', '2026-12-21']); self.assertNotIn('récit', json.dumps(C)); self.assertEqual(r.annexes['resultats']['2022']['Zoé Fictive1'][1], [100, 12.5])
-        with self.assertRaises(ValueError): presidentielle.collecter(c.replace('déclarée', 'surprise').encode(), {1: t.encode(), 2: t.encode()})
+        t = 'num_tour,cand_nom,cand_prenom,cand_nb_voix,cand_rapport_exprim\n1,FICTIVE1,Zoé,100,12.50\n1,FICTIVE2,Zoé,90,11.50\n1,FICTIVE3,Zoé,80,10.50\n2,FICTIVE1,Zoé,200,60\n2,FICTIVE2,Zoé,150,40\n'
+        r = presidentielle.collecter(c.encode(), t.encode()); C = r.annexes['candidats']
+        self.assertEqual(C[1], ['Zoé Fictive1', 'Parti 1', 'declaree', 'https://exemple.fr/1', '2026-12-21']); self.assertNotIn('récit', json.dumps(C)); self.assertEqual(r.annexes['resultats']['2022']['Zoé Fictive1'], {1: [100, 12.5], 2: [200, 60.0]}); self.assertNotIn(2, r.annexes['resultats']['2022']['Zoé Fictive3'])
+        with self.assertRaises(ValueError): presidentielle.collecter(c.replace('déclarée', 'surprise').encode(), t.encode())
         F = {'an-1': {'id': 'an-1', 't': 'personne', 'n': 'Zoé Fictive1', 'mandats': [1]}}; tab = {'noms': ['Zoé Fictive1', 'Autre Personne'], 'lignes': [['1', construire.AUJ, 'Présidentielle', 'I', None, 1, 1, [[0, 1]], 0, []]]}
         p = construire.presidentielle_2027(F, {'presidentielle': r.etat()}, tab); x = next(c for c in p['candidats'] if c[0] == 'an-1'); self.assertEqual(x[5], 1); self.assertEqual(p['autres'], [[None, 'Autre Personne', 1]]); self.assertEqual([c[1] for c in p['candidats']], sorted(c[1] for c in p['candidats']))
 
@@ -159,6 +159,19 @@ class Deuxieme(unittest.TestCase):
         self.assertEqual([(v['auteur'], v['verdict'], v['date']) for v in V], [('Zoé Fictive', 'Faux', '2026-01-02')])
         F = {'an-1': {'t': 'personne', 'n': 'Zoé Fictive'}}; rec = {'verifications': {'annexes': {'verifications': V}}}; self.assertEqual(construire.relier_verifications(F, rec)[0][0], 'an-1'); self.assertEqual(len(F['an-1']['verif']), 1)
         F = {'an-1': {'t': 'personne', 'n': 'Zoé Fictive'}, 'an-2': {'t': 'personne', 'n': 'Zoé Fictive'}}; self.assertIsNone(construire.relier_verifications(F, rec)[0][0])  # homonymes : pas de rattachement
+
+
+    def test_dirigeants(self):
+        d = {'type_dirigeant': 'personne physique', 'nom': 'FICTIVE (DUPONT)', 'prenoms': 'ZOÉ MARIE', 'date_de_naissance': '1970-01', 'qualite': 'Président de SAS'}
+        x = lambda n, **k: {'siren': '123456789', 'nom_complet': 'SOCIÉTÉ', 'etat_administratif': 'A', 'nature_juridique': n, 'dirigeants': [{**d, **k}]}
+        f = lambda *R: entreprises.fonctions(R, 'Fictive', 'Zoé', '1970-01')
+        self.assertEqual(f(x('5710')), [['123456789', 'SOCIÉTÉ', 'Président de SAS']]); self.assertEqual(f(x('6540'), x('1000'), x('5710', date_de_naissance='1970-02'), x('5710', prenoms='ANNE ZOÉ'), x('5710', nom='FICTIVE-MARTIN')), [])
+
+    def test_marches(self):
+        t = 'uid,titulaire_id,titulaire_typeIdentifiant,acheteur_id,acheteur_nom,objet,montant,montant_rationalise,montant_anomalie,techniques,dateNotification,donneesActuelles\n'
+        l = 'a1,12345678900011,SIRET,98765432100011,Mairie,Travaux,100,100,,Sans objet,2024-05-01,true\n'; m = l.replace('a1', 'a2').replace(',100,100,,', ',9000000000,9000000000,true,')
+        M, n = marches.agreger(io.StringIO(t + l + l + m + l.replace('a1', 'a3').replace('true', 'false') + l.replace('123456789', '111111111')), {'123456789'})
+        self.assertEqual(n, 5); self.assertEqual({k: M['123456789'][k] for k in ('n', 'total', 'aberrants')}, {'n': 2, 'total': 100, 'aberrants': 1}); self.assertEqual(list(M), ['123456789']); self.assertEqual(M['123456789']['ans'], [['2024', 2, 100]])
 
 
 if __name__ == '__main__': unittest.main()

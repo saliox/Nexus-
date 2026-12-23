@@ -1,4 +1,4 @@
-# Méthodologie Nexus France
+# Méthodologie Nexus
 
 Couverture : tous les partis et responsables publics selon les mêmes critères, sans classement idéologique ni score de culpabilité.
 

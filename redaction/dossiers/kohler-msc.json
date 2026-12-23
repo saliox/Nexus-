@@ -1,0 +1,178 @@
+{
+ "verifie_le": "2026-12-23",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "Présidence d’Emmanuel Macron"
+ ],
+ "titre": "Alexis Kohler et l’armateur MSC : le parquet demande un non-lieu",
+ "domaine": "Corruption et probité",
+ "date": "2026-08-31",
+ "accroche": "Mis en examen depuis 2022. Une partie des faits prescrite, non-lieu demandé.",
+ "procedure": "Mise en examen, non-lieu demandé par le parquet",
+ "resume": [
+  {
+   "t": "Alexis Kohler, ancien secrétaire général de l’Élysée, est mis en examen depuis 2022 pour prise illégale d’intérêts.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Le parquet national financier a demandé un non-lieu le 31 août 2026. Le juge d’instruction doit encore décider.",
+   "s": [
+    1,
+    3
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "L’enquête porte sur ses liens familiaux avec les dirigeants de l’armateur MSC, et sur des décisions auxquelles il a participé comme haut fonctionnaire de 2009 à 2016.",
+   "s": [
+    2,
+    4
+   ]
+  },
+  {
+   "t": "En juillet 2026, la cour d’appel de Paris a jugé prescrits les faits antérieurs à 2014.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "L’association Anticor, partie civile, demande au contraire un procès.",
+   "s": [
+    3
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2018-06-04",
+   "t": "Ouverture d’une enquête, notamment après une plainte d’Anticor.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2020",
+   "t": "Ouverture d’une information judiciaire, après une nouvelle plainte d’Anticor.",
+   "s": [
+    5
+   ]
+  },
+  {
+   "d": "2022",
+   "t": "Mise en examen.",
+   "s": [
+    4
+   ]
+  },
+  {
+   "d": "2025-09-10",
+   "t": "La Cour de cassation demande de réexaminer la prescription.",
+   "s": [
+    5
+   ]
+  },
+  {
+   "d": "2026-07",
+   "t": "La cour d’appel de Paris écarte les faits d’avant 2014.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-08-31",
+   "t": "Le parquet national financier demande un non-lieu.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-alexis-kohler",
+   "nom": "Alexis Kohler",
+   "role": "Mis en examen pour prise illégale d’intérêts. Le parquet demande un non-lieu",
+   "etape": "mise en examen",
+   "type": "personne",
+   "qualite": "Secrétaire général de l’Élysée (2017–2025)"
+  },
+  {
+   "id": "nom-anticor",
+   "nom": "Anticor",
+   "role": "Association partie civile",
+   "etape": "partie plaignante",
+   "type": "organisation",
+   "qualite": "Association"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Alexis Kohler",
+   "t": "conteste toute infraction.",
+   "s": [
+    3
+   ]
+  }
+ ],
+ "limites": [
+  "Le juge d’instruction peut suivre le parquet ou ordonner un procès. Aucune décision trouvée au 23 décembre 2026.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Affaire d’Alexis Kohler : le parquet national financier requiert un non-lieu",
+   "editeur": "Le Club des juristes",
+   "url": "https://www.leclubdesjuristes.com/en-bref/affaire-dalexis-kohler-le-parquet-national-financier-requiert-un-non-lieu-dans-lenquete-pour-prise-illegale-dinterets-17439/",
+   "date": "2026-09-24",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 2,
+   "titre": "La cour d’appel de Paris juge une partie des faits prescrits",
+   "editeur": "La Gazette France, avec AFP",
+   "url": "https://www.lagazettefrance.fr/article/affaire-alexis-kohler-la-cour-d-appel-de-paris-juge-une-partie-des-faits-prescrits",
+   "date": "2026-07",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 3,
+   "titre": "Non-lieu requis pour Alexis Kohler",
+   "editeur": "AFP, Yahoo Actualités",
+   "url": "https://fr.news.yahoo.com/lieu-requis-alexis-kohler-laffaire-133243147.html",
+   "date": "2026-09-23",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 4,
+   "titre": "La cour d’appel de Paris confirme les poursuites contre Alexis Kohler",
+   "editeur": "Europe 1",
+   "url": "https://www.europe1.fr/node/173726",
+   "date": "2024-11-26",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 5,
+   "titre": "Une possible prescription partielle des faits ?",
+   "editeur": "Le Club des juristes",
+   "url": "https://www.leclubdesjuristes.com/justice/affaire-alexis-kohler-une-possible-prescription-partielle-des-faits-12024/",
+   "date": "2025-09-10",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  }
+ ],
+ "preuve": "Recoupé par des sources indépendantes"
+}

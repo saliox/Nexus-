@@ -1,0 +1,141 @@
+{
+ "verifie_le": "2026-12-23",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "Gouvernements d’Emmanuel Macron"
+ ],
+ "titre": "Éric Dupond-Moretti : relaxe définitive par la Cour de justice de la République",
+ "domaine": "Corruption et probité",
+ "date": "2023-11-29",
+ "accroche": "Jugé comme ministre pour prise illégale d’intérêts. Relaxé, sans pourvoi.",
+ "procedure": "Relaxe définitive",
+ "resume": [
+  {
+   "t": "La Cour de justice de la République a relaxé Éric Dupond-Moretti le 29 novembre 2023.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Le procureur général n’a pas formé de pourvoi : la relaxe est définitive.",
+   "s": [
+    3
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Le ministre de la Justice était poursuivi pour prise illégale d’intérêts, après avoir ordonné des enquêtes administratives sur des magistrats avec qui il avait eu des différends comme avocat.",
+   "s": [
+    2,
+    4
+   ]
+  },
+  {
+   "t": "La Cour a jugé que les faits matériels étaient établis, mais pas l’intention de commettre le délit.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "L’accusation avait demandé un an de prison avec sursis.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2023-11-29",
+   "t": "Relaxe prononcée après dix jours de procès.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2023-12-04",
+   "t": "Le procureur général annonce qu’il ne forme pas de pourvoi en cassation.",
+   "s": [
+    3
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA773443",
+   "nom": "Éric Dupond-Moretti",
+   "role": "Relaxé, faute d’intention établie",
+   "etape": "relaxe",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Éric Dupond-Moretti",
+   "t": "a dit son « soulagement » et vouloir « tourner la page ».",
+   "s": [
+    5
+   ]
+  }
+ ],
+ "limites": [
+  "La Cour de justice de la République juge les ministres. Elle est composée en majorité de parlementaires.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Éric Dupond-Moretti relaxé par la Cour de justice de la République",
+   "editeur": "Public Sénat",
+   "url": "https://www.publicsenat.fr/actualites/politique/justice-eric-dupond-moretti-relaxe",
+   "date": "2023-11-29",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 2,
+   "titre": "Procès d’Éric Dupond-Moretti : voici ce qu’a décidé la CJR",
+   "editeur": "Le Club des juristes",
+   "url": "https://www.leclubdesjuristes.com/justice/proces-deric-dupond-moretti-voici-ce-qua-decide-la-cjr-2-3822/",
+   "date": "2023-11-29",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 3,
+   "titre": "Pas de pourvoi en cassation dans l’affaire Éric Dupond-Moretti",
+   "editeur": "Le Club des juristes",
+   "url": "https://www.leclubdesjuristes.com/justice/pas-de-pourvoi-en-cassation-dans-laffaire-eric-dupont-moretti-comment-expliquer-cette-decision-3907/",
+   "date": "2023-12-04",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 4,
+   "titre": "Procès Dupond-Moretti : la CJR relaxe le ministre de la justice",
+   "editeur": "Actu-Juridique",
+   "url": "https://www.actu-juridique.fr/justice/proces-dupond-moretti-la-cjr-relaxe-le-ministre-de-la-justice/",
+   "date": "2023-11-29",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 5,
+   "titre": "Éric Dupond-Moretti confie son soulagement",
+   "editeur": "Europe 1",
+   "url": "https://www.europe1.fr/node/3484",
+   "date": "2023-11-29",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  }
+ ],
+ "preuve": "Recoupé par des sources indépendantes"
+}

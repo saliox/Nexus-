@@ -1,0 +1,185 @@
+{
+ "verifie_le": "2026-12-23",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "UMP et Les Républicains"
+ ],
+ "titre": "Patrick et Isabelle Balkany : fraude fiscale et blanchiment",
+ "domaine": "Fiscalité",
+ "date": "2023-01-09",
+ "accroche": "Culpabilité définitive pour fraude fiscale et blanchiment. Relaxe pour corruption.",
+ "procedure": "Culpabilité définitive, peines fixées à nouveau en 2023",
+ "resume": [
+  {
+   "t": "Patrick et Isabelle Balkany ont été condamnés pour fraude fiscale en mars 2020. Ils n’ont pas formé de pourvoi : cette condamnation est définitive.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Leur culpabilité pour blanchiment de fraude fiscale est aussi définitive. Un troisième procès a fixé les peines le 9 janvier 2023.",
+   "s": [
+    3,
+    4
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Peines du 9 janvier 2023 : quatre ans et demi de prison pour lui, trois ans et demi pour elle, 100 000 euros d’amende et dix ans d’inéligibilité. Elles se confondent avec celles de la fraude fiscale.",
+   "s": [
+    4
+   ]
+  },
+  {
+   "t": "La fraude est estimée à 13 millions d’euros par le fisc entre 2007 et 2014. Elle concerne notamment des villas à Saint-Martin et à Marrakech.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "t": "Le tribunal a relaxé Patrick Balkany du délit de corruption en 2019.",
+   "s": [
+    5
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2019-10-18",
+   "t": "Premier jugement sur le blanchiment. Relaxe pour corruption.",
+   "s": [
+    5
+   ]
+  },
+  {
+   "d": "2020-03-04",
+   "t": "Condamnation en appel pour fraude fiscale : quatre ans de prison dont un avec sursis pour lui, trois ans pour elle.",
+   "s": [
+    6
+   ]
+  },
+  {
+   "d": "2020-05-27",
+   "t": "Condamnation en appel pour blanchiment.",
+   "s": [
+    7
+   ]
+  },
+  {
+   "d": "2021-06",
+   "t": "La Cour de cassation confirme la culpabilité et demande de rejuger les peines.",
+   "s": [
+    3
+   ]
+  },
+  {
+   "d": "2023-01-09",
+   "t": "La cour d’appel fixe les nouvelles peines.",
+   "s": [
+    4
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA346",
+   "nom": "Patrick Balkany",
+   "role": "Condamné pour fraude fiscale et blanchiment : quatre ans et demi de prison, dix ans d’inéligibilité. Relaxé pour corruption",
+   "etape": "condamnation définitive",
+   "type": "personne",
+   "montant": 100000
+  },
+  {
+   "id": "nom-isabelle-balkany",
+   "nom": "Isabelle Balkany",
+   "role": "Condamnée pour fraude fiscale et blanchiment : trois ans et demi de prison, dix ans d’inéligibilité",
+   "etape": "condamnation définitive",
+   "type": "personne",
+   "montant": 100000,
+   "qualite": "Première adjointe au maire de Levallois-Perret"
+  }
+ ],
+ "reponses": [],
+ "limites": [
+  "La culpabilité est définitive. Nexus n’a pas cherché si les peines fixées en 2023 ont fait l’objet d’un nouveau pourvoi.",
+  "Un membre de leur famille a aussi été condamné. Il n’exerce pas de mandat et n’est pas nommé ici.",
+  "La position des intéressés n’a pas été relevée dans les sources lues.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Les Balkany renoncent à un pourvoi en cassation",
+   "editeur": "Europe 1",
+   "url": "https://www.europe1.fr/node/158613",
+   "date": "2020-03",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 2,
+   "titre": "Condamnations alourdies en appel pour les époux Balkany",
+   "editeur": "Dalloz Actualité",
+   "url": "https://www.dalloz-actualite.fr/flash/condamnations-alourdies-en-appel-pour-epoux-balkany",
+   "date": "2020-05-28",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 3,
+   "titre": "Époux Balkany : culpabilité confirmée mais cassation partielle",
+   "editeur": "Dalloz Actualité",
+   "url": "https://www.dalloz-actualite.fr/flash/epoux-balkany-culpabilite-confirmee-mais-cassation-partielle",
+   "date": "2021-07",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 4,
+   "titre": "Les époux Balkany condamnés pour blanchiment de fraude fiscale",
+   "editeur": "Europe 1",
+   "url": "https://www.europe1.fr/node/49919",
+   "date": "2023-01-09",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 5,
+   "titre": "Patrick Balkany relaxé pour corruption mais condamné pour blanchiment",
+   "editeur": "Public Sénat, avec AFP",
+   "url": "https://www.publicsenat.fr/actualites/non-classe/patrick-balkany-relaxe-pour-corruption-mais-condamne-pour-blanchiment-146411",
+   "date": "2019-10-18",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 6,
+   "titre": "Patrick Balkany condamné à cinq ans de prison en appel",
+   "editeur": "Europe 1",
+   "url": "https://www.europe1.fr/node/161008",
+   "date": "2020-05-27",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 7,
+   "titre": "Condamnation en appel des époux Balkany, communiqué",
+   "editeur": "Cour d’appel de Paris",
+   "url": "https://www.cours-appel.justice.fr/sites/default/files/2020-05/2020%2005%2027%20CP%20Balkany%20-%20condamnation%20blanchiment_0.pdf",
+   "date": "2020-05-28",
+   "primaire": true,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  }
+ ],
+ "preuve": "Recoupé par des sources indépendantes"
+}

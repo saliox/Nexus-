@@ -1,0 +1,141 @@
+{
+ "verifie_le": "2026-12-23",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "La France insoumise"
+ ],
+ "titre": "Adrien Quatennens : condamnation pour violences conjugales",
+ "domaine": "Vie politique",
+ "date": "2022-12-13",
+ "accroche": "Quatre mois de prison avec sursis, dans une procédure de plaider-coupable.",
+ "procedure": "Condamnation sur reconnaissance de culpabilité",
+ "resume": [
+  {
+   "t": "Le tribunal de Lille a condamné Adrien Quatennens, alors député, à quatre mois de prison avec sursis en décembre 2022.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "La procédure est un plaider-coupable : il a reconnu les faits.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Il est condamné pour des violences sans incapacité sur sa conjointe et pour l’envoi répété de messages malveillants.",
+   "s": [
+    3
+   ]
+  },
+  {
+   "t": "Il doit aussi 2 000 euros de dommages et intérêts. Son groupe l’a suspendu quatre mois.",
+   "s": [
+    4
+   ]
+  },
+  {
+   "t": "La France insoumise l’a investi de nouveau aux législatives de juin 2024, ce qui a fait débat à gauche.",
+   "s": [
+    5
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2021-10",
+   "t": "Période des faits, jusqu’en décembre 2021.",
+   "s": [
+    3
+   ]
+  },
+  {
+   "d": "2022-12-13",
+   "t": "Condamnation à Lille.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA720422",
+   "nom": "Adrien Quatennens",
+   "role": "Condamné à quatre mois de prison avec sursis",
+   "etape": "condamnation définitive",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Adrien Quatennens",
+   "t": "a dénoncé un « lynchage médiatique », puis a dit en 2024 regretter d’avoir « un jour levé la main ».",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "limites": [
+  "Aucun appel n’est signalé dans les sources lues. Le caractère définitif en est déduit.",
+  "La victime n’est pas nommée.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Adrien Quatennens dénonce un lynchage médiatique",
+   "editeur": "Europe 1",
+   "url": "https://www.europe1.fr/node/73505",
+   "date": "2022-12-14",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 2,
+   "titre": "Adrien Quatennens regrette d’avoir un jour levé la main",
+   "editeur": "Europe 1",
+   "url": "https://www.europe1.fr/politique/violences-conjugales-adrien-quatennens-regrette-davoir-un-jour-leve-la-main-et-certains-mots-de-sa-defense-4229366",
+   "date": "2024-02",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 3,
+   "titre": "Condamnation d’Adrien Quatennens : la réaction de Mathilde Panot",
+   "editeur": "Public Sénat",
+   "url": "https://www.publicsenat.fr/article/politique/condamnation-d-adrien-quatennens-demander-a-un-elu-de-demissionner-ca-n-existe-pas",
+   "date": "2022-12",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 4,
+   "titre": "La loi n’oblige pas Adrien Quatennens à démissionner",
+   "editeur": "Public Sénat",
+   "url": "https://www.publicsenat.fr/actualites/politique/la-loi-n-oblige-pas-adrien-quatennens-a-demissionner-la-morale-devrait-l",
+   "date": "2022-12-14",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 5,
+   "titre": "Législatives 2024 : Adrien Quatennens investi par LFI",
+   "editeur": "Europe 1",
+   "url": "https://www.europe1.fr/politique/legislatives-2024-adrien-quatennens-investi-par-lfi-rasuel-garrido-alexis-corbiere-et-danielle-simonnet-ecartes-4252853",
+   "date": "2024-06-15",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  }
+ ],
+ "preuve": "Recoupé par des sources indépendantes"
+}

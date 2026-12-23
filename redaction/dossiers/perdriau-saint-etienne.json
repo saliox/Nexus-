@@ -1,0 +1,139 @@
+{
+ "verifie_le": "2026-12-23",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "UMP et Les Républicains"
+ ],
+ "titre": "Chantage à la mairie de Saint-Étienne : Gaël Perdriau condamné en appel",
+ "domaine": "Corruption et probité",
+ "date": "2026-09-10",
+ "accroche": "Quatre ans de prison ferme et dix ans d’inéligibilité en appel.",
+ "procedure": "Condamnation en appel",
+ "resume": [
+  {
+   "t": "La cour d’appel de Lyon a condamné Gaël Perdriau, ancien maire de Saint-Étienne, le 10 septembre 2026.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "La peine est de cinq ans de prison, dont un avec sursis, 50 000 euros d’amende et dix ans d’inéligibilité.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "La cour le déclare coupable de chantage contre son premier adjoint, de détournement de fonds publics et d’association de malfaiteurs.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Le tribunal avait prononcé la même peine de prison en décembre 2025, avec cinq ans d’inéligibilité.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "t": "La cour a ordonné son incarcération immédiate.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2025-12-01",
+   "t": "Condamnation par le tribunal correctionnel de Lyon.",
+   "s": [
+    3
+   ]
+  },
+  {
+   "d": "2026-06-08",
+   "t": "Ouverture du procès en appel.",
+   "s": [
+    4
+   ]
+  },
+  {
+   "d": "2026-09-10",
+   "t": "La cour d’appel de Lyon confirme la culpabilité.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-gael-perdriau",
+   "nom": "Gaël Perdriau",
+   "role": "Condamné en appel à cinq ans de prison, dont un avec sursis, et dix ans d’inéligibilité",
+   "etape": "condamnation non définitive",
+   "type": "personne",
+   "montant": 50000,
+   "qualite": "Maire de Saint-Étienne (2014–2025), ancien membre des Républicains"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Gaël Perdriau",
+   "t": "affirme sa « totale innocence ».",
+   "s": [
+    4
+   ]
+  }
+ ],
+ "limites": [
+  "Un pourvoi était possible pendant dix jours. Nexus n’a pas trouvé s’il a été formé : l’étape affichée est la plus prudente.",
+  "La victime et les autres condamnés ne sont pas nommés ici.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Arrêt de condamnation du 10 septembre 2026, communiqué",
+   "editeur": "Cour d’appel de Lyon",
+   "url": "https://www.cours-appel.justice.fr/sites/default/files/2026-09/Communiqu%C3%A9%20de%20presse%20SAINT-ETIENNE_1.pdf",
+   "date": "2026-09-10",
+   "primaire": true,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 2,
+   "titre": "Quatre ans ferme et retour en prison pour l’ex-maire",
+   "editeur": "La Gazette France, avec AFP",
+   "url": "https://www.lagazettefrance.fr/article/sextape-a-saint-etienne-quatre-ans-ferme-et-retour-en-prison-pour-l-ex-maire-gael-perdriau",
+   "date": "2026-09-10",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 3,
+   "titre": "Gaël Perdriau condamné à quatre ans de prison ferme",
+   "editeur": "Le Club des juristes",
+   "url": "https://www.leclubdesjuristes.com/en-bref/affaire-du-chantage-a-la-sextape-a-saint-etienne-gael-perdriau-condamne-a-quatre-ans-de-prison-ferme-et-ineligibilite-immediate-13195/",
+   "date": "2025-12-01",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 4,
+   "titre": "L’ex-maire de Saint-Étienne redit son innocence",
+   "editeur": "La Gazette France, avec AFP",
+   "url": "https://www.lagazettefrance.fr/article/chantage-a-la-sextape-l-ex-maire-de-saint-etienne-redit-son-innocence-a-son-proces-en-appel",
+   "date": "2026-06-08",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  }
+ ],
+ "preuve": "Recoupé par des sources indépendantes"
+}

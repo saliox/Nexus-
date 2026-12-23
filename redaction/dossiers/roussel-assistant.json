@@ -1,0 +1,125 @@
+{
+ "verifie_le": "2026-12-23",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "Parti communiste"
+ ],
+ "titre": "Fabien Roussel : enquête sur un ancien emploi d’assistant parlementaire",
+ "domaine": "Corruption et probité",
+ "date": "2022-03-11",
+ "accroche": "Enquête préliminaire ouverte en 2022. Aucun jugement.",
+ "procedure": "Enquête préliminaire",
+ "resume": [
+  {
+   "t": "Le parquet national financier a ouvert une enquête préliminaire visant Fabien Roussel pour détournement de fonds publics et recel. Il l’a confirmé en mars 2022.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Aucun jugement n’a été rendu dans les sources trouvées.",
+   "s": [
+    3
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Mediapart affirme qu’il a été payé comme assistant du député Jean-Jacques Candelier entre 2009 et 2014 sans réellement travailler.",
+   "s": [
+    4,
+    3
+   ]
+  },
+  {
+   "t": "L’enquête a été confiée à l’office central de lutte contre la corruption.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2009",
+   "t": "Début de l’emploi en cause, jusqu’en 2014.",
+   "s": [
+    4
+   ]
+  },
+  {
+   "d": "2022-03-11",
+   "t": "Le parquet national financier confirme l’enquête.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA720692",
+   "nom": "Fabien Roussel",
+   "role": "Visé par une enquête préliminaire",
+   "etape": "enquête",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Fabien Roussel",
+   "t": "affirme avoir des documents qui prouvent son activité d’assistant parlementaire.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "limites": [
+  "Nexus n’a trouvé aucune information officielle récente. Une base citoyenne la présentait encore comme en cours à l’automne 2026.",
+  "L’accusation vient d’une enquête de presse. Une enquête préliminaire ne préjuge pas de la culpabilité.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Fabien Roussel soupçonné d’emploi fictif : une enquête ouverte",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/politique/parti-communiste-francais/fabien-roussel-soupconne-d-emploi-fictif-le-candidat-communiste-vise-par-une-enquete_5004872.html",
+   "date": "2022-03-11",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 2,
+   "titre": "Fabien Roussel visé par une enquête",
+   "editeur": "Europe 1, avec AFP",
+   "url": "https://www.europe1.fr/politique/fabien-roussel-vise-par-une-enquete-sur-des-soupcons-demploi-fictif-4098873",
+   "date": "2022-03-11",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 3,
+   "titre": "Fiche de suivi de la procédure",
+   "editeur": "Poligraph, base citoyenne",
+   "url": "https://poligraph.fr/affaires/fabien-roussel-soupcons-d-emploi-fictif-comme-assistant-parlementaire",
+   "date": "2026-10",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 4,
+   "titre": "Le candidat du PCF visé par une enquête",
+   "editeur": "ICI, avec AFP",
+   "url": "https://www.ici.fr/infos/politique/presidentielle-le-candidat-du-pcf-fabien-roussel-vise-par-une-enquete-sur-des-soupcons-d-emploi-1647013760",
+   "date": "2022-03-11",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  }
+ ],
+ "preuve": "Recoupé par des sources indépendantes"
+}

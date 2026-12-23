@@ -1,0 +1,158 @@
+{
+ "verifie_le": "2026-12-23",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "Les Écologistes"
+ ],
+ "titre": "Fête des Tuiles à Grenoble : Éric Piolle relaxé puis condamné en appel",
+ "domaine": "Marchés et aides publics",
+ "date": "2023-09-06",
+ "accroche": "8 000 € d’amende avec sursis pour favoritisme. Il n’a pas formé de pourvoi.",
+ "procedure": "Condamnation définitive pour Éric Piolle",
+ "resume": [
+  {
+   "t": "La cour d’appel de Grenoble a condamné Éric Piolle, maire de la ville, à 8 000 euros d’amende avec sursis pour favoritisme, le 6 septembre 2023.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Le tribunal l’avait relaxé en octobre 2022. Il a annoncé ne pas se pourvoir en cassation.",
+   "s": [
+    2,
+    3
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "La ville avait confié une partie de la Fête des Tuiles de 2015 à l’association Fusées, sans mise en concurrence.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "L’enquête avait été ouverte en 2018, après un signalement de la chambre régionale des comptes.",
+   "s": [
+    1,
+    4
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2018",
+   "t": "Ouverture d’une enquête par le parquet de Valence.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2022-10-25",
+   "t": "Le tribunal de Valence relaxe tous les prévenus.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2023-09-06",
+   "t": "La cour d’appel de Grenoble condamne Éric Piolle.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2023-09-14",
+   "t": "Éric Piolle annonce qu’il ne se pourvoit pas en cassation.",
+   "s": [
+    3
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-eric-piolle",
+   "nom": "Éric Piolle",
+   "role": "Condamné à 8 000 € d’amende avec sursis pour favoritisme",
+   "etape": "condamnation définitive",
+   "type": "personne",
+   "montant": 8000,
+   "qualite": "Maire de Grenoble, Les Écologistes"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Éric Piolle",
+   "t": "estime que la cour d’appel a reconnu l’absence de préjudice et d’intention, et que l’arrêt est « un réel danger pour la commande artistique ». Il renonce au pourvoi pour ne pas ajouter deux à trois ans de procédure.",
+   "s": [
+    3
+   ]
+  },
+  {
+   "de": "La ville de Grenoble",
+   "t": "estimait que la création de la fête demandait une connaissance particulière du milieu associatif et culturel.",
+   "s": [
+    5
+   ]
+  }
+ ],
+ "limites": [
+  "Trois fonctionnaires de la ville se sont pourvus en cassation. Le résultat n’a pas été trouvé. Ils ne sont pas nommés ici.",
+  "Une autre enquête, ouverte en 2025, n’est pas traitée dans ce dossier.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Le maire de Grenoble condamné à 8 000 euros d’amende",
+   "editeur": "Lyon Capitale",
+   "url": "https://www.lyoncapitale.fr/regions/aura/isere/affaire-de-la-fete-des-thuiles-le-maire-de-grenoble-condamne-a-8-000-euros-d-amende",
+   "date": "2023-09-06",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 2,
+   "titre": "Relaxe générale dans l’affaire de la Fête des Tuiles",
+   "editeur": "Lyon Capitale",
+   "url": "https://www.lyoncapitale.fr/?p=309642",
+   "date": "2022-10-25",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 3,
+   "titre": "Éric Piolle ne se pourvoit pas en cassation, communiqué",
+   "editeur": "Ville de Grenoble",
+   "url": "https://grenoble.fr/uploads/Externe/36/1733_516_CP-Pourvoi-en-cassation.pdf",
+   "date": "2023-09-14",
+   "primaire": true,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 4,
+   "titre": "Le maire Éric Piolle fixé mardi",
+   "editeur": "Lyon Capitale",
+   "url": "https://www.lyoncapitale.fr/?p=309400",
+   "date": "2022-10-24",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 5,
+   "titre": "Litige technique sur les éditions 2015 et 2016 de la Fête des Tuiles",
+   "editeur": "Ville de Grenoble",
+   "url": "https://www.grenoble.fr/uploads/Presse/pse_fichier/05/1284_368_Litige-technique-sur-les-editions-2015-et-2016-de-la-Fete-des-tuiles.pdf",
+   "date": "2021",
+   "primaire": true,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  }
+ ],
+ "preuve": "Recoupé par des sources indépendantes"
+}

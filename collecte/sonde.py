@@ -1,53 +1,85 @@
-"""Relevé d'échantillons (outil de développement, lancé à la main)."""
-import json, re
-from html import unescape
-from pathlib import Path
-from urllib.parse import quote, urljoin
+"""Sonde : regarde la structure réelle des sources avant d'écrire un collecteur. Lancée à la main, ne publie rien."""
+import csv, io, json, re, sys, zipfile
+import xml.etree.ElementTree as ET
+from collections import Counter
 from commun import telecharger, texte
-
 S = {}
-import signal
-def trop(*_): raise TimeoutError('45 secondes')
-signal.signal(signal.SIGALRM, trop)
-def essai(nom, f):
-    signal.alarm(45)
-    try: S[nom] = f()
-    except BaseException as e: S[nom] = f'ÉCHEC {type(e).__name__} {e}'[:300]
-    signal.alarm(0); Path('sonde.json').write_text(json.dumps(S, ensure_ascii=False, indent=0), encoding='utf-8')
-def lire(u): return texte(telecharger(u, essais=2, delai=60))
-net = lambda t: re.sub(r'\s+', ' ', unescape(re.sub('<[^>]+>', ' ', t))).strip()
-def page(u, n=2500, m=90):
-    h = lire(u); corps = re.sub(r'(?s)<(script|style|nav|header|footer).*?</\1>', ' ', h)
-    return {'octets': len(h), 'tables': [re.sub(r'\s+', ' ', t)[:1800] for t in re.findall(r'(?s)<table.*?</table>', h)[:2]], 'texte': net(corps)[:n], 'liens': [[net(t)[:120], urljoin(u, l)] for l, t in re.findall(r'(?s)<a[^>]+href="([^"#]+)"[^>]*>(.*?)</a>', corps) if net(t)][:m]}
-API = 'https://www.data.gouv.fr/api/1/'
-def jeux(q): return [[d['title'], d['id'], (d.get('organization') or {}).get('name'), d['last_update'][:10], [[r['title'][:80], r['format'], r['url'][:200]] for r in d['resources'][:4]]] for d in json.loads(lire(q))['data']]
-def gh(r): return [[x['tag_name'], x['published_at'][:10], [[a['name'], a['size']] for a in x['assets']][:30]] for x in json.loads(lire(f'https://api.github.com/repos/{r}/releases?per_page=2'))]
-import gzip, io, subprocess, tempfile, zipfile
-def pdf(u, mot, n=6000):
-    with tempfile.NamedTemporaryFile(suffix='.pdf') as f:
-        f.write(telecharger(u)); f.flush(); x = subprocess.run(['pdftotext', '-layout', f.name, '-'], capture_output=True, text=True).stdout
-    i = x.find(mot); return [len(x), x[max(i, 0):max(i, 0) + n]]
-lk = lambda h, m='': sorted({(net(b)[:120], a) for a, b in re.findall(r'(?s)<a[^>]+href="([^"]+)"[^>]*>(.*?)</a>', h) if re.search(m, a + b, re.I)})[:60]
-from urllib.request import Request, urlopen
-from commun import UA
-def debut(u, n=60000):
-    with urlopen(Request(u, headers=UA), timeout=40) as r: return [r.headers.get('Content-Length'), r.read(n)]
-essai('hatvp xml', lambda: (lambda x: [x[0], x[1].decode('utf-8', 'replace')[:9000]])(debut('https://www.hatvp.fr/livraison/merge/declarations.xml')))
-D = 'https://www.data.gouv.fr/api/1/datasets/'
-def jeux2(q): return [[d['title'], d['id'], (d.get('organization') or {}).get('name'), d['last_update'][:10], [[r['title'][:70], r['format'], r.get('filesize'), r['url'][:170]] for r in d['resources'][:9]]] for d in json.loads(lire(D + '?page_size=6&q=' + quote(q)))['data']]
-for q in ('répertoire national des élus', 'réserve parlementaire', 'élections législatives résultats candidats', 'inéligibilité compte de campagne conseil constitutionnel', 'subventions aux associations PLF jaune', 'légion d honneur'): essai('dg ' + q, lambda: jeux2(q))
-AN = 'https://data.assemblee-nationale.fr/static/openData/repository/17/'
-def zip1(u, k=1, m=2600):
-    b = telecharger(u, delai=40); z = zipfile.ZipFile(io.BytesIO(b)); n = [x for x in z.namelist() if x.endswith('.json')]; return [len(b), len(n), [z.read(x).decode()[:m] for x in n[:k]]]
-essai('an qg', lambda: zip1(AN + 'questions/questions_gouvernement/Questions_gouvernement.json.zip'))
-essai('an qe', lambda: zip1(AN + 'questions/questions_ecrites/Questions_ecrites.json.zip', 1, 1200))
-def ag():
-    b = telecharger(AN + 'vp/reunions/Agenda.json.zip', delai=40); z = zipfile.ZipFile(io.BytesIO(b))
-    for x in z.namelist():
-        if x.endswith('.json'):
-            t = z.read(x).decode()
-            if 'participantInterne' in t and 'absent' in t: return [len(b), t[:200], t[t.find('participants') - 20:][:1500], t[-900:]]
-essai('an agenda', ag)
-essai('hatvp avis', lambda: (lambda h: [len(h), lk(h, 'delib|avis|page|nomin')[:40]])(lire('https://www.hatvp.fr/consulter-les-deliberations-et-avis/')))
-essai('an sanctions', lambda: lk(lire('https://www.assemblee-nationale.fr/dyn/17/organes/bureau'), 'sanction|disciplin'))
-Path('sonde.json').write_text(json.dumps(S, ensure_ascii=False, indent=0), encoding='utf-8')
+
+
+def essai(nom):
+    def d(f):
+        try: S[nom] = f()
+        except Exception as x: S[nom] = f'ÉCHEC {type(x).__name__} {x}'
+    return d
+
+
+@essai('hatvp')
+def _():
+    b = telecharger('https://www.hatvp.fr/livraison/merge/declarations.xml'); T, Q, N, G, ex, tags = Counter(), Counter(), Counter(), [], {}, Counter()
+    for _, e in ET.iterparse(io.BytesIO(b)):
+        if e.tag != 'declaration': continue
+        g = e.find('general'); t = e.findtext('general/typeDeclaration/id') or '?'; T[t] += 1
+        Q[(t, e.findtext('general/qualiteMandat/codCategorieMandat') or '')] += 1
+        if len(G) < 3 and g is not None: G.append(ET.tostring(g, 'unicode')[:3500])
+        for x in e:
+            tags[x.tag] += 1; it = x.findall('items/items')
+            if it: N[(t, x.tag)] += len(it)
+            if it and x.tag not in ex and 'onjoint' not in x.tag and 'ollab' not in x.tag: ex[x.tag] = ET.tostring(it[0], 'unicode')[:1500]
+        e.clear()
+    return {'types': T.most_common(), 'categories': [[*k, v] for k, v in Q.most_common(40)], 'items': [[*k, v] for k, v in N.most_common(60)], 'balises': tags.most_common(), 'general': G, 'exemples': ex}
+
+
+@essai('rne')
+def _():
+    d = json.loads(texte(telecharger('https://www.data.gouv.fr/api/1/datasets/5c34c4d1634f4173183a64f1/'))); out = []
+    for r in d['resources']:
+        x = [r['title'], r['url'], r.get('filesize')]
+        if re.search('maires|region|depart|president', r['title'], re.I) and 'conseillers-municipaux' not in r['title']:
+            t = texte(telecharger(r['url'])).splitlines(); x += [len(t), t[:3]]
+        out.append(x)
+    return out
+
+
+@essai('reserve')
+def _():
+    out = []
+    for a in range(2012, 2019):
+        u = f'https://data.assemblee-nationale.fr/static/openData/repository/RESERVE_PARLEMENTAIRE/{a}_reserve_parlementaire.csv.zip'
+        try:
+            z = zipfile.ZipFile(io.BytesIO(telecharger(u, essais=1))); n = z.namelist()[0]; t = texte(z.read(n)).splitlines(); out.append([a, z.namelist(), len(t), t[:4]])
+        except Exception as x: out.append([a, str(x)])
+    p = texte(telecharger('https://data.assemblee-nationale.fr/autres/reserve-parlementaire', essais=1)); out.append(re.findall(r'href="([^"]*(?:reserve|RESERVE)[^"]*)"', p))
+    return out
+
+
+@essai('reserve senat')
+def _():
+    out = []
+    for u in ('https://www.senat.fr/dotation-daction-parlementaire.html', 'https://data.senat.fr/dotation-daction-parlementaire/', 'https://data.senat.fr/'):
+        try: p = texte(telecharger(u, essais=1)); out.append([u, len(p), re.findall(r'href="([^"]*(?:reserve|dotation|\.csv|\.zip)[^"]*)"', p)[:30]])
+        except Exception as x: out.append([u, str(x)])
+    return out
+
+
+@essai('avis hatvp')
+def _():
+    p = texte(telecharger('https://www.hatvp.fr/consulter-les-deliberations-et-avis/')); i = p.find('<main'); return [len(p), re.sub(r'\s+', ' ', p[i:i + 6000]), re.findall(r'href="([^"]+)"', p)[60:160], re.findall(r'(?:ajax|admin-ajax|wp-json|\.json|\.csv)[^"\' ]{0,120}', p)[:20]]
+
+
+@essai('questions')
+def _():
+    out = []
+    for leg in (17, 16, 15, 14):
+        for s in (f'https://data.assemblee-nationale.fr/static/openData/repository/{leg}/questions/questions_gouvernement/Questions_gouvernement.json.zip', f'https://data.assemblee-nationale.fr/static/openData/repository/{leg}/questions/questions_ecrites/Questions_ecrites.json.zip',
+                  f'https://data.assemblee-nationale.fr/static/openData/repository/{leg}/questions/questions_gouvernement/Questions_gouvernement_{"XVII" if leg == 17 else "XVI" if leg == 16 else "XV" if leg == 15 else "XIV"}.json.zip', f'https://data.assemblee-nationale.fr/static/openData/repository/{leg}/questions/questions_ecrites/Questions_ecrites_{"XVI" if leg == 16 else "XV" if leg == 15 else "XIV"}.json.zip'):
+            try: b = telecharger(s, essais=1); z = zipfile.ZipFile(io.BytesIO(b)); out.append([s, len(b), len(z.namelist()), z.namelist()[:2]])
+            except Exception as x: out.append([s, str(x)])
+    return out
+
+
+@essai('question ecrite')
+def _():
+    p = texte(telecharger('https://data.assemblee-nationale.fr/travaux-parlementaires/questions/questions-ecrites')); L = re.findall(r'href="([^"]+\.zip)"', p); z = zipfile.ZipFile(io.BytesIO(telecharger('https://data.assemblee-nationale.fr' + next(x for x in L if 'json' in x)))); n = z.namelist(); q = json.loads(z.read(n[len(n) // 2])); return [L, len(n), q]
+
+
+print(json.dumps(S, ensure_ascii=False, indent=1))

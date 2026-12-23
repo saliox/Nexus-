@@ -1,5 +1,5 @@
 """Assemble les récoltes en fichiers publiables. Une source en panne garde sa dernière version valide."""
-import gzip, json, random, re, shutil, sys, time, traceback
+import gzip, json, random, re, shutil, sys, time, traceback, urllib.parse
 from collections import Counter, defaultdict
 from datetime import date
 from pathlib import Path
@@ -515,6 +515,50 @@ def accueil(F, rel, poids, tab, V, stats, P27=None, force=None, verifs=()):
     return {'construit': maintenant(), 'types': TYPES + ['vote'], 'compte': stats['fiches'], 'branches': B}
 
 
+def eventail(F, rel, poids, tab, V, P27, force, verifs):
+    """Le registre entier en éventail : branche, groupe, puis une case par fiche. Dans chaque groupe, les fiches les plus reliées sont les plus proches du centre."""
+    par = lambda t: [i for i, f in F.items() if f['t'] == t]
+    item = lambda i: [i, F[i]['n'].split(' : ')[0] if F[i]['t'] == 'dossier' else F[i]['n'][:90], poids[i]]
+    def groupes(L, cle, ordre=None, lien=None):
+        G = defaultdict(list)
+        for i in L: G[cle(i)].append(i)
+        noms = sorted(G, key=ordre or (lambda n: norm(n)))
+        return [[n, (lien or (lambda n: None))(n), [item(i) for i in sorted(G[n], key=lambda i: (-poids[i], norm(F[i]['n']), i))]] for n in noms]
+    q = lambda **k: '#/acteurs?' + urllib.parse.urlencode(k)
+    B = []
+    if P27:
+        G = {'declaree': [], 'pressentie': []}
+        for c in P27['candidats']: G[c[2]].append(c[0])
+        B.append(['presidentielle', 'Présidentielle 2027', 'personne', '#/presidentielle', [[n, '#/presidentielle', sorted((item(i) for i in G[k]), key=lambda x: norm(' '.join(x[1].split(' ')[1:])))] for k, n in (('declaree', 'Candidatures déclarées'), ('pressentie', 'Candidatures évoquées')) if G[k]]])
+    gouv = [i for i in F if i.startswith('gouv-')]
+    debut = lambda i: F[i].get('debut') or max((r[5] or '' for r in rel[i]), default='')
+    B.append(['gouvernements', 'Gouvernements', 'institution', '#/acteurs?t=institution', groupes(gouv, lambda i: f"Années {debut(i)[:3]}0" if debut(i) else 'Date inconnue', lambda n: n)])
+    pers = par('personne')
+    actifs = [i for i in pers if F[i].get('actif')]
+    dernier = lambda i: max([m[3] or m[2] or '' for m in F[i].get('mandats', [])] + [r[6] or r[5] or '' for r in rel[i] if r[0] == 'gouvernement' and not r[1]], default='')
+    anciens = [i for i in pers if not F[i].get('actif')]
+    B.append(['elus', 'Élus et dirigeants', 'personne', '#/acteurs?t=personne', groupes(actifs, lambda i: F[i].get('fac') or 'Autres fonctions', lien=lambda n: q(t='personne', a=1, g=n) if n != 'Autres fonctions' else None)
+              + groupes(anciens, lambda i: f'Jusqu’aux années {dernier(i)[:3]}0' if dernier(i) else 'Sans mandat national', lambda n: n, lambda n: '#/acteurs?t=personne&a=')])
+    L = lois(V); G = defaultdict(list)
+    for k, l in enumerate(L): G[l[3][:4]].append([f"#/vote/{l[0]}-{l[4][-1][0]}" if l[4] else f'#/votes?t={k}', sujet_loi(l[1])[:90], l[2]])
+    B.append(['votes', 'Votes des lois', 'vote', '#/votes', [[a, '#/votes', sorted(G[a], key=lambda x: (-x[2], x[1]))] for a in sorted(G)]])
+    pa = par('parti')
+    B.append(['partis', 'Partis', 'parti', '#/acteurs?t=parti', groupes(pa, lambda i: 'Avec des parlementaires rattachés' if any(r[0] == 'rattachement' for r in rel[i]) else 'Comptes publiés' if F[i].get('comptes') else 'Autres')])
+    B.append(['dossiers', 'Affaires', 'dossier', '#/dossiers', groupes(par('dossier'), lambda i: F[i]['s'], lien=lambda n: '#/dossiers?d=' + urllib.parse.quote(n))])
+    sorte = lambda i: re.sub(r'^(Cabinet de conseil|Société commerciale|Organisation (?:syndicale et )?professionnelle|Fédération professionnelle|Syndicat|Établissement public).*', r'\1', F[i]['s'].split(',')[0])
+    fam = {'Société commerciale': 'Entreprises', 'Cabinet de conseil': 'Cabinets de conseil', "Cabinet d'avocats": 'Cabinets d’avocats', 'Association': 'Associations', 'Fondation': 'Fondations', 'Chambre consulaire': 'Chambres consulaires', 'Établissement public': 'Établissements publics',
+           'Organisation professionnelle': 'Organisations professionnelles', 'Organisation syndicale et professionnelle': 'Organisations professionnelles', 'Fédération professionnelle': 'Organisations professionnelles', 'Syndicat': 'Organisations professionnelles'}
+    B.append(['lobby', 'Lobbying', 'representant', '#/acteurs?t=representant', groupes(par('representant'), lambda i: fam.get(sorte(i), 'Autres organisations'))])
+    B.append(['decisions', 'Sanctions', 'decision', '#/acteurs?t=decision&o=liens', groupes(par('decision'), lambda i: (F[i].get('date') or '?')[:4], lambda n: n)])
+    B.append(['medias', 'Médias et milliardaires', 'media', '#/medias', groupes(par('proprietaire'), lambda i: 'Propriétaires', lien=lambda n: '#/medias') + groupes(par('media'), lambda i: {'Presse': 'Presse', 'Télévision': 'Télévision', 'Radio': 'Radio', 'Site': 'Sites'}.get(F[i]['s'].split(' ')[0].split(',')[0], 'Autres médias'))])
+    B.append(['sondages', 'Sondages', 'sondage', '#/sondages', groupes(par('sondage'), lambda i: (F[i].get('date') or '?')[:4], lambda n: n)])
+    if verifs: B.append(['verifications', 'Affirmations vérifiées', 'verif', '#/verifications', [[n, '#/verifications', [[f'#/verifications?q={urllib.parse.quote(v[1])}', f'{v[1]} : {v[2]}'[:90], 1] for v in verifs if v[3] == n]] for n in sorted({v[3] for v in verifs})]])
+    if force: B.append(['force', 'Usage de la force', 'force', '#/force', [[p['titre'], f"#/force?p={p['cle']}", [[f"#/force?p={p['cle']}", x[:90], 1] for x in [s['titre'] for s in p.get('series', [])] + [f"{c['n']:,} {c['quoi']}".replace(',', '\u202f', 1) if c['n'] > 999 else f"{c['n']} {c['quoi']}" for c in p.get('constats', [])] + [d['nom'] for d in p.get('decisions', [])] + ([p['tableau']['titre']] if p.get('tableau') else [])] or [[f"#/force?p={p['cle']}", 'Déclarations publiques', 1]]] for p in force['parties']]])
+    ecrire(SORTIE / 'eventail.json', {'construit': maintenant(), 'branches': [[c, n, t, l, [[g[0], g[1], len(g[2])] for g in G]] for c, n, t, l, G in B]})
+    ecrire(SORTIE / 'eventail-noms.json', {c: [g[2] for g in G] for c, _, _, _, G in B})
+    print('éventail :', {b[0]: sum(len(g[2]) for g in b[4]) for b in B})
+
+
 def principal():
     rec, etat = recolter()
     essentiels = [s for s in ('assemblee', 'senat', 'lobbying') if s not in rec]
@@ -606,6 +650,7 @@ def principal():
     if P27: ecrire(SORTIE / 'presidentielle.json', P27)
     ecrire(SORTIE / 'verifications.json', {'lignes': verifs, 'types': {v[0]: F[v[0]]['t'] for v in verifs if v[0]}, 'noms': {v[0]: F[v[0]]['n'] for v in verifs if v[0]}})
     ecrire(SORTIE / 'accueil.json', accueil(F, rel, poids, tab_sondages, V, stats, P27, force, verifs))
+    eventail(F, rel, poids, tab_sondages, V, P27, force, verifs)
     ecrire(SORTIE / 'etat.json', {'construit': maintenant(), 'sources': list(etat.values()), 'stats': stats, 'sources_dossiers': sources, 'verifies': None})
     taille = sum(p.stat().st_size for p in SORTIE.rglob('*') if p.is_file())
     print(json.dumps({'fiches': stats['fiches'], 'relations': stats['relations'], 'total_relations': len(R), 'activites': stats['activites'], 'fusions': len(alias), 'grandes': gros, 'Mo': round(taille / 1e6, 1)}, ensure_ascii=False))

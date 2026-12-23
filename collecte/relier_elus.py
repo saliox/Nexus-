@@ -93,7 +93,7 @@ def reserve(F, A, trouver, alias, rec, dico, ecrire):
     if not C: return
     P, inconnus, vus, an_tot = defaultdict(list), Counter(), {}, defaultdict(lambda: [0, 0])
     def elu(qui, ch, an):  # le Sénat écrit « NOM Prénom » : on essaie aussi en remettant le nom à la fin, et il faut un mandat dans cette assemblée cette année-là
-        T = qui.split(' '); mandat = lambda f: any(('Sénat' if ch == 'senat' else 'Député') in m[0] and (m[2] or '')[:4] <= str(an) <= (m[3] or '9999')[:4] for m in f.get('mandats', []))
+        qui = re.sub(r'^(\S+) \((\w+)\) (.+)$', r'\3 \2 \1', qui); T = qui.split(' '); mandat = lambda f: any(('Sénat' if ch == 'senat' else 'Député') in m[0] and (m[2] or '')[:4] <= str(an) <= (m[3] or '9999')[:4] for m in f.get('mandats', []))
         return next((i for k in range(len(T)) if (i := trouver(A, F, ' '.join(T[k:] + T[:k]), f'{an}-06-30', mandat))), None)
     for L in C.values():
         for ch, an, qui, ben, obj, v, grp in L:

@@ -22,20 +22,26 @@ def pdf(u, mot, n=6000):
     with tempfile.NamedTemporaryFile(suffix='.pdf') as f:
         f.write(telecharger(u)); f.flush(); x = subprocess.run(['pdftotext', '-layout', f.name, '-'], capture_output=True, text=True).stdout
     i = x.find(mot); return [len(x), x[max(i, 0):max(i, 0) + n]]
-essai('senat cadeaux', lambda: pdf('https://www.senat.fr/fileadmin/cru-1797329324/Connaitre_le_Senat/Fiches_techniques/Deontologie/Liste_cadeaux_avantages_invitations.pdf', 'xx', 7000))
-essai('hatvp ie', lambda: page('https://www.hatvp.fr/repertoire-de-linfluence-etrangere/', 3500, 120))
-essai('hatvp ie html', lambda: re.findall(r'(?:https?:)?//[^"\' <>]+(?:json|csv|influence)[^"\' <>]*', lire('https://www.hatvp.fr/repertoire-de-linfluence-etrangere/'))[:40])
-essai('hatvp od', lambda: re.findall(r'href="([^"]+(?:json|csv|xml|influence)[^"]*)"', lire('https://www.hatvp.fr/open-data/'))[:40])
-for u in ('https://www.hatvp.fr/open-data-influence-etrangere/', 'https://www.hatvp.fr/influence-etrangere/repertoire/', 'https://www.hatvp.fr/agora/opendata/influence/agora_influence_etrangere.json'): essai(u, lambda: page(u, 900, 40))
-essai('an deonto liens', lambda: [l for l in page('https://www.assemblee-nationale.fr/dyn/deontologie', 10, 400)['liens']] + re.findall(r'href="([^"]*(?:deonto|don|voyage|invit)[^"]*)"', lire('https://www.assemblee-nationale.fr/dyn/deontologie')))
-def ressources(i): d = json.loads(lire(API + f'datasets/{i}/')); return [[r['title'][:90], r['format'], r['url']] for r in d['resources']]
-def tetes():
-    out = []
-    for t, f, u in ressources('6afdd1148cebd074e37794c6'):
-        try: x = telecharger(u, essais=1); out.append([t, u, len(x), texte(x)[:500]])
-        except Exception as e: out.append([t, u, str(e)[:80]])
-    return out
-essai('tdp', tetes)
-essai('arcom pages', lambda: [[k, len(re.findall('card-title', lire(f'https://www.arcom.fr/se-documenter/espace-juridique/decisions?page={k}')))] for k in (0, 10, 20, 30, 40, 50)])
-essai('arcom tags', lambda: sorted(set(re.findall(r'<option[^>]*value="(\d+)"[^>]*>([^<]+)</option>|name="([^"]*type[^"]*)"', lire('https://www.arcom.fr/se-documenter/espace-juridique/decisions'))))[:80])
+def tsv(u, a, b):
+    with tempfile.NamedTemporaryFile(suffix='.pdf') as f:
+        f.write(telecharger(u)); f.flush(); x = subprocess.run(['pdftotext', '-tsv', f.name, '-'], capture_output=True, text=True).stdout.split('\n')
+    return [len(x), x[a:b]]
+essai('senat tsv', lambda: tsv('https://www.senat.fr/fileadmin/cru-1797329324/Connaitre_le_Senat/Fiches_techniques/Deontologie/Liste_cadeaux_avantages_invitations.pdf', 0, 90))
+def dec(u):
+    h = lire(u); return [len(h), sorted(set(re.findall(r'href="([^"]+\.(?:pdf|csv|xlsx?)[^"]*|[^"]*(?:telechargement|visualisation|declaration|don|voyage)[^"]*)"', h)))[:40], net(re.sub(r'(?s)<(script|style|nav|header|footer).*?</\1>', ' ', h))[:1500]]
+essai('an declarations', lambda: dec('https://www.assemblee-nationale.fr/dyn/deontologie/declarations'))
+essai('an dons', lambda: dec('https://www.assemblee-nationale.fr/dyn/deontologie/declaration-deontologue'))
+essai('hatvp liste', lambda: (lambda h: [len(h), re.findall(r'https?:[^"\' <>]+(?:json|csv|api|ajax)[^"\' <>]*', h)[:15], net(re.sub(r'(?s)<(script|style|nav|header|footer).*?</\1>', ' ', h))[:2500], [l for l in re.findall(r'href="([^"]+)"', h) if 'influence' in l][:40]])(lire('https://www.hatvp.fr/repertoire-de-linfluence-etrangere/liste-des-entites-influence-enregistrees/')))
+for k in (0, 1, 5, 20, 45): essai(f'arcom {k}', lambda: (lambda h: [len(re.findall('card-title', h)), re.findall(r'(?s)<h2 class="card-title">.*?<a[^>]*>(.*?)</a>', h)[:2], re.findall(r'page=(\d+)', h)[-3:]])(lire('https://www.arcom.fr/se-documenter/espace-juridique/decisions' + (f'?page={k}' if k else ''))))
+essai('arcom filtres', lambda: re.findall(r'(?s)name="field_type_de_decision_target_id\[(\d+)\]".{0,400}?<label[^>]*>(.*?)</label>', lire('https://www.arcom.fr/se-documenter/espace-juridique/decisions'))[:90])
+def ent(u, m=60):
+    h = lire(u); out = []
+    for x in re.finditer(r'(?s)<(h[1-6]|button|summary|li class="col")[^>]*>(.*?)</', h): out.append([x[1][:9], net(x[2])[:70]])
+    ded = [o for i, o in enumerate(out) if i == 0 or o[0] != out[i - 1][0] or not o[0].startswith('li')]; return ded[:m]
+essai('senat struct', lambda: ent('https://www.senat.fr/scrutin-public/2025/scr2025-340.html')); essai('senat avant', lambda: (lambda h: h[max(h.find('senateur/') - 1500, 0):h.find('senateur/')])(lire('https://www.senat.fr/scrutin-public/2025/scr2025-340.html')))
+def seance():
+    z = zipfile.ZipFile(io.BytesIO(telecharger('https://data.assemblee-nationale.fr/static/openData/repository/17/loi/scrutins/Scrutins.json.zip'))); n = [x for x in z.namelist() if x.endswith('.json')][-1]; s = json.loads(z.read(n)).get('scrutin', {}); return {k: (v if isinstance(v, (str, type(None))) else str(v)[:120]) for k, v in s.items()}
+essai('an scrutin', seance)
+for u in ('https://www.assemblee-nationale.fr/connaissance/engagements-49-3.asp', 'https://www2.assemblee-nationale.fr/connaissance/engagements-49-3.asp', 'https://www.assemblee-nationale.fr/dyn/histoire-et-patrimoine/engagements-de-responsabilite-du-gouvernement-et-motions-de-censure-depuis-1958', 'https://www2.assemblee-nationale.fr/decouvrir-l-assemblee/engagements-de-responsabilite-du-gouvernement-et-motions-de-censure', 'https://www.assemblee-nationale.fr/dyn/decouvrir-l-assemblee/engagements-de-responsabilite-du-gouvernement-et-motions-de-censure'): essai(u[-70:], lambda: page(u, 700, 5))
+for leg in ('16', '15'): essai('agenda ' + leg, lambda: len(telecharger(f'https://data.assemblee-nationale.fr/static/openData/repository/{leg}/vp/reunions/Agenda{"" if leg == "16" else "_XV"}.json.zip')))
 Path('sonde.json').write_text(json.dumps(S, ensure_ascii=False, indent=0), encoding='utf-8')

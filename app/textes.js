@@ -9,12 +9,12 @@ const compte = (o, L, n, PAR, un, des) => `<p class="note" role="status">${o.plu
 const choix = (nm, titre, L, v, tous) => `<label>${titre}<select name="${nm}"><option value="">${tous}</option>${L.map(x => `<option${x === v ? ' selected' : ''}>${esc(x)}</option>`).join('')}</select></label>`;
 const REGLE = 'Un député a le droit de reprendre le texte d’une association, d’un syndicat ou d’une entreprise. Ici, il le dit lui-même. Beaucoup d’amendements ont une origine extérieure sans que ce soit écrit : l’absence d’un nom ne prouve rien.';
 const art = a => (t => t[0].toUpperCase() + t.slice(1))((a || '').toLowerCase().replace(/\bart\. ?/, 'article '));
-const amdt = (x, titre, qui) => `<li class="act"><p>«\u00a0${esc(x.dit)}\u00a0»</p><p class="etiq">${[jour(x.d), qui, titre && esc(titre), x.art && esc(art(x.art)), `<b>${esc(x.sort)}</b>`, x.u ? `<a href="${AN(x.u)}" rel="noopener">Texte officiel</a>` : ''].filter(Boolean).join('. ')}</p></li>`;
+const amdt = (x, titre, qui) => `<li class="act"><p>«\u00a0${esc(x.dit)}\u00a0»</p><p class="etiq">${[jour(x.d), qui, titre && esc(titre.replace(/^Pro(?:jet|position) de loi (?=pro(?:jet|position) de loi)/i, '')), x.art && esc(art(x.art)), `<b>${esc(x.sort)}</b>`, x.u ? `<a href="${AN(x.u)}" rel="noopener">Texte officiel</a>` : ''].filter(Boolean).join('. ')}</p></li>`;
 
 /* ---------- blocs d'une fiche ---------- */
 export const blocs = {
   async amd(o, f, z) {
-    const [n, ok, ori, top] = f.amd, L = ori ? (await o.lire(`amendements/${part(f.id)}.json`))[f.id] : [], li = l => amdt({ d: l[0], dit: l[6], art: l[2], sort: l[3], u: l[5] }, l[1], '');
+    const [n, ok, ori, top] = f.amd, L = ori ? (await o.lire(`amendements/${part(f.id)}.json`))[f.id] : [], li = l => amdt({ d: l[0], dit: l[5], art: l[2], sort: l[3], u: l[4] }, l[1], '');
     z.innerHTML = `<p>${o.plusieurs(n, 'amendement déposé', 'amendements déposés')} depuis 2022, dont ${o.plusieurs(ok, 'adopté', 'adoptés')}. Seul le premier signataire est compté.</p>${ori ? `<h3>Écrits avec une organisation, selon le député</h3><p><b>${o.plusieurs(ori, 'amendement le dit', 'amendements le disent')}.</b> Le plus souvent : ${top.map(t => `${esc(t[0])} (${t[1]})`).join(', ')}.</p><p class="note">${REGLE}</p><ul class="liste">${L.slice(0, 4).map(li).join('')}</ul>${L.length > 4 ? `<details><summary><b>Voir les autres (${nb(L.length - 4)})</b></summary><ul class="liste">${L.slice(4, 80).map(li).join('')}</ul></details>` : ''}` : '<p class="note">Aucun de ses amendements ne nomme une organisation à l’origine du texte, dans les phrases que Nexus sait reconnaître.</p>'}`;
   },
   async amo(o, f, z) {

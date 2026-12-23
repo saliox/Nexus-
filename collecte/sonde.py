@@ -1,5 +1,5 @@
 """Relevé d'échantillons (outil de développement, lancé à la main)."""
-import csv, gzip, io, json, re, urllib.parse, urllib.request, zlib
+import json, re, urllib.parse
 from pathlib import Path
 from commun import telecharger, texte
 R = {}
@@ -7,31 +7,38 @@ def essai(nom, f):
     try: R[nom] = f()
     except Exception as e: R[nom] = f'ECHEC {type(e).__name__} {e}'[:300]
 J = lambda u: json.loads(texte(telecharger(u)))
-def decp():
-    r = next(x for x in J('https://www.data.gouv.fr/api/1/datasets/608c055b35eb4e6ee20eb325/')['resources'] if x['url'].endswith('decp.csv.gz'))
-    q = urllib.request.Request(r['url'], headers={'User-Agent': 'Nexus/1.0', 'Range': 'bytes=0-400000'})
-    with urllib.request.urlopen(q, timeout=60) as x: t = zlib.decompressobj(31).decompress(x.read()).decode('utf-8', 'replace')
-    L = list(csv.DictReader(io.StringIO(t))); return [r['last_modified'], list(L[0]), L[5], L[900]]
-essai('decp', decp)
-def page(u, motif):
-    t = texte(telecharger(u)); L = list(dict.fromkeys(re.findall(r'href="([^"]*' + motif + r'[^"]*)"', t))); return [len(t), len(L), L[:12]]
-for n, u, m in (('fi1', 'https://www.franceinfo.fr/vrai-ou-fake/', r'_\d+\.html'), ('fi2', 'https://www.franceinfo.fr/vrai-ou-fake/2.html', r'_\d+\.html'), ('fi9', 'https://www.franceinfo.fr/vrai-ou-fake/40.html', r'_\d+\.html'), ('tf1', 'https://www.tf1info.fr/les-verificateurs/', r'\d+\.html'), ('tf1b', 'https://www.tf1info.fr/dossier/les-verificateurs-tf1-lci/', r'\d+\.html'), ('defacto', 'https://defacto-observatoire.fr/Fact-checks/', 'fact'), ('rfi', 'https://www.rfi.fr/fr/podcasts/les-d%C3%A9ssous-de-l-infox/', 'infox'), ('euronews', 'https://fr.euronews.com/my-europe/euroverify', 'euroverify'), ('f24', 'https://www.france24.com/fr/%C3%A9missions/info-ou-intox/', 'intox'), ('surl', 'https://lessurligneurs.eu/wp-json/wp/v2/posts?per_page=3&_fields=title,link,date,excerpt,acf,tags,categories', 'x')): essai(n, lambda: page(u, m) if n != 'surl' else J(u))
-def claims(u):
-    p = texte(telecharger(u)); return [json.loads(x) for x in re.findall(r'<script[^>]*ld\+json[^>]*>(.*?)</script>', p, re.S) if 'ClaimReview' in x][:1]
-def tf1():
-    L = page('https://www.tf1info.fr/les-verificateurs/', r'\d+\.html')[2]; o = []
-    for l in L[2:7]: o.append([l, json.dumps(claims(urllib.parse.urljoin('https://www.tf1info.fr/', l)), ensure_ascii=False)[:700]])
-    return o
-essai('tf1c', tf1)
-def surl():
-    p = texte(telecharger(J('https://lessurligneurs.eu/wp-json/wp/v2/posts?per_page=2')[1]['link'])); t = re.sub(r'\s+', ' ', re.sub('<[^>]+>', ' ', re.sub(r'<(script|style).*?</\1>', '', p, flags=re.S))); return t[1500:4200]
-essai('surlp', surl); essai('surlc', lambda: [[c['name'], c['slug'], c['count']] for c in J('https://lessurligneurs.eu/wp-json/wp/v2/categories?per_page=60')])
-essai('rob', lambda: texte(telecharger('https://www.franceinfo.fr/robots.txt'))[:1500])
-def ent():
+def jeu(q, n=8):
+    D = J('https://www.data.gouv.fr/api/1/datasets/?page_size=%d&q=%s' % (n, urllib.parse.quote(q)))['data']
+    return [[d['id'], d['title'][:110], (d.get('organization') or {}).get('name'), d['last_modified'][:10], [[r['title'][:70], r['format'], r['url'], r.get('filesize')] for r in d['resources'][:9]]] for d in D]
+essai('campagne', lambda: jeu('comptes de campagne élection présidentielle CNCCFP'))
+essai('dons', lambda: jeu('CNCCFP comptes de campagne 2024 législatives européennes', 6))
+def res(id): d = J('https://www.data.gouv.fr/api/1/datasets/' + id + '/'); return [d['title'], [[r['title'][:80], r['format'], r['url'], r.get('filesize')] for r in d['resources'][:14]]]
+essai('p2022', lambda: res('6253d5639cd8ac26faea5efe')); essai('p2017', lambda: jeu('élection présidentielle 23 avril et 7 mai 2017 résultats définitifs premier tour', 5)); essai('p2022t2', lambda: jeu('élection présidentielle 10 et 24 avril 2022 résultats définitifs second tour', 5))
+def lic():
     o = []
-    for n, p, a in (('NIEL', 'XAVIER', '1967-08'), ('LE PEN', 'MARINE', '1968-08'), ('GLUCKSMANN', 'RAPHAEL', '1979-10')):
-        r = J('https://recherche-entreprises.api.gouv.fr/search?' + urllib.parse.urlencode({'nom_personne': n, 'prenoms_personne': p, 'date_naissance_personne_min': a + '-01', 'date_naissance_personne_max': a + '-28', 'per_page': 25}))
-        o.append([n, r['total_results'], [[x['siren'], x['nom_complet'], x['nature_juridique'], x['etat_administratif'], x['categorie_entreprise'], [d for d in x['dirigeants'] if n in (d.get('nom') or '')][:1]] for x in r['results'][:8]]])
+    for u in ('https://hemicycle-france.fr/data', 'https://hemicycle-france.fr/data/', 'https://hemicycle-france.fr/mentions-legales', 'https://hemicycle-france.fr/robots.txt'):
+        try:
+            t = re.sub(r'\s+', ' ', re.sub('<[^>]+>', ' ', re.sub(r'<(script|style).*?</\1>', '', texte(telecharger(u)), flags=re.S)))
+            o.append([u, [t[max(0, m.start() - 250):m.start() + 350] for m in list(re.finditer(r'[Ll]icence|réutilis|CC[ -]BY', t))[:5]] or t[:600]])
+        except Exception as e: o.append([u, str(e)])
     return o
-essai('ent', ent)
+essai('licence', lic)
+essai('hemtout', lambda: texte(telecharger('https://hemicycle-france.fr/data/export/candidatures-presidentielle-2027.csv')))
+essai('rob', lambda: texte(telecharger('https://www.franceinfo.fr/robots.txt'))[600:5000])
+def pages():
+    o = []
+    for n in (3, 10, 15, 20, 25, 30, 35):
+        try: t = texte(telecharger(f'https://www.franceinfo.fr/vrai-ou-fake/{n}.html')); o.append([n, len(re.findall(r'href="(/vrai-ou-fake/[^"]+_\d+\.html)', t)), re.findall(r'href="(/vrai-ou-fake/[^"]+_\d+\.html)', t)[-1:]])
+        except Exception as e: o.append([n, str(e)])
+    return o
+essai('pages', pages)
+def cl():
+    o, t = [], texte(telecharger('https://www.franceinfo.fr/vrai-ou-fake/2.html')) + texte(telecharger('https://www.franceinfo.fr/vrai-ou-fake/10.html'))
+    for l in list(dict.fromkeys(re.findall(r'href="(/(?:vrai-ou-fake|replay-radio/le-vrai-du-faux)/[^"]+_\d+\.html)', t)))[:24]:
+        p = texte(telecharger('https://www.franceinfo.fr' + l)); c = [x for x in re.findall(r'<script[^>]*ld\+json[^>]*>(.*?)</script>', p, re.S) if 'ClaimReview' in x]
+        for x in c[:1]:
+            y = json.loads(x); y = next((z for z in (y if isinstance(y, list) else y.get('@graph', [y])) if z.get('@type') == 'ClaimReview'), {}); o.append([l[-60:], y.get('claimReviewed'), y.get('itemReviewed', {}).get('author'), y.get('reviewRating', {}).get('alternateName'), y.get('datePublished')])
+        if not c: o.append([l[-60:], None])
+    return o
+essai('claims', cl)
 Path('sonde.json').write_text(json.dumps(R, ensure_ascii=False, indent=1)[:90000], encoding='utf-8')

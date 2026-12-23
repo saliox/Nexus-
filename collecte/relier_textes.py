@@ -114,17 +114,22 @@ def meme_siege(f, dep, circ, quand, genre):
 def constitution(F, A, rec, V, lois, ecrire):
     D = annexe(rec, 'constit', 'decisions')
     if not D: return
-    P, tot, vus = [], defaultdict(Counter), Counter()
+    P, tot, vus, annulees = [], defaultdict(Counter), Counter(), []
     for num, nat, quand, titre, so, url, qui, duree in D:
         if nat in ('AN', 'SEN', 'D', 'I'):
             tot[quand[:4]][so.split(' - ')[0]] += 1
-            if not UTILES.search(so + ' ' + titre) or not qui: continue
+            if re.match('annulation', so, re.I): annulees.append((quand, titre, so, url, num))
+            if not qui or not UTILES.search(so): continue
             L = A.get(norm(qui), [])
             if len(L) != 1: continue
             f = F[L[0]]; dep, circ = lieu(titre)
             if nat in ('AN', 'SEN') and not (dep and meme_siege(f, dep, circ, quand, nat)): continue
-            if nat in ('D', 'I') and not any(re.match('Député|Sén', m[0]) and (m[2] or '0') <= quand and (not m[3] or (m[3][:4] >= str(int(quand[:4]) - 1))) for m in f.get('mandats', [])): continue
             f.setdefault('cc', []).append([quand, nat, titre, so, url, duree, num]); P.append([L[0], f['n'], quand, nat, so, duree, url, titre]); vus[so] += 1
+    # élection annulée : la décision ne nomme personne dans ce qu'elle décide. L'élu est celui dont le mandat s'arrête à cette date, au même siège, pour ce motif.
+    for quand, titre, so, url, num in annulees:
+        dep, circ = lieu(titre); j = date.fromisoformat(quand)
+        C = {id for id, f in F.items() if f['t'] == 'personne' for m in f.get('mandats', []) if m[3] and re.search('annul', m[4] or '', re.I) and m[1] and norm(m[1].split(',')[0]) == dep and abs((date.fromisoformat(m[3]) - j).days) <= 20}
+        if len(C) == 1 and not any(c[4] == url for c in F[(id := next(iter(C)))].get('cc', [])): F[id].setdefault('cc', []).append([quand, 'AN', titre, 'Annulation', url, None, num]); P.append([id, F[id]['n'], quand, 'AN', 'Annulation', None, url, titre]); vus['Annulation'] += 1
     # lois contrôlées, reliées au dernier vote de l'Assemblée quand le titre et la date concordent
     LL = [(norm(re.sub(r'^(?:Projet|Proposition) de ', '', l[1])), l[0], l[4][-1][0], l[4][-1][1]) for l in lois(V) if l[4]]; DC = []
     for num, nat, quand, titre, so, url, qui, duree in D:

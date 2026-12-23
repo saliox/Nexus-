@@ -8,9 +8,18 @@ from commun import Recolte, propre, telecharger, texte
 
 B = 'https://echanges.dila.gouv.fr/OPENDATA/CONSTIT/'
 SOURCE = {'titre': 'Décisions du Conseil constitutionnel (fonds CONSTIT)', 'editeur': 'Direction de l’information légale et administrative', 'licence': 'Licence Ouverte 2.0', 'url': 'https://www.data.gouv.fr/datasets/constit-les-decisions-du-conseil-constitutionnel', 'frequence': 'à chaque publication'}
-VERSION, NATURES = 2, {'DC', 'AN', 'SEN', 'D', 'I', 'PDR'}
+VERSION, NATURES = 3, {'DC', 'AN', 'SEN', 'D', 'I', 'PDR'}
 champ = lambda x, c: propre(unescape((re.search(rf'<{c}>([^<]*)', x) or ['', ''])[1]))
-NOMS = re.compile(r"\b(?:M\.|MM\.|Mme|Mmes|Mlle)\s+((?:[A-ZÉÈÀÂÎÔÇ][\w'’.-]+[ -]?){1,4}?(?:(?:d[eu]s?|l[ae]|d['’]|van|von|el|ben)\s*)*[A-ZÉÈÀÂÎÔÇ][\w'’ -]*?)(?=,| candidat| était| est | a |;|\.|\)| et | ayant| qui | au | dans )")
+CIV = r"(?:M\.|Mme|Mlle|Monsieur|Madame)"
+# la personne visée n'est lue que dans le dispositif, « Article 1er. M. X est déclaré inéligible » : ailleurs, le texte cite aussi le gagnant, l'auteur du recours ou un adversaire
+INEL = [re.compile(rf"({CIV} [^,;.()]{{4,70}}?) (?:est|sont) (?:déclarée?s? )?inéligible", re.I), re.compile(rf"pas lieu (?:de|à|,)[^.]{{0,60}}?(?:déclarer|prononcer)[^.]{{0,30}}?({CIV} [^,;.()]{{4,70}}?)(?= inéligible| en application|,|;|\.| pour | à compter|$)", re.I)]
+DUREE = re.compile(r"inéligible.{0,220}?(?:durée|pendant)[^.;]{0,20}?\b(un|deux|trois|quatre|cinq|six|dix|dix-huit|\d+) (ans?|mois)\b", re.I)
+
+
+def dispositif(corps):
+    """La partie qui décide, après le dernier « décide »."""
+    k = [m.end() for m in re.finditer(r"D ?[ÉE] ?C ?I ?D ?E ?:|\bd[ée]cide ?:?(?= ?(?:Article|Art\.|:))", corps, re.I)]
+    return corps[k[-1]:] if k else corps[max(0, corps.rfind('Article premier')):] if 'Article premier' in corps else corps[-1500:]
 
 
 def lire(x):
@@ -18,13 +27,13 @@ def lire(x):
     nat = champ(x, 'NATURE')
     if nat not in NATURES: return None
     so, t, url = champ(x, 'SOLUTION'), champ(x, 'TITRE'), champ(x, 'URL_CC').replace('http://', 'https://')
-    corps = propre(unescape(re.sub(r'<[^>]+>', ' ', x[x.find('<CONTENU'):])))
     qui = duree = None
-    if nat in ('AN', 'SEN', 'D', 'I'):
-        m = re.search(r'(?:situation|candidature|élection|à l.encontre|déchéance|mandat|compte de campagne) (?:de plein droit )?(?:de|d[’\']) ?((?:M\.|Mme|Mlle) [^,;(]{4,60}?)(?=,|;| candidat| en qualité| de sa qualité| \(| dans | lors| enregistr| par | a |\.)', corps) or re.search(r'((?:M\.|Mme|Mlle) [^,;(]{4,60}?), candidate? ', corps)
-        qui = propre(re.sub(r'^(?:M\.|Mme|Mlle) ', '', m[1])) if m else None
-        d = re.search(r'inéligibles?\b[^.;]{0,160}?(?:durée|pendant)[^.;]{0,25}?\b(un|deux|trois|quatre|cinq|dix|dix-huit|six|\d+) (ans?|mois)\b', corps, re.I)
-        duree = propre(f'{d[1].lower()} {d[2].lower()}') if d else None
+    if nat in ('AN', 'SEN') and re.search('in[ée]ligibilit', so, re.I):
+        d = dispositif(propre(unescape(re.sub(r'<[^>]+>', ' ', x[x.find('<CONTENU'):]))))
+        L = [propre(re.sub(rf'^{CIV} ', '', m[1])) for r in INEL for m in r.finditer(d)]
+        if len(set(L)) == 1: qui = L[0]
+        if qui and not re.match('non', so, re.I) and (m := DUREE.search(d)): duree = f'{m[1].lower()} {m[2].lower()}'
+    elif nat == 'D' and re.match('d[ée]ch[ée]ance', so, re.I) and (m := re.search(rf'd[ée]ch[ée]ance (?:de plein droit )?(?:de|d[’\']) ?{CIV} (.{{4,60}}?)(?=,| de | en | du mandat|$)', t, re.I)): qui = propre(m[1])
     return [champ(x, 'NUMERO'), nat, champ(x, 'DATE_DEC'), t, so, url, qui, duree]
 
 

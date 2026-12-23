@@ -5,7 +5,7 @@
 - Votes de chaque élu, loi par loi : Assemblée, Sénat, Parlement européen. Pour chaque loi, position de chaque groupe. Filtres : séance de nuit, veille d'interruption, peu de votants, thème.
 - Article 49.3 : texte, chaque utilisation depuis 1958, rappel sur la fiche du gouvernement, du parti et du Premier ministre.
 - Voyages et cadeaux déclarés par les députés et les sénateurs, par pays et par payeur. Répertoire de l'influence étrangère (HATVP).
-- Enquêtes et fuites de documents : quatre premières fiches, avec limites et réponses.
+- Enquêtes et fuites de documents : six premières fiches, avec limites et réponses, rappelées sur la fiche des acteurs.
 - Médias : décisions de l'Arcom et temps de parole par antenne, à côté du propriétaire.
 - Sondages : commanditaire en tête, noms ajoutés ou retirés d'une vague à l'autre, mises au point officielles.
 - Comptes de campagne des élus, conventions judiciaires, AMF, CNIL.

@@ -714,6 +714,10 @@ def principal():
     relier.influence(F, R, rec, poser); poser('mises-au-point.json', relier.annexe(rec, 'mises_au_point', 'mises') or [])
     relier.votes_senat(F, alias, rec, poser); relier.cadeaux(F, annuaire(F), R, alias, rec, trouver, poser); relier.medias(F, rec, poser)
     R = consolider([r for r in R if r[0] in F and r[2] in F])
+    for x in json.loads((RACINE / 'redaction' / 'fuites.json').read_text(encoding='utf-8'))['lignes']:
+        for i, role in x['acteurs']:
+            if i in F: F[i].setdefault('fui', []).append([x['id'], x['titre'], role, x['date'], x['media']])
+            else: print('fuite sans fiche :', i)
     relier.art49(F, R, rec, poser); resumer(F, R); voir_aussi(F)
     poids = Counter()
     for r in R: poids[r[0]] += 1; poids[r[2]] += 1

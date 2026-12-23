@@ -2,7 +2,7 @@
 import io, json, sys, unittest, zipfile
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'collecte'))
-import assemblee, commun, concurrence, construire, declarations, entreprises, lobbying, marches, medias, partis, presidentielle, senat, sondages, verifications, votes  # noqa: E402
+import assemblee, commun, concurrence, construire, controle, declarations, entreprises, lobbying, marches, medias, partis, presidentielle, senat, sondages, verifications, votes  # noqa: E402
 
 NUL = {'@xsi:nil': 'true'}
 
@@ -176,6 +176,14 @@ class Deuxieme(unittest.TestCase):
         self.assertEqual([i for i in F if i.startswith('gouv')], ['gouv-1'])  # une seule fiche pour les deux sources
         self.assertEqual(sorted((r[0], r[4]) for r in R), [('an-1', '2025-09-09'), ('an-3', '2025-09-09')])
         self.assertEqual(F['an-2']['missions'], [['Ministère du test', '2025-01-10', '2025-07-01']])  # en mission : pas ministre
+
+    def test_controle(self):
+        from datetime import date
+        docs = [('a', {'titre': 'A', 'verifie_le': '2026-01-01', 'procedure': 'Sanction contestée en appel'}), ('b', {'titre': 'B', 'verifie_le': '2026-01-01', 'procedure': 'Condamnation définitive'})]
+        self.assertEqual([p['titre'] for p in controle.a_reverifier(docs, date(2026, 2, 15))], ['À revérifier : A'])
+        self.assertEqual(len(list(controle.a_reverifier(docs, date(2026, 8, 1)))), 2)
+        self.assertEqual(len(list(controle.silencieuses([{'titre': 'S', 'releve': '2026-01-01T03:00Z'}, {'titre': 'T', 'releve': '2026-02-14T03:00Z'}], date(2026, 2, 15)))), 1)
+        self.assertEqual(sorted(controle.adresses({'sources': [{'url': 'https://a.fr/x'}], 'k': {'url': 'http://b.fr'}})), ['https://a.fr/x'])
 
     def test_sans_contact(self):
         from commun import sans_contact

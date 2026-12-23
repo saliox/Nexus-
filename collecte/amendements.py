@@ -9,7 +9,7 @@ from commun import Recolte, norm, propre, sans_contact, telecharger
 
 B = 'https://data.assemblee-nationale.fr/static/openData/repository/'
 SOURCE = {'titre': 'Amendements déposés à l’Assemblée', 'editeur': 'Assemblée nationale', 'licence': 'Licence Ouverte', 'url': 'https://data.assemblee-nationale.fr/travaux-parlementaires/amendements/tous-les-amendements', 'frequence': 'quotidienne'}
-VERSION = 'v1'
+VERSION = 'v2'
 AVEC = r"(?:(?:en[ ])?(?:étroite[ ])?(?:collaboration|lien|concertation|partenariat|coopération|coordination)(?:[ ]étroite)?[ ])?avec"
 DECLIC = re.compile(rf"""\b(?:travaillée?s?[ ]{AVEC}
     |(?:co-?)?(?:rédigé|élaboré|construit|écrit|préparé|conçu|discuté)e?s?[ ]{AVEC}
@@ -22,7 +22,7 @@ DECLIC = re.compile(rf"""\b(?:travaillée?s?[ ]{AVEC}
     |(?:déposé[ ]|fait[ ]|construit[ ])?en[ ](?:étroite[ ])?(?:lien|collaboration|concertation|partenariat|coordination)[ ]avec)[ ]?(?P<o>.{{2,240}})""", re.X | re.I)
 SUJET = re.compile(r'\b(?:amendement|sous-amendement|proposition d.amendement|présente rédaction|cette rédaction)\b', re.I)
 DET = r"^(?:(?:la|le|les|l|nos|notre|mes|mon|ses|une|un|plusieurs|certains|certaines|de nombreux|de nombreuses|des|de|d) )*"
-INSTITUTION = re.compile(DET + r'(?:m|mm|mme|mmes|monsieur|madame|dr|docteur|professeur|groupe(?! (?:la poste|vyv|sos|agricole|adp))|deputes?|deputees?|collegues?|co ?rapporteure?s?|rapporteure?s?|gouvernement|ministere|ministre|senat|senateurs?|senatrices?|commission|president|presidente|administration|services|conseil d etat|conseil constitutionnel|cour des comptes|parlementaires?|assemblee|auteurs?|amendement|article|dispositions?|present|presente|texte|projet|proposition|loi|directive|rapport|mission|premier ministre)\b')
+INSTITUTION = re.compile(DET + r'(?:m|mm|mme|mmes|monsieur|madame|dr|docteur|professeur|groupe(?! (?:la poste|vyv|sos|agricole|adp))|deputes?|deputees?|collegues?|co ?rapporteure?s?|rapporteure?s?|gouvernement|ministere|ministre|senat|senateurs?|senatrices?|commission|president|presidente|administration|services|conseil d etat|conseil constitutionnel|cour des comptes|parlementaires?|assemblee|auteurs?|amendement|article|dispositions?|present|presente|texte|projet|proposition|loi|directive|rapport|mission|premier ministre|(?:jeunes )?(?:socialistes?|insoumis|ecologistes?|republicains?|communistes?|centristes?)|parti|nouveau front populaire|france insoumise)\b')
 GENERIQUE = re.compile(DET + r'(?:autorites?|elus?|collectivites?|acteurs?|professionnels?|associations?|syndicats?|organisations?|representants?|partenaires?|entreprises?|citoyens?|maires?|experts?|juristes?|habitants?|personnes?|familles?|usagers?|filieres?|ong|collectifs?|federations?)\b')
 net = lambda h: propre(unescape(unescape(re.sub(r'<[^>]+>', ' ', h or ''))).replace('\xa0', ' ').replace('\u202f', ' '))
 
@@ -37,7 +37,7 @@ def origine(expose):
         if not SUJET.search(p): continue
         m = DECLIC.search(p)
         if not m or not SUJET.search(p[:m.start()][-170:] or p[:40]): continue
-        o = re.split(r"\s(?:afin|vise|visent|propose|proposent|permet|prévoit|tend|a pour|ont pour|pour (?:que|éviter|garantir)|dans le cadre|dont l|qui (?:vise|propose|permet))\b", m['o'], maxsplit=1)[0].strip(' ,;:.«»"'); o = re.sub(r'\s(?:et|ou|à)$', '', o)
+        o = re.split(r"\s(?:afin|vise|visent|propose|proposent|permet|prévoit|tend|a pour|ont pour|pour (?:que|éviter|garantir)|dans (?:le cadre|son|sa|ses|leurs?|une?)|lors d|dont l|qui (?:vise|propose|permet))\b", m['o'], maxsplit=1)[0].strip(' ,;:.«»"'); o = re.sub(r'\s(?:et|ou|à)$', '', o)
         if INSTITUTION.match(norm(o)): continue
         if not re.search(r'[A-ZÀÉÈ]', o if not GENERIQUE.match(norm(o)) else o.split(' ', 1)[-1]): continue  # « des associations de terrain » ne nomme personne
         out.append([sans_contact(p)[:420], sans_contact(o)[:200]])

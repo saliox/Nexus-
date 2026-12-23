@@ -38,6 +38,7 @@ def lisible(nom, D):
         if k == 's' and avant in ("'", '’'): return 's'
         if k == 'a' and m.start() and apres == ' ' and avant == ' ': return 'à'
         if k in PETITS and (m.start() or apres in ("'", '’')) and not (len(mots) == 1): return x.lower() if m.start() else x
+        if not m.start() and k in ('le', 'la', 'les', 'un', 'une', 'des', 'du') and len(mots) > 1: return x[0] + x[1:].lower()
         if k in SIGLES: return x
         if k in FORMES: return FORMES[k]
         if len(x) < 3: return x

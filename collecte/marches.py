@@ -8,7 +8,7 @@ from commun import UA, Recolte, norm, sans_contact, telecharger, texte
 
 JEU = 'https://www.data.gouv.fr/api/1/datasets/608c055b35eb4e6ee20eb325/'
 SOURCE = {'titre': 'Données essentielles de la commande publique', 'editeur': 'Colin Maudry, decp.info, d’après les acheteurs publics', 'licence': 'Licence Ouverte 2.0', 'url': 'https://www.data.gouv.fr/datasets/608c055b35eb4e6ee20eb325', 'frequence': 'hebdomadaire'}
-FRAICHEUR, VERSION = 6, 2
+FRAICHEUR, VERSION = 6, 3
 PLAFOND = 1_000_000_000  # au-delà, un marché attribué à une seule entreprise est presque toujours une erreur de saisie
 
 

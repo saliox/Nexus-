@@ -71,6 +71,33 @@ def art49(F, R, rec, ecrire):
 
 
 # ---------- voyages, cadeaux, invitations ----------
+AUTORITE = re.compile(r'\b(gouvernement|ministere|ministre|ambassade|consulat|parlement|assemblee|chambre des|conseil legislatif|senat|etat|royaume|republique|president|presidence|bureau de representation|representation permanente|emir|diwan|autorites?|gouverneur|municipalite|maire|prefecture|rada|chancellerie)\b')
+GENERIQUES = {'assemblee nationale', 'senat', 'gouvernement', 'federation', 'association', 'conseil national', 'the', 'france', 'espace', 'energie', 'tourisme', 'europe', 'international', 'fondation', 'institut', 'universite', 'region', 'ville de paris', 'paris', 'ambassade', 'l ambassade', 'fondation de france'}
+CONNUS = {'elnet': 'ELNET', 'crif': 'CRIF', 'conseil representatif des institutions juives de france': 'CRIF', 'psg': 'Paris Saint-Germain', 'paris saint germain': 'Paris Saint-Germain', 'france tv': 'France Télévisions', 'france televisions': 'France Télévisions', 'epf': 'Forum parlementaire européen pour les droits sexuels (EPF)', 'forum parlementaire europeen': 'Forum parlementaire européen pour les droits sexuels (EPF)', 'forum interparlementaire europeen': 'Forum parlementaire européen pour les droits sexuels (EPF)', 'fondation pour l innovation politique': 'Fondation pour l’innovation politique', 'fondation jean jaures': 'Fondation Jean-Jaurès', 'ugc': 'UGC', 'festival de cannes': 'Festival de Cannes', 'action sante mondiale': 'Action Santé Mondiale', 'friedrich ebert stiftung': 'Friedrich-Ebert-Stiftung', 'konrad adenauer stiftung': 'Konrad-Adenauer-Stiftung', 'korber stiftung': 'Körber-Stiftung', 'trends': 'TRENDS Research & Advisory', 'federation francaise de rugby': 'Fédération française de rugby', 'consistoire': 'Consistoire israélite de France', 'parlement tibetain en exil': 'Parlement tibétain en exil', 'combat media': 'Combat Media', 'max havelaar': 'Max Havelaar France', 'association juive europeenne': 'Association juive européenne', 'l oreal': 'L’Oréal'}
+
+
+def payeurs(F):
+    """Fabrique la fonction qui reconnaît celui qui paie : organisation déjà au registre, nom fréquent de la table ci-dessus, ou autorité d'un pays étranger. Sinon rien n'est relié."""
+    N = {}
+    for i, f in F.items():
+        if f['t'] in ('representant', 'organisation') and re.match(r'siren-|media-', i) or f['t'] == 'media':
+            for n in [f['n'], *f.get('al', [])]:
+                if len(n := norm(n)) > 3 and n not in GENERIQUES: N[n] = i if n not in N or f['t'] == 'representant' else N[n]
+    VIDES = {'le', 'la', 'les', 'l', 'd', 'de', 'du', 'des', 'groupe', 'societe', 'entreprise', 'association', 'club', 'organisme', 'et'}; NV = {' '.join(m for m in n.split() if m not in VIDES): i for n, i in N.items()}; NV.pop('', None)
+    C = {}
+    for cle, nom in CONNUS.items(): C[cle] = N.get(norm(nom)) or next((i for n, i in N.items() if F[i]['t'] == 'representant' and n.split()[0] == cle), None) or 'payeur-' + slug(nom)
+
+    def trouver(texte_):
+        n = f' {norm(texte_)} '
+        for cle, i in C.items():
+            if f' {cle} ' in n: return F.setdefault(i, {'id': i, 't': 'organisation', 'n': CONNUS[cle], 's': 'A payé un voyage ou offert un cadeau déclaré par un parlementaire'})['id']
+        if AUTORITE.search(n[:60]) and (p := pays(texte_[:130])) and p not in ('France', 'Jérusalem'): return F.setdefault('etat-' + slug(p), {'id': 'etat-' + slug(p), 't': 'institution', 'n': p, 's': 'Pays étranger, par ses autorités', 'liens': []})['id']
+        mots = [m for m in n.split() if m not in VIDES]; T = len(mots)
+        M = [m for k in range(T, 0, -1) for a in range(T - k + 1) if (m := ' '.join(mots[a:a + k])) in NV and k / T >= (.4 if k > 1 else .7)]
+        return NV[M[0]] if M else None
+    return trouver
+
+
 def cadeaux(F, A, R, alias, rec, trouver, ecrire):
     """[personne, nom, date, type, objet, lieu, pays, dates, payeur, valeur, chambre, groupe, adresse]"""
     L, out, perdus, G = annexe(rec, 'cadeaux', 'cadeaux'), [], Counter(), defaultdict(list)
@@ -84,7 +111,11 @@ def cadeaux(F, A, R, alias, rec, trouver, ecrire):
         if not id: perdus[q] += 1
         if an and not id: continue
         out.append([id, F[id]['n'] if id else q, d, genre, objet, lieu, pays(lieu) if lieu else None, dates, payeur, valeur, 'Assemblée' if an else 'Sénat', groupe(id, d), url])
-    out.sort(key=lambda x: (x[2] or '', x[1]), reverse=True)
+    out.sort(key=lambda x: (x[2] or '', x[1]), reverse=True); payeur_de, lies = payeurs(F), Counter()
+    for x in out:
+        i = payeur_de(x[8]) if x[8] else None; x += [i, F[i]['n'] if i else None]
+        if i and x[0]: lies[F[i]['n']] += 1; R.append([x[0], 'voyage', i, x[2], x[2], (f"voyage, {x[6] or x[5]}" if x[3] == 'Voyage' else 'cadeau ou invitation'), x[12]])
+    if out: print('payeurs reliés :', sum(lies.values()), 'sur', len(out), lies.most_common(40))
     for i, x in enumerate(out):
         if x[0]: F[x[0]].setdefault('cad', []).append([x[2], x[3], x[4], x[5], x[7], x[8], x[9], x[12]])
     if L: ecrire('cadeaux.json', out); print('cadeaux et voyages :', len(out), '; pays :', Counter(x[6] for x in out if x[3] == 'Voyage').most_common(70), '; sans pays :', sorted({x[5] for x in out if x[5] and not x[6]}), '; non rattachés :', perdus.most_common(10))
@@ -99,7 +130,7 @@ def influence(F, R, rec, ecrire):
         F[id].setdefault('liens', []).append(['Répertoire de l’influence étrangère', 'https://www.hatvp.fr/repertoire-de-linfluence-etrangere/liste-des-entites-influence-enregistrees/'])
         F[id]['inf'] = [d, pays_]
         for p in pays_:
-            e = 'etat-' + slug(p); F.setdefault(e, {'id': e, 't': 'institution', 'n': p, 's': 'État étranger représenté en France par une organisation déclarée', 'liens': []})
+            e = 'etat-' + slug(p); F.setdefault(e, {'id': e, 't': 'institution', 'n': p, 's': 'Pays étranger, par ses autorités', 'liens': []})
             R.append([id, 'influence', e, d, None, None, 'https://www.hatvp.fr/repertoire-de-linfluence-etrangere/liste-des-entites-influence-enregistrees/'])
         out.append([id, F[id]['n'], genre, d, pays_])
     ecrire('influence.json', out); print('influence étrangère :', Counter(p for x in out for p in x[4]).most_common(40), len(out))

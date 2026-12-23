@@ -106,11 +106,11 @@ async function listeDossiers(p) {
 }
 
 /* ---------- fiche ---------- */
-const ORDRE = ['dossier', 'influence', 'propriete', 'dirige', 'marche', 'commande', 'realise', 'gouvernement', 'groupe', 'rattachement', 'sanction', 'convention', 'client', 'membre', 'parrainage', 'enquete', 'organisme', 'commission', 'etudes', 'amitie'];
+const ORDRE = ['dossier', 'influence', 'voyage', 'propriete', 'dirige', 'marche', 'commande', 'realise', 'gouvernement', 'groupe', 'rattachement', 'sanction', 'convention', 'client', 'membre', 'parrainage', 'enquete', 'organisme', 'commission', 'etudes', 'amitie'];
 let etatSources;
 const releve = async cles => { etatSources ||= (await lire('etat.json')).sources; return cles.map(c => etatSources.find(s => s.nom === c)).filter(Boolean).map(s => `<a href="${lien(s.url)}" rel="noopener">${esc(s.editeur)}, ${esc(s.titre[0].toLowerCase() + s.titre.slice(1))}</a>${s.releve ? `, relevé du ${jour(s.releve)}` : ''}`).join(' ; '); };
 const DEC = { A: 'Compte approuvé', AM: 'Compte approuvé', R: 'Compte rejeté par la commission', HD: 'Compte déposé hors délai' }, decision = c => DEC[c] || (/^AR/.test(c) ? 'Compte approuvé après correction' : /^A/.test(c) ? 'Compte approuvé' : '');
-const SRC = { influence: ['influence'], groupe: ['assemblee', 'senat', 'europe'], rattachement: ['assemblee'], commission: ['assemblee'], etudes: ['assemblee'], amitie: ['assemblee'], enquete: ['assemblee'], organisme: ['assemblee'], gouvernement: ['gouvernement', 'assemblee'], client: ['lobbying'], membre: ['lobbying'], sanction: ['concurrence'], convention: ['cjip'], parrainage: ['parrainages'], propriete: ['medias'], dirige: ['entreprises'], marche: ['marches'], commande: ['sondages'], realise: ['sondages'] };
+const SRC = { influence: ['influence'], voyage: ['cadeaux'], groupe: ['assemblee', 'senat', 'europe'], rattachement: ['assemblee'], commission: ['assemblee'], etudes: ['assemblee'], amitie: ['assemblee'], enquete: ['assemblee'], organisme: ['assemblee'], gouvernement: ['gouvernement', 'assemblee'], client: ['lobbying'], membre: ['lobbying'], sanction: ['concurrence'], convention: ['cjip'], parrainage: ['parrainages'], propriete: ['medias'], dirige: ['entreprises'], marche: ['marches'], commande: ['sondages'], realise: ['sondages'] };
 const srcDe = (t, f, L) => t === 'sanction' ? [...new Set(L.map(r => (r[1] ? f.id : r[2]).startsWith('amf-') ? 'amf' : 'concurrence'))] : t !== 'groupe' ? SRC[t] : [...new Set(L.map(r => { const x = r[1] ? f.id : r[2]; return x.startsWith('senat') ? 'senat' : x.startsWith('pe-') ? 'europe' : 'assemblee'; }))];
 
 async function vueFiche(id) {
@@ -171,7 +171,7 @@ async function vueFiche(id) {
 function rendreRel(L, n) {
   const det = r => [r[0] === 'sanction' || r[0] === 'convention' ? (+r[7] ? euros(+r[7]) : '') : r[0] === 'groupe' && r[7] === 'Situation actuelle' ? '' : r[7]].filter(Boolean).join(', ');
   const LL = [...L].sort((a, b) => (a[6] ? 1 : 0) - (b[6] ? 1 : 0) || (b[5] || '').localeCompare(a[5] || '') || a[3].localeCompare(b[3], 'fr'));
-  return `<ul class="liste">${LL.slice(0, n).map(r => ligne(r[2], NOMS[r[4]], r[3], det(r), r[0] === 'sanction' || r[0] === 'convention' || ['dossier', 'parrainage', 'commande', 'realise'].includes(r[0]) ? (r[5] || '').slice(0, 4) : r[0] === 'client' ? (r[7] ? 'terminé' : r[5] ? `depuis ${r[5].slice(0, 4)}` : '') : periode(r[5], r[6]))).join('')}</ul>${LL.length > n ? `<button class="lien" type="button" data-tout>Afficher la suite (${nb(LL.length - n)})</button>` : ''}`;
+  return `<ul class="liste">${LL.slice(0, n).map(r => ligne(r[2], NOMS[r[4]], r[3], det(r), r[0] === 'sanction' || r[0] === 'convention' || ['dossier', 'parrainage', 'commande', 'realise', 'voyage'].includes(r[0]) ? (r[5] || '').slice(0, 4) : r[0] === 'client' ? (r[7] ? 'terminé' : r[5] ? `depuis ${r[5].slice(0, 4)}` : '') : periode(r[5], r[6]))).join('')}</ul>${LL.length > n ? `<button class="lien" type="button" data-tout>Afficher la suite (${nb(LL.length - n)})</button>` : ''}`;
 }
 // Changements de groupe et de parti, mis bout à bout. Aucun jugement : des dates et des noms.
 function positions(f) {

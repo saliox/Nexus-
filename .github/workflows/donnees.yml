@@ -1,0 +1,52 @@
+name: Données
+# Télécharge les registres officiels, contrôle et publie. Aucune intervention humaine.
+on:
+  schedule:
+    - cron: '23 3 * * *'
+  push:
+    branches: [main, v1]
+    paths: ['collecte/**', '!collecte/sonde.py', 'redaction/**', '.github/workflows/donnees.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: donnees-${{ github.ref }}
+jobs:
+  collecte:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - uses: actions/cache/restore@v4
+        with:
+          path: .cache-collecte
+          key: collecte-${{ github.run_id }}
+          restore-keys: collecte-
+      - run: python3 tests/test_collecte.py
+      - run: python3 collecte/construire.py 2>&1 | tee rapport.txt
+        shell: bash
+      - run: python3 collecte/verifier.py 2>&1 | tee -a rapport.txt
+        shell: bash
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: .cache-collecte
+          key: collecte-${{ github.run_id }}
+      - name: Publier les fichiers modifiés
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add donnees
+          git diff --cached --quiet && exit 0
+          git commit -qm "Données du $(date -u +%F)"
+          git pull -q --rebase && git push -q
+      - name: Demander la mise en ligne
+        if: github.ref == 'refs/heads/main'
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: rapport, path: rapport.txt}

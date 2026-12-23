@@ -1,0 +1,6 @@
+.cache-collecte/
+__pycache__/
+rapport.txt
+node_modules/
+test-results/
+playwright-report/

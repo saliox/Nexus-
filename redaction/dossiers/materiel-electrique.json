@@ -1,0 +1,183 @@
+{
+ "verifie_le": "2026-12-23",
+ "relu": false,
+ "titre": "Matériel électrique : prix de revente fixés",
+ "domaine": "Concurrence",
+ "date": "2024-10-29",
+ "accroche": "470 M€ d’amendes. Recours en cours.",
+ "procedure": "Sanction contestée en appel",
+ "preuve": "Source primaire consultée",
+ "resume": [
+  {
+   "t": "L’Autorité de la concurrence a sanctionné deux fabricants et deux distributeurs pour deux ententes sur les prix de revente, à hauteur de 470 millions d’euros.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "La première entente lie Schneider Electric à Rexel et Sonepar, de décembre 2012 à septembre 2018. La seconde lie Legrand à Rexel, de mai 2012 à septembre 2015.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Les contrats annuels prévoyaient des « dérogations » présentées comme des prix conseillés ou maximaux. L’Autorité juge qu’elles servaient en pratique à fixer les prix. Le mécanisme n’est pas interdit en lui-même.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Rexel a obtenu une réduction de 20 % pour ses efforts de réforme du système.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Une enquête pénale distincte existe depuis 2018. La décision de l’Autorité ne préjuge pas de son issue.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2018-09",
+   "t": "Perquisitions pénales, notamment chez Legrand.",
+   "s": [
+    4
+   ]
+  },
+  {
+   "d": "2024-10-29",
+   "t": "Décision de sanction 24-D-09.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2025-10-16",
+   "t": "Saisie par Legrand, la cour d’appel de Paris transmet une question prioritaire de constitutionnalité et suspend sa décision sur le fond.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2026-01-14",
+   "t": "La Cour de cassation renvoie la question au Conseil constitutionnel.",
+   "s": [
+    4
+   ]
+  },
+  {
+   "d": "2026-04-10",
+   "t": "Le Conseil constitutionnel juge inconstitutionnelle, pour le passé, l’absence de recours contre certaines perquisitions. Les procédures antérieures ne sont pas remises en cause.",
+   "s": [
+    3,
+    5
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-schneider-electric",
+   "nom": "Schneider Electric",
+   "role": "Sanctionnée",
+   "etape": "sanction administrative contestée",
+   "type": "organisation",
+   "montant": 207000000.0
+  },
+  {
+   "id": "nom-rexel",
+   "nom": "Rexel",
+   "role": "Sanctionnée",
+   "etape": "sanction administrative contestée",
+   "type": "organisation",
+   "montant": 124000000.0
+  },
+  {
+   "id": "nom-sonepar",
+   "nom": "Sonepar",
+   "role": "Sanctionnée",
+   "etape": "sanction administrative contestée",
+   "type": "organisation",
+   "montant": 96000000.0
+  },
+  {
+   "id": "siren-421259615",
+   "nom": "Legrand",
+   "role": "Sanctionnée, auteure du recours et de la question de constitutionnalité",
+   "etape": "sanction administrative contestée",
+   "type": "organisation",
+   "montant": 43000000.0
+  },
+  {
+   "id": "nom-autorite-de-la-concurrence",
+   "nom": "Autorité de la concurrence",
+   "role": "Autorité qui a sanctionné",
+   "etape": "autorité",
+   "type": "institution",
+   "qualite": "Autorité administrative indépendante"
+  }
+ ],
+ "reponses": [],
+ "limites": [
+  "La suite devant la cour d’appel après la décision d’avril 2026 n’a pas été retrouvée.",
+  "L’enquête pénale ouverte en 2018 n’a pas de suite connue dans les documents consultés.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Matériel électrique : sanction de 470 millions d’euros",
+   "editeur": "Autorité de la concurrence",
+   "url": "https://www.autoritedelaconcurrence.fr/fr/communiques-de-presse/materiel-electrique-lautorite-prononce-une-sanction-de-470-millions-deuros",
+   "date": "2024-10-30",
+   "primaire": true,
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 2,
+   "titre": "État des recours contre les décisions de 2024",
+   "editeur": "Autorité de la concurrence",
+   "url": "https://www.autoritedelaconcurrence.fr/fr/entityprint/pdf/node/10075",
+   "primaire": true,
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 3,
+   "titre": "Décision n° 2026-1190 QPC",
+   "editeur": "Conseil constitutionnel, publiée par la cour d’appel de Paris",
+   "url": "https://www.cours-appel.justice.fr/sites/default/files/2026-04/D%C3%A9cision%20du%20conseil%20constitutionnel%202026-1190%20QPC.pdf",
+   "date": "2026-04-10",
+   "primaire": true,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 4,
+   "titre": "Bulletin Concurrence, janvier à avril 2026",
+   "editeur": "McDermott Will & Schulte",
+   "url": "https://images.mwe.com/Web/MCDERMOTTWILLEMERYLLP/%7B88854fb7-3717-429b-b1a2-dafaaa429b4b%7D_Bulletin_Concurrence_XVII.pdf",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 5,
+   "titre": "QPC : inconstitutionnalité passée sans effet sur les procédures antérieures",
+   "editeur": "Concurrences",
+   "url": "https://www.concurrences.com/fr/review/issues/no-4-2026/alertes/jurisprudence-qpc-estimant-que-quoiqu-inconstitutionnelle-jusqu-a-l-entree-en",
+   "primaire": false,
+   "lecture": "résumé consulté",
+   "consulte_le": "2026-12-23"
+  }
+ ],
+ "corrections": [
+  {
+   "d": "2026-12-23",
+   "t": "Date de la décision corrigée : 29 octobre 2024, et non le 30, date du communiqué."
+  }
+ ]
+}

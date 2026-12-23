@@ -1,0 +1,126 @@
+{
+ "verifie_le": "2026-12-23",
+ "relu": false,
+ "titre": "UBS : démarchage illicite et blanchiment de fraude fiscale",
+ "domaine": "Fiscalité",
+ "date": "2025-09-23",
+ "accroche": "730 M€ d’amende. Procédure terminée.",
+ "procedure": "Condamnation définitive, procédure terminée",
+ "preuve": "Source primaire consultée",
+ "resume": [
+  {
+   "t": "UBS AG a été condamnée le 23 septembre 2025 à 730 millions d’euros d’amende pour démarchage illicite et blanchiment aggravé de fraude fiscale, après avoir reconnu les faits. Elle verse aussi 105 millions d’euros à l’État.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Les faits concernent le démarchage de clients fortunés en France entre 2004 et 2012.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "t": "La première condamnation, en 2019, atteignait 3,7 milliards d’euros d’amende et 800 millions de dommages et intérêts.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2019",
+   "t": "Condamnation en première instance.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2021",
+   "t": "La cour d’appel réduit le total à 1,8 milliard d’euros.",
+   "s": [
+    2,
+    3
+   ]
+  },
+  {
+   "d": "2023",
+   "t": "La Cour de cassation confirme la culpabilité mais annule les peines.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2025-09-23",
+   "t": "Condamnation sur reconnaissance préalable de culpabilité. Fin de quatorze ans de procédure.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-ubs-ag",
+   "nom": "UBS AG",
+   "role": "Condamnée",
+   "etape": "condamnation définitive",
+   "type": "organisation",
+   "montant": 730000000.0
+  }
+ ],
+ "reponses": [
+  {
+   "de": "UBS",
+   "t": "se dit satisfaite d’avoir résolu un litige « datant d’une époque antérieure ».",
+   "s": [
+    4
+   ]
+  }
+ ],
+ "limites": [
+  "Le dossier de la filiale UBS France, jugée séparément, n’est pas traité ici.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Homologation d’une décision concernant la société UBS AG",
+   "editeur": "Cour d’appel de Paris, parquet général",
+   "url": "https://www.cours-appel.justice.fr/sites/default/files/2025-09/CP%20Homologation%20UBS.pdf",
+   "date": "2025-09-23",
+   "primaire": true,
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 2,
+   "titre": "UBS va débourser 835 millions d’euros",
+   "editeur": "La Libre, avec Belga",
+   "url": "https://www.lalibre.be/dernieres-depeches/2025/09/23/ubs-va-debourser-835-millions-deuros-pour-regler-un-litige-fiscal-en-france-RKY3TCL56RBT5N53GAXUIHQWTI/",
+   "date": "2025-09-23",
+   "primaire": false,
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 3,
+   "titre": "UBS verse 835 millions d’euros pour régler un litige fiscal",
+   "editeur": "Blue News",
+   "url": "https://www.bluewin.ch/fr/infos/economie/france-ubs-verse-835-millions-d-euros-pour-r-gler-un-litige-fiscal-li.2884876",
+   "date": "2025-09-23",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 4,
+   "titre": "UBS : un accord final",
+   "editeur": "Études fiscales internationales",
+   "url": "https://www.etudes-fiscales-internationales.com/archive/2023/11/18/ubs-la-double-sanction-pour-ses-carnets-de-lait-un-accord-final.html",
+   "date": "2025-09-24",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  }
+ ]
+}

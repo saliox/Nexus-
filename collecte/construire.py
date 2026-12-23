@@ -1,0 +1,332 @@
+"""Assemble les récoltes en fichiers publiables. Une source en panne garde sa dernière version valide."""
+import gzip, json, re, shutil, sys, time, traceback
+from collections import Counter, defaultdict
+from datetime import date
+from pathlib import Path
+
+import assemblee, concurrence, declarations, europe, gouvernement, lobbying, parrainages, senat
+from commun import iso, maintenant, norm, propre, slug, titre_nom
+
+RACINE = Path(__file__).resolve().parents[1]
+SORTIE, CACHE = RACINE / 'donnees', RACINE / '.cache-collecte'
+SOURCES = {'assemblee': assemblee, 'senat': senat, 'gouvernement': gouvernement, 'europe': europe, 'lobbying': lobbying, 'concurrence': concurrence, 'parrainages': parrainages, 'declarations': declarations}
+TYPES = ['personne', 'representant', 'organisation', 'parti', 'institution', 'decision', 'dossier']
+AUJ = date.today().isoformat()
+PARTS = 256
+
+
+def ecrire(chemin, objet):
+    chemin.parent.mkdir(parents=True, exist_ok=True)
+    chemin.write_text(json.dumps(objet, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+
+
+def part(id):
+    """FNV-1a 32 bits, même calcul côté navigateur."""
+    h = 0x811c9dc5
+    for o in id.encode():
+        h = ((h ^ o) * 0x01000193) & 0xffffffff
+    return f'{h % PARTS:02x}'
+
+
+def recolter():
+    CACHE.mkdir(exist_ok=True)
+    recoltes, etat = {}, {}
+    for nom, mod in SOURCES.items():
+        f, t = CACHE / f'{nom}.json.gz', time.time()
+        e = {'nom': nom, **mod.SOURCE, 'releve': None, 'etat': 'ok', 'notes': []}
+        ancien = json.loads(gzip.decompress(f.read_bytes())) if f.exists() else None
+        try:
+            r = (mod.collecter(ancien['annexes'].get('cache') if ancien else None) if nom == 'europe' else mod.collecter()).etat()
+            r['releve'] = maintenant()
+            f.write_bytes(gzip.compress(json.dumps(r, ensure_ascii=False).encode()))
+        except Exception as x:
+            traceback.print_exc()
+            e.update(etat='panne', erreur=f'{type(x).__name__}: {x}'[:300])
+            r = ancien
+        if r is None:
+            print(f'{nom} : aucune version valide'); etat[nom] = e
+            continue
+        e.update(releve=r['releve'], notes=r['notes'][:5], fiches=len(r['fiches']), relations=len(r['relations']))
+        recoltes[nom], etat[nom] = r, e
+        print(f"{nom:14} {e['etat']:6} {len(r['fiches']):6} fiches {len(r['relations']):6} relations {time.time() - t:5.0f} s", flush=True)
+    return recoltes, etat
+
+
+# ---------- personnes ----------
+def fusionner_personnes(F, R):
+    """Même personne = même date de naissance ET même nom. Le nom seul ne suffit jamais."""
+    par_naissance, alias = defaultdict(list), {}
+    ordre = {'an': 0, 'senat': 1, 'pe': 2}
+    for id in sorted((i for i, f in F.items() if f['t'] == 'personne'), key=lambda i: (ordre.get(i.split('-')[0], 9), i)):
+        f = F[id]
+        if not f.get('naiss'):
+            continue
+        nom, prenom = norm(f['nom'][0]), norm(f['nom'][1])
+        for autre in par_naissance[f['naiss']]:
+            g = F[autre]
+            a, b = set(norm(g['nom'][0]).split()), set(nom.split())
+            if (a <= b or b <= a) and norm(g['nom'][1])[:3] == prenom[:3]:
+                alias[id] = autre
+                g['mandats'] = g.get('mandats', []) + f.get('mandats', [])
+                g['liens'] = g.get('liens', []) + f.get('liens', [])
+                for k in ('prof', 'deces', 'hatvp', 'ue', 'ministres', 'siege'):
+                    if f.get(k) and not g.get(k): g[k] = f[k]
+                break
+        else:
+            par_naissance[f['naiss']].append(id)
+    for id in alias: del F[id]
+    for r in R:
+        r[0], r[2] = alias.get(r[0], r[0]), alias.get(r[2], r[2])
+    return alias
+
+
+def annuaire(F):
+    A = defaultdict(list)
+    for id, f in F.items():
+        if f['t'] == 'personne': A[norm(f['n'])].append(id)
+    return A
+
+
+def trouver(A, F, nom, quand, test=lambda f: True):
+    """Rapprochement par nom ET période : une seule personne possible, d'âge plausible à cette date."""
+    an = int((quand or AUJ)[:4])
+    c = [i for i in A.get(norm(nom), []) if F[i].get('naiss') and 20 <= an - int(F[i]['naiss'][:4]) <= 95 and test(F[i])]
+    return c[0] if len(c) == 1 else None
+
+
+def gouvernements(F, R, rec):
+    g, an = rec.get('gouvernement'), rec.get('assemblee')
+    if not g: return
+    A = annuaire(F)
+    for prenom, nom, fonction, gid, deb, fin in g['annexes']['fonctions']:
+        nom_c = f'{prenom} {nom}'
+        id = trouver(A, F, nom_c, deb)
+        if id:
+            confirme = any(m[0] == 'MINISTERE' and m[4] and deb and abs((date.fromisoformat(m[4]) - date.fromisoformat(deb)).days) < 45 for m in F[id].get('ministres', []))
+            if not confirme and not F[id].get('ministres'): F[id]['rappro'] = 1
+            if not fin:
+                fin = max((m[5] for m in F[id].get('ministres', []) if m[4] and deb and m[4] <= deb and m[5]), default=None)
+        else:
+            id = 'min-' + slug(nom_c)
+            F.setdefault(id, {'id': id, 't': 'personne', 'n': nom_c, 'nom': [nom, prenom]})
+        R.append([id, 'gouvernement', gid, deb, fin, fonction, None])
+    for prenom, nom, deb, fin in g['annexes']['presidents']:
+        nom_c = f'{prenom} {nom}'
+        id = trouver(A, F, nom_c, deb) or 'min-' + slug(nom_c)
+        f = F.setdefault(id, {'id': id, 't': 'personne', 'n': nom_c, 'nom': [nom, prenom]})
+        f.setdefault('mandats', []).append(['Président de la République', 'France', deb, fin, None, None])
+    # suite du fichier historique : l'Assemblée publie les gouvernements récents
+    suite = sorted([x for x in (an or {'annexes': {}})['annexes'].get('gouvernements', []) if x[1] and x[1] > '2024-12-13'], key=lambda x: x[1])
+    for lib, deb, fin in suite:
+        F[f'gouv-{slug(lib)}-{deb[:4]}'] = {'id': f'gouv-{slug(lib)}-{deb[:4]}', 't': 'institution', 'n': 'Gouvernement ' + re.sub(r'\b(Ii|Iii|Iv)\b', lambda m: m[0].upper(), titre_nom(lib)), 's': f'Gouvernement formé en {deb[:4]}', 'debut': deb, 'fin': fin}
+    for id, f in list(F.items()):
+        for genre, lib, _, qual, deb, fin in f.pop('ministres', []) if f['t'] == 'personne' else []:
+            cible = [x for x in suite if deb and x[1] <= deb <= (x[2] or AUJ)]
+            if genre == 'MINISTERE' and cible:
+                R.append([id, 'gouvernement', f'gouv-{slug(cible[-1][0])}-{cible[-1][1][:4]}', deb, fin, lib if not qual or qual.lower() in lib.lower() else f'{qual}, {lib}', None])
+
+
+def presidentielles(F, R, rec):
+    p = rec.get('parrainages')
+    if not p: return {}
+    A, cand = annuaire(F), {}
+    def candidat(brut, an):
+        mots = brut.split()
+        nom = ' '.join(m for m in mots if m == m.upper()); prenom = ' '.join(m for m in mots if m != m.upper())
+        id = trouver(A, F, f'{prenom} {nom}', f'{an}-01-01') or 'cand-' + slug(f'{prenom} {nom}')
+        F.setdefault(id, {'id': id, 't': 'personne', 'n': f'{prenom} {titre_nom(nom)}', 'nom': [titre_nom(nom), prenom]})
+        return id
+    totaux = {}
+    for an, L in p['annexes']['totaux'].items():
+        totaux[an] = []
+        for brut, n in L:
+            id = cand[(an, brut)] = candidat(brut, an)
+            F[id].setdefault('pres', []).append([int(an), n])
+            totaux[an].append([id, n])
+    role = {'an': 'Député', 'senat': 'Sénat', 'pe': 'Membre du Parlement'}
+    perdus = 0
+    for an, ch, nom, prenom, dep, brut, quand, page in p['annexes']['parrainages']:
+        actif = lambda f: any(m[0].startswith(role[ch]) and (ch == 'pe' or 'europ' not in m[0]) and (not m[2] or m[2] <= quand) and (not m[3] or m[3] >= quand) for m in f.get('mandats', []))
+        id = trouver(A, F, f'{prenom} {nom}', quand, actif)
+        if id: R.append([id, 'parrainage', cand[(str(an), brut)], quand, None, f'Présidentielle {an}', page])
+        else: perdus += 1
+    print(f'parrainages de parlementaires non rapprochés : {perdus}')
+    return totaux
+
+
+def declarations_interets(F, rec):
+    D = (rec.get('declarations') or {'annexes': {}})['annexes'].get('declarations', {})
+    par_nom, A = defaultdict(list), annuaire(F)
+    for u, d in D.items(): par_nom[norm(f"{d['prenom']} {d['nom']}")].append(u)
+    n = 0
+    for id, f in F.items():
+        if f['t'] != 'personne': continue
+        lien = str(f.pop('hatvp', '') or '')
+        u = '/pages_nominatives/' + lien.rstrip('/').rsplit('/', 1)[-1] if lien else None
+        u = u if u in D else None
+        if not u and f.get('mandats') and any(not m[3] for m in f['mandats']) and len(A[norm(f['n'])]) == 1:
+            c = [x for x in par_nom.get(norm(f['n']), []) if re.search('depute|senat|europ|gouvernement', norm(' '.join(D[x]['mandats'])))]
+            u = c[0] if len(c) == 1 else None
+        if u:
+            n += 1
+            f['liens'].append(['Déclarations d’intérêts (HATVP)', 'https://www.hatvp.fr' + u])
+            if D[u]['n']: f['di'] = [D[u]['n'], D[u]['date']]
+    print('déclarations reliées :', n)
+
+
+# ---------- relations et résumés ----------
+def consolider(R):
+    """Réunit les périodes successives d'une même relation et supprime les doublons."""
+    G = defaultdict(list)
+    for de, t, vers, deb, fin, det, url in R:
+        G[(de, t, vers, det)].append((deb or '', fin or '9999', url))
+    out = []
+    for (de, t, vers, det), P in G.items():
+        P.sort(key=lambda p: p[:2])
+        cur = list(P[0])
+        for p in P[1:]:
+            if p[0] <= cur[1] or (cur[1] != '9999' and p[0] and (date.fromisoformat(p[0]) - date.fromisoformat(cur[1])).days < 60):
+                cur[1] = max(cur[1], p[1])
+            else:
+                out.append([de, t, vers, cur[0] or None, None if cur[1] == '9999' else cur[1], det, cur[2]]); cur = list(p)
+        out.append([de, t, vers, cur[0] or None, None if cur[1] == '9999' else cur[1], det, cur[2]])
+    return sorted(out, key=lambda r: tuple(x or '' for x in r))
+
+
+def duree(a, b):
+    a, b = (a or '?')[:4], b[:4] if b else ''
+    return a if a == b else f'{a}–{b}' if b else f'depuis {a}'
+
+
+def resumer(F, R):
+    sortants = defaultdict(list)
+    for r in R: sortants[r[0]].append(r)
+    for id, f in F.items():
+        if f['t'] != 'personne': continue
+        M = f['mandats'] = sorted(f.get('mandats', []), key=lambda m: (m[2] or '', m[0]), reverse=True)
+        gvt = sorted([r for r in sortants[id] if r[1] == 'gouvernement'], key=lambda r: r[3] or '', reverse=True)
+        en_cours = [m for m in M if not m[3] and m[2] and not f.get('deces') and (m[0] != 'Membre du Parlement européen' or f.get('ue')) and (not m[0].startswith('Sénat') or f.get('siege'))]
+        f.pop('siege', None)
+        if f.pop('ue', None) and not any(m[0] == 'Membre du Parlement européen' for m in en_cours): en_cours.append(['Membre du Parlement européen', 'France', None, None, None, None])
+        groupe = next((F[r[2]] for r in sorted(sortants[id], key=lambda r: r[3] or '', reverse=True) if r[1] == 'groupe' and not r[4]), None)
+        ministre = [r for r in gvt if not r[4] and (r[3] or '') > '2025-06']
+        if ministre: s, f['actif'] = ministre[0][5], 1
+        elif en_cours:
+            m = en_cours[0]; f['actif'] = 1
+            s = m[0] + (f' ({m[1]})' if m[1] and m[1] != 'France' else '') + (f", {(groupe.get('al') or [groupe['n']])[0] if len(groupe['n']) > 34 else groupe['n']}" if groupe else '')
+        elif any(m[0].startswith('Président de la Rép') for m in M):
+            P = [m for m in M if m[0].startswith('Président de la Rép')]; s = f"Président de la République ({duree(min(m[2] for m in P), None if not P[0][3] else max(m[3] for m in P))})"
+            if not P[0][3]: f['actif'] = 1
+        elif any((r[5] or '').lower().startswith('premier ministre') for r in gvt):
+            P = [r for r in gvt if (r[5] or '').lower().startswith('premier ministre')]; s = f"Premier ministre ({duree(min(r[3] for r in P), max(r[4] or '' for r in P) or None)})"
+        elif gvt and not M: s = f"{gvt[0][5]} ({duree(gvt[0][3], gvt[0][4])})"
+        elif M:
+            deb, fin = min((m[2] for m in M if m[2]), default=None), max((m[3] for m in M if m[3]), default=None)
+            noms = list(dict.fromkeys(m[0] for m in M))
+            s = ', '.join(noms[:2]) + (f' ({duree(deb, fin)})' if deb else '')
+        elif f.get('pres'): s = 'Proposé au parrainage présidentiel en ' + ' et '.join(str(p[0]) for p in sorted(f['pres']))
+        else: s = 'Personnalité politique'
+        f['s'] = s
+        if groupe and en_cours: f['fac'] = groupe['n']
+        if f.get('naiss'): f['naiss'] = int(f['naiss'][:4])
+        if f.get('deces'): f['deces'] = int(f['deces'][:4])
+
+
+def voir_aussi(F):
+    """Signale les organisations de même nom sans les réunir : à confirmer par un identifiant."""
+    formes = re.compile(r'\b(sa|sas|sasu|sarl|sca|snc|se|scs|gie|france|groupe|societe|ste)\b')
+    G = defaultdict(list)
+    for id, f in F.items():
+        if f['t'] in ('organisation', 'representant') and (k := re.sub(' +', ' ', formes.sub('', norm(f['n']))).strip()) and len(k) > 2: G[k].append(id)
+    for L in G.values():
+        if 1 < len(L) < 9:
+            for i in L: F[i]['voir'] = [[j, F[j]['n']] for j in L if j != i]
+
+
+def dossiers(F, R):
+    D = []
+    for p in sorted((RACINE / 'redaction' / 'dossiers').glob('*.json')):
+        d = json.loads(p.read_text(encoding='utf-8'))
+        id = 'dossier-' + p.stem
+        for a in d['acteurs']:
+            F.setdefault(a['id'], {'id': a['id'], 't': a.get('type', 'organisation'), 'n': a['nom'], 's': a.get('qualite', 'Citée dans un dossier')})
+            R.append([a['id'], 'dossier', id, d['date'], None, a['role'], None])
+        F[id] = {'id': id, 't': 'dossier', 'n': d['titre'], 's': d['domaine'], 'date': d['date'], 'dossier': d}
+        D.append({k: d[k] for k in ('titre', 'domaine', 'date', 'accroche', 'procedure', 'verifie_le')} | {'id': id, 'nacteurs': len(d['acteurs']), 'nsources': len(d['sources'])})
+    p = RACINE / 'redaction' / 'declarations-publiques.json'
+    for x in json.loads(p.read_text(encoding='utf-8')) if p.exists() else []:
+        if x['personne'] in F: F[x['personne']].setdefault('dits', []).append({k: x[k] for k in ('sujet', 'texte', 'date', 'source')})
+        else: print('déclaration sans fiche :', x['personne'])
+    return sorted(D, key=lambda d: d['verifie_le'] + d['date'], reverse=True)
+
+
+def principal():
+    rec, etat = recolter()
+    essentiels = [s for s in ('assemblee', 'senat', 'lobbying') if s not in rec]
+    if essentiels: sys.exit(f'Sources essentielles sans version valide : {essentiels}. Rien n’est publié.')
+    F, R = {}, []
+    for r in rec.values():
+        for id, f in r['fiches'].items():
+            if id in F and f['t'] == 'representant': F[id].update(f)
+            else: F.setdefault(id, f)
+        R += r['relations']
+    alias = fusionner_personnes(F, R)
+    gouvernements(F, R, rec); totaux = presidentielles(F, R, rec); declarations_interets(F, rec)
+    D = dossiers(F, R)
+    R = consolider([r for r in R if r[0] in F and r[2] in F])
+    resumer(F, R); voir_aussi(F)
+    poids = Counter()
+    for r in R: poids[r[0]] += 1; poids[r[2]] += 1
+    for id, f in F.items():
+        f.pop('nom', None)
+        if f['t'] == 'organisation' and not f.get('s'):
+            f['s'] = 'Citée dans le répertoire des représentants d’intérêts'
+
+    if SORTIE.exists(): shutil.rmtree(SORTIE)
+    rel = defaultdict(list)
+    for de, t, vers, deb, fin, det, url in R:
+        rel[de].append([t, 0, vers, F[vers]['n'], TYPES.index(F[vers]['t']), deb, fin, det, url])
+        rel[vers].append([t, 1, de, F[de]['n'], TYPES.index(F[de]['t']), deb, fin, det, url])
+    parts, gros = defaultdict(dict), 0
+    for id, f in F.items():
+        L = sorted(rel[id], key=lambda r: (r[0], r[5] or '', r[3]), reverse=True)
+        if len(L) > 400:
+            gros += 1; ecrire(SORTIE / 'fiches' / 'grandes' / f'{slug(id)}.json', L); parts[part(id)][id] = {**f, 'gros': slug(id), 'nr': len(L)}
+        else: parts[part(id)][id] = {**f, 'r': L}
+    for p, x in parts.items(): ecrire(SORTIE / 'fiches' / f'{p}.json', dict(sorted(x.items())))
+    act, dico = rec['lobbying']['annexes']['activites'], rec['lobbying']['annexes']['dico']
+    pa = defaultdict(dict)
+    for id, L in act.items(): pa[part(id)][id] = L
+    for p, x in pa.items(): ecrire(SORTIE / 'activites' / f'{p}.json', dict(sorted(x.items())))
+    ecrire(SORTIE / 'activites' / 'dico.json', dico)
+
+    fac = sorted({f['fac'] for f in F.values() if f.get('fac')})
+    index = sorted(([id, TYPES.index(f['t']), f['n'], f.get('s', ''), '|'.join(f.get('al', [])), poids[id], f.get('actif', 0) if f['t'] == 'personne' else 0 if f.get('cesse') or f.get('fin') else 1,
+                     fac.index(f['fac']) if f.get('fac') else -1] for id, f in F.items()), key=lambda x: (-x[5], x[0]))
+    # deux index : les acteurs d'abord, les organisations seulement citées ensuite
+    index.sort(key=lambda x: x[1] == 2)
+    n = sum(x[1] != 2 for x in index)
+    ecrire(SORTIE / 'index.json', {'types': TYPES, 'facettes': fac, 'lignes': index[:n]})
+    ecrire(SORTIE / 'index-organisations.json', {'lignes': [[x[0], x[2], '' if x[3].startswith('Citée dans le répertoire') else x[3], x[4], x[5]] for x in index[n:]]})
+    rang = {x[0]: i for i, x in enumerate(index)}
+    genres = ['client', 'membre', 'sanction', 'dossier', 'parrainage', 'gouvernement', 'rattachement', 'organisme', 'enquete', 'etudes', 'groupe']
+    ecrire(SORTIE / 'graphe.json', {'genres': genres, 'aretes': [v for r in R if r[1] in genres for v in (rang[r[0]], rang[r[2]], genres.index(r[1]))]})
+    ecrire(SORTIE / 'dossiers.json', D)
+
+    stats = {'fiches': Counter(f['t'] for f in F.values()), 'relations': Counter(r[1] for r in R), 'activites': sum(map(len, act.values())),
+             'activites_annee': Counter(a[0] for L in act.values() for a in L), 'domaines': Counter(dico['domaines'][d] for L in act.values() for a in L for d in a[2]).most_common(40),
+             'publics': Counter(re.split(' - ', dico['publics'][d])[0] for L in act.values() for a in L for d in a[3]).most_common(12),
+             'depenses': [[id, f['n'], f['exercices'][k][2], f['exercices'][k][3], f['exercices'][k][0][:4], f['nact']] for id, f in F.items() if f.get('exercices') for k in [next((i for i, e in enumerate(f['exercices']) if e[2] and e[5]), None)] if k is not None],
+             'sanctions_annee': {}, 'elus': Counter(f['fac'] for f in F.values() if f.get('fac') and f.get('actif')), 'actifs': sum(1 for f in F.values() if f.get('actif')), 'fusions': len(alias), 'parrainages': totaux}
+    stats['depenses'] = sorted(stats['depenses'], key=lambda x: (-x[3], -x[5], x[1]))[:100]
+    for f in F.values():
+        if f['t'] == 'decision' and f.get('date'):
+            a = stats['sanctions_annee'].setdefault(f['date'][:4], [0, 0]); a[0] += 1; a[1] += f['total']
+    sources = sum(len(d['dossier']['sources']) for d in F.values() if d['t'] == 'dossier')
+    ecrire(SORTIE / 'etat.json', {'construit': maintenant(), 'sources': list(etat.values()), 'stats': stats, 'sources_dossiers': sources, 'verifies': None})
+    taille = sum(p.stat().st_size for p in SORTIE.rglob('*') if p.is_file())
+    print(json.dumps({'fiches': stats['fiches'], 'relations': stats['relations'], 'total_relations': len(R), 'activites': stats['activites'], 'fusions': len(alias), 'grandes': gros, 'Mo': round(taille / 1e6, 1)}, ensure_ascii=False))
+
+
+if __name__ == '__main__':
+    principal()

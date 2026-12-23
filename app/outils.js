@@ -1,0 +1,35 @@
+// Échappe tout, puis pose les espaces insécables de la typographie française.
+export const esc = s => String(s ?? '').replace(/« /g, '«\u00a0').replace(/ (»|[:;?!%€])/g, '\u00a0$1').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+export const lien = u => /^https?:\/\//i.test(u || '') ? esc(u) : '#';
+export const nb = n => Number(n).toLocaleString('fr-FR');
+const M = 'janvier février mars avril mai juin juillet août septembre octobre novembre décembre'.split(' ');
+export const jour = d => { if (!d) return ''; const [a, m, j] = d.slice(0, 10).split('-'); return m ? `${+j === 1 ? '1er' : +j} ${M[m - 1]} ${a}` : a; };
+export const euros = v => { const f = (x, u) => x.toLocaleString('fr-FR', { maximumFractionDigits: 2 }) + '\u00a0' + u; return v >= 1e9 ? f(v / 1e9, 'Md€') : v >= 1e6 ? f(v / 1e6, 'M€') : f(v, '€'); };
+export const periode = (a, b) => a && b ? (a.slice(0, 4) === b.slice(0, 4) ? a.slice(0, 4) : `${a.slice(0, 4)}–${b.slice(0, 4)}`) : a ? `depuis ${a.slice(0, 4)}` : b ? `jusqu’en ${b.slice(0, 4)}` : '';
+export const TYPES = { personne: ['pe', 'Responsable public'], representant: ['ri', 'Représentant d’intérêts'], organisation: ['or', 'Organisation'], parti: ['or', 'Parti politique'], institution: ['in', 'Institution'], decision: ['do', 'Décision'], dossier: ['do', 'Dossier'] };
+export const NOMS = Object.keys(TYPES);
+const formes = { pe: '<circle cx="12" cy="12" r="9"/>', or: '<rect x="4" y="4" width="16" height="16" rx="2"/>', ri: '<path d="M12 2l10 10-10 10L2 12z"/>', in: '<path d="M7 3.5h10l5 8.5-5 8.5H7L2 12z"/>', do: '<path d="M3 20V5h7l2 3h9v12z"/>' };
+export const forme = t => { const k = TYPES[t]?.[0] || 'or'; return `<svg class="f t-${k}" viewBox="0 0 24 24" aria-hidden="true">${formes[k]}</svg>`; };
+export const formeG = (t, x, y, e = 1) => { const k = TYPES[t]?.[0] || 'or'; return `<g class="t-${k}" transform="translate(${x - 12 * e} ${y - 12 * e}) scale(${e})">${formes[k]}</g>`; };
+export const ligne = (id, type, nom, s, d = '') => `<li><a class="ligne" href="#/fiche/${encodeURIComponent(id)}">${forme(type)}<span><b>${esc(nom)}</b>${s ? `<span class="s">${esc(s)}</span>` : ''}</span><span class="d">${esc(d)}</span></a></li>`;
+// étape de procédure : symbole sans couleur, toujours doublé d'un libellé
+export const symbole = e => {
+  const n = /non définitive|contestée|en appel|en cours/.test(e) ? 'demi' : /définitive|convention|terminée/.test(e) ? 'plein' : /relaxe|non-lieu|annulée|classement|prescription/.test(e) ? 'barre' : 'vide';
+  return `<svg class="gl" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7" fill="${n === 'plein' ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"/>${n === 'demi' ? '<path d="M9 2a7 7 0 010 14z" fill="currentColor"/>' : n === 'barre' ? '<path d="M4 14L14 4" stroke="currentColor" stroke-width="2"/>' : ''}</svg>`;
+};
+// [titre vu depuis l'origine, titre vu depuis la cible, phrase]
+export const REL = {
+  dossier: ['Dossiers', 'Acteurs du dossier', (a, b, d) => `${a}, ${d || 'cité'} dans « ${b} »`],
+  sanction: ['Décisions de sanction', 'Entreprises sanctionnées', (a, b, d) => `${a}, sanctionnée${d > 0 ? ' à hauteur de ' + euros(+d) : ''} : ${b}`],
+  gouvernement: ['Fonctions gouvernementales', 'Membres du gouvernement', (a, b, d) => `${a}, ${d || 'membre'}, ${b}`],
+  groupe: ['Groupes politiques', 'Membres', (a, b, d) => `${a} a siégé au groupe ${b}${d ? ` (${d})` : ''}`],
+  rattachement: ['Rattachements à un parti', 'Parlementaires rattachés', (a, b) => `${a} s’est rattaché à ${b} pour l’aide publique aux partis`],
+  client: ['Clients déclarés', 'Représentée par', (a, b, d) => `${a} déclare représenter ${b}${d ? ` (${d.toLowerCase()})` : ''}`],
+  membre: ['Adhésions déclarées', 'Organisations adhérentes', (a, b) => `${a} déclare être membre de ${b}`],
+  parrainage: ['Parrainages présidentiels', 'Parrainages de parlementaires', (a, b, d) => `${a} a parrainé ${b}${d ? ` (${d.toLowerCase()})` : ''}`],
+  organisme: ['Organismes extraparlementaires', 'Membres', (a, b, d) => `${a} a siégé à : ${b}${d ? ` (${d})` : ''}`],
+  enquete: ['Commissions d’enquête', 'Membres', (a, b, d) => `${a} a siégé à : ${b}${d ? ` (${d})` : ''}`],
+  commission: ['Commissions et délégations', 'Membres', (a, b, d) => `${a} a siégé à : ${b}${d ? ` (${d})` : ''}`],
+  etudes: ['Groupes d’études', 'Membres', (a, b, d) => `${a} a participé au groupe d’études ${b}${d ? ` (${d})` : ''}`],
+  amitie: ['Groupes d’amitié', 'Membres', (a, b, d) => `${a} a participé au groupe d’amitié ${b}${d ? ` (${d})` : ''}`]
+};

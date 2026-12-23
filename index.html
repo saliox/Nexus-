@@ -1,1 +1,47 @@
-<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nexus France</title><style>*{box-sizing:border-box}body{background:#101827;color:#e5edf8;font:16px system-ui;max-width:1000px;margin:auto;padding:20px}a{color:#8bc5ff}input,select{padding:14px;width:100%;background:#202d42;color:white;border:1px solid #718096;border-radius:8px;margin:6px 0}article{padding:20px;background:#1a2639;border-radius:12px;margin:12px 0}small{color:#b4c3d6}h2{font-size:20px}button{padding:8px;background:#293b52;color:white;border:1px solid #718096;border-radius:6px;margin:3px;cursor:pointer}</style><header><h1>Nexus France</h1><p>Observatoire documentaire citoyen · v0.4</p><p>Les dossiers présentent des faits attribués à leurs sources, pas des scores de culpabilité. Les décisions historiques ne préjugent pas des recours ultérieurs.</p></header><label for="q">Rechercher un groupe, un nom ou une affaire</label><input id="q" type="search" placeholder="Nestlé, eau, Airbus, corruption…"><label for="cat">Thème</label><select id="cat"><option value="">Tous</option></select><p id="count" aria-live="polite"></p><main id="results"></main><footer><a href="METHODOLOGIE.md">Méthodologie</a> · <a href="https://github.com/saliox/Nexus-/issues">Signaler une erreur</a> · <a href="https://www.hatvp.fr/le-repertoire/">HATVP</a><p>Corpus initial non exhaustif. Les références documentaires et l’état des recours restent à contrôler.</p></footer><script>let rows=[];const q=document.querySelector('#q'),cat=document.querySelector('#cat'),out=document.querySelector('#results');const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();function match(r,s,c){return (!c||r.category===c)&&norm(s).trim().split(/\s+/).every(w=>norm([r.title,...r.actors,r.category,r.summary,r.status].join(' ')).includes(w))}function el(tag,t,parent){let e=document.createElement(tag);e.textContent=t;parent.append(e);return e}function categories(){cat.replaceChildren();let all=el('option','Tous',cat);all.value='';for(const c of new Set(rows.map(r=>r.category))){let o=el('option',c,cat);o.value=c}}function draw(){out.replaceChildren();let filtered=rows.filter(r=>match(r,q.value,cat.value));document.querySelector('#count').textContent=filtered.length+' dossier(s) sur '+rows.length;for(const r of filtered){let a=el('article','',out);el('small',r.date+' · '+r.status,a);el('h2',r.title,a);el('p',r.summary,a);for(const n of r.actors){let b=el('button',n,a);b.onclick=()=>{q.value=n;cat.value='';draw()}}let p=el('p','Sources : ',a);r.sources.forEach((url,i)=>{let l=el('a','Document '+(i+1)+' · ',p);l.href=url;l.rel='noopener noreferrer'})}if(!filtered.length)el('p','Aucun dossier correspondant dans le corpus actuel.',out)}q.oninput=cat.onchange=draw;document.querySelector('#count').textContent='Chargement du corpus…';fetch('data/dossiers.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(data=>{if(!Array.isArray(data)||data.some(r=>!r.title||!Array.isArray(r.actors)||!Array.isArray(r.sources)||r.sources.some(s=>!s.startsWith('https://'))))throw Error('Corpus invalide');rows=data;categories();draw()}).catch(()=>{document.querySelector('#count').textContent='Corpus indisponible : réessayez plus tard.'})</script></html>
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Nexus France</title>
+<meta name="description" content="Qui est lié à qui dans la vie publique française, et quel document le prouve. Observatoire citoyen indépendant fondé sur les registres officiels.">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#EEF0ED">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#191624">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="app/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="app/icone-180.png">
+<link rel="preload" href="app/polices/bitter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="app/polices/source-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app/style.css">
+<script src="app/theme.js"></script>
+<script type="module" src="app/app.js"></script>
+</head>
+<body>
+<a class="evite" href="#contenu">Aller au contenu</a>
+<header class="haut">
+  <a class="logo" href="#/">Nexus France</a>
+  <span class="indep">Site citoyen indépendant</span>
+</header>
+<nav class="barre" aria-label="Navigation principale">
+  <a href="#/" data-nav="chercher"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg>Chercher</a>
+  <a href="#/dossiers" data-nav="dossiers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19V6h7l2 3h9v10z"/></svg>Dossiers</a>
+  <a href="#/acteurs" data-nav="acteurs"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M16 5h5v6h-5z"/></svg>Acteurs</a>
+  <a href="#/reseau" data-nav="reseau"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M7.3 11l8.4-4.7M7.3 13l8.4 4.7"/></svg>Réseau</a>
+  <a href="#/methode" data-nav="methode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM9 9h6M9 13h6"/></svg>Méthode</a>
+</nav>
+<p class="alerte" id="alerte" role="status" hidden></p>
+<main id="contenu" tabindex="-1">
+  <noscript>
+    <h1>Qui est lié à qui, et quel document le prouve ?</h1>
+    <p>La recherche demande JavaScript. Ces pages se lisent sans :</p>
+    <ul><li><a href="pages/methode.html">Méthode et règles de vérification</a></li><li><a href="pages/mentions.html">Mentions légales et droits</a></li><li><a href="donnees/dossiers.json">Dossiers, données brutes</a></li></ul>
+  </noscript>
+</main>
+<footer class="pied">
+  <p>Un lien montre un fait documenté. Il ne prouve ni complicité ni faute.</p>
+  <p><a href="#/chiffres">Chiffres</a> <a href="#/corrections">Corrections</a> <a href="#/mentions">Mentions légales</a> <a href="https://github.com/saliox/Nexus-/issues/new?template=erreur.yml" rel="noopener">Signaler une erreur</a> <button type="button" id="theme">Thème</button></p>
+</footer>
+</body>
+</html>

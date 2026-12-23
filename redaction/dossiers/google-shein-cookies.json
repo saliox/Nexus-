@@ -1,0 +1,127 @@
+{
+ "verifie_le": "2026-12-23",
+ "relu": false,
+ "titre": "Google et Shein : traceurs sans consentement valable",
+ "domaine": "Données personnelles",
+ "date": "2025-09-01",
+ "accroche": "325 M€ et 150 M€. Suite des recours à vérifier.",
+ "procedure": "Sanction administrative, recours annoncé",
+ "preuve": "Source primaire consultée",
+ "resume": [
+  {
+   "t": "La CNIL a sanctionné Google de 325 millions d’euros et une filiale irlandaise de Shein de 150 millions d’euros pour non-respect des règles sur les traceurs.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Google affichait aussi des publicités entre les courriels des utilisateurs de Gmail sans leur accord.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "t": "Le montant infligé à Google tient compte de plus de 74 millions de comptes concernés.",
+   "s": [
+    3
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2025-09-01",
+   "t": "Délibérations de la CNIL.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2025-09-03",
+   "t": "Publication des sanctions.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-google-llc",
+   "nom": "Google LLC",
+   "role": "Sanctionnée, avec Google Ireland Limited",
+   "etape": "sanction administrative",
+   "type": "organisation",
+   "montant": 325000000.0
+  },
+  {
+   "id": "nom-infinite-styles-services-shein",
+   "nom": "Infinite Styles Services (Shein)",
+   "role": "Sanctionnée, filiale irlandaise du groupe Shein",
+   "etape": "sanction administrative",
+   "type": "organisation",
+   "montant": 150000000.0
+  },
+  {
+   "id": "nom-cnil",
+   "nom": "CNIL",
+   "role": "Autorité qui a sanctionné",
+   "etape": "autorité",
+   "type": "institution",
+   "qualite": "Autorité administrative indépendante"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Shein",
+   "t": "a annoncé un recours devant le Conseil d’État et la justice européenne contre une sanction jugée « disproportionnée » et « politique ».",
+   "s": [
+    4
+   ]
+  }
+ ],
+ "limites": [
+  "L’issue du recours annoncé par Shein, et l’existence d’un recours de Google, n’ont pas été vérifiées.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "La CNIL prononce deux amendes à l’encontre de Google et Shein",
+   "editeur": "CNIL",
+   "url": "https://cnil.fr/fr/regulation-des-cookies-la-cnil-poursuit-le-plan-daction-initie-en-2019-et-prononce-deux-amendes",
+   "date": "2025-09-03",
+   "primaire": true,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 2,
+   "titre": "Régulation des cookies",
+   "editeur": "Direction des affaires juridiques, ministère de l’Économie",
+   "url": "https://www.economie.gouv.fr/node/3237490",
+   "date": "2025-10-07",
+   "primaire": true,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 3,
+   "titre": "CNIL : des amendes très élevées",
+   "editeur": "Vie publique",
+   "url": "https://www.vie-publique.fr/en-bref/300037-cnil-des-amendes-prononcees-lencontre-de-google-et-de-shein",
+   "primaire": true,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 4,
+   "titre": "La CNIL frappe fort contre Google et Shein",
+   "editeur": "Que Choisir",
+   "url": "https://www.quechoisir.org/actualite-cookies-la-cnil-frappe-fort-contre-google-et-shein-n170720/",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  }
+ ]
+}

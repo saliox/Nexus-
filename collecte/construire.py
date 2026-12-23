@@ -313,6 +313,116 @@ def dossiers(F, R):
     return sorted(D, key=lambda d: d['verifie_le'] + d['date'], reverse=True)
 
 
+LOI = re.compile(r"((?:projet|proposition) de (?:loi|résolution)\b.*)", re.I)
+def nom_loi(titre):
+    """Nom du texte tel que l'Assemblée l'écrit, sans la lecture ni la mention entre parenthèses."""
+    m = LOI.search(titre)
+    if not m: return None
+    t = re.sub(r'\s*\((?:première|deuxième|nouvelle|lecture|texte|procédure|suite|seconde|troisième).*$', '', m[1], flags=re.I).strip(' .,')
+    return t[0].upper() + t[1:]
+
+
+def sujet_loi(titre):
+    """Sujet du texte sans la formule d'usage, pour les étiquettes courtes."""
+    t = nom_loi(titre) or titre
+    t = re.sub(r"^(?:projet|proposition) de (?:loi|résolution)(?: organique| constitutionnelle| européenne)?,? *(?:adoptée? par le sénat,? *(?:après engagement de la procédure accélérée,? *)?)?(?:visant (?:à |au |aux )?|relati(?:f|ve)s? (?:à |au |aux )|portant |tendant (?:à |au )|pour )?", '', t, flags=re.I).strip(' ,') or t
+    return t[0].upper() + t[1:]
+
+
+def lois(V):
+    """Un enregistrement par texte : le vote sur l'ensemble quand il existe, et le nombre de scrutins publics."""
+    out = []
+    for leg, x in V.items():
+        T = {}
+        for i, s in enumerate(x['scrutins']):
+            n = nom_loi(s[2])
+            if not n: continue
+            t = T.setdefault(norm(n)[:150], [int(leg), n, 0, s[1], []])
+            t[2] += 1; t[3] = max(t[3], s[1])
+            if re.match(r"l['’]ensemble", s[2], re.I): t[4].append([s[0], s[1], s[3], s[4], s[5], s[6]])
+        out += T.values()
+    return sorted(out, key=lambda t: (t[3], t[1]), reverse=True)
+
+
+def testes(F, tab):
+    """Rattache à chaque personnalité les sondages où son nom figure parmi les hypothèses."""
+    noms = defaultdict(list)
+    for id, f in F.items():
+        if f['t'] == 'personne' and f.get('n'): noms[norm(f['n'])].append(id)
+    for l in tab['lignes']:
+        for h in sorted({h for q in l[7] for h in q}):
+            L = noms.get(norm(tab['noms'][h]), [])
+            if len(L) == 1:  # homonymes : pas de rattachement automatique
+                t = F[L[0]].setdefault('tst', [0, []]); t[0] += 1
+                if len(t[1]) < 12: t[1].append(['sondage-' + l[0], f"{l[3] or 'Institut non reconnu'}{' pour ' + l[4] if l[4] else ''}", l[1]])
+
+
+def voisinage(F, rel, poids):
+    """Fabrique la fonction qui donne les relations les plus récentes d'une fiche, résumées en une ligne."""
+    def court(f):
+        if f['t'] == 'sondage': t = f['s'].removeprefix('Sondage ').strip().rsplit(', ', 1)[0]; return 'Sondage ' + t if t.startswith('pour ') else t
+        if f['t'] == 'decision' and f.get('montants'): e = max(f['montants'], key=lambda m: m[1])[0]; return F[e]['n'] if e in F else f['n']
+        return re.sub(r'^(Décision \S+) :.*', r'\1', f['n']) if f['t'] == 'decision' else f['n'].split(' : ')[0] if f['t'] == 'dossier' else f['n']
+    an = lambda d: (d or '')[:4]
+    def dit(r):
+        if r[0] == 'sanction' and str(r[7] or '').isdigit(): return f"{int(r[7]):,} €".replace(',', '\u202f')
+        if r[0] == 'parrainage': return ('parrainage donné, ' if not r[1] else 'parrainage reçu, ') + an(r[5])
+        q = an(r[5]) if r[5] and r[6] and an(r[5]) == an(r[6]) else f'{an(r[5])}–{an(r[6])[2:]}' if r[5] and r[6] else ('depuis ' if r[0] in ('groupe', 'rattachement', 'gouvernement', 'membre', 'client') else '') + an(r[5]) if r[5] else ''
+        return ', '.join(x for x in (r[7] if r[7] and r[7] != 'Situation actuelle' and len(r[7]) < 60 else '', q) if x)
+    def feuilles(id, n):  # une relation par famille à tour de rôle : aucune famille n'est favorisée
+        G, out, vus = defaultdict(list), [], {id}
+        for r in sorted(rel[id], key=lambda r: (bool(r[6]), -int(an(r[6]) or an(r[5]) or 0), -poids[r[2]], r[2])): G[(r[0], r[1])].append(r)
+        cles, k = sorted(G), 0
+        while len(out) < n and any(len(G[c]) > k for c in cles):
+            for c in cles:
+                if len(G[c]) > k and len(out) < n and G[c][k][2] not in vus:
+                    r = G[c][k]; vus.add(r[2]); out.append([r[2], court(F[r[2]]), r[4], poids[r[2]], dit(r)])
+            k += 1
+        return out
+    return court, feuilles
+
+
+def accueil(F, rel, poids, tab, V, stats):
+    """Petit arbre de l'accueil. Chaque choix suit une règle chiffrée, la même pour tous, décrite dans la méthode."""
+    court, feuilles = voisinage(F, rel, poids)
+    noeud = lambda id, n=8: [id, court(F[id]), TYPES.index(F[id]['t']), poids[id], '', feuilles(id, n)]
+    par = lambda t: [i for i, f in F.items() if f['t'] == t]
+    limite = max((l[1] for l in tab['lignes']), default='')[:4]
+    limite = f'{int(limite) - 1}{max(l[1] for l in tab["lignes"])[4:10]}' if limite else ''
+    presence = Counter(norm(tab['noms'][h]) for l in tab['lignes'] if l[1] >= limite for h in {h for q in l[7] for h in q})
+    noms = defaultdict(list)
+    for i in par('personne'): noms[norm(F[i]['n'])].append(i)
+    elus = [noms[n][0] for n, _ in sorted(presence.items(), key=lambda x: (-x[1], x[0])) if len(noms.get(n, [])) == 1][:18] or sorted(par('personne'), key=lambda i: (-poids[i], i))[:18]
+    actuels = Counter(r[2] for i in par('personne') for r in rel[i] if r[0] == 'rattachement' and not r[1] and not r[6])
+    def possede(id, vus):
+        if id in vus: return set()
+        vus.add(id); out = set()
+        for r in rel[id]:
+            if r[0] == 'propriete' and not r[1]: out |= ({r[2]} if F[r[2]]['t'] == 'media' else set()) | possede(r[2], vus)
+        return out
+    med = {i: len(possede(i, set())) for i in par('proprietaire')}
+    scr = []
+    for leg in sorted(V, key=int, reverse=True)[:1]:
+        for i in range(len(V[leg]['scrutins']) - 1, -1, -1):
+            x = V[leg]['scrutins'][i]
+            if x[2].lower().startswith("l'ensemble") and len(scr) < 14:
+                g = V[leg]['groupes'][i] if V[leg].get('groupes') else []
+                texte = sujet_loi(x[2])
+                scr.append([f'#/vote/{leg}-{x[0]}', texte[:90], -1, x[4] + x[5], ('adopté le ' if x[3] else 'rejeté le ') + '/'.join(reversed(x[1].split('-'))), [[a[0], F[a[0]]['n'] if a[0] in F else 'Groupe', TYPES.index('institution'), a[2] + a[3] + a[4], {'p': 'pour', 'c': 'contre', 'a': 'abstention'}.get(a[1], 'partagé') if a[2] + a[3] + a[4] else 'aucun vote'] for a in g]])
+    dec = sorted(par('decision'), key=lambda i: (-(F[i].get('total') or 0), i))[:16]
+    gouv = sorted((i for i in F if i.startswith('gouv-')), key=lambda i: max((r[5] or '' for r in rel[i]), default=''), reverse=True)[:14]
+    B = [['dossiers', 'Affaires', 'dossier', stats['fiches']['dossier'], '#/dossiers', [noeud(i) for i in sorted(par('dossier'), key=lambda i: F[i]['date'], reverse=True)[:18]]],
+         ['elus', 'Élus et dirigeants', 'personne', stats['fiches']['personne'], '#/acteurs?t=personne', [noeud(i) for i in elus]],
+         ['gouvernements', 'Gouvernements', 'institution', sum(i.startswith('gouv-') for i in F), '#/acteurs?t=institution', [noeud(i) for i in gouv]],
+         ['lobby', 'Lobbying', 'representant', stats['fiches']['representant'], '#/acteurs?t=representant', [noeud(d[0]) for d in stats['depenses'][:16]]],
+         ['medias', 'Médias et milliardaires', 'media', stats['fiches']['media'] + stats['fiches']['proprietaire'], '#/medias', [noeud(i) for i in sorted(med, key=lambda i: (-med[i], F[i]['n']))[:16]]],
+         ['partis', 'Partis', 'parti', stats['fiches']['parti'], '#/acteurs?t=parti', [noeud(i) for i, _ in sorted(actuels.items(), key=lambda x: (-x[1], x[0]))[:14]]],
+         ['decisions', 'Sanctions', 'decision', stats['fiches']['decision'], '#/acteurs?t=decision', [noeud(i) for i in dec]],
+         ['sondages', 'Sondages', 'sondage', stats['fiches']['sondage'], '#/sondages', [noeud('sondage-' + l[0], 6) for l in tab['lignes'][:16]]],
+         ['votes', 'Votes des lois', 'vote', stats['scrutins'], '#/votes', scr]]
+    return {'construit': maintenant(), 'types': TYPES + ['vote'], 'compte': stats['fiches'], 'branches': B}
+
+
 def principal():
     rec, etat = recolter()
     essentiels = [s for s in ('assemblee', 'senat', 'lobbying') if s not in rec]
@@ -326,6 +436,7 @@ def principal():
     alias = fusionner_personnes(F, R)
     gouvernements(F, R, rec); totaux = presidentielles(F, R, rec); declarations_interets(F, rec)
     tab_sondages = relier_sondages(F, R, rec); relier_partis(F, rec); V, par_elu = relier_votes(F, rec)
+    testes(F, tab_sondages)
     D = dossiers(F, R)
     R = consolider([r for r in R if r[0] in F and r[2] in F])
     resumer(F, R); voir_aussi(F)
@@ -341,6 +452,9 @@ def principal():
     for de, t, vers, deb, fin, det, url in R:
         rel[de].append([t, 0, vers, F[vers]['n'], TYPES.index(F[vers]['t']), deb, fin, det, url])
         rel[vers].append([t, 1, de, F[de]['n'], TYPES.index(F[de]['t']), deb, fin, det, url])
+    _, feuilles = voisinage(F, rel, poids)
+    for id, f in F.items():  # peu de relations : on joint aussi celles des voisins, pour montrer la chaîne entière
+        if f['t'] in ('proprietaire', 'media', 'dossier') and len(rel[id]) < 13: f['v2'] = {r[2]: L for r in rel[id] if (L := [x for x in feuilles(r[2], 7) if x[0] != id])}
     parts, gros = defaultdict(dict), 0
     for id, f in F.items():
         L = sorted(rel[id], key=lambda r: (r[0], r[5] or '', r[3]), reverse=True)
@@ -372,7 +486,17 @@ def principal():
     pv = defaultdict(dict)
     for id, x in par_elu.items(): pv[part(id)][id] = x
     for p, x in pv.items(): ecrire(SORTIE / 'votes' / f'{p}.json', dict(sorted(x.items())))
-    for leg, x in V.items(): ecrire(SORTIE / 'votes' / f'scrutins-{leg}.json', x['scrutins'])
+    for leg, x in V.items():
+        ecrire(SORTIE / 'votes' / f'scrutins-{leg}.json', x['scrutins'])
+        if not x.get('groupes'): continue
+        # vue par scrutin : les rubans par élu sont retournés, cent scrutins par fichier
+        E, G = sorted(i for i in x['votes'] if i in F), sorted({g[0] for s in x['groupes'] for g in s})
+        ecrire(SORTIE / 'votes' / f'elus-{leg}.json', {'elus': [[i, F[i]['n'], [[a, G.index(g)] for a, g in x['appart'].get(i, [])]] for i in E], 'groupes': [[g, F[g]['n'] if g in F else 'Groupe non reconnu'] for g in G]})
+        rang_g, blocs = {g: k for k, g in enumerate(G)}, defaultdict(dict)
+        for k, s in enumerate(x['scrutins']):
+            blocs[s[0] // 100][s[0]] = [k, s, ''.join(x['votes'][i][k] for i in E), [[rang_g[g[0]], *g[1:]] for g in x['groupes'][k]]]
+        for b, c in blocs.items(): ecrire(SORTIE / 'votes' / 'detail' / f'{leg}-{b}.json', c)
+    ecrire(SORTIE / 'votes' / 'lois.json', lois(V))
 
     stats = {'fiches': Counter(f['t'] for f in F.values()), 'relations': Counter(r[1] for r in R), 'activites': sum(map(len, act.values())),
              'activites_annee': Counter(a[0] for L in act.values() for a in L), 'domaines': Counter(dico['domaines'][d] for L in act.values() for a in L for d in a[2]).most_common(40),
@@ -384,6 +508,7 @@ def principal():
         if f['t'] == 'decision' and f.get('date'):
             a = stats['sanctions_annee'].setdefault(f['date'][:4], [0, 0]); a[0] += 1; a[1] += f['total']
     sources = sum(len(d['dossier']['sources']) for d in F.values() if d['t'] == 'dossier')
+    ecrire(SORTIE / 'accueil.json', accueil(F, rel, poids, tab_sondages, V, stats))
     ecrire(SORTIE / 'etat.json', {'construit': maintenant(), 'sources': list(etat.values()), 'stats': stats, 'sources_dossiers': sources, 'verifies': None})
     taille = sum(p.stat().st_size for p in SORTIE.rglob('*') if p.is_file())
     print(json.dumps({'fiches': stats['fiches'], 'relations': stats['relations'], 'total_relations': len(R), 'activites': stats['activites'], 'fusions': len(alias), 'grandes': gros, 'Mo': round(taille / 1e6, 1)}, ensure_ascii=False))

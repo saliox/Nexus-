@@ -11,15 +11,26 @@ const champ = (q = '', id = 'q', texte = 'Nom, entreprise, dossier…') => `<for
 const pile = D => `<ul class="pile">${D.map(d => `<li><span class="onglet">${esc(d.domaine)}</span><a class="chemise" href="#/fiche/${d.id}"><h3>${esc(d.titre)}</h3><p>${esc(d.accroche)}</p></a></li>`).join('')}</ul>`;
 const plusieurs = (n, un, des) => `${nb(n)} ${n > 1 ? des : un}`;
 
-/* ---------- accueil et recherche ---------- */
-async function accueil() {
-  poser(`<h1 tabindex="-1">Qui est lié à qui, et quel document le prouve ?</h1>${champ()}
-    <p class="intro">Par exemple <a href="#/recherche?q=Legrand">Legrand</a>, <a href="#/recherche?q=eaux+min%C3%A9rales">eaux minérales</a>, <a href="#/recherche?q=Simone+Veil">Simone Veil</a></p>
-    <div id="reponse" aria-live="polite"></div>
+/* ---------- accueil : réseau vivant, ou version écrite si l'appareil ne sait pas l'afficher ---------- */
+const vivant = $('#vivant'); let reseauVivant, sansImage = false;
+const immersif = oui => { document.body.classList.toggle('immersif', oui); vivant.hidden = !oui; oui ? reseauVivant?.reveiller() : reseauVivant?.dormir(); };
+async function accueil(p) {
+  const id = p.get('de') || 'racine', t = tour;
+  if (!sansImage) {
+    if (!reseauVivant) {
+      immersif(true);
+      const [{ monter }, arbre] = await Promise.all([import('./vivant.js'), lire('accueil.json')]); if (t !== tour) return;
+      reseauVivant = monter(vivant, { arbre, fiche, ouvrir: i => { location.hash = i === 'racine' ? '#/' : '#/?de=' + encodeURIComponent(i); }, informer: mot });
+      sansImage = !reseauVivant; if (reseauVivant) window.reseauVivant = reseauVivant;
+    }
+    if (reseauVivant) { immersif(true); poser(''); await reseauVivant.montrer(id); const h = $('h1', vivant); if (h && t === tour) document.title = id === 'racine' ? 'Nexus' : h.textContent + ' | Nexus'; return; }
+  }
+  immersif(false);
+  if (id !== 'racine' && !id.includes('|')) { location.replace('#/fiche/' + encodeURIComponent(id)); return; }
+  poser(`<h1 tabindex="-1">Qui est lié à qui, et quel document le prouve ?</h1>
+    <p class="intro">Cherche un nom, ou commence par <a href="#/recherche?q=Legrand">Legrand</a>, <a href="#/recherche?q=eaux+min%C3%A9rales">eaux minérales</a>, <a href="#/recherche?q=Simone+Veil">Simone Veil</a>.</p>
     <div class="colonnes"><section><h2>Dossiers revus récemment</h2><div id="dos" class="squelette">Chargement…</div></section>
     <section><h2>Ce que contient le registre</h2><div id="reg" class="squelette">Chargement…</div></section></div>`);
-  brancher();
-  const t = tour;
   const [D, E] = await Promise.all([lire('dossiers.json'), lire('etat.json')]);
   if (t !== tour) return;
   $('#dos').outerHTML = pile(D.slice(0, 4)) + `<p class="src"><a href="#/dossiers">Voir les ${D.length} dossiers</a></p>`;
@@ -34,17 +45,29 @@ async function resultats(q, cible, t0) {
   if (!r.total) { cible.innerHTML = `<h2>Aucun résultat pour « ${esc(q)} »</h2><p>Vérifie l’orthographe ou essaie un seul mot. Le registre couvre les députés depuis 2002, les sénateurs et ministres depuis 1959, les eurodéputés depuis 1979 et les représentants d’intérêts depuis 2017. Il ne couvre pas encore les maires ni les entreprises sans lien déclaré.</p>`; return; }
   cible.innerHTML = `<h2>${plusieurs(r.total, 'résultat', 'résultats')}${r.approche ? ' à l’orthographe proche' : ''}</h2><ul class="liste">${r.lignes.map(l => ligne(l[0], NOMS[l[1]], l[2], l[3], TYPES[NOMS[l[1]]][1] === 'Responsable public' ? '' : TYPES[NOMS[l[1]]][1])).join('')}</ul>${r.total > r.lignes.length ? `<p class="src">Les ${r.lignes.length} plus pertinents sont affichés. Ajoute un mot pour préciser.</p>` : ''}`;
 }
-function brancher() {
-  const i = $('#q'), out = $('#reponse'); if (!i) return;
-  let m; const t = tour;
-  i.addEventListener('focus', () => index().catch(() => { }), { once: true });
-  i.addEventListener('input', () => { clearTimeout(m); m = setTimeout(async () => { const q = i.value.trim(); if (q.length < 2) { out.innerHTML = ''; return; } await resultats(q, out, $('#type')?.value); if (t !== tour) return; }, 120); });
-}
 async function recherche(p) {
-  const q = p.get('q') || '';
-  poser(`<h1 tabindex="-1">Recherche</h1>${champ(q)}<div id="reponse" aria-live="polite"><p class="squelette">Recherche en cours…</p></div>`);
-  brancher();
-  if (q) await resultats(q, $('#reponse')); else $('#reponse').innerHTML = '';
+  const q = p.get('q') || ''; $('#q').value = q;
+  poser(`<h1 tabindex="-1">Recherche</h1><div id="reponse" aria-live="polite">${q ? '<p class="squelette">Recherche en cours…</p>' : '<p>Écris un nom dans le champ du haut, ou dicte-le avec le micro.</p>'}</div>`);
+  if (q) await resultats(q, $('#reponse'));
+}
+
+/* ---------- barre du haut : recherche en direct, dictée, menu ---------- */
+let effacer; function mot(t, url) { const m = $('#mot'); m.textContent = t; if (url) { const a = Object.assign(document.createElement('a'), { href: lien(url), rel: 'noopener', textContent: 'Ouvrir la source' }); m.append(' ', a); } m.hidden = false; clearTimeout(effacer); effacer = setTimeout(() => { m.hidden = true; }, 5000); }
+{
+  const q = $('#q'), res = $('#res'), menu = $('#menu'), volet = $('#volet'), fermer = () => { res.hidden = true; }; let m;
+  const choix = l => document.body.classList.contains('immersif') ? '#/?de=' + encodeURIComponent(l[0]) : '#/fiche/' + encodeURIComponent(l[0]);
+  let demande = 0; const voir = async () => { const v = q.value.trim(), t = ++demande; if (v.length < 2) return fermer(); const r = await chercher(v, undefined, 7); if (t !== demande) return; res.innerHTML = (r.approche ? '<h2>À l’orthographe proche</h2>' : '') + (r.total ? `<ul class="liste">${r.lignes.map(l => ligne(l[0], NOMS[l[1]], l[2], l[3], '', choix(l))).join('')}</ul>${r.total > 7 ? `<p class="src"><a href="#/recherche?q=${encodeURIComponent(v)}">Voir les ${nb(r.total)} résultats</a></p>` : ''}` : `<p class="src">Aucun résultat pour « ${esc(v)} ». Vérifie l’orthographe ou essaie un seul mot.</p>`); res.hidden = false; };
+  q.addEventListener('focus', () => { index().catch(() => { }); if (q.value.trim().length > 1 && document.body.classList.contains('immersif')) voir(); });
+  q.addEventListener('input', () => { clearTimeout(m); m = setTimeout(voir, 110); });
+  $('#rech').addEventListener('submit', e => { e.preventDefault(); clearTimeout(m); demande++; const v = q.value.trim(); fermer(); q.blur(); if (v) location.hash = '#/recherche?q=' + encodeURIComponent(v); });
+  $('.haut').addEventListener('keydown', e => { if (e.key === 'Escape') { fermer(); q.focus(); } if (/^Arrow(Down|Up)$/.test(e.key) && !res.hidden) { const L = [q, ...$$('a', res)], i = L.indexOf(document.activeElement) + (e.key === 'ArrowDown' ? 1 : -1); if (L[i]) { e.preventDefault(); L[i].focus(); } } });
+  document.addEventListener('pointerdown', e => { if (!e.target.closest('.haut')) fermer(); }); res.addEventListener('click', e => { if (e.target.closest('a')) { demande++; fermer(); q.value = ''; } });
+  const ouvrir = o => { volet.classList.toggle('la', o); volet.inert = !o; menu.setAttribute('aria-expanded', o); (o ? $('#fermer') : menu).focus({ preventScroll: true }); };
+  menu.onclick = () => ouvrir(true); $('#fermer').onclick = $('#voile').onclick = () => ouvrir(false); volet.addEventListener('click', e => { if (e.target.closest('a')) ouvrir(false); }); volet.addEventListener('keydown', e => { if (e.key === 'Escape') ouvrir(false); });
+  // Dictée : le son est traité par le navigateur, jamais par Nexus. Voir la page Mentions légales.
+  const Voix = window.SpeechRecognition || window.webkitSpeechRecognition, micro = $('#micro');
+  if (Voix) { micro.hidden = false; let v; micro.onclick = () => { if (v) { v.stop(); return; } v = new Voix(); v.lang = 'fr-FR'; v.interimResults = true; micro.setAttribute('aria-pressed', 'true'); index().catch(() => { });
+    v.onresult = e => { q.value = [...e.results].map(r => r[0].transcript).join(' ').replace(/[.?!]$/, '').trim(); voir(); }; v.onerror = e => { mot({ 'not-allowed': 'Le micro est bloqué pour ce site. Autorise-le dans les réglages du navigateur.', 'no-speech': 'Rien entendu. Réessaie en parlant près du micro.', network: 'La dictée demande une connexion.' }[e.error] || 'La dictée n’est pas disponible ici.'); }; v.onend = () => { v = null; micro.setAttribute('aria-pressed', 'false'); }; try { v.start(); } catch { v = null; micro.setAttribute('aria-pressed', 'false'); } }; }
 }
 
 /* ---------- annuaire ---------- */
@@ -90,7 +113,7 @@ const srcDe = (t, f, L) => t !== 'groupe' ? SRC[t] : [...new Set(L.map(r => { co
 async function vueFiche(id) {
   poser('<p class="squelette">Chargement de la fiche…</p>');
   const k = tour, f = await fiche(id); if (k !== tour) return;
-  if (!f) { poser(`<h1 tabindex="-1">Fiche introuvable</h1><p>Elle a pu être retirée ou renommée. <a href="#/corrections">Voir les corrections</a></p>${champ()}<div id="reponse"></div>`); brancher(); return; }
+  if (!f) { poser(`<h1 tabindex="-1">Fiche introuvable</h1><p>Elle a pu être retirée ou renommée. <a href="#/corrections">Voir les corrections</a></p>`); return; }
   if (f.t === 'dossier') return vueDossier(f);
   if (f.t === 'sondage') return vueSondage(f);
   const [c, genre] = TYPES[f.t], G = {};
@@ -115,7 +138,7 @@ async function vueFiche(id) {
     <p class="note">${[vie, f.prof, f.al?.length ? 'Aussi connu sous : ' + f.al.join(', ') : '', f.ville, f.inscrit ? `Inscrit depuis le ${jour(f.inscrit)}` : '', f.cesse ? `Désinscrit le ${jour(f.cesse)}` : '', f.date ? jour(f.date) : '', f.total ? `Total : ${euros(f.total)}` : ''].filter(Boolean).map(esc).join('. ')}</p>
     <p class="note">${(f.liens || []).map(l => `<a href="${lien(l[1])}" rel="noopener">${esc(l[0])}</a>`).join(', ')}</p>
     ${f.rappro ? '<p class="avert">Les fonctions gouvernementales sont rapprochées par le nom et la période, sans identifiant commun entre les sources.</p>' : ''}
-    <div class="actions">${f.r?.length ? `<a class="bouton" href="#/reseau?de=${encodeURIComponent(f.id)}">Voir le réseau</a>` : ''}<a class="bouton creux" href="${SIGNAL}&title=${encodeURIComponent('Erreur : ' + f.n)}&fiche=${encodeURIComponent(location.href)}" rel="noopener">Signaler une erreur</a></div>
+    <div class="actions">${f.r?.length ? `<a class="bouton" href="#/?de=${encodeURIComponent(f.id)}">Voir le réseau</a>` : ''}<a class="bouton creux" href="${SIGNAL}&title=${encodeURIComponent('Erreur : ' + f.n)}&fiche=${encodeURIComponent(location.href)}" rel="noopener">Signaler une erreur</a></div>
     ${S.join('')}</div></article>`);
   titre(f.n);
   page.addEventListener('click', plus, { signal: arret.signal });
@@ -168,7 +191,7 @@ async function vueSondage(f) {
   const prop = (await Promise.all(com.map(async c => { const h = await chaine(c[2]); return h ? `<p>${esc(c[3])} appartient à :</p>${h}` : `<p>Propriétaire de ${esc(c[3])} non renseigné dans la source utilisée.</p>`; }))).join(''), src = await releve(['sondages']), srcM = com.length ? await releve(['medias']) : ''; if (k !== tour) return;
   poser(`<article class="fiche"><span class="onglet">Sondage</span><div class="feuille"><h1 tabindex="-1">${esc(d.objet || 'Sondage')}</h1><p class="chapo">${esc(f.s)}</p>
     <dl class="etat"><div><dt>Institut</dt><dd>${inst ? `<a href="#/fiche/${encodeURIComponent(inst[2])}">${esc(inst[3])}</a>` : 'Non reconnu dans le titre'}</dd></div><div><dt>Commandé par</dt><dd>${com.length ? com.map(c => `<a href="#/fiche/${encodeURIComponent(c[2])}">${esc(c[3])}</a>`).join(', ') : esc(d.commande || d.pour || 'Non indiqué dans le titre de la notice')}</dd></div><div><dt>Publié</dt><dd class="n">${f.date.length > 7 ? jour(f.date) : jour(f.date + '-01').replace(/^1er /, '')}</dd></div>${d.terrain ? `<div><dt>Terrain</dt><dd class="n">du ${esc(d.terrain)}</dd></div>` : ''}<div><dt>Échantillon</dt><dd class="n">${d.n ? nb(d.n) + ' personnes' : 'Non lu automatiquement'}</dd></div><div><dt>Sans opinion</dt><dd class="n">${Q.length ? (d.sans_avis ? 'La notice mentionne les personnes qui ne se prononcent pas' : 'Aucune mention trouvée dans la notice') : 'Notice pas encore lue'}</dd></div></dl>
-    <p class="actions"><a class="bouton" href="${lien(f.liens[0][1])}" rel="noopener">Ouvrir la notice officielle</a><a class="bouton creux" href="#/reseau?de=${f.id}">Voir le réseau</a></p>
+    <p class="actions"><a class="bouton" href="${lien(f.liens[0][1])}" rel="noopener">Ouvrir la notice officielle</a><a class="bouton creux" href="#/?de=${f.id}">Voir le réseau</a></p>
     ${prop ? `<h2>À qui appartient le commanditaire</h2>${prop}<p class="src">Source : ${srcM}</p>` : ''}
     ${V.length > 1 ? `<h2>Candidats testés selon l’hypothèse</h2><p class="note">Un candidat absent d’une hypothèse peut l’être parce qu’un autre du même camp est testé à sa place. L’absence n’indique pas l’intention de l’institut.</p>${V.map((q, i) => `<div class="act"><p><b>Hypothèse ${i + 1}</b> : ${q[1].map(esc).join(', ')}</p><p class="etiq">${(a => a.length ? 'Absents de cette hypothèse mais testés dans une autre : ' + a.map(esc).join(', ') : 'Tous les candidats testés dans ce sondage y figurent')(tous.filter(n => !q[1].includes(n)))}</p></div>`).join('')}` : ''}
     <h2>Questions relevées <span class="note">${Q.length || ''}</span></h2>${Q.length ? `<ol>${Q.map(q => `<li class="act"><p>${esc(q[0])}</p>${q[1].length ? `<p class="etiq">Noms proposés ou cités : ${q[1].map(esc).join(', ')}</p>` : ''}</li>`).join('')}</ol>` : `<p>${d.erreur ? 'La notice n’a pas pu être ouverte automatiquement.' : 'signes' in d ? 'Aucune question reconnue automatiquement : le document est sans doute une image.' : 'Cette notice sera lue automatiquement dans les prochains jours.'}</p>`}
@@ -218,7 +241,7 @@ function vueDossier(f) {
   poser(`<article class="fiche"><span class="onglet">${esc(d.domaine)}</span><div class="feuille"><h1 tabindex="-1">${esc(d.titre)}</h1>
     <dl class="etat"><div><dt>Procédure</dt><dd>${symbole(d.procedure)}${esc(d.procedure)}</dd></div><div><dt>Preuve</dt><dd>${esc(d.preuve)}</dd></div><div><dt>Vérifié</dt><dd class="n">${jour(d.verifie_le)}${(Date.now() - new Date(d.verifie_le)) / 864e5 > (/cours|appel|contest/.test(d.procedure) ? 30 : 183) ? ' (à revérifier)' : ''}</dd></div></dl>
     ${d.resume.map(bloc).join('')}
-    <div class="actions"><a class="bouton" href="#/reseau?de=${f.id}">Voir le réseau</a><a class="bouton creux" href="${SIGNAL}&title=${encodeURIComponent('Erreur : ' + d.titre)}" rel="noopener">Signaler une erreur</a></div>
+    <div class="actions"><a class="bouton" href="#/?de=${f.id}">Voir le réseau</a><a class="bouton creux" href="${SIGNAL}&title=${encodeURIComponent('Erreur : ' + d.titre)}" rel="noopener">Signaler une erreur</a></div>
     <h2>Chronologie</h2><ol class="chrono">${d.chronologie.map(c => `<li><b>${c.d.length > 4 && c.d.length < 10 ? jour(c.d + '-01').replace(/^1er /, '') : jour(c.d)}</b>${esc(c.t)}${ap(c.s)}</li>`).join('')}</ol>
     ${d.faits?.length ? `<h2>Ce que disent les documents</h2>${d.faits.map(bloc).join('')}` : ''}
     <h2>Acteurs et rôle exact</h2><div class="cadre" tabindex="0" role="region" aria-label="Tableau"><table class="empile"><thead><tr><th>Acteur</th><th>Rôle</th><th>Étape le concernant</th>${d.acteurs.some(a => a.montant) ? '<th class="num">Montant</th>' : ''}</tr></thead><tbody>${d.acteurs.map(a => `<tr><td data-l="Acteur"><a href="#/fiche/${encodeURIComponent(a.id)}">${esc(a.nom)}</a></td><td data-l="Rôle">${esc(a.role)}</td><td data-l="Étape">${esc(a.etape)}</td>${d.acteurs.some(x => x.montant) ? `<td class="num" data-l="Montant">${a.montant ? euros(a.montant) : '–'}</td>` : ''}</tr>`).join('')}</tbody></table></div>
@@ -263,15 +286,16 @@ async function fixe(nom, t) {
 /* ---------- navigation ---------- */
 let arret = new AbortController();
 const titre = t => { document.title = t ? `${t} | Nexus` : 'Nexus'; };
+const outils = { page, poser, lire, titre, releve: c => releve(c), actuel: () => { const k = tour; return () => k === tour; }, plusieurs };
 const ROUTES = {
-  '': ['chercher', '', accueil], recherche: ['chercher', 'Recherche', (_, p) => recherche(p)], acteurs: ['acteurs', 'Acteurs', (_, p) => acteurs(p)], dossiers: ['dossiers', 'Dossiers', (_, p) => listeDossiers(p)],
-  fiche: ['', '', vueFiche], reseau: ['reseau', 'Réseau', async (_, p) => (await import('./reseau.js')).vue(page, p, { champ, titre, signal: arret.signal, actuel: (k => () => k === tour)(tour) })],
-  chiffres: ['methode', 'Chiffres', chiffres], sondages: ['dossiers', 'Sondages', (_, p) => sondages(p)], medias: ['acteurs', 'Médias et propriétaires', medias], methode: ['methode', 'Méthode', () => fixe('methode', 'Méthode')], mentions: ['methode', 'Mentions légales', () => fixe('mentions', 'Mentions légales')], corrections: ['methode', 'Corrections', () => fixe('corrections', 'Corrections')]
+  '': ['reseau', '', (_, p) => accueil(p)], recherche: ['chercher', 'Recherche', (_, p) => recherche(p)], acteurs: ['acteurs', 'Acteurs', (_, p) => acteurs(p)], dossiers: ['dossiers', 'Dossiers', (_, p) => listeDossiers(p)],
+  fiche: ['', '', vueFiche], reseau: ['chemins', 'Chemins et tableau', async (_, p) => (await import('./reseau.js')).vue(page, p, { champ, titre, signal: arret.signal, actuel: (k => () => k === tour)(tour) })],
+  chiffres: ['chiffres', 'Chiffres', chiffres], sondages: ['sondages', 'Sondages', (_, p) => sondages(p)], medias: ['medias', 'Médias et propriétaires', medias], votes: ['votes', 'Votes des lois', async (_, p) => (await import('./votes.js')).liste(outils, p)], vote: ['votes', 'Vote', async (id, p) => (await import('./votes.js')).scrutin(outils, id, p)], methode: ['methode', 'Méthode', () => fixe('methode', 'Méthode')], mentions: ['methode', 'Mentions légales', () => fixe('mentions', 'Mentions légales')], corrections: ['methode', 'Corrections', () => fixe('corrections', 'Corrections')]
 };
 async function aller(premier) {
   if (/^#s\d+$/.test(location.hash)) return;
-  tour++; arret.abort(); arret = new AbortController();
-  const [chemin, req] = location.hash.replace(/^#\/?/, '').split('?'), [nom, ...reste] = chemin.split('/'), r = ROUTES[nom] || ROUTES[''], id = decodeURIComponent(reste.join('/'));
+  tour++; arret.abort(); arret = new AbortController(); $('#res').hidden = true;
+  const [chemin, req] = location.hash.replace(/^#\/?/, '').split('?'), [nom, ...reste] = chemin.split('/'), r = ROUTES[nom] || ROUTES[''], id = decodeURIComponent(reste.join('/')); if (r !== ROUTES['']) immersif(false);
   titre(r[1]);
   const actif = nom === 'fiche' ? (id.startsWith('dossier-') ? 'dossiers' : 'acteurs') : r[0];
   $$('[data-nav]').forEach(a => a.dataset.nav === actif ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
@@ -281,7 +305,7 @@ async function aller(premier) {
     console.error(e); if (k !== tour) return;
     poser(`<h1 tabindex="-1">Données indisponibles</h1><p>${navigator.onLine === false ? 'Tu es hors ligne et cette page n’a jamais été ouverte sur cet appareil.' : 'Le chargement a échoué. Le site est peut-être en cours de mise à jour.'}</p><p class="actions"><button class="bouton" type="button" data-reessayer>Réessayer</button></p>`);
   }
-  if (!premier && k === tour) { scrollTo(0, 0); ($('h1', page) || page).focus({ preventScroll: true }); }
+  if (!premier && k === tour) { scrollTo(0, 0); ($('h1', document.body.classList.contains('immersif') ? vivant : page) || page).focus({ preventScroll: true }); }
 }
 addEventListener('hashchange', () => aller());
 document.addEventListener('submit', e => {
@@ -296,9 +320,9 @@ document.addEventListener('click', e => {
   if (e.target.closest('[data-reessayer]')) aller();
   const a = e.target.closest('[data-act]'); if (a) montrerActions(a);
   const v = e.target.closest('[data-votes]'); if (v) montrerVotes(v);
-  if (e.target.id === 'theme') { const c = ['auto', 'clair', 'sombre'], r = document.documentElement, n = c[(c.indexOf(r.dataset.theme || 'auto') + 1) % 3]; if (n === 'auto') delete r.dataset.theme; else r.dataset.theme = n; try { n === 'auto' ? localStorage.removeItem('theme') : localStorage.setItem('theme', n); } catch { } nomTheme(); }
+  if (e.target.id === 'theme') { const r = document.documentElement, n = r.dataset.theme === 'clair' ? 'sombre' : 'clair'; r.dataset.theme = n; try { localStorage.setItem('theme', n); } catch { } nomTheme(); }
 });
-const nomTheme = () => { $('#theme').textContent = 'Thème : ' + ({ clair: 'clair', sombre: 'sombre' }[document.documentElement.dataset.theme] || 'automatique'); };
+const nomTheme = () => { $('#theme').textContent = document.documentElement.dataset.theme === 'clair' ? 'Passer au thème sombre' : 'Passer au thème clair'; };
 nomTheme(); aller(true);
 
 /* ---------- hors ligne et mises à jour ---------- */

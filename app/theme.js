@@ -1,1 +1,1 @@
-(function(){try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}})();
+(function(){var t='sombre';try{t=localStorage.getItem('theme')||t}catch(e){}document.documentElement.dataset.theme=t})();

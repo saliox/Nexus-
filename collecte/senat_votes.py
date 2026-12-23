@@ -1,5 +1,5 @@
 """Sénat : votes nominatifs sur l'ensemble des textes, depuis la session 2012-2013. Le Sénat autorise un groupe à voter pour ses membres absents."""
-import re, time
+import os, re, time
 from datetime import date
 from html import unescape
 
@@ -7,7 +7,7 @@ from commun import Recolte, iso, norm, propre, telecharger, texte
 
 B = 'https://www.senat.fr/scrutin-public/'
 SOURCE = {'titre': 'Scrutins publics sur l’ensemble des textes', 'editeur': 'Sénat', 'licence': 'Document public', 'url': B + 'scr2025.html', 'frequence': 'quotidienne'}
-DEBUT, PAR_PASSAGE = 2012, 170
+DEBUT, PAR_PASSAGE = 2012, 400 if os.environ.get('GITHUB_EVENT_NAME') == 'schedule' else 150
 net = lambda h: propre(unescape(re.sub('<[^>]+>', ' ', h)))
 POSITIONS = {'ont vote pour': 'p', 'ont vote contre': 'c', 'abstentions': 'a', 's est abstenu': 'a', 'se sont abstenus': 'a', 'n ont pas pris part au vote': 'n', 'n a pas pris part au vote': 'n'}
 

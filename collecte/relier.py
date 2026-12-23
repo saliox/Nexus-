@@ -3,7 +3,8 @@ import re
 from collections import Counter, defaultdict
 from datetime import date, timedelta
 
-from commun import norm, slug, titre_nom
+from commun import norm, slug
+from pays import pays
 
 annexe = lambda rec, nom, cle='cache': (rec.get(nom) or {'annexes': {}})['annexes'].get(cle) or {}
 
@@ -29,6 +30,7 @@ def votes_senat(F, alias, rec, ecrire):
     T = {f'{an}-{n}': (t, ok) for an, L in C['titres'].items() for n, t, ok in L}
     L = sorted((k for k in S if k in T and S[k][0]), key=lambda k: (S[k][0], int(k.split('-')[1]))); n = 0
     G = {norm(f['n']).removeprefix('groupe ').removeprefix('du ').removeprefix('des '): i for i, f in F.items() if i.startswith('senat-groupe-')}; inconnus, D = Counter(), defaultdict(dict)
+    G |= {a: G[b] for a, b in {'communiste republicain citoyen et ecologiste kanaky': 'crce kanaky', 'communiste republicain citoyen et ecologiste': 'crce kanaky', 'rassemblement democratique et social europeen': 'rdse', 'union centriste': 'union centriste et independants'}.items() if b in G and a not in G}
     for i, k in enumerate(L):
         for nom, *v in S[k][2]:
             c = re.sub(r'^groupe (?:du |des |de l |de la )?', '', norm(nom)); g = G.get(c)
@@ -63,31 +65,16 @@ def art49(F, R, rec, ecrire):
         g = next((i for deb, i in gouv if deb <= d and cle and cle in norm(F[i]['n']).split()), None); p = partis.get(parti) if parti else None
         x = [nom, texte, d, n, voix, ok, g, et, p, chef.get(g)]; out.append(x)
         for i in dict.fromkeys(filter(None, (g, p, chef.get(g)))): F[i].setdefault('a49', []).append(len(out) - 1)
-    ecrire('art49.json', out); print('49.3 :', len(out), '; sans gouvernement reconnu :', {x[0] for x in out if not x[6]}, '; sans chef :', {x[0] for x in out if not x[9]})
+    ecrire('art49.json', out); print('49.3 :', len(out), '; sans gouvernement reconnu :', [x[:3] for x in out if not x[6]], '; sans chef :', {x[0] for x in out if not x[9]})
 
 
 # ---------- voyages, cadeaux, invitations ----------
-PAYS = {'etats unis d amerique': 'États-Unis', 'usa': 'États-Unis', 'etats unis': 'États-Unis', 'royaume uni': 'Royaume-Uni', 'angleterre': 'Royaume-Uni', 'grande bretagne': 'Royaume-Uni', 'emirats arabes unis': 'Émirats arabes unis', 'eau': 'Émirats arabes unis', 'arabie saoudite': 'Arabie saoudite', 'coree du sud': 'Corée du Sud', 'republique de coree': 'Corée du Sud', 'taiwan': 'Taïwan', 'republique de chine': 'Taïwan', 'chine': 'Chine',
-        'egypte': 'Égypte', 'israel': 'Israël', 'territoires palestiniens': 'Palestine', 'palestine': 'Palestine', 'cisjordanie': 'Palestine', 'republique tcheque': 'Tchéquie', 'tchequie': 'Tchéquie', 'irak': 'Irak', 'kurdistan': 'Irak', 'kurdistan irakien': 'Irak', 'haut karabagh': 'Haut-Karabagh', 'haut karabakh': 'Haut-Karabagh', 'france': 'France', 'monaco': 'Monaco', 'nederland': 'Pays-Bas', 'hollande': 'Pays-Bas', 'cote d ivoire': 'Côte d’Ivoire', 'republique democratique du congo': 'République démocratique du Congo'}
-VILLES = {'paris': 'France', 'versailles': 'France', 'cannes': 'France', 'marseille': 'France', 'lyon': 'France', 'bordeaux': 'France', 'nice': 'France', 'strasbourg': 'France', 'lille': 'France', 'toulouse': 'France', 'bruxelles': 'Belgique', 'londres': 'Royaume-Uni', 'berlin': 'Allemagne', 'rome': 'Italie', 'madrid': 'Espagne', 'jerusalem': 'Jérusalem', 'tel aviv': 'Israël', 'new york': 'États-Unis', 'washington': 'États-Unis', 'doha': 'Qatar', 'dubai': 'Émirats arabes unis', 'taipei': 'Taïwan', 'kiev': 'Ukraine', 'kyiv': 'Ukraine', 'geneve': 'Suisse'}
-
-
-def pays(lieu):
-    """Pays écrit par le déclarant. Rien n'est deviné au-delà de quelques villes sans ambiguïté."""
-    m = re.search(r'\(([^)]+)\)', lieu); x = m[1] if m else re.split(r'\s+[-–]\s+|\s*:\s*', lieu)[0] if re.search(r'\s[-–]\s|:', lieu) else lieu
-    n = norm(x)
-    if n in PAYS: return PAYS[n]
-    if n in VILLES: return VILLES[n]
-    if m and (v := VILLES.get(norm(lieu.split('(')[0]))): return v
-    if ',' in x and (n := norm(x.split(',')[-1])) in PAYS: return PAYS[n]
-    return titre_nom(x.strip()) if x.strip() and len(x) < 40 and not re.search(r'\d', x) else None
-
-
 def cadeaux(F, A, alias, rec, trouver, ecrire):
     """[personne, nom, date, type, objet, lieu, pays, dates, payeur, valeur, chambre, groupe, adresse]"""
     L, out, perdus = annexe(rec, 'cadeaux', 'cadeaux'), [], Counter()
     for q, d, genre, objet, lieu, dates, payeur, valeur, url in L or []:
-        an = q.startswith('an-PA'); id = alias.get(q, q) if an else trouver(A, F, q, d, lambda f: any(m[0].startswith('Sénat') for m in f.get('mandats', [])))
+        an = q.startswith('an-PA'); q = q if an else re.sub(r'\b(?:M\.|MM\.|Mme|Mmes)(?=\s|$)', '', q).strip().replace('  ', ' ')
+        id = alias.get(q, q) if an else trouver(A, F, q, d, lambda f: any(m[0].startswith('Sénat') for m in f.get('mandats', [])))
         if id not in F: id = None
         if not id: perdus[q] += 1
         if an and not id: continue
@@ -95,11 +82,25 @@ def cadeaux(F, A, alias, rec, trouver, ecrire):
     out.sort(key=lambda x: (x[2] or '', x[1]), reverse=True)
     for i, x in enumerate(out):
         if x[0]: F[x[0]].setdefault('cad', []).append([x[2], x[3], x[4], x[5], x[7], x[8], x[9], x[12]])
-    if L: ecrire('cadeaux.json', out); print('cadeaux et voyages :', len(out), '; pays :', Counter(x[6] for x in out if x[3] == 'Voyage').most_common(60), '; non rattachés :', perdus.most_common(10))
+    if L: ecrire('cadeaux.json', out); print('cadeaux et voyages :', len(out), '; pays :', Counter(x[6] for x in out if x[3] == 'Voyage').most_common(70), '; sans pays :', sorted({x[5] for x in out if x[5] and not x[6]}), '; non rattachés :', perdus.most_common(10))
+
+
+# ---------- influence étrangère ----------
+def influence(F, R, rec, ecrire):
+    L, out = annexe(rec, 'influence', 'influence') or [], []
+    for siren, ref, nom, genre, d, pays_ in L:
+        id = next((i for i in ((f'siren-{siren}', siren, f'hatvp-{siren}') if siren else (ref,)) if i in F), None) or next((i for i, f in F.items() if f['t'] == 'representant' and siren and siren in i), None)
+        if not id: id = f'siren-{siren}' if siren else 'influence-' + slug(nom); F.setdefault(id, {'id': id, 't': 'organisation', 'n': nom, 's': genre or 'Inscrite au répertoire de l’influence étrangère', 'liens': []})
+        F[id]['inf'] = [d, pays_]
+        for p in pays_:
+            e = 'etat-' + slug(p); F.setdefault(e, {'id': e, 't': 'institution', 'n': p, 's': 'État étranger représenté en France par une organisation déclarée', 'liens': []})
+            R.append([id, 'influence', e, d, None, None, 'https://www.hatvp.fr/repertoire-de-linfluence-etrangere/liste-des-entites-influence-enregistrees/'])
+        out.append([id, F[id]['n'], genre, d, pays_])
+    ecrire('influence.json', out); print('influence étrangère :', Counter(p for x in out for p in x[4]).most_common(40), len(out))
 
 
 # ---------- médias ----------
-AILLEURS = {'franceinfo': 'france info', 'franceinfo tv': 'france info', 'france info tv': 'france info', 'canal': 'canal', 'lcp': 'la chaine parlementaire', 'lcp an': 'la chaine parlementaire', 'lcp ps': 'la chaine parlementaire', 'radio nova': 'nova', 'ici': 'france bleu', 'bfmtv': 'bfm tv'}
+AILLEURS = {'franceinfo': 'france info', 'franceinfo radio': 'france info', 'canal': 'canal', 'lcp': 'la chaine parlementaire', 'lcp an': 'la chaine parlementaire', 'lcp ps': 'la chaine parlementaire', 'radio nova': 'nova', 'ici': 'france bleu', 'bfmtv': 'bfm tv'}
 
 
 def medias(F, rec, ecrire):
@@ -108,7 +109,7 @@ def medias(F, rec, ecrire):
 
     def fiche(nom, genre='Télévision ou radio'):
         n = norm(nom); i = M.get(n) or M.get(AILLEURS.get(n, ''))
-        if not i: i = M[n] = 'media-' + slug(nom); F.setdefault(i, {'id': i, 't': 'media', 'n': nom, 's': genre, 'liens': []})
+        if not i: i = M[n] = 'media-' + slug(nom); F.setdefault(i, {'id': i, 't': 'media', 'n': nom, 's': genre, 'liens': [['Antenne citée par l’Arcom', 'https://www.arcom.fr/se-documenter/espace-juridique/decisions']]})
         return i
     D, P = annexe(rec, 'arcom', 'arcom'), annexe(rec, 'parole', 'parole'); L = []
     for d, genre, antenne, titre, url, plu in D or []:

@@ -52,6 +52,14 @@ def sourcees(nom, X):
 nb = sourcees('usage-force.json', json.loads((R / 'redaction' / 'usage-force.json').read_text(encoding='utf-8')))
 for x in json.loads((R / 'redaction' / 'declarations-publiques.json').read_text(encoding='utf-8')):
     exige(x['source']['url'].startswith('https://') and x.get('date') and x['texte'], f"Déclaration publique incomplète : {x['personne']}")
+for x in json.loads((R / 'redaction' / 'fuites.json').read_text(encoding='utf-8'))['lignes']:
+    n_s = len(x['sources'])
+    for s in x['sources']: exige(s['url'].startswith('https://') and s.get('lecture') and s.get('editeur') and not re.search(r'tiktok|instagram|facebook|//(www\.)?x\.com|twitter|youtube', s['url']), f"Fuite {x['id']} : source incomplète ou réseau social : {s['url']}")
+    for k in ('montre', 'limites', 'reponses'):
+        exige(x.get(k), f"Fuite {x['id']} : rubrique {k} vide")
+        for a in x[k]: exige(a.get('s') and all(1 <= i <= n_s for i in a['s']), f"Fuite {x['id']} : affirmation sans source : {a['t'][:60]}")
+    exige(x['preuve'] in ('officiel', 'documents', 'allegation') and x.get('pays') and x.get('verifie_le'), f"Fuite {x['id']} incomplète")
+    exige(not x.get('personnes') or x.get('accord_editeur'), f"Fuite {x['id']} : elle vise une personne, accord de l’éditeur requis")
 P = D / 'presidentielle.json'
 if P.exists():
     for c in json.loads(P.read_text(encoding='utf-8'))['candidats']: exige(c[4].startswith('https://') and c[0] in ids, f'Candidature sans source ou sans fiche : {c[1]}')

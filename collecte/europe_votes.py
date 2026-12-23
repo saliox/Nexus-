@@ -1,5 +1,5 @@
 """Votes nominatifs des eurodéputés élus en France sur les textes principaux, depuis 2019. Données HowTheyVote.eu, d'après le Parlement européen."""
-import csv, gzip, io, json, time
+import csv, gzip, io, json, os, time
 from collections import defaultdict
 from datetime import date
 from urllib.request import Request, urlopen
@@ -8,7 +8,7 @@ from commun import UA, Recolte, propre, telecharger, texte
 
 B = 'https://github.com/HowTheyVote/data/releases/latest/download/'
 SOURCE = {'titre': 'Votes par appel nominal au Parlement européen', 'editeur': 'HowTheyVote.eu, d’après le Parlement européen', 'licence': 'ODbL 1.0', 'url': 'https://howtheyvote.eu/', 'frequence': 'hebdomadaire'}
-CODES, FRAICHEUR, TITRES = {'FOR': 'p', 'AGAINST': 'c', 'ABSTENTION': 'a', 'DID_NOT_VOTE': 'n'}, 6, 350
+CODES, FRAICHEUR, TITRES = {'FOR': 'p', 'AGAINST': 'c', 'ABSTENTION': 'a', 'DID_NOT_VOTE': 'n'}, 6, 350 if os.environ.get('GITHUB_EVENT_NAME') == 'schedule' else 60
 
 
 def principaux(t):

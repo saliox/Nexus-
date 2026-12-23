@@ -234,14 +234,19 @@ class Deuxieme(unittest.TestCase):
         relier.art49(F, [['p', 'gouvernement', 'gouv-1', None, None, 'Première ministre', None]] , {'art49': {'annexes': {'art49': L}}}, out.__setitem__) if F.setdefault('p', {'id': 'p', 't': 'personne', 'n': 'X'}) else None
         self.assertEqual((F['gouv-1']['a49'], F['an-r']['a49'], F['p']['a49']), ([0, 1], [0, 1], [0, 1]))
 
+    def test_recours(self):
+        import recours
+        self.assertEqual(recours.suites('<h3>Recours et Pourvois</h3><p>Cette décision est définitive, elle n’a fait l’objet d’aucun recours dans les délais légaux.</p>'), 'definitive')
+        self.assertEqual(recours.suites('<h3>Recours et Pourvois</h3><a href="/b c.pdf">Arrêt du 13 mai 2030 : rejet du pourvoi</a><a href="/a.pdf">Arrêt de la Cour d&#039;Appel de Paris du 6 octobre 2028 : réformation partielle.</a><h2>Pour aller plus loin</h2><a href="/x">Arrêt</a>'), [['2028-10-06', "Arrêt de la Cour d'Appel de Paris du 6 octobre 2028 : réformation partielle.", 'https://www.autoritedelaconcurrence.fr/a.pdf'], ['2030-05-13', 'Arrêt du 13 mai 2030 : rejet du pourvoi', 'https://www.autoritedelaconcurrence.fr/b%20c.pdf']])
+
     def test_calendrier(self):
         import relier
         V = {'17': {'scrutins': [[1, '2030-02-01'], [2, '2030-02-02'], [3, '2030-03-01']], 'seances': ['a', 'b', 'c']}}
         self.assertEqual(relier.calendrier(V, {'agenda': {'annexes': {'cache': {'17': {'a': '2030-02-01T09:00', 'b': '2030-02-02T21:30', 'c': '2030-03-01T15:00'}}}}}), {'17': [2, 3, 0]})
 
     def test_pays(self):
-        import relier
-        self.assertEqual([relier.pays(x) for x in ('New-York (USA)', 'FRANCE - SAINT-MALO', 'Doha (QATAR)', 'Paris', 'ISRAËL - TEL AVIV', 'Jérusalem (ISRAËL)', '')], ['États-Unis', 'France', 'Qatar', 'France', 'Israël', 'Israël', None])
+        from pays import pays
+        self.assertEqual([pays(x) for x in ('New-York (USA)', 'FRANCE - SAINT-MALO', 'Doha (QATAR)', 'Paris', 'ISRAËL - TEL AVIV', 'Jérusalem (ISRAËL)', 'Tel Aviv, Jérusalem', 'Jérusalem', 'Ryiad - AlUla', 'Niger', 'Lieu inconnu', '')], ['États-Unis', 'France', 'Qatar', 'France', 'Israël', 'Israël', 'Israël', 'Jérusalem', 'Arabie saoudite', 'Niger', None, None])
 
     def test_vagues(self):
         import relier

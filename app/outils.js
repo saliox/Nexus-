@@ -21,6 +21,7 @@ export const symbole = e => {
 };
 // [titre vu depuis l'origine, titre vu depuis la cible, phrase]
 export const REL = {
+  influence: ['États étrangers représentés', 'Agissent en France pour ce pays', (a, b) => `${a} a déclaré agir en France pour le compte de : ${b}`],
   dossier: ['Dossiers', 'Acteurs du dossier', (a, b, d) => `${a}, ${d || 'cité'} dans « ${b} »`],
   convention: ['Conventions judiciaires', 'Entreprise signataire', (a, b, d) => `${a} a signé une convention judiciaire d’intérêt public${d > 0 ? `, ${euros(+d)} d’amende` : ''}. Ce n’est pas une condamnation`],
   sanction: ['Décisions de sanction', 'Entreprises sanctionnées', (a, b, d) => `${a}, sanctionnée${d > 0 ? ' à hauteur de ' + euros(+d) : ''} : ${b}`],

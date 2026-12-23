@@ -85,3 +85,19 @@ export async function autorites(o, p) {
   }
   o.poser(`<h1 tabindex="-1">Décisions des autorités</h1><p class="intro">${TEXTE[a]}</p>${onglets}${corps}<p class="src">Source : ${src}. La répression des fraudes (DGCCRF) refuse la lecture automatique de son site : ses décisions ne sont pas encore reprises.</p>`);
 }
+
+/* ---------- ce que le site couvre ---------- */
+export async function indicateurs(o) {
+  const D = await o.lire('indicateurs.json').catch(() => null); if (!D) return '';
+  const T = (titre, a, b, L) => `<h3>${titre}</h3>${cadre(`<table><thead><tr><th>${a}</th><th class="num">${b}</th></tr></thead><tbody>${L.map(l => `<tr><td>${esc(l[0])}</td><td class="num">${typeof l[1] === 'number' ? nb(l[1]) : esc(l[1])}</td></tr>`).join('')}</tbody></table>`)}`;
+  const absents = ['Horizons', 'La France insoumise', 'Les Écologistes', 'Les Républicains et UMP', 'MoDem et UDF', 'Parti communiste français', 'Parti socialiste', 'Rassemblement national', 'Reconquête', 'Renaissance'].filter(x => !D.formations.some(f => f[0] === x));
+  const vieux = D.verifies.filter(v => (Date.now() - new Date(v[1])) / 864e5 > (/cours|appel|contest|annonc/.test(v[2]) ? 30 : 183)), dm = D.durees.map(d => d[0]).sort((a, b) => a - b), med = dm.length ? dm[dm.length >> 1] : 0;
+  return `<h2>Ce que Nexus couvre, et ce qu’il couvre mal</h2><p>Un parti ou un média plus présent peut simplement être plus ancien, plus grand ou plus documenté. Ces chiffres servent à repérer nos propres déséquilibres.</p>
+    ${T('Contrôle des dossiers', 'Mesure', 'Nombre', [['Dossiers publiés', D.dossiers], ['Affirmations, toutes avec une source', D.affirmations], ['Sources citées', D.sources], ['Dont sources officielles ou judiciaires', D.primaires], ['Dossiers relus par une personne', D.relus], ['Dossiers à revérifier', vieux.length], ['Corrections publiées', D.corrections]])}
+    ${vieux.length ? `<p class="note">À revérifier : ${vieux.map(v => `<a href="${va(v[3])}">${esc(v[0])}</a>`).join(', ')}.</p>` : ''}
+    ${T('Dossiers par formation politique concernée', 'Formation', 'Dossiers', D.formations)}<p class="note">Un dossier compte aussi quand il se termine par une relaxe ou sans mise en examen. ${absents.length ? `Sans dossier à ce jour : ${absents.join(', ')}. C’est une lacune de Nexus, pas une information sur ces partis.` : ''}</p>
+    ${T('Dossiers par domaine', 'Domaine', 'Dossiers', D.domaines)}${T('Étapes de procédure, par acteur', 'Étape', 'Acteurs', D.etapes)}${T('Médias et analyses cités', 'Éditeur', 'Citations', D.medias)}
+    <h3>Temps de la justice</h3><p>Dans les ${nb(D.durees.length)} dossiers qui ont au moins deux dates, il s’écoule ${med.toLocaleString('fr-FR')} ans, en valeur médiane, entre la première date connue et la dernière décision. Cet échantillon est petit et n’est pas représentatif de la justice en général.</p>
+    <h3>Entre public et privé</h3><p>${nb(D.dirigeants[0])} élus en fonction sur ${nb(D.dirigeants[1])} ont au moins une fonction de direction au registre des entreprises, sociétés publiques locales comprises. C’est légal et ne dit rien d’un conflit d’intérêts.</p>
+    <p class="note">${nb(D.campagnes[0])} comptes de campagne sont rattachés à ${nb(D.campagnes[1])} personnes.</p>`;
+}

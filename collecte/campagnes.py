@@ -72,7 +72,7 @@ def collecter(cache=None):
                 urls.append(f['url']); b = telecharger(f['url'])
                 L += lire(lignes_xlsx(b) if f['format'] == 'xlsx' else lignes_csv(b))
             vus = {tuple(x[:4]): x for x in L}
-            if len(vus) < 25: raise ValueError(f'Volume anormal : {len(vus)} comptes, {genre} {an}')
+            if len(vus) < (12 if genre == 'Européennes' else 60): raise ValueError(f'Volume anormal : {len(vus)} comptes, {genre} {an}')
             E[id] = [an, genre, list(vus.values())]
     r.annexes.update(cache={'le': cache['le'] if cache.get('elections') is E else date.today().isoformat(), 'elections': E}, campagnes=E)
     r.notes.append(f'{sum(len(x[2]) for x in E.values())} comptes lus sur {len(E)} élections. Un candidat n’est rattaché à une fiche que si le nom est unique dans le registre et le département identique.')

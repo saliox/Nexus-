@@ -280,6 +280,7 @@ async function chiffres() {
     <p class="src">Source : ${sl}</p><h2>Sanctions de l’Autorité de la concurrence</h2><p>L’année ${maxC[0]} totalise ${euros(maxC[1][1])}, avant recours éventuels.</p>${barres(C.map(([a, v]) => [a, v[1]]), euros)}
     <div class="cadre" tabindex="0" role="region" aria-label="Tableau"><table><thead><tr><th>Année</th><th class="num">Décisions</th><th class="num">Montant</th></tr></thead><tbody>${C.map(([a, v]) => `<tr><td>${a}</td><td class="num">${v[0]}</td><td class="num">${euros(v[1])}</td></tr>`).join('')}</tbody></table></div>
     <p class="src">Source : ${sc}</p><h2>Élus en fonction par groupe</h2><div class="cadre" tabindex="0" role="region" aria-label="Tableau"><table><thead><tr><th>Groupe</th><th class="num">Élus</th></tr></thead><tbody>${Object.entries(S.elus).sort((a, b) => b[1] - a[1]).map(([g, n]) => `<tr><td><a href="#/acteurs?t=personne&a=1&g=${encodeURIComponent(g)}">${esc(g)}</a></td><td class="num">${n}</td></tr>`).join('')}</tbody></table></div><p class="src">Source : ${se}</p>`);
+  const ind = await (await import('./public.js')).indicateurs(outils); if (k === tour && ind) page.insertAdjacentHTML('beforeend', ind);
 }
 
 /* ---------- pages fixes ---------- */
@@ -311,6 +312,9 @@ async function aller(premier) {
   titre(r[1]);
   const actif = nom === 'fiche' ? (id.startsWith('dossier-') ? 'dossiers' : 'acteurs') : r[0];
   $$('[data-nav]').forEach(a => a.dataset.nav === actif ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  // le bouton du menu porte le nom de la rubrique ouverte
+  const h = location.hash.split('&')[0], choix = $$('#volet li a'), lm = nom === 'fiche' ? null : choix.find(a => a.getAttribute('href') === h) || choix.find(a => a.getAttribute('href') === h.split('?')[0]) || choix.find(a => a.dataset.nav && a.dataset.nav === r[0] && r[0]) || (nom === 'synthese' ? { textContent: 'Synthèse', dataset: {} } : null);
+  const ou = nom === 'fiche' ? (id.startsWith('dossier-') ? 'Affaire' : 'Fiche') : nom === 'vote' ? 'Vote' : nom === 'recherche' ? 'Recherche' : lm ? lm.dataset.court || lm.textContent : r[1] || 'Réseau'; $('#ici').textContent = ou; $('#menu').setAttribute('aria-label', `${ou}, ouvrir le menu`);
   const k = tour;
   try { await r[2](id, new URLSearchParams(req || '')); }
   catch (e) {

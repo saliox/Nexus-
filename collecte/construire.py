@@ -326,6 +326,22 @@ def dossiers(F, R):
     return sorted(D, key=lambda d: d['verifie_le'] + d['date'], reverse=True)
 
 
+def indicateurs(F, rel):
+    """Ce que le site couvre, et ce qu'il couvre mal. Les écarts sont publiés, pas corrigés à la main."""
+    D = [f['dossier'] for f in F.values() if f['t'] == 'dossier']; force = json.loads((RACINE / 'redaction' / 'usage-force.json').read_text(encoding='utf-8'))
+    jours = lambda d: date.fromisoformat((d + '-01-01')[:10] if len(d) == 4 else (d + '-01')[:10])
+    S = [s for d in D for s in d['sources']]; media = Counter(re.split(r', avec | \(', s['editeur'])[0] for s in S if not s.get('primaire')); media.update(s['editeur'] for s in force['sources'] if s.get('nature') == 'media')
+    etapes = Counter(a['etape'] for d in D for a in d['acteurs'])
+    durees = sorted((round((jours(d['date']) - jours(min(c['d'] for c in d['chronologie']))).days / 365.25, 1), d['titre'].split(' : ')[0], 'dossier-' + i[8:]) for i, f in F.items() if f['t'] == 'dossier' for d in [f['dossier']] if len(d['chronologie']) > 1)
+    elus = [i for i, f in F.items() if f['t'] == 'personne' and f.get('actif')]
+    ecrire(SORTIE / 'indicateurs.json', {
+        'dossiers': len(D), 'domaines': Counter(d['domaine'] for d in D).most_common(), 'formations': sorted(Counter(x for d in D for x in d.get('formations', [])).items()), 'periodes': sorted(Counter(d['date'][:4] for d in D).items()),
+        'etapes': etapes.most_common(), 'sources': len(S) + len(force['sources']), 'primaires': sum(bool(s.get('primaire')) for s in S) + sum(s.get('nature') in ('officiel', 'justice') for s in force['sources']), 'medias': media.most_common(30),
+        'affirmations': sum(len(d['resume']) + len(d.get('faits', [])) + len(d['chronologie']) + len(d.get('reponses', [])) for d in D), 'relus': sum(bool(d.get('relu')) for d in D), 'verifies': [[d['titre'].split(' : ')[0], d['verifie_le'], d['procedure'], 'dossier-' + i[8:]] for i, f in F.items() if f['t'] == 'dossier' for d in [f['dossier']]],
+        'corrections': (RACINE / 'pages' / 'corrections.html').read_text(encoding='utf-8').count('<li>'), 'durees': [d for d in durees if d[0] >= 0],
+        'dirigeants': [sum(any(r[0] == 'dirige' and not r[1] for r in rel[i]) for i in elus), len(elus)], 'campagnes': [sum(len(f.get('camp', [])) for f in F.values()), sum(1 for f in F.values() if f.get('camp'))]})
+
+
 LOI = re.compile(r"((?:projet|proposition) de (?:loi|résolution)\b.*)", re.I)
 def nom_loi(titre):
     """Nom du texte tel que l'Assemblée l'écrit, sans la lecture ni la mention entre parenthèses."""
@@ -725,7 +741,7 @@ def principal():
     if P27: ecrire(SORTIE / 'presidentielle.json', P27)
     ecrire(SORTIE / 'verifications.json', {'lignes': verifs, 'types': {v[0]: F[v[0]]['t'] for v in verifs if v[0]}, 'noms': {v[0]: F[v[0]]['n'] for v in verifs if v[0]}})
     ecrire(SORTIE / 'accueil.json', accueil(F, rel, poids, tab_sondages, V, stats, P27, force, verifs))
-    eventail(F, rel, poids, tab_sondages, V, P27, force, verifs); carte_elus(F, rec); dates(F, rel, V, P27, force)
+    eventail(F, rel, poids, tab_sondages, V, P27, force, verifs); carte_elus(F, rec); dates(F, rel, V, P27, force); indicateurs(F, rel)
     ecrire(SORTIE / 'etat.json', {'construit': maintenant(), 'sources': list(etat.values()), 'stats': stats, 'sources_dossiers': sources, 'verifies': None})
     taille = sum(p.stat().st_size for p in SORTIE.rglob('*') if p.is_file())
     print(json.dumps({'fiches': stats['fiches'], 'relations': stats['relations'], 'total_relations': len(R), 'activites': stats['activites'], 'fusions': len(alias), 'grandes': gros, 'Mo': round(taille / 1e6, 1)}, ensure_ascii=False))

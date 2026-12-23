@@ -55,7 +55,7 @@ def tableau_senat(tsv):
         R = {a: defaultdict(list) for a in A}
         def ranger(L, y):
             x0, x1 = min(q[0] for q in L), max(q[0] + q[1] for q in L); col = min(CENTRES, key=lambda k: abs(CENTRES[k] - (x0 + x1) / 2))
-            if col in ('nom', 'objet') : col = 'nom' if x0 < 205 else 'objet'
+            if col in ('nom', 'objet'): col = 'nom' if (x0 + x1) / 2 < 222 else 'objet'
             R[min(A, key=lambda a: abs(a - y))][col].append(' '.join(q[3] for q in L))
         for b in blocs:
             if propre(' '.join(q[3] for _, L in b for q in L)) in ENTETE: continue

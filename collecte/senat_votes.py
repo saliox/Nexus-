@@ -7,7 +7,7 @@ from commun import Recolte, iso, norm, propre, telecharger, texte
 
 B = 'https://www.senat.fr/scrutin-public/'
 SOURCE = {'titre': 'Scrutins publics sur l’ensemble des textes', 'editeur': 'Sénat', 'licence': 'Document public', 'url': B + 'scr2025.html', 'frequence': 'quotidienne'}
-DEBUT, PAR_PASSAGE = 2012, 400 if os.environ.get('GITHUB_EVENT_NAME') == 'schedule' else 150
+DEBUT, DUREE = 2012, 1200 if os.environ.get('GITHUB_EVENT_NAME') == 'schedule' else 150  # secondes par passage
 net = lambda h: propre(unescape(re.sub('<[^>]+>', ' ', h)))
 POSITIONS = {'ont vote pour': 'p', 'ont vote contre': 'c', 'abstentions': 'a', 's est abstenu': 'a', 'se sont abstenus': 'a', 'n ont pas pris part au vote': 'n', 'n a pas pris part au vote': 'n'}
 
@@ -36,7 +36,7 @@ def scrutin(html):
 
 
 def collecter(cache=None):
-    r, cache, auj, n = Recolte(), dict(cache or {}), date.today(), 0
+    r, cache, auj, fin = Recolte(), dict(cache or {}), date.today(), time.time() + DUREE
     S = cache.setdefault('scrutins', {}); T = cache.setdefault('titres', {}); session = auj.year if auj.month > 9 else auj.year - 1
     for an in range(session, DEBUT - 1, -1):
         if str(an) not in T or an >= session:
@@ -44,8 +44,8 @@ def collecter(cache=None):
         for num, titre, ok in T[str(an)]:
             k = f'{an}-{num}'
             if k in S: continue
-            if n >= PAR_PASSAGE: break
-            n += 1; time.sleep(.35)
+            if time.time() > fin: break
+            time.sleep(.35)
             try: x = scrutin(texte(telecharger(f'{B}{an}/scr{an}-{num}.html', essais=2, delai=60)))
             except Exception as e: print('scrutin illisible :', k, type(e).__name__); continue
             if x[0] and len(x[1]) > 200: S[k] = x

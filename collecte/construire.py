@@ -472,6 +472,11 @@ FAMILLES = {'rassemblement national': ('rassemblement national',), 'la france in
             'europe ecologie les verts': ('ecologiste',), 'les ecologistes': ('ecologiste',)}
 PARTIS_UE = {'rassemblement national': ('RN',), 'la france insoumise': ('LFI',), 'parti socialiste': ('PS',), 'les republicains': ('Les Républicains', 'LR'), 'renaissance': ('Ren', 'LaREM/MoDEM'), 'la republique en marche': ('LaREM/MoDEM', 'Ren'), 'mouvement democrate': ('MoDem', 'LaREM/MoDEM'), 'horizons': ('Hor',),
              'europe ecologie les verts': ('Europe Écologie', 'Les Écologistes'), 'les ecologistes': ('Les Écologistes', 'Europe Écologie'), 'reconquete': ('R',)}
+def nom_national(n):
+    """Nom exact d'un parti national. « Parti socialiste guyanais » n'est pas le Parti socialiste."""
+    n = norm(n); return {'les ecologistes eelv': 'les ecologistes', 'les ecologistes europe ecologie les verts': 'les ecologistes', 'union pour un mouvement populaire': 'les republicains'}.get(n, n)
+
+
 def votes_europe(F, alias, rec):
     """Un fichier commun et un ruban par élu. Un parti est reconnu par son sigle officiel, table publiée ici."""
     C = (rec.get('europe_votes') or {'annexes': {}})['annexes'].get('cache') or {}
@@ -481,7 +486,7 @@ def votes_europe(F, alias, rec):
     for m, ruban in C['elus'].items():
         if (id := alias.get(m, m)) in F: F[id]['veu'] = 1; n += 1; ecrire(SORTIE / 'votes' / 'europe' / f'{id}.json', ruban)
     for f in F.values():
-        if f['t'] == 'parti' and (S := next((v for k, v in PARTIS_UE.items() if norm(f['n']).startswith(k)), None)):
+        if f['t'] == 'parti' and (S := PARTIS_UE.get(nom_national(f['n']))):
             if P := [p for p, (_, sigle) in C['noms'].items() if sigle in S and p in C['partis']]: f['gpe'] = P
     print('votes européens :', n, 'élus ;', {f['n']: f['gpe'] for f in F.values() if f.get('gpe')}, C['noms'])
     return n
@@ -491,7 +496,7 @@ def groupes_des_partis(F, V):
     """Groupe de l'Assemblée correspondant à chaque parti, par une table écrite à la main et publiée ici."""
     G = {g[0] for x in V.values() for s in x.get('groupes', []) for g in s if g[0] in F}
     for id, f in F.items():
-        if f['t'] == 'parti' and (P := next((v for k, v in FAMILLES.items() if norm(f['n']).startswith(k)), None)):
+        if f['t'] == 'parti' and (P := FAMILLES.get(nom_national(f['n']))):
             L = sorted((g for g in G if any(norm(F[g]['n']).removeprefix('groupe ').startswith(p) for p in P)), key=lambda g: F[g].get('s', ''), reverse=True)
             if L: f['gpv'] = [[g, F[g]['n'], F[g].get('s', '')] for g in L]
     for g in G: F[g]['gpv'] = [[g, F[g]['n'], F[g].get('s', '')]]

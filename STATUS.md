@@ -6,26 +6,38 @@
 - Cinq vues : réseau, affaires, dates, carte des élus, synthèse. La fiche s'ouvre par-dessus le réseau.
 - Collecte quotidienne : Assemblée nationale (2002 à aujourd'hui), Sénat et gouvernements (1959), Parlement européen (1979), HATVP lobbying et déclarations d'intérêts, Autorité de la concurrence (2009), parrainages 2017 et 2022, propriétaires de médias (édition de décembre 2024), sondages électoraux depuis 2016, votes nominatifs à l'Assemblée depuis 2012, comptes des partis (CNCCFP), candidatures 2027 (Hémicycle), résultats 2022, affirmations vérifiées (franceinfo).
 - Pages : votes des lois par groupe et par député, présidentielle 2027 et comparateur, violences policières et usage de la force, affirmations vérifiées, dossiers, sondages, médias, chiffres, chemins.
-- Tests : 21 sur la collecte, environ 45 par moteur sur le site, accessibilité automatique (axe).
+- Tests : 36 sur la collecte, environ 60 par moteur sur le site, accessibilité automatique (axe).
 
 - Fonctions de direction d'entreprise (418) et marchés publics par entreprise (3 637 entreprises), sans total en euros.
 - Contrôle mensuel (`controle.yml`) : liens morts, dossiers à revérifier, sources silencieuses, un ticket par problème.
 
+- Votes loi par loi pour chaque élu, groupe et parti : Assemblée (2012), Sénat (2012, complété chaque nuit), Parlement européen (2019). Position de chaque groupe sur chaque loi, votes de nuit, veilles d'interruption, scrutins peu suivis.
+- Article 49.3 depuis 1958, rattaché aux gouvernements, aux Premiers ministres et aux partis.
+- Voyages et cadeaux déclarés par les parlementaires, répertoire de l'influence étrangère (HATVP).
+- Médias : propriétaires, décisions de l'Arcom, temps de parole par antenne.
+- Enquêtes et fuites de documents : `redaction/fuites.json`, quatre fiches.
+- Autorités : concurrence avec les recours, AMF, CNIL, conventions judiciaires. Comptes de campagne par élu.
+- Sondages : commanditaire, noms ajoutés ou retirés entre deux vagues, mises au point officielles.
+- 25 dossiers rédigés.
+
 ## En cours
 
-- Affaires visant des responsables politiques : six dossiers publiés avec l'accord du propriétaire. Prochain lot : PS, écologistes, Reconquête, LR, Renaissance, mêmes critères.
+- Affaires visant des responsables politiques : six dossiers publiés avec l'accord du propriétaire. Prochain lot : PS, écologistes, Reconquête, LR, Renaissance, Horizons, PCF, mêmes critères.
+- Deux fiches de fuites nommant des personnes attendent l'accord du propriétaire (brouillons hors dépôt).
+- Déclarations et votes mis côte à côte : à rédiger, même nombre de sujets pour chaque parti.
 
 ## Prochaines actions
 
 1. Revérifier le dossier MoDem début janvier (délai de pourvoi) et le dossier FN-RN après le 4 mars 2027. Vérifier le caractère définitif de la condamnation de Jérôme Cahuzac.
-2. Autres autorités : CNIL, AMF, DGCCRF, conventions judiciaires d'intérêt public.
-3. Comptes de campagne par candidat (CNCCFP, 2014 à 2024).
-4. Présidentielle : passer à la liste officielle le 26 mars 2027, programmes, soutiens.
+2. Présidentielle : passer à la liste officielle le 26 mars 2027, programmes, soutiens.
+3. Lois sur la surveillance et les libertés : expliquer chaque texte après lecture. Aujourd'hui, un filtre par thème les réunit.
+4. DGCCRF : le site refuse la lecture automatique (403). Demander un accès ou un jeu de données ouvert.
 5. Épingler les actions GitHub par empreinte : lecture des dépôts `actions/*` refusée depuis l'espace de travail.
 
 ## Dépend du propriétaire
 
-- Mentions légales : confirmer l'éditeur et un contact.
+- Renommer le dépôt en « Nexus » (Settings, General, Repository name) : l'environnement de Claude n'en a pas le droit.
+- Mentions légales : contact indiqué, « saliox ». Une adresse électronique serait utile.
 - Relecture juridique avant de publier des affaires visant des personnes physiques.
 - Relire les dossiers et la page sur l'usage de la force : aucun n'est encore relu par une personne.
 - Pages : passer la source de publication à « GitHub Actions » évitera de stocker les données générées dans l'historique.

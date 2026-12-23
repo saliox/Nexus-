@@ -63,7 +63,9 @@ def art49(F, R, rec, ecrire):
     for nom, texte, d, n, voix, ok in L:
         cle = next((k for k in PM if k in norm(nom).split()), None); et, parti = PM.get(cle, ('étiquette non renseignée', None))
         g = next((i for deb, i in gouv if deb <= d and cle and cle in norm(F[i]['n']).split()), None); p = partis.get(parti) if parti else None
-        x = [nom, texte, d, n, voix, ok, g, et, p, chef.get(g)]; out.append(x)
+        doute = 0 if g else 1  # la date publiée ne tombe dans aucun gouvernement de ce nom : on garde la date, on la signale
+        g = g or next((i for _, i in gouv if cle and cle in norm(F[i]['n']).split()), None)
+        x = [nom, texte, d, n, voix, ok, g, et, p, chef.get(g), doute]; out.append(x)
         for i in dict.fromkeys(filter(None, (g, p, chef.get(g)))): F[i].setdefault('a49', []).append(len(out) - 1)
     ecrire('art49.json', out); print('49.3 :', len(out), '; sans gouvernement reconnu :', [x[:3] for x in out if not x[6]], '; sans chef :', {x[0] for x in out if not x[9]})
 
@@ -90,7 +92,8 @@ def influence(F, R, rec, ecrire):
     L, out = annexe(rec, 'influence', 'influence') or [], []
     for siren, ref, nom, genre, d, pays_ in L:
         id = next((i for i in ((f'siren-{siren}', siren, f'hatvp-{siren}') if siren else (ref,)) if i in F), None) or next((i for i, f in F.items() if f['t'] == 'representant' and siren and siren in i), None)
-        if not id: id = f'siren-{siren}' if siren else 'influence-' + slug(nom); F.setdefault(id, {'id': id, 't': 'organisation', 'n': nom, 's': genre or 'Inscrite au répertoire de l’influence étrangère', 'liens': []})
+        if not id: id = f'siren-{siren}' if siren else 'influence-' + slug(nom); F.setdefault(id, {'id': id, 't': 'organisation', 'n': nom, 's': genre or 'Inscrite au répertoire de l’influence étrangère'})
+        F[id].setdefault('liens', []).append(['Répertoire de l’influence étrangère', 'https://www.hatvp.fr/repertoire-de-linfluence-etrangere/liste-des-entites-influence-enregistrees/'])
         F[id]['inf'] = [d, pays_]
         for p in pays_:
             e = 'etat-' + slug(p); F.setdefault(e, {'id': e, 't': 'institution', 'n': p, 's': 'État étranger représenté en France par une organisation déclarée', 'liens': []})

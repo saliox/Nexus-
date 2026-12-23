@@ -8,7 +8,7 @@ from commun import UA, Recolte, propre, telecharger, texte
 
 B = 'https://github.com/HowTheyVote/data/releases/latest/download/'
 SOURCE = {'titre': 'Votes par appel nominal au Parlement européen', 'editeur': 'HowTheyVote.eu, d’après le Parlement européen', 'licence': 'ODbL 1.0', 'url': 'https://howtheyvote.eu/', 'frequence': 'hebdomadaire'}
-CODES, FRAICHEUR, TITRES = {'FOR': 'p', 'AGAINST': 'c', 'ABSTENTION': 'a', 'DID_NOT_VOTE': 'n'}, 6, 350 if os.environ.get('GITHUB_EVENT_NAME') == 'schedule' else 60
+CODES, FRAICHEUR, TITRES = {'FOR': 'p', 'AGAINST': 'c', 'ABSTENTION': 'a', 'DID_NOT_VOTE': 'n'}, 6, 350
 
 
 def principaux(t):
@@ -52,9 +52,9 @@ def collecter(cache=None):
         with urlopen(Request(B + 'member_votes.csv.gz', headers=UA), timeout=300) as h, gzip.open(h, 'rt', encoding='utf-8') as f: V, P = positions(f, rang)
         if len(L) < 1000 or len(V) < 80: raise ValueError(f'Volume anormal : {len(L)} votes, {len(V)} élus')
         cache.update(le=date.today().isoformat(), votes=L, elus=V, partis=P, noms=noms)
-    n = 0
+    n, fin = 0, time.time() + (900 if os.environ.get('GITHUB_EVENT_NAME') == 'schedule' else 90)
     for v in reversed(cache['votes']):  # titres français officiels, par petits lots
-        if n >= TITRES: break
+        if n >= TITRES or time.time() > fin: break
         if v[3] in T or not ident(v[3]): continue
         n += 1; time.sleep(.62)
         try: T[v[3]] = titre_fr(v[3])

@@ -5,7 +5,8 @@
 - Site statique, modules ES, aucune dépendance, aucune compilation. GitHub Pages sert la branche `main`.
 - `collecte/` : un fichier par source, bibliothèque standard Python. Chaque collecteur rend `fiches`, `relations`, `notes`, `annexes`. En cas de panne, la dernière version valide est reprise du cache.
 - `collecte/construire.py` : réunit, rapproche, écrit `donnees/`. `collecte/verifier.py` : bloque la publication.
-- `redaction/` : ce qui est écrit à la main, avec sources (`dossiers/`, `usage-force.json`, `declarations-publiques.json`, `presidentielle.json`).
+- `collecte/relier.py` : rattache les sources du lot 3 (Sénat, 49.3, voyages, Arcom, influence étrangère, vagues de sondages). `collecte/pays.py` : pays d'un lieu écrit librement.
+- `redaction/` : ce qui est écrit à la main, avec sources (`dossiers/`, `fuites.json`, `usage-force.json`, `declarations-publiques.json`, `presidentielle.json`).
 - `app/app.js` : routes et fiches. `app/eventail.js` : éventail de l'accueil. `app/vivant.js` et `app/rendu.js` : vue en branches, chargée à la demande. `app/vues.js` : dates, carte, synthèse. `app/votes.js`, `app/public.js`, `app/reseau.js` : chargés à la demande.
 
 ## Décisions

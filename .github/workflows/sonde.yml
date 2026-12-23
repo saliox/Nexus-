@@ -9,4 +9,5 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+      - run: sudo apt-get install -y -qq poppler-utils >/dev/null
       - run: python3 collecte/sonde.py && cat sonde.json

@@ -10,6 +10,8 @@ export const TYPES = { personne: ['pe', 'Responsable public'], representant: ['r
 export const NOMS = Object.keys(TYPES);
 const formes = { pe: '<circle cx="12" cy="12" r="9"/>', mp: '<circle cx="12" cy="12" r="9"/>', me: '<path d="M3 4h18v12h-8l-4 4.5V16H3z"/>', so: '<path d="M3 21V12h5v9zM9.5 21V4h5v17zM16 21v-6h5v6z"/>', or: '<rect x="4" y="4" width="16" height="16" rx="2"/>', ri: '<path d="M12 2l10 10-10 10L2 12z"/>', in: '<path d="M7 3.5h10l5 8.5-5 8.5H7L2 12z"/>', do: '<path d="M3 20V5h7l2 3h9v12z"/>' };
 export const forme = t => { const k = TYPES[t]?.[0] || 'or'; return `<svg class="f t-${k}" viewBox="0 0 24 24" aria-hidden="true">${formes[k]}</svg>`; };
+// initiales dans la forme du type : cercle pour une personne, carré pour une organisation, losange, hexagone, chemise
+export const avatar = (t, n) => { const k = TYPES[t]?.[0] || 'or', m = n.replace(/\([^)]*\)/g, '').split(' ').filter(x => /^[\p{Lu}\d]/u.test(x)); return `<svg class="avatar a-${k}" viewBox="0 0 24 24" aria-hidden="true">${formes[k]}<text x="12" y="${k === 'me' ? 12.6 : k === 'do' ? 16.8 : 14.7}">${esc((m[0]?.[0] || n[0] || '') + (m[1]?.[0] || ''))}</text></svg>`; };
 export const formeG = (t, x, y, e = 1) => { const k = TYPES[t]?.[0] || 'or'; return `<g class="t-${k}" transform="translate(${x - 12 * e} ${y - 12 * e}) scale(${e})">${formes[k]}</g>`; };
 export const ligne = (id, type, nom, s, d = '', url) => `<li><a class="ligne" href="${url || '#/fiche/' + encodeURIComponent(id)}">${forme(type)}<span><b>${esc(nom)}</b>${s ? `<span class="s">${esc(s)}</span>` : ''}</span><span class="d">${esc(d)}</span></a></li>`;
 // étape de procédure : symbole sans couleur, toujours doublé d'un libellé

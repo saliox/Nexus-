@@ -4,13 +4,13 @@ from collections import Counter, defaultdict
 from datetime import date
 from pathlib import Path
 
-import assemblee, concurrence, declarations, entreprises, europe, gouvernement, lobbying, marches, medias, parrainages, partis, presidentielle, senat, sondages, verifications, votes
+import assemblee, carte, concurrence, declarations, entreprises, europe, gouvernement, lobbying, marches, medias, parrainages, partis, presidentielle, senat, sondages, verifications, votes
 from commun import iso, maintenant, norm, propre, slug, titre_nom
 
 RACINE = Path(__file__).resolve().parents[1]
 SORTIE, CACHE = RACINE / 'donnees', RACINE / '.cache-collecte'
 SOURCES = {'assemblee': assemblee, 'senat': senat, 'gouvernement': gouvernement, 'europe': europe, 'lobbying': lobbying, 'concurrence': concurrence, 'parrainages': parrainages, 'declarations': declarations,
-           'medias': medias, 'sondages': sondages, 'partis': partis, 'votes': votes, 'presidentielle': presidentielle, 'verifications': verifications, 'entreprises': entreprises, 'marches': marches}
+           'medias': medias, 'sondages': sondages, 'partis': partis, 'votes': votes, 'presidentielle': presidentielle, 'verifications': verifications, 'entreprises': entreprises, 'marches': marches, 'carte': carte}
 AVEC_CACHE, AVEC_RECOLTES = {'europe', 'sondages', 'votes', 'verifications'}, {'entreprises', 'marches'}  # ces deux-là partent des acteurs déjà récoltés
 TYPES = ['personne', 'representant', 'organisation', 'parti', 'institution', 'decision', 'dossier', 'proprietaire', 'media', 'sondage']
 AUJ = date.today().isoformat()
@@ -537,8 +537,10 @@ def eventail(F, rel, poids, tab, V, P27, force, verifs):
     actifs = [i for i in pers if F[i].get('actif')]
     dernier = lambda i: max([m[3] or m[2] or '' for m in F[i].get('mandats', [])] + [r[6] or r[5] or '' for r in rel[i] if r[0] == 'gouvernement' and not r[1]], default='')
     anciens = [i for i in pers if not F[i].get('actif')]
-    B.append(['elus', 'Élus et dirigeants', 'personne', '#/acteurs?t=personne', groupes(actifs, lambda i: F[i].get('fac') or 'Autres fonctions', lien=lambda n: q(t='personne', a=1, g=n) if n != 'Autres fonctions' else None)
-              + groupes(anciens, lambda i: f'Jusqu’aux années {dernier(i)[:3]}0' if dernier(i) else 'Sans mandat national', lambda n: n, lambda n: '#/acteurs?t=personne&a=')])
+    chambre = lambda i: next((n for m, n in (('Député', '1'), ('Sén', '2'), ('Membre', '3')) if any(x[0].startswith(m) and not x[3] for x in F[i].get('mandats', []))), '4')
+    rang = {F[i].get('fac'): chambre(i) for i in actifs}
+    B.append(['elus', 'Élus en fonction', 'personne', '#/acteurs?t=personne', groupes(actifs, lambda i: F[i].get('fac') or 'Autres fonctions', lambda n: (rang.get(n, '5') if n != 'Autres fonctions' else '5', norm(n)), lambda n: q(t='personne', a=1, g=n) if n != 'Autres fonctions' else None)])
+    B.append(['anciens', 'Anciens élus', 'personne', '#/acteurs?t=personne&a=', groupes(anciens, lambda i: ('Sans mandat national' if not dernier(i) else f'Années {dernier(i)[:3]}0' if dernier(i) > '1945' else 'Avant 1945'), lambda n: n, lambda n: '#/acteurs?t=personne&a=')])
     L = lois(V); G = defaultdict(list)
     for k, l in enumerate(L): G[l[3][:4]].append([f"#/vote/{l[0]}-{l[4][-1][0]}" if l[4] else f'#/votes?t={k}', sujet_loi(l[1])[:90], l[2]])
     B.append(['votes', 'Votes des lois', 'vote', '#/votes', [[a, '#/votes', sorted(G[a], key=lambda x: (-x[2], x[1]))] for a in sorted(G)]])
@@ -557,6 +559,46 @@ def eventail(F, rel, poids, tab, V, P27, force, verifs):
     ecrire(SORTIE / 'eventail.json', {'construit': maintenant(), 'branches': [[c, n, t, l, [[g[0], g[1], len(g[2])] for g in G]] for c, n, t, l, G in B]})
     ecrire(SORTIE / 'eventail-noms.json', {c: [g[2] for g in G] for c, _, _, _, G in B})
     print('éventail :', {b[0]: sum(len(g[2]) for g in b[4]) for b in B})
+
+
+def carte_elus(F, rec):
+    """Élus nationaux en fonction, rangés par département ou collectivité."""
+    C = (rec.get('carte') or {'annexes': {}})['annexes'].get('carte', [])
+    code = {norm(d[1]): d[0] for d in C if len(d) < 6 or d[5] != 1}
+    alias = {'reunion': 'la reunion', 'guadeloupe': 'guadeloupe'}
+    E, ailleurs, noms = defaultdict(list), defaultdict(list), {}
+    for id, f in F.items():
+        if f['t'] != 'personne': continue
+        for m in f.get('mandats', []):
+            if m[3] or not m[2] or not re.match('Député|Sén', m[0]) or f.get('deces'): continue
+            lieu = m[1].split(',')[0]; n = norm(lieu); c = code.get(n) or code.get(alias.get(n, ''))
+            if not c: lieu = noms.setdefault(re.sub(r'^iles ', '', n), lieu)  # « Polynésie Française » et « Polynésie française »
+            (E[c] if c else ailleurs[lieu]).append([id, f['n'], m[0], m[1].split(', ')[1] if ', ' in m[1] else '', f.get('fac', '')])
+    tri = lambda L: sorted(L, key=lambda e: (e[2][0], int((re.match(r'\d+', e[3]) or ['0'])[0]), norm(e[1])))
+    ecrire(SORTIE / 'carte.json', {'departements': C, 'elus': {c: tri(L) for c, L in sorted(E.items())}, 'ailleurs': [[n, tri(L)] for n, L in sorted(ailleurs.items(), key=lambda x: norm(x[0]))]})
+    print('carte :', len(C), 'contours,', sum(map(len, E.values())), 'élus placés,', {n: len(L) for n, L in ailleurs.items()})
+
+
+def dates(F, rel, V, P27, force):
+    """Frise : une ligne par événement daté, avec sa fiche. [date, genre, titre, texte, lien]"""
+    E = []
+    for id, f in F.items():
+        if f['t'] == 'dossier':
+            for c in f['dossier']['chronologie']: E.append([c['d'], 'affaire', f['n'].split(' : ')[0], c['t'], '#/fiche/' + id])
+        elif f['t'] == 'decision' and f.get('date'):
+            noms = [r[3] for r in rel[id] if r[0] == 'sanction']
+            E.append([f['date'], 'sanction', re.sub(r'^Décision \S+ : ?', '', f['n'])[:140], [len(noms), f.get('total') or 0], '#/fiche/' + id])
+        elif id.startswith('gouv-'):
+            d = f.get('debut') or min((r[5] for r in rel[id] if r[5]), default=None)
+            if d: E.append([d, 'gouvernement', f['n'], '', '#/fiche/' + id])
+    for l in lois(V):
+        for v in l[4][-1:]:
+            E.append([v[1], 'loi', sujet_loi(l[1])[:140], [v[2], v[3], v[4], v[5], l[2]], f'#/vote/{l[0]}-{v[0]}'])
+    for p in force['parties']:
+        for d in p.get('decisions', []): E.append([d['d'], 'force', f"{d['nom']} : {d['issue'].lower()}", d['t'], '#/force?p=cedh'])
+    if P27:
+        for d, t in P27['calendrier']['dates']: E.append([d, 'election', 'Présidentielle 2027', t, '#/presidentielle'])
+    ecrire(SORTIE / 'dates.json', sorted(E, key=lambda e: (e[0], e[1], e[2]), reverse=True))
 
 
 def principal():
@@ -650,7 +692,7 @@ def principal():
     if P27: ecrire(SORTIE / 'presidentielle.json', P27)
     ecrire(SORTIE / 'verifications.json', {'lignes': verifs, 'types': {v[0]: F[v[0]]['t'] for v in verifs if v[0]}, 'noms': {v[0]: F[v[0]]['n'] for v in verifs if v[0]}})
     ecrire(SORTIE / 'accueil.json', accueil(F, rel, poids, tab_sondages, V, stats, P27, force, verifs))
-    eventail(F, rel, poids, tab_sondages, V, P27, force, verifs)
+    eventail(F, rel, poids, tab_sondages, V, P27, force, verifs); carte_elus(F, rec); dates(F, rel, V, P27, force)
     ecrire(SORTIE / 'etat.json', {'construit': maintenant(), 'sources': list(etat.values()), 'stats': stats, 'sources_dossiers': sources, 'verifies': None})
     taille = sum(p.stat().st_size for p in SORTIE.rglob('*') if p.is_file())
     print(json.dumps({'fiches': stats['fiches'], 'relations': stats['relations'], 'total_relations': len(R), 'activites': stats['activites'], 'fusions': len(alias), 'grandes': gros, 'Mo': round(taille / 1e6, 1)}, ensure_ascii=False))

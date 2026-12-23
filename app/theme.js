@@ -1,1 +1,1 @@
-(function(){var t='sombre';try{t=localStorage.getItem('theme')||t}catch(e){}document.documentElement.dataset.theme=t})();
+try { document.documentElement.dataset.theme = localStorage.getItem('apparence') === 'sombre' ? 'sombre' : 'clair'; } catch { document.documentElement.dataset.theme = 'clair'; }

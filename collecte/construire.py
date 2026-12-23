@@ -698,13 +698,13 @@ def principal():
     gouvernements(F, R, rec); totaux = presidentielles(F, R, rec); declarations_interets(F, rec)
     tab_sondages = relier_sondages(F, R, rec); relier_partis(F, rec); V, par_elu = relier_votes(F, rec)
     P27 = presidentielle_2027(F, rec, tab_sondages); verifs = relier_verifications(F, rec); relier_marches(F, R, rec); print('comptes de campagne rattachés :', relier_campagnes(F, rec))
-    testes(F, tab_sondages); relier.vagues(tab_sondages)
+    testes(F, tab_sondages); relier.vagues(tab_sondages, F)
     D = dossiers(F, R)
     attente = {}; poser = attente.__setitem__  # fichiers calculés maintenant, écrits une fois le dossier de sortie vidé
     for id, v in relier.annexe(rec, 'recours').items():
         if id in F: F[id]['rec'] = v
     relier.influence(F, R, rec, poser); poser('mises-au-point.json', relier.annexe(rec, 'mises_au_point', 'mises') or [])
-    relier.votes_senat(F, alias, rec, poser); relier.cadeaux(F, annuaire(F), alias, rec, trouver, poser); relier.medias(F, rec, poser)
+    relier.votes_senat(F, alias, rec, poser); relier.cadeaux(F, annuaire(F), R, alias, rec, trouver, poser); relier.medias(F, rec, poser)
     R = consolider([r for r in R if r[0] in F and r[2] in F])
     relier.art49(F, R, rec, poser); resumer(F, R); voir_aussi(F)
     poids = Counter()

@@ -134,3 +134,5 @@ main{padding-inline:2.5rem;padding-top:1.6rem}.pied{padding-inline:2.5rem;max-wi
 .enquete{border:0;border-top:1px solid var(--trait);padding:1.2rem 0 .4rem;margin:0;max-width:56rem}.enquete p{font-family:var(--texte)}.enquete h2{margin-top:0}.enquete h3{font-size:1rem;margin:1rem 0 .2rem}.enquete ul,.enquete ol{margin:.2rem 0;padding-left:1.2rem}.enquete li{margin:.3rem 0}
 .qui{border:0}.qui summary{justify-content:flex-start;min-height:2.75rem}.qui dl{margin:0;padding:0 0 .4rem 1.2rem}.qui dl>div{display:grid;grid-template-columns:6.2rem 1fr;gap:.6rem;padding:.3rem 0}.qui dt{font-weight:600}.qui dd{margin:0}
 blockquote.citation{margin-left:0}
+.barres th{white-space:normal;min-width:5.5rem;overflow-wrap:anywhere}.barres td:nth-child(2){min-width:3.5rem}
+@media(max-width:40rem){.barres th{width:42%}}

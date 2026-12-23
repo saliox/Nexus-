@@ -251,7 +251,7 @@ class Deuxieme(unittest.TestCase):
     def test_vagues(self):
         import relier
         l = lambda i, d, h: [i, d, 'Présidentielle', 'Ifop', 'Journal', 1000, 2, [h], 0, []]
-        T = {'lignes': [l('2', '2030-02-01', [0, 1, 2, 3, 4, 6]), l('1', '2030-01-01', [0, 1, 2, 3, 4, 5])]}; relier.vagues(T)
+        T = {'lignes': [l('2', '2030-02-01', [0, 1, 2, 3, 4, 6]), l('1', '2030-01-01', [0, 1, 2, 3, 4, 5])]}; relier.vagues(T, {})
         self.assertEqual(T['lignes'][0][10], ['1', [6], [5], 1, 1]); self.assertIsNone(T['lignes'][1][10])
 
     def test_sans_contact(self):

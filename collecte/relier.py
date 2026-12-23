@@ -71,16 +71,19 @@ def art49(F, R, rec, ecrire):
 
 
 # ---------- voyages, cadeaux, invitations ----------
-def cadeaux(F, A, alias, rec, trouver, ecrire):
+def cadeaux(F, A, R, alias, rec, trouver, ecrire):
     """[personne, nom, date, type, objet, lieu, pays, dates, payeur, valeur, chambre, groupe, adresse]"""
-    L, out, perdus = annexe(rec, 'cadeaux', 'cadeaux'), [], Counter()
+    L, out, perdus, G = annexe(rec, 'cadeaux', 'cadeaux'), [], Counter(), defaultdict(list)
+    for r in R:
+        if r[1] == 'groupe': G[r[0]].append((r[3] or '', r[4] or '9999', r[2]))
+    groupe = lambda id, d: re.sub(r'^Groupe ', '', next((F[g]['n'] for a, b, g in sorted(G[id], reverse=True) if d and a <= d <= b and g in F and not g.startswith('pe-')), '')) if id else ''  # groupe le jour du voyage
     for q, d, genre, objet, lieu, dates, payeur, valeur, url in L or []:
         an = q.startswith('an-PA'); q = q if an else re.sub(r'\b(?:M\.|MM\.|Mme|Mmes)(?=\s|$)', '', q).strip().replace('  ', ' ')
         id = alias.get(q, q) if an else trouver(A, F, q, d, lambda f: any(m[0].startswith('Sénat') for m in f.get('mandats', [])))
         if id not in F: id = None
         if not id: perdus[q] += 1
         if an and not id: continue
-        out.append([id, F[id]['n'] if id else q, d, genre, objet, lieu, pays(lieu) if lieu else None, dates, payeur, valeur, 'Assemblée' if an else 'Sénat', (F[id].get('fac') or '') if id else '', url])
+        out.append([id, F[id]['n'] if id else q, d, genre, objet, lieu, pays(lieu) if lieu else None, dates, payeur, valeur, 'Assemblée' if an else 'Sénat', groupe(id, d), url])
     out.sort(key=lambda x: (x[2] or '', x[1]), reverse=True)
     for i, x in enumerate(out):
         if x[0]: F[x[0]].setdefault('cad', []).append([x[2], x[3], x[4], x[5], x[7], x[8], x[9], x[12]])
@@ -125,9 +128,9 @@ def medias(F, rec, ecrire):
 
 
 # ---------- sondages : ce qui change d'une vague à l'autre ----------
-def vagues(tab):
+def vagues(tab, F):
     """Noms ajoutés ou retirés par rapport au sondage précédent du même institut, pour le même commanditaire, sur le même sujet."""
-    avant, n = {}, 0
+    avant, n = {}, 0; tab['medias'] = {m: F[m]['n'] for l in tab['lignes'] for m in l[9] if m in F}
     for l in sorted(tab['lignes'], key=lambda t: (t[1], int(t[0]))):
         noms = {h for q in l[7] for h in q}
         if len(noms) < 5 or 'pr' not in norm(l[2])[:2]: l.append(None); continue

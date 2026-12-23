@@ -47,7 +47,14 @@ def tableau_senat(tsv):
     for (p, *_), M in B.items():
         lignes = defaultdict(list)
         for y, x, w, h, t in M: lignes[round(y)].append((x, w, h, t))
-        P[p].append([(y, sorted(L)) for y, L in sorted(lignes.items())])
+        G = []  # une ligne qui traverse deux colonnes est coupée au grand espace
+        for y, L in sorted(lignes.items()):
+            L.sort(); s = [L[0]]
+            for m in L[1:]:
+                if m[0] - s[-1][0] - s[-1][1] > 9: G.append((y, s)); s = []
+                s.append(m)
+            G.append((y, s))
+        P[p].append(G)
     out = []
     for p, blocs in sorted(P.items()):
         A = sorted(y + L[0][2] / 2 for b in blocs for y, L in b if len(L) == 1 and re.fullmatch(r'\d{2}/\d{2}/\d{4}', L[0][3]) and L[0][0] < 70)
@@ -61,7 +68,7 @@ def tableau_senat(tsv):
             if propre(' '.join(q[3] for _, L in b for q in L)) in ENTETE: continue
             y0, y1 = b[0][0], b[-1][0] + b[-1][1][0][2]
             if y1 < A[0] - 26: continue  # titre et en-tête
-            seul = sum(y0 <= a <= y1 for a in A) < 2
+            seul = sum(y0 <= a <= y1 for a in A) < 2 and len({y for y, _ in b}) == len(b)
             for y, L in b: ranger(L, (y0 + y1) / 2 if seul else y + L[0][2] / 2)
         for a in A:
             v = lambda k: propre(' '.join(R[a][k])); n = re.sub(r'\(.*?\)', '', v('nom')).split()

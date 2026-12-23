@@ -1,5 +1,5 @@
 """Temps de parole politique par antenne et par formation, d'après les relevés de l'Arcom consolidés par Tant de parole. Aucune moyenne, aucun jugement : des durées mesurées."""
-import csv, io
+import csv, io, re
 from collections import defaultdict
 
 from commun import Recolte, propre, telecharger, texte
@@ -18,7 +18,7 @@ def agreger(textes):
             s = int(float(l['total_secondes'] or 0))
             if not s or propre(l['compte_dans_le_total']).lower() != 'oui': continue
             A[l['id_antenne']] = [propre(l['antenne']), propre(l['type_antenne'])]; mois.add(l['mois'])
-            T[l['id_antenne']][l['mois'][:4]][propre(l['intitule_arcom'])] += s
+            T[l['id_antenne']][l['mois'][:4]][re.sub(r'^dont (Président de la République).*', r'\1 (débat politique national)', propre(l['intitule_arcom']))] += s
     return {'antennes': {k: [*v, {an: sorted(([n, s] for n, s in f.items()), key=lambda x: (-x[1], x[0])) for an, f in sorted(T[k].items())}] for k, v in sorted(A.items())}, 'mois': [min(mois), max(mois)] if mois else None}
 
 

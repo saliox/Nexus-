@@ -98,7 +98,7 @@ async function listeDossiers(p) {
   poser(`<h1 tabindex="-1">Affaires et dossiers</h1><p class="squelette">Chargement…</p>`);
   const k = tour, D = await lire('dossiers.json'), d = p.get('d') || '', doms = [...new Set(D.map(x => x.domaine))].sort();
   if (k !== tour) return; const L = D.filter(x => !d || x.domaine === d);
-  poser(`<h1 tabindex="-1">Affaires et dossiers</h1><p class="intro">Chaque dossier est rédigé après lecture des documents. L’étape de la procédure et la date de vérification sont toujours indiquées.</p>
+  poser(`<h1 tabindex="-1">Affaires et dossiers</h1><p class="intro">Chaque phrase porte sa source, et chaque source dit si le document a été lu en entier ou par extrait. L’étape de la procédure et la date de vérification sont toujours indiquées.</p>
     <form class="filtres" data-filtres><label>Domaine<select name="d"><option value="">Tous</option>${doms.map(x => `<option${x === d ? ' selected' : ''}>${esc(x)}</option>`).join('')}</select></label></form>
     <p class="note" role="status">${plusieurs(L.length, 'dossier', 'dossiers')}</p>${pile(L)}
     <h2>Sondages</h2><p>Tous les sondages électoraux depuis 2016 : qui les commande, quelles questions sont posées, quels candidats manquent. <a href="#/sondages">Voir les sondages</a></p>

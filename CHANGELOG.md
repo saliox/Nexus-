@@ -2,6 +2,8 @@
 
 ## 23 décembre 2026
 
+- Nouveau dessin : fond clair, éventail où chaque fiche a sa case, fiche posée sur le réseau, vues Dates, Carte et Synthèse. L'ancien réseau reste disponible (« Voir en branches »).
+- Fonctions en entreprise des élus et des propriétaires de médias. Marchés publics par entreprise.
 - Présidentielle 2027 : candidatures, calendrier, comparateur, résultats et comptes de 2022.
 - Violences policières et usage de la force : chiffres officiels, décomptes indépendants, suites judiciaires, arrêts européens.
 - Affirmations vérifiées, reliées à leur auteur.

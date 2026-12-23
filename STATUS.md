@@ -2,10 +2,11 @@
 
 ## En ligne
 
-- Accueil : réseau vivant (WebGL 2), repli écrit, recherche en direct, dictée, menu latéral.
+- Accueil : éventail du registre (WebGL 2, une case par fiche), vue en branches au choix, repli écrit, recherche en direct, dictée, menu.
+- Cinq vues : réseau, affaires, dates, carte des élus, synthèse. La fiche s'ouvre par-dessus le réseau.
 - Collecte quotidienne : Assemblée nationale (2002 à aujourd'hui), Sénat et gouvernements (1959), Parlement européen (1979), HATVP lobbying et déclarations d'intérêts, Autorité de la concurrence (2009), parrainages 2017 et 2022, propriétaires de médias (édition de décembre 2024), sondages électoraux depuis 2016, votes nominatifs à l'Assemblée depuis 2012, comptes des partis (CNCCFP), candidatures 2027 (Hémicycle), résultats 2022, affirmations vérifiées (franceinfo).
 - Pages : votes des lois par groupe et par député, présidentielle 2027 et comparateur, violences policières et usage de la force, affirmations vérifiées, dossiers, sondages, médias, chiffres, chemins.
-- Tests : 19 sur la collecte, environ 40 par moteur sur le site, accessibilité automatique (axe).
+- Tests : 21 sur la collecte, environ 45 par moteur sur le site, accessibilité automatique (axe).
 
 ## En cours
 

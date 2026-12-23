@@ -5,7 +5,7 @@ from datetime import date
 from pathlib import Path
 
 import assemblee, carte, concurrence, declarations, entreprises, europe, gouvernement, lobbying, marches, medias, parrainages, partis, presidentielle, senat, sondages, verifications, votes
-from commun import iso, maintenant, norm, propre, slug, titre_nom
+from commun import iso, maintenant, norm, propre, slug, titre_nom, sans_contact
 
 RACINE = Path(__file__).resolve().parents[1]
 SORTIE, CACHE = RACINE / 'donnees', RACINE / '.cache-collecte'
@@ -411,6 +411,8 @@ def relier_marches(F, R, rec):
     for s, m in M.items():
         id = f'siren-{s}'
         if id not in F: continue
+        for x in m['acheteurs']: x[1] = sans_contact(x[1])
+        for x in m['gros']: x[1], x[2] = sans_contact(x[1]), sans_contact(x[2])
         F[id]['marches'] = m
         for a, nom, n, total in m['acheteurs'][:5]:
             if not nom or a == s or not a.isdigit() or total < 1e5: continue

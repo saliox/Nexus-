@@ -167,6 +167,13 @@ class Deuxieme(unittest.TestCase):
         f = lambda *R: entreprises.fonctions(R, 'Fictive', 'Zoé', '1970-01')
         self.assertEqual(f(x('5710')), [['123456789', 'SOCIÉTÉ', 'Président de SAS']]); self.assertEqual(f(x('6540'), x('1000'), x('5710', date_de_naissance='1970-02'), x('5710', prenoms='ANNE ZOÉ'), x('5710', nom='FICTIVE-MARTIN')), [])
 
+    def test_sans_contact(self):
+        from commun import sans_contact
+        self.assertEqual(sans_contact('Travaux (jean.dupont@ville.fr) lot 2'), 'Travaux  lot 2'.replace('  ', ' '))
+        self.assertEqual(sans_contact('CICLIC - a.b@ciclic.fr'), 'CICLIC')
+        self.assertEqual(sans_contact('Standard 02 31 00 00 00'), 'Standard')
+        self.assertEqual(sans_contact('Marché 2024-0123456789 du 01.02.2024'), 'Marché 2024-0123456789 du 01.02.2024')
+
     def test_marches(self):
         t = 'uid,titulaire_id,titulaire_typeIdentifiant,acheteur_id,acheteur_nom,objet,montant,montant_rationalise,montant_anomalie,techniques,dateNotification,donneesActuelles\n'
         l = 'a1,12345678900011,SIRET,98765432100011,Mairie,Travaux,100,100,,Sans objet,2024-05-01,true\n'; m = l.replace('a1', 'a2').replace(',100,100,,', ',9000000000,9000000000,true,')

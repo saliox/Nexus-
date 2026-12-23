@@ -314,6 +314,9 @@ def resumer(F, R):
         elif f.get('cand'): s = ('Candidature déclarée' if f['cand'][0] == 'declaree' else 'Candidature évoquée') + ' à la présidentielle de 2027'
         elif f.get('pres'): s = 'Proposé au parrainage présidentiel en ' + ' et '.join(str(p[0]) for p in sorted(f['pres']))
         else: s = f.get('s') or 'Personnalité politique'  # qualité écrite dans un dossier
+        # un ancien élu national qui dirige une ville, un département ou une région : sa fonction actuelle vient d'abord
+        if not f.get('actif') and not f.get('deces') and (l := min((x for x in f.get('loc', []) if re.match('Maire$|Présidente? du conseil (?:départemental|régional)', x[0])), key=lambda x: x[0] == 'Maire', default=None)):
+            s = f"{l[0].split(',')[0]} ({l[1]}), {'ancienne ' if re.match('Députée|Sénatrice', s) else 'ancien ' if re.match('Premier ministre|Député|Sénateur|Membre du', s) else ''}{s[:1].lower() + s[1:]}"
         f['s'] = (lambda x: x[:1].upper() + x[1:])(lisible.ministre(s))
         if groupe and en_cours: f['fac'] = groupe['n']
         if f.get('prof'): f['prof'] = re.sub(r'^\(\d+\)\s*-\s*', '', f['prof'])

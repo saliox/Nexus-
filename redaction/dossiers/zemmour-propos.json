@@ -1,0 +1,252 @@
+{
+ "verifie_le": "2026-12-23",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "Reconquête"
+ ],
+ "titre": "Propos publics d’Éric Zemmour : cinq condamnations définitives, trois relaxes",
+ "domaine": "Vie politique",
+ "date": "2026-11-24",
+ "accroche": "Jugé pour des propos sur l’immigration, l’histoire et la statistique. Le résultat change selon l’affaire.",
+ "procedure": "Condamnations définitives dans cinq affaires, relaxes dans trois autres",
+ "resume": [
+  {
+   "t": "Éric Zemmour, président de Reconquête, a été définitivement condamné dans plusieurs affaires de propos publics entre septembre 2025 et novembre 2026.",
+   "s": [
+    1,
+    3,
+    5,
+    7
+   ]
+  },
+  {
+   "t": "Il a aussi été relaxé dans d’autres affaires, en 2018, en 2024 et en 2026.",
+   "s": [
+    8,
+    9,
+    4
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Contestation de crime contre l’humanité, pour avoir dit en 2019 que Pétain avait sauvé des Juifs français : 10 000 euros d’amende. Il avait d’abord été relaxé deux fois, avant que la Cour de cassation n’annule la relaxe.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Complicité de provocation à la haine et d’injure, pour des propos de 2020 sur les mineurs étrangers isolés : 100 jours-amende à 100 euros.",
+   "s": [
+    3,
+    8
+   ]
+  },
+  {
+   "t": "Injures et provocation à la haine, pour un discours de septembre 2019 : 15 000 euros d’amende. Il avait été relaxé en 2021, avant l’annulation de cette relaxe.",
+   "s": [
+    5,
+    6
+   ]
+  },
+  {
+   "t": "Diffamation envers l’Institut national d’études démographiques et, dans une autre affaire, envers un avocat : cette seconde amende est de 1 000 euros.",
+   "s": [
+    7,
+    3
+   ]
+  },
+  {
+   "t": "Relaxes : propos au Corriere della Sera (2018), injures homophobes (2024), déportation d’homosexuels (2026).",
+   "s": [
+    4,
+    8,
+    9
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2018-11-29",
+   "t": "Relaxe en appel pour les propos au Corriere della Sera.",
+   "s": [
+    4
+   ]
+  },
+  {
+   "d": "2024-02-22",
+   "t": "Condamnation en appel pour le discours de 2019.",
+   "s": [
+    6
+   ]
+  },
+  {
+   "d": "2024-09-11",
+   "t": "Relaxe en appel pour les injures homophobes.",
+   "s": [
+    8
+   ]
+  },
+  {
+   "d": "2024-09-12",
+   "t": "Condamnation en appel pour les propos sur les mineurs isolés.",
+   "s": [
+    8
+   ]
+  },
+  {
+   "d": "2025-09",
+   "t": "La Cour de cassation rend définitive la condamnation pour le discours de 2019.",
+   "s": [
+    5
+   ]
+  },
+  {
+   "d": "2025-12-02",
+   "t": "La Cour de cassation rend définitives les condamnations sur les mineurs isolés et sur la diffamation d’un avocat.",
+   "s": [
+    3
+   ]
+  },
+  {
+   "d": "2026-01-27",
+   "t": "La Cour de cassation rend définitive la condamnation pour diffamation de l’Ined.",
+   "s": [
+    7
+   ]
+  },
+  {
+   "d": "2026-06-25",
+   "t": "Relaxe confirmée en appel pour les propos sur la déportation d’homosexuels.",
+   "s": [
+    9
+   ]
+  },
+  {
+   "d": "2026-11-24",
+   "t": "La Cour de cassation rend définitive la condamnation pour les propos sur Pétain.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "cand-eric-zemmour",
+   "nom": "Éric Zemmour",
+   "role": "Condamné dans cinq affaires pour contestation de crime contre l’humanité, provocation à la haine, injure et diffamation. Relaxé dans trois autres affaires",
+   "etape": "condamnation définitive",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Éric Zemmour",
+   "t": "a dit n’avoir « à aucun moment souhaité défendre Pétain », ni minimiser le massacre des Juifs.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "limites": [
+  "Cette liste n’est pas complète : d’autres jugements plus anciens existent.",
+  "Pour les relaxes de 2024 et de 2026, Nexus n’a pas cherché si un pourvoi a été formé.",
+  "Ces condamnations concernent des propos. Aucune ne porte sur de l’argent ou sur un mandat.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Condamnation d’Éric Zemmour pour contestation de crime contre l’humanité",
+   "editeur": "Le Club des juristes",
+   "url": "https://www.leclubdesjuristes.com/en-bref/condamnation-deric-zemmour-pour-contestation-de-crime-contre-lhumanite-18651/",
+   "date": "2026-11-24",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 2,
+   "titre": "Pétain sauveur de juifs français : Zemmour condamné à 10 000 euros d’amende",
+   "editeur": "The Times of Israel",
+   "url": "https://fr.timesofisrael.com/petain-sauveur-de-juifs-francais-zemmour-condamne-a-10-000-euros-damende/",
+   "date": "2025-04",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 3,
+   "titre": "La Cour de cassation confirme deux condamnations d’Éric Zemmour",
+   "editeur": "Le Club des juristes",
+   "url": "https://www.leclubdesjuristes.com/en-bref/la-cour-de-cassation-confirme-deux-condamnations-deric-zemmour-pour-complicite-dinjure-publique-provocation-a-la-haine-et-pour-diffamation-13229/",
+   "date": "2025-12-02",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 4,
+   "titre": "Propos dans le Corriere della Sera : Éric Zemmour relaxé en appel",
+   "editeur": "Ozap",
+   "url": "https://www.ozap.com/actu/propos-sur-les-musulmans-dans-le-corriere-della-sera-eric-zemmour-relaxe-en-appel/571411",
+   "date": "2018-11-29",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 5,
+   "titre": "Zemmour définitivement condamné pour racisme",
+   "editeur": "La Libre Belgique",
+   "url": "https://www.lalibre.be/international/europe/2025/09/17/zemmour-definitivement-condamne-pour-racisme-les-lois-nadmettent-pas-que-la-haine-puisse-servir-de-fondement-a-notre-societe-2UQ2WKE7W5HYXJ3SKA2BHBG4YQ/",
+   "date": "2025-09-17",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 6,
+   "titre": "Éric Zemmour condamné en appel à 15 000 euros d’amende",
+   "editeur": "Europe 1",
+   "url": "https://www.europe1.fr/node/7916",
+   "date": "2024-02-22",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 7,
+   "titre": "Condamnation définitive pour diffamation publique envers l’Ined",
+   "editeur": "Institut national d’études démographiques",
+   "url": "https://www.ined.fr/fr/presse/condamnation-definitive-monsieur-eric-zemmour-et-monsieur-jean-christophe-thiery-bercegol-du",
+   "date": "2026-01-30",
+   "primaire": true,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 8,
+   "titre": "Éric Zemmour condamné et relaxé en appel dans deux affaires distinctes",
+   "editeur": "La Libre Belgique",
+   "url": "https://www.lalibre.be/international/europe/2024/09/12/eric-zemmour-condamne-et-relaxe-en-appel-dans-deux-affaires-distinctes-5Q6K776HTBCJTKNFDMZNLIJN2Y/",
+   "date": "2024-09-12",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 9,
+   "titre": "Il avait contesté la déportation d’homosexuels : Éric Zemmour gagne son second procès",
+   "editeur": "Actu-Juridique",
+   "url": "https://www.actu-juridique.fr/penal/il-avait-conteste-la-deportation-dhomosexuels-entre-1940-et-1945-eric-zemmour-gagne-son-second-proces/",
+   "date": "2026-06",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  }
+ ],
+ "preuve": "Recoupé par des sources indépendantes"
+}

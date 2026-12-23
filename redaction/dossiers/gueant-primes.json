@@ -1,0 +1,94 @@
+{
+ "verifie_le": "2026-12-23",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "UMP et Les Républicains"
+ ],
+ "titre": "Primes en liquide au ministère de l’Intérieur : condamnation définitive de Claude Guéant",
+ "domaine": "Corruption et probité",
+ "date": "2019-01-16",
+ "accroche": "Deux ans de prison, dont un avec sursis, pour des primes prises sur l’argent des enquêtes.",
+ "procedure": "Condamnation définitive",
+ "preuve": "Source unique, lue en entier",
+ "resume": [
+  {
+   "t": "La Cour de cassation a rejeté le pourvoi de Claude Guéant le 16 janvier 2019. Sa condamnation est définitive.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "La peine est de deux ans de prison, dont un avec sursis, 75 000 euros d’amende et cinq ans d’interdiction de fonction publique.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Entre 2002 et 2004, il dirigeait le cabinet du ministre de l’Intérieur. Il recevait chaque mois de l’argent liquide pris sur les frais d’enquête et de surveillance de la police.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "L’affaire porte sur 210 000 euros au total. Selon l’enquête, il en a gardé la moitié et donné le reste à des collaborateurs.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2017-01-23",
+   "t": "Condamnation par la cour d’appel de Paris.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2019-01-16",
+   "t": "La Cour de cassation rejette le pourvoi.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA427486",
+   "nom": "Claude Guéant",
+   "role": "Condamné pour complicité de détournement de fonds publics et recel : deux ans de prison, dont un avec sursis",
+   "etape": "condamnation définitive",
+   "type": "personne",
+   "montant": 75000
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Claude Guéant",
+   "t": "a défendu devant les juges une « pratique qui faisait partie des usages du ministère ».",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Un haut responsable de la police et des collaborateurs ont aussi été jugés. Ils ne sont pas nommés ici.",
+  "D’autres procédures ont visé Claude Guéant. Elles ne sont pas traitées dans ce dossier.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Claude Guéant définitivement condamné dans l’affaire des primes en liquide",
+   "editeur": "Public Sénat",
+   "url": "https://www.publicsenat.fr/actualites/politique/claude-gueant-definitivement-condamne-dans-l-affaire-des-primes-en-liquide-de-l",
+   "date": "2019-01-16",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-23"
+  }
+ ]
+}

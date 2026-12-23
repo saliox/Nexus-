@@ -1,0 +1,141 @@
+{
+ "verifie_le": "2026-12-23",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "Parti socialiste"
+ ],
+ "titre": "Décharge de La Ciotat : condamnation définitive de Jean-Noël Guérini",
+ "domaine": "Corruption et probité",
+ "date": "2024-03-13",
+ "accroche": "Trois ans de prison, dont dix-huit mois avec sursis, pour prise illégale d’intérêts.",
+ "procedure": "Condamnation définitive",
+ "resume": [
+  {
+   "t": "La Cour de cassation a rendu définitive la condamnation de Jean-Noël Guérini le 13 mars 2024. Il a perdu son siège de sénateur.",
+   "s": [
+    1,
+    4
+   ]
+  },
+  {
+   "t": "La peine est de trois ans de prison, dont dix-huit mois avec sursis, 30 000 euros d’amende et cinq ans d’inéligibilité.",
+   "s": [
+    2,
+    3
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Président du département des Bouches-du-Rhône, il a participé en 2006 au vote qui cédait un terrain à La Ciotat. Ce terrain servait à agrandir une décharge exploitée par son frère.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "L’infraction retenue est la prise illégale d’intérêts.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2006-06-02",
+   "t": "Vote du département sur la cession du terrain.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2021-05-28",
+   "t": "Condamnation par le tribunal correctionnel de Marseille.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2022-03-30",
+   "t": "Condamnation par la cour d’appel d’Aix-en-Provence.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2024-03-13",
+   "t": "La Cour de cassation rejette son pourvoi.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "senat-98022P",
+   "nom": "Jean-Noël Guérini",
+   "role": "Condamné pour prise illégale d’intérêts : trois ans de prison, dont dix-huit mois avec sursis, et cinq ans d’inéligibilité",
+   "etape": "condamnation définitive",
+   "type": "personne",
+   "montant": 30000
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Jean-Noël Guérini",
+   "t": "a dit au procès avoir « toujours séparé » les intérêts privés de son frère et l’intérêt général.",
+   "s": [
+    3
+   ]
+  }
+ ],
+ "limites": [
+  "Son frère et les autres condamnés n’exercent pas de mandat et ne sont pas nommés ici.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Arrêt n° 22-83.689 du 13 mars 2024",
+   "editeur": "Cour de cassation, publié par Lextenso",
+   "url": "https://www.labase-lextenso.fr/jp-commente/cc/2024-03/22-83-689-CC-13032024-22_83689",
+   "date": "2024-03-13",
+   "primaire": true,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 2,
+   "titre": "Marchés truqués : prison ferme et inéligibilité en appel",
+   "editeur": "Public Sénat",
+   "url": "https://www.publicsenat.fr/actualites/non-classe/marches-truques-18-mois-de-prison-ferme-et-ineligibilite-en-appel-contre-le",
+   "date": "2022-03-30",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 3,
+   "titre": "Procès de Jean-Noël Guérini",
+   "editeur": "Europe 1",
+   "url": "https://www.europe1.fr/node/9244",
+   "date": "2021",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 4,
+   "titre": "Mireille Jouve récupère le siège de Jean-Noël Guérini au Sénat",
+   "editeur": "Acteurs publics",
+   "url": "https://acteurspublics.fr/nomination/mireille-jouve-recupere-le-siege-de-jean-noel-guerini-au-senat/",
+   "date": "2024-03",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  }
+ ],
+ "preuve": "Recoupé par des sources indépendantes"
+}

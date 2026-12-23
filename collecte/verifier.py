@@ -61,11 +61,20 @@ for x in json.loads((R / 'redaction' / 'fuites.json').read_text(encoding='utf-8'
     exige(x['preuve'] in ('officiel', 'documents', 'allegation') and x.get('pays') and x.get('verifie_le'), f"Fuite {x['id']} incomplète")
     exige(not x.get('personnes') or x.get('accord_editeur'), f"Fuite {x['id']} : elle vise une personne, accord de l’éditeur requis")
 # données ajoutées sur les élus : ni contact, ni date de naissance, ni conjoint
-for dossier in ('interets', 'locaux', 'reserve', 'questions'):
+for dossier in ('interets', 'locaux', 'locaux/noms', 'reserve', 'questions', 'amendements'):
     for p in sorted((D / dossier).glob('*.json')) if (D / dossier).exists() else []:
         t = p.read_text(encoding='utf-8')
         exige(not re.search(r'[\w.+-]+@[\w-]+\.[a-z]{2,}|(?<![\d-])0[1-9](?:[ .]\d\d){4}(?!\d)|"(?:nom|employeur|activite)?[Cc]onjoint"|"naiss', t), f'Donnée privée dans {dossier}/{p.name}')
-        if dossier == 'locaux': exige(not re.search(r'"19\d\d-\d\d-\d\d"', t), f'Date de naissance possible dans {p.name}')
+        if dossier.startswith('locaux'): exige(not re.search(r'"19\d\d-\d\d-\d\d"', t), f'Date de naissance possible dans {p.name}')
+# chaque amendement attribué à une organisation porte la phrase du député, un élu connu et une adresse officielle
+sans = 0
+for p in sorted((D / 'amendements').glob('o-*.json')) if (D / 'amendements').exists() else []:
+    x = json.loads(p.read_text(encoding='utf-8')); exige(x['L'] and (not x['id'] or x['id'] in ids), f'Organisation inconnue ou vide : {p.name}')
+    for l in x['L']: exige(l[1] in ids and len(l[7]) > 20, f'Amendement sans élu ou sans phrase : {p.name} {l[0]}'); sans += not l[6]
+exige(sans < 200, f'{sans} amendements sans adresse officielle')
+if (D / 'constitution.json').exists():
+    x = json.loads((D / 'constitution.json').read_text(encoding='utf-8'))
+    for l in x['elus']: exige(l[0] in ids and re.match(r'https://www\.conseil-constitutionnel\.fr/', l[6]), f'Décision du Conseil constitutionnel sans élu ou sans adresse : {l[1]} {l[6]}')
 P = D / 'presidentielle.json'
 if P.exists():
     for c in json.loads(P.read_text(encoding='utf-8'))['candidats']: exige(c[4].startswith('https://') and c[0] in ids, f'Candidature sans source ou sans fiche : {c[1]}')

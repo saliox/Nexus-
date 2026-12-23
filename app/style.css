@@ -72,6 +72,7 @@ table{border-collapse:collapse;width:100%;max-width:56rem;font-variant-numeric:t
 .act{padding:.65rem 0}.act p{line-height:1.42}.etiq{font-size:.9rem;color:var(--encre2)}
 /* votes */
 .part{display:flex;height:.8rem;border-radius:.4rem;overflow:hidden;background:var(--trait);max-width:44rem;margin:.5rem 0;gap:2px}.part i{display:block}.part .p{background:var(--action)}.part .c{background:repeating-linear-gradient(45deg,var(--encre2) 0 3px,transparent 3px 7px)}.part .a{background:var(--bord)}
+.gp{display:flex;justify-content:space-between;gap:1rem;max-width:none}.gp b{text-align:right;flex:none}.groupes{max-width:44rem}.groupes .part{height:.5rem;margin:.35rem 0}
 details{border-bottom:1px solid var(--trait);max-width:56rem}summary{display:flex;justify-content:space-between;gap:1rem;align-items:center;min-height:2.9rem;padding:.4rem 0;cursor:pointer;font-weight:600;list-style:none}summary::-webkit-details-marker{display:none}summary span{font-weight:400;color:var(--encre2);text-align:right}summary::before{content:"";flex:none;width:.5rem;height:.5rem;border-right:2px solid var(--action);border-bottom:2px solid var(--action);transform:rotate(-45deg)}details[open]>summary::before{transform:rotate(45deg)}summary b{flex:1;font-weight:600}details>div{padding:0 0 1rem 1.2rem}
 /* chiffres */
 .barres{width:100%;max-width:56rem;display:block}.barres rect{fill:var(--action)}.barres text{fill:var(--encre);font-size:14px;font-family:var(--texte)}.barres .l{fill:var(--encre2)}

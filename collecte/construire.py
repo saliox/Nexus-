@@ -322,6 +322,13 @@ def nom_loi(titre):
     return t[0].upper() + t[1:]
 
 
+def sujet_loi(titre):
+    """Sujet du texte sans la formule d'usage, pour les étiquettes courtes."""
+    t = nom_loi(titre) or titre
+    t = re.sub(r"^(?:projet|proposition) de (?:loi|résolution)(?: organique| constitutionnelle| européenne)?,? *(?:adoptée? par le sénat,? *(?:après engagement de la procédure accélérée,? *)?)?(?:visant (?:à |au |aux )?|relati(?:f|ve)s? (?:à |au |aux )|portant |tendant (?:à |au )|pour )?", '', t, flags=re.I).strip(' ,') or t
+    return t[0].upper() + t[1:]
+
+
 def lois(V):
     """Un enregistrement par texte : le vote sur l'ensemble quand il existe, et le nombre de scrutins publics."""
     out = []
@@ -400,8 +407,8 @@ def accueil(F, rel, poids, tab, V, stats):
             x = V[leg]['scrutins'][i]
             if x[2].lower().startswith("l'ensemble") and len(scr) < 14:
                 g = V[leg]['groupes'][i] if V[leg].get('groupes') else []
-                texte = re.sub(r"^l'ensemble (du |de la |des |de l')?", '', x[2]); texte = texte[0].upper() + texte[1:]
-                scr.append([f'#/vote/{leg}-{x[0]}', texte[:90], -1, x[4] + x[5], ('adopté, ' if x[3] else 'rejeté, ') + x[1], [[a[0], F[a[0]]['n'] if a[0] in F else 'Groupe', TYPES.index('institution'), a[2] + a[3] + a[4], {'p': 'pour', 'c': 'contre', 'a': 'abstention'}.get(a[1], 'partagé')] for a in g]])
+                texte = sujet_loi(x[2])
+                scr.append([f'#/vote/{leg}-{x[0]}', texte[:90], -1, x[4] + x[5], ('adopté le ' if x[3] else 'rejeté le ') + '/'.join(reversed(x[1].split('-'))), [[a[0], F[a[0]]['n'] if a[0] in F else 'Groupe', TYPES.index('institution'), a[2] + a[3] + a[4], {'p': 'pour', 'c': 'contre', 'a': 'abstention'}.get(a[1], 'partagé') if a[2] + a[3] + a[4] else 'aucun vote'] for a in g]])
     dec = sorted(par('decision'), key=lambda i: (-(F[i].get('total') or 0), i))[:16]
     gouv = sorted((i for i in F if i.startswith('gouv-')), key=lambda i: max((r[5] or '' for r in rel[i]), default=''), reverse=True)[:14]
     B = [['dossiers', 'Affaires', 'dossier', stats['fiches']['dossier'], '#/dossiers', [noeud(i) for i in sorted(par('dossier'), key=lambda i: F[i]['date'], reverse=True)[:18]]],

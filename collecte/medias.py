@@ -28,7 +28,7 @@ def collecter(lire=None):
     for o in O:
         nom = propre(o['nom'])
         ids.setdefault(nom, 'groupe-' + slug(nom))
-        r.fiche(ids[nom], r.fiches.get(ids[nom], {}).get('t', 'organisation'), nom, s='Groupe ou société propriétaire de médias', note=propre(o.get('commentaire')) or None)
+        r.fiche(ids[nom], r.fiches.get(ids[nom], {}).get('t', 'organisation'), nom, s='Groupe ou société propriétaire de médias', note=propre(o.get('commentaire')) or None, liens=[['Source : Médias français, qui possède quoi', SOURCE['url']]])
     perdues = 0
     for f in ('personne-media', 'personne-organisation', 'organisation-organisation', 'organisation-media'):
         for l in tsv(f, lire):

@@ -15,7 +15,7 @@
 - Article 49.3 depuis 1958, rattaché aux gouvernements, aux Premiers ministres et aux partis.
 - Voyages et cadeaux déclarés par les parlementaires, répertoire de l'influence étrangère (HATVP).
 - Médias : propriétaires, décisions de l'Arcom, temps de parole par antenne.
-- Enquêtes et fuites de documents : `redaction/fuites.json`, quatre fiches.
+- Enquêtes et fuites de documents : `redaction/fuites.json`, six fiches.
 - Autorités : concurrence avec les recours, AMF, CNIL, conventions judiciaires. Comptes de campagne par élu.
 - Sondages : commanditaire, noms ajoutés ou retirés entre deux vagues, mises au point officielles.
 - 25 dossiers rédigés.
@@ -23,7 +23,6 @@
 ## En cours
 
 - Affaires visant des responsables politiques : six dossiers publiés avec l'accord du propriétaire. Prochain lot : PS, écologistes, Reconquête, LR, Renaissance, Horizons, PCF, mêmes critères.
-- Deux fiches de fuites nommant des personnes attendent l'accord du propriétaire (brouillons hors dépôt).
 - Déclarations et votes mis côte à côte : à rédiger, même nombre de sujets pour chaque parti.
 
 ## Prochaines actions

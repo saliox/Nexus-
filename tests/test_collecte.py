@@ -336,6 +336,11 @@ class Deuxieme(unittest.TestCase):
         f = lambda lieu, an: {'t': 'personne', 'n': 'Zoé Fictive', 'camp': [[an, 'Législatives', lieu, 0, 0, 0, 0, 0, 0, 'R', '']]}
         self.assertTrue(relier_textes.meme_siege(f('Vienne - 1re circonscription', '2024'), 'vienne', '1', '2025-02-14', 'AN')); self.assertFalse(relier_textes.meme_siege(f('Vienne - 2e circonscription', '2024'), 'vienne', '1', '2025-02-14', 'AN')); self.assertFalse(relier_textes.meme_siege(f('Vienne - 1re circonscription', '2012'), 'vienne', '1', '2025-02-14', 'AN'))
 
+        g = lambda fin: {'t': 'personne', 'n': 'Zoé Fictive', 'mandats': [['Députée', 'Vienne, 1re circonscription', '2024-07-07', fin, None, '17']]}
+        self.assertTrue(relier_textes.siege_garde(g(None), '2025-02-14')); self.assertFalse(relier_textes.siege_garde(g('2025-02-14'), '2025-02-14'))  # elle a gardé son siège : la décision vise une homonyme
+        self.assertEqual(constit.lire(x.replace('>Inéligibilité<', ">Non lieu à prononcer l'inéligibilité<").replace('Article 1er. Mme Zoé FICTIVE est déclarée inéligible à tout mandat pour une durée d’un an.', 'Décide : Article 1er.- Il n’y a pas lieu, pour le Conseil constitutionnel, de déclarer Mme Zoé FICTIVE inéligible.'))[6:], ['Zoé FICTIVE', None])
+        self.assertIsNone(constit.lire(x.replace('Mme Zoé FICTIVE est déclarée inéligible', 'Les opérations électorales sont annulées').replace('>Inéligibilité<', '>Annulation<'))[6])  # une annulation ne nomme personne dans ce qu'elle décide
+
     def test_subventions(self):
         import associations
         b = 'Programme;SIREN;SIRET;Dénomination;Montant\n163;111111111;x;ASSO TEST;100,50\n101;111111111;x;ASSO TEST;900.0\n163;"NR\nCHORUS";x;SANS NUMERO;50.0\n'.encode()

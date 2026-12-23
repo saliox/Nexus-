@@ -18,7 +18,7 @@ null
 ],
 [
 "Chambres d’agriculture France",
-"chambres? d agriculture(?: de)? france",
+"chambres? d agriculture(?: de)? france|\\bchambres d agriculture(?! (?:de |du |des |d |france))",
 "siren-180070047"
 ],
 [
@@ -104,7 +104,7 @@ null
 [
 "France générosités",
 "france generosites",
-null
+"siren-497918375"
 ],
 [
 "Centre français des fonds et fondations",
@@ -189,7 +189,7 @@ null
 [
 "Fondation pour la nature et l’homme",
 "fondation pour la nature et l homme",
-null
+"siren-412884454"
 ],
 [
 "Réseau Action Climat",
@@ -298,7 +298,7 @@ null
 ],
 [
 "CPME",
-"\\bcpme\\b|confederation des petites et moyennes entreprises",
+"\\bcpme\\b|confederation des petites et moyennes entreprises|confederation des pme",
 null
 ],
 [
@@ -349,7 +349,7 @@ null
 [
 "Fédération hospitalière de France (FHF)",
 "federation hospitaliere de france|\\bfhf\\b",
-null
+"siren-784546582"
 ],
 [
 "Fehap",
@@ -414,7 +414,7 @@ null
 [
 "France Assureurs",
 "france assureurs",
-null
+"siren-784409013"
 ],
 [
 "MSA",
@@ -548,8 +548,8 @@ null
 ],
 [
 "Fedene",
-"\\bfedene\\b",
-null
+"\\bfedene\\b|services energie environnement",
+"siren-384882577"
 ],
 [
 "CNAOC",
@@ -614,7 +614,7 @@ null
 [
 "France hydroélectricité",
 "france hydroelectricite",
-null
+"siren-420030967"
 ],
 [
 "Enerplan",
@@ -864,6 +864,86 @@ null
 [
 "CNIL",
 "\\bcnil\\b",
+null
+],
+[
+"LPO, protection des oiseaux",
+"\\blpo\\b|protection des oiseaux",
+"siren-784263287"
+],
+[
+"Union française de l’électricité (UFE)",
+"\\bufe\\b|union francaise de l electricite",
+"siren-432492007"
+],
+[
+"Adan, actifs numériques",
+"\\badan\\b|developpement des actifs numeriques",
+"siren-881258206"
+],
+[
+"Afac-Agroforesteries",
+"\\bafac\\b",
+null
+],
+[
+"Salariés et intersyndicale de l’IRSN",
+"(?:intersyndicale|syndicales|salaries) de l (?:irsn|institut de radioprotection)",
+null
+],
+[
+"AMF (sigle non précisé par le député)",
+"^(?:l )?amf$",
+null
+],
+[
+"Fondation Copernic",
+"fondation copernic",
+null
+],
+[
+"Collectif Alerte",
+"collectif alerte",
+null
+],
+[
+"Tiers-lieux (association nationale)",
+"association nationale des tiers lieux",
+null
+],
+[
+"Andeva, victimes de l’amiante",
+"\\bandeva\\b",
+null
+],
+[
+"Collectif Oui au train de nuit",
+"oui au train de nuit",
+null
+],
+[
+"TLF, transport et logistique",
+"\\btlf\\b(?! overseas)",
+null
+],
+[
+"AGPB, producteurs de blé",
+"\\bagpb\\b|producteurs de ble",
+null
+],
+[
+"Hespul",
+"\\bhespul\\b",
+null
+],
+[
+"Ligue nationale de basket",
+"ligue nationale de basket",
+null
+],
+[
+"CFE-CGC",
+"\\bcfe cgc\\b",
 null
 ]
 ]

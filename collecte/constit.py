@@ -8,11 +8,11 @@ from commun import Recolte, propre, telecharger, texte
 
 B = 'https://echanges.dila.gouv.fr/OPENDATA/CONSTIT/'
 SOURCE = {'titre': 'Décisions du Conseil constitutionnel (fonds CONSTIT)', 'editeur': 'Direction de l’information légale et administrative', 'licence': 'Licence Ouverte 2.0', 'url': 'https://www.data.gouv.fr/datasets/constit-les-decisions-du-conseil-constitutionnel', 'frequence': 'à chaque publication'}
-VERSION, NATURES = 3, {'DC', 'AN', 'SEN', 'D', 'I', 'PDR'}
+VERSION, NATURES = 4, {'DC', 'AN', 'SEN', 'D', 'I', 'PDR'}
 champ = lambda x, c: propre(unescape((re.search(rf'<{c}>([^<]*)', x) or ['', ''])[1]))
 CIV = r"(?:M\.|Mme|Mlle|Monsieur|Madame)"
 # la personne visée n'est lue que dans le dispositif, « Article 1er. M. X est déclaré inéligible » : ailleurs, le texte cite aussi le gagnant, l'auteur du recours ou un adversaire
-INEL = [re.compile(rf"({CIV} [^,;.()]{{4,70}}?) (?:est|sont) (?:déclarée?s? )?inéligible", re.I), re.compile(rf"pas lieu (?:de|à|,)[^.]{{0,60}}?(?:déclarer|prononcer)[^.]{{0,30}}?({CIV} [^,;.()]{{4,70}}?)(?= inéligible| en application|,|;|\.| pour | à compter|$)", re.I)]
+INEL = [re.compile(rf"({CIV} [^,;.()]{{4,70}}?) (?:est|sont) (?:déclarée?s? )?inéligible", re.I), re.compile(rf"pas lieu[^.]{{0,60}}?(?:déclarer|prononcer)[^.]{{0,30}}?({CIV} [^,;.()]{{4,70}}?)(?= inéligible| en application|,|;|\.| pour | à compter|$)", re.I)]
 DUREE = re.compile(r"inéligible.{0,220}?(?:durée|pendant)[^.;]{0,20}?\b(un|deux|trois|quatre|cinq|six|dix|dix-huit|\d+) (ans?|mois)\b", re.I)
 
 
@@ -30,7 +30,7 @@ def lire(x):
     qui = duree = None
     if nat in ('AN', 'SEN') and re.search('in[ée]ligibilit', so, re.I):
         d = dispositif(propre(unescape(re.sub(r'<[^>]+>', ' ', x[x.find('<CONTENU'):]))))
-        L = [propre(re.sub(rf'^{CIV} ', '', m[1])) for r in INEL for m in r.finditer(d)]
+        L = [propre(re.sub(rf'^{CIV} ', '', m[1])) for m in INEL[bool(re.match('non', so, re.I))].finditer(d)]
         if len(set(L)) == 1: qui = L[0]
         if qui and not re.match('non', so, re.I) and (m := DUREE.search(d)): duree = f'{m[1].lower()} {m[2].lower()}'
     elif nat == 'D' and re.match('d[ée]ch[ée]ance', so, re.I) and (m := re.search(rf'd[ée]ch[ée]ance (?:de plein droit )?(?:de|d[’\']) ?{CIV} (.{{4,60}}?)(?=,| de | en | du mandat|$)', t, re.I)): qui = propre(m[1])

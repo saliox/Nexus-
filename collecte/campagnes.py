@@ -71,7 +71,11 @@ def collecter(cache=None):
                 if f['format'] not in ('csv', 'xlsx') or f['url'] in urls: continue
                 urls.append(f['url']); b = telecharger(f['url'])
                 L += lire(lignes_xlsx(b) if f['format'] == 'xlsx' else lignes_csv(b))
-            vus = {tuple(x[:4]): x for x in L}
+            vus, doubles = {}, set()
+            for x in L:  # deux candidats du même nom dans la même circonscription : aucun des deux comptes n'est attribué
+                k = tuple(x[:4]); y = vus.setdefault(k, x)
+                if y[4] != x[4] and y[5] != x[5]: doubles.add(k)
+            if doubles: r.notes.append(f'{genre} {an} : {len(doubles)} homonymes au même endroit, comptes écartés'); vus = {k: x for k, x in vus.items() if k not in doubles}
             if len(vus) < (12 if genre == 'Européennes' else 60): raise ValueError(f'Volume anormal : {len(vus)} comptes, {genre} {an}')
             E[id] = [an, genre, list(vus.values())]
     r.annexes.update(cache={'le': cache['le'] if cache.get('elections') is E else date.today().isoformat(), 'elections': E}, campagnes=E)

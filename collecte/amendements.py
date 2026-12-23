@@ -9,16 +9,16 @@ from commun import Recolte, norm, propre, sans_contact, telecharger
 
 B = 'https://data.assemblee-nationale.fr/static/openData/repository/'
 SOURCE = {'titre': 'Amendements déposés à l’Assemblée', 'editeur': 'Assemblée nationale', 'licence': 'Licence Ouverte', 'url': 'https://data.assemblee-nationale.fr/travaux-parlementaires/amendements/tous-les-amendements', 'frequence': 'quotidienne'}
-VERSION = 'v2'
+VERSION = 'v3'
 AVEC = r"(?:(?:en[ ])?(?:étroite[ ])?(?:collaboration|lien|concertation|partenariat|coopération|coordination)(?:[ ]étroite)?[ ])?avec"
 DECLIC = re.compile(rf"""\b(?:travaillée?s?[ ]{AVEC}
     |(?:co-?)?(?:rédigé|élaboré|construit|écrit|préparé|conçu|discuté)e?s?[ ]{AVEC}
     |(?:proposé|suggéré|inspiré|soutenu|porté|transmis|demandé|rédigé|formulé|préconisé|recommandé)e?s?[ ]par
-    |issue?s?[ ](?:(?:directement|notamment|en[ ]partie|entre[ ]autres)[ ])?(?:d['’]une|de[ ]la|des|de|du|d['’])[ ]?(?:propositions?|demandes?|suggestions?|échanges?|travaux|travail|recommandations?|contributions?|réflexions?|concertations?)[ ](?:de|du|des|d['’]|avec|formulée?s?[ ]par|portée?s?[ ]par|faite?s?[ ]par)
-    |s['’]inspire(?:[ ](?:directement|largement|notamment))?[ ](?:d['’]une|de[ ]la|des|d['’]un)[ ](?:propositions?|recommandations?|demandes?|travaux|travail)[ ](?:de|du|des|d['’])
-    |(?:repris|reprise|reprend)[ ](?:une|la|les)?[ ]?propositions?[ ](?:de|du|des|d['’])
-    |à[ ]la[ ]demande[ ](?:de|du|des|d['’])
-    |sur[ ](?:une[ ]|la[ ])?(?:proposition|suggestion|recommandation)[ ](?:de|du|des|d['’])
+    |issue?s?[ ](?:(?:directement|notamment|en[ ]partie|entre[ ]autres)[ ])?(?:d['’]une|de[ ]la|des|de|du|d['’])[ ]?(?:propositions?|demandes?|suggestions?|échanges?|travaux|travail|recommandations?|contributions?|réflexions?|concertations?)[ ](?:des\b|du\b|de\b|d['’]|avec|formulée?s?[ ]par|portée?s?[ ]par|faite?s?[ ]par)
+    |s['’]inspire(?:[ ](?:directement|largement|notamment))?[ ](?:d['’]une|de[ ]la|des|d['’]un)[ ](?:propositions?|recommandations?|demandes?|travaux|travail)[ ](?:des\b|du\b|de\b|d['’])
+    |(?:repris|reprise|reprend)[ ](?:une|la|les)?[ ]?propositions?[ ](?:des\b|du\b|de\b|d['’])
+    |à[ ]la[ ]demande[ ](?:des\b|du\b|de\b|d['’])
+    |sur[ ](?:une[ ]|la[ ])?(?:proposition|suggestion|recommandation)[ ](?:des\b|du\b|de\b|d['’])
     |(?:déposé[ ]|fait[ ]|construit[ ])?en[ ](?:étroite[ ])?(?:lien|collaboration|concertation|partenariat|coordination)[ ]avec)[ ]?(?P<o>.{{2,240}})""", re.X | re.I)
 SUJET = re.compile(r'\b(?:amendement|sous-amendement|proposition d.amendement|présente rédaction|cette rédaction)\b', re.I)
 DET = r"^(?:(?:la|le|les|l|nos|notre|mes|mon|ses|une|un|plusieurs|certains|certaines|de nombreux|de nombreuses|des|de|d) )*"

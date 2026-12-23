@@ -10,8 +10,46 @@ from commun import norm, propre, slug
 from relier import annexe
 from relier_elus import ranger
 
+EXCLUS = {'seance publique', 'action publique', 'service public', 'interet general'}  # noms du répertoire qui sont aussi des mots courants
 TABLE = Path(__file__).resolve().parents[1] / 'redaction' / 'origines.json'
-GENRE_ORG = re.compile(r'\b(?:association|federation|syndicat|collectif|union|fondation|reseau|ligue|ordre|chambres?|conseil|confederation|coalition|ong|societe|universites?|ville|region|departement|metropole|comite|cooperative|mutuelle|institut|centre|groupement|mouvement|observatoire|france|national[es]*|entreprises|fonds|alliance|coordination|intersyndicale|plateforme|agence)\b')
+MOTS_ORG = 'association|fédération|syndicat|collectif|union|fondation|réseau|ligue|ordre|chambres?|conseil|confédération|coalition|ong|société|universités?|ville|région|métropole|comité|coopérative|mutuelle|institut|centre|groupement|mouvement|observatoire|alliance|coordination|intersyndicale|plateforme|agence|coalition|think tank|école|filière|cabinet|caisse|haut conseil|laboratoires?'
+ARTICLE = re.compile(r"^(?:l['’]|la |le |les |des |du |de la |de l['’]|de |d['’]|avec |notamment |une? |plusieurs )+", re.I)
+RENVOI = re.compile(r"^(?:propositions?|collaborations?|concours|travaux|demandes?|recommandations?|suggestions?|échanges?|plaidoyer|soutien|aide|appui) (?:portées? par |formulées? par |de la |de l['’]|des |du |de |d['’]|avec )+", re.I)
+DECOUPE = re.compile(rf"(?:, | et (?:avec )?| ainsi que )(?=(?:l['’]|la |le |les |du |des |de la |de l['’])?(?:[A-ZÉ][\wÀ-ÿ]|(?:{MOTS_ORG})\b))")
+VRAI_NOM = re.compile(rf"^(?:[A-ZÉÈ][^ ]+|(?:{MOTS_ORG})\b)", re.I)
+
+
+def etiquettes(bout):
+    """Noms écrits par le député quand l'organisation n'est ni dans la table ni au répertoire. Une personne citée par son nom n'est pas reprise."""
+    out = []
+    for x in DECOUPE.split(bout):
+        x = propre(ARTICLE.sub('', RENVOI.sub('', ARTICLE.sub('', x.replace('’', "'"))))).strip(' ,;:.«»"\'')
+        x = re.sub(r"^(?:délégué|présidente?|direct(?:eur|rice)|secrétaire)[^']*? (?:de la |de l'|du |des )", '', x, flags=re.I)
+        x = re.split(r", (?=[a-zé])|\. | : | - |\*", x)[0].strip(' «»"')
+        if re.match(r"[A-ZÉ][a-zà-ÿ]+(?:-[A-ZÉ][a-zà-ÿ]+)? [A-ZÉ][\w-]+$", x) and re.search(r"(?:délégué|président|directeur|directrice|porte-parole|secrétaire|avocat|sénat|député|maire|professeur|docteur)", bout, re.I): continue
+        if not re.match(rf"(?:[A-ZÉÈ]|(?:{MOTS_ORG})\b)", x) or not (re.match(rf"(?:{MOTS_ORG})\b.*[A-ZÉ]", x[:1].lower() + x[1:]) or re.search(r"\b[A-Z]{3,}|\b(?:France|National|Français)", x)): continue
+        if re.search(r'\b(?:crédits?|qui|leurs?|programme|budget|amendement|rapport|dispositif|taxe|loi|cette|ces)\b', x): continue
+        if 3 <= len(x) <= 110: out.append(x[:1].upper() + x[1:])
+    return out
+
+
+def reunir(noms):
+    """{nom écrit: nom retenu} : même nom à la casse et aux apostrophes près, et sigle rapproché de son nom complet quand un député a écrit les deux ensemble."""
+    G, S = defaultdict(Counter), defaultdict(Counter)
+    for n, c in noms.items():
+        m = re.fullmatch(r"(.{8,}?) \(([A-Z][\w&'-]{1,14})\)", n) or None
+        if m: S[norm(m[2])][norm(m[1])] += c; n2 = m[1]
+        elif m := re.fullmatch(r"([A-Z][\w&-]{1,14}) \((.{8,}?)\)", n): S[norm(m[1])][norm(m[2])] += c; n2 = m[2][:1].upper() + m[2][1:]
+        else: n2 = n
+        G[norm(n2)][n2] += c
+    vers = {k: v.most_common(1)[0][0] for k, v in S.items() if len(v) == 1}; out = {}
+    for n in noms:
+        m = re.fullmatch(r"(.{8,}?) \([A-Z][\w&'-]{1,14}\)", n); m2 = re.fullmatch(r"[A-Z][\w&-]{1,14} \((.{8,}?)\)", n)
+        k = norm(m[1] if m else m2[1] if m2 else re.sub(r'^(?:Association|Fédération nationale|Réseau) (?=[A-Z]{3,}\b)', '', n)); k = vers.get(k, k)
+        if k not in G: k = norm(n)
+        nom = max(G[k].items(), key=lambda x: (x[1], x[0]))[0]; sig = next((s for s, v in vers.items() if v == k), None)
+        out[n] = f'{nom} ({sig.upper()})' if sig and len(nom) + len(sig) < 90 else nom
+    return out
 
 
 # ---------- amendements ----------
@@ -28,7 +66,7 @@ def lecteur(F, nommer):
         if f['t'] == 'representant':
             for a in [f['n'], *(f.get('al') or [])]:
                 a = norm(a)
-                if len(a) >= 12 and ' ' in a: N[a].add(id)
+                if len(a) >= 12 and ' ' in a and a not in EXCLUS: N[a].add(id)
     uniques, pris = {a: next(iter(i)) for a, i in N.items() if len(i) == 1}, {i for _, _, i in table if i}
     tetes = defaultdict(list)
     for a in uniques: tetes[a.split(' ', 1)[0]].append(a)
@@ -41,8 +79,7 @@ def lecteur(F, nommer):
             for a in tetes.get(w, ()):
                 if ' '.join(mots[k:k + a.count(' ') + 1]) == a and uniques[a] not in pris: T.setdefault(nommer(F[uniques[a]]['n']), uniques[a])
         if T: return T
-        b = propre(re.sub(r"^(?:l['’]|la |le |les |des |du |de |d['’])", '', bouts[0]))
-        return {b[:1].upper() + b[1:90]: None} if GENRE_ORG.search(norm(b)) or re.search(r'\b[A-Z]{3,}', b) else {}
+        return {e: None for b in bouts[:2] for e in etiquettes(b)}
     return lire
 
 
@@ -50,7 +87,7 @@ def amendements(F, alias, rec, nommer, ecrire):
     C = annexe(rec, 'amendements')
     if not C: return
     lire, P, O, ids, D, G, nb, titres, comptes = lecteur(F, nommer), defaultdict(list), defaultdict(list), {}, defaultdict(lambda: [0, 0, 0]), defaultdict(lambda: [0, 0, 0]), 0, [], {}
-    rang = {}
+    rang, brut, connus = {}, [], {x[0] for x in json.loads(TABLE.read_text(encoding='utf-8'))['organisations']}
     for k, X in sorted(C.items(), reverse=True):
         leg = k[:2]; comptes[leg] = [X['n'], len(X['origines'])]
         for a, v in X['deputes'].items():
@@ -59,8 +96,13 @@ def amendements(F, alias, rec, nommer, ecrire):
         for uid, quand, qui, grp, doss, art, sort, code, organe, num, phrase, bouts in X['origines']:
             id = alias.get('an-' + qui, 'an-' + qui)
             if id not in F or not (T := lire(bouts)): continue
+            brut.append((leg, uid, quand, id, grp, doss, art, sort, code, organe, num, phrase, T, X['dossiers']))
+    inconnus = Counter(n for b in brut for n, i in b[12].items() if n not in connus and not i); nom_de = reunir(inconnus)
+    if brut:
+        for leg, uid, quand, id, grp, doss, art, sort, code, organe, num, phrase, T, dossiers in brut:
+            T = {nom_de.get(n, n) if not i else n: i for n, i in T.items()}
             nb += 1; g = F.get('an-' + (grp or ''), {}).get('n') or 'Groupe non indiqué'
-            t = X['dossiers'].get(doss) or 'Texte non précisé'
+            t = dossiers.get(doss) or 'Texte non précisé'
             if t not in rang: rang[t] = len(titres); titres.append(t)
             l = [quand, id, g, rang[t], art, sort or 'Sort non publié', lien_amendement(uid, code, organe, num), phrase, sorted(T, key=norm)]
             P[id].append(l); G[g][0] += 1; G[g][1] += sort == 'Adopté'
@@ -111,6 +153,12 @@ def meme_siege(f, dep, circ, quand, genre):
     return False
 
 
+def siege_garde(f, quand):
+    """Un élu déclaré inéligible perd son siège. S'il l'a gardé, la décision vise quelqu'un d'autre du même nom : en 2022, deux Sandrine Rousseau étaient candidates dans la 9e circonscription de Paris."""
+    j = date.fromisoformat(quand)
+    return any(re.match('Député|Sén', m[0]) and m[2] and m[2] <= quand and (not m[3] or (date.fromisoformat(m[3]) - j).days > 45) for m in f.get('mandats', []))
+
+
 def constitution(F, A, rec, V, lois, ecrire):
     D = annexe(rec, 'constit', 'decisions')
     if not D: return
@@ -124,12 +172,14 @@ def constitution(F, A, rec, V, lois, ecrire):
             if len(L) != 1: continue
             f = F[L[0]]; dep, circ = lieu(titre)
             if nat in ('AN', 'SEN') and not (dep and meme_siege(f, dep, circ, quand, nat)): continue
+            if not re.match('non', so, re.I) and siege_garde(f, quand): vus['écarté, homonyme'] += 1; print('   homonyme écarté :', f['n'], quand, titre); continue
             f.setdefault('cc', []).append([quand, nat, titre, so, url, duree, num]); P.append([L[0], f['n'], quand, nat, so, duree, url, titre]); vus[so] += 1
     # élection annulée : la décision ne nomme personne dans ce qu'elle décide. L'élu est celui dont le mandat s'arrête à cette date, au même siège, pour ce motif.
     for quand, titre, so, url, num in annulees:
         dep, circ = lieu(titre); j = date.fromisoformat(quand)
         C = {id for id, f in F.items() if f['t'] == 'personne' for m in f.get('mandats', []) if m[3] and re.search('annul', m[4] or '', re.I) and m[1] and norm(m[1].split(',')[0]) == dep and abs((date.fromisoformat(m[3]) - j).days) <= 20}
-        if len(C) == 1 and not any(c[4] == url for c in F[(id := next(iter(C)))].get('cc', [])): F[id].setdefault('cc', []).append([quand, 'AN', titre, 'Annulation', url, None, num]); P.append([id, F[id]['n'], quand, 'AN', 'Annulation', None, url, titre]); vus['Annulation'] += 1
+        id = next(iter(C)) if len(C) == 1 else None
+        if id and not any(c[4] == url for c in F[id].get('cc', [])): F[id].setdefault('cc', []).append([quand, 'AN', titre, 'Annulation', url, None, num]); P.append([id, F[id]['n'], quand, 'AN', 'Annulation', None, url, titre]); vus['Annulation'] += 1
     # lois contrôlées, reliées au dernier vote de l'Assemblée quand le titre et la date concordent
     LL = [(norm(re.sub(r'^(?:Projet|Proposition) de ', '', l[1])), l[0], l[4][-1][0], l[4][-1][1]) for l in lois(V) if l[4]]; DC = []
     for num, nat, quand, titre, so, url, qui, duree in D:

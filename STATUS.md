@@ -2,16 +2,18 @@
 
 ## En ligne
 
-- Collecte quotidienne : Assemblée nationale (2002 à aujourd'hui), Sénat et gouvernements (1959), Parlement européen (1979), HATVP lobbying et déclarations d'intérêts, Autorité de la concurrence (2009), parrainages 2017 et 2022.
+- Collecte quotidienne : Assemblée nationale (2002 à aujourd'hui), Sénat et gouvernements (1959), Parlement européen (1979), HATVP lobbying et déclarations d'intérêts, Autorité de la concurrence (2009), parrainages 2017 et 2022, propriétaires de médias (édition de décembre 2024), sondages électoraux depuis 2016 avec leurs questions, votes nominatifs à l'Assemblée depuis 2012, comptes des partis (CNCCFP).
 - Recherche tolérante, fiches, dossiers, réseau et chemins, chiffres, thème clair et sombre, hors ligne.
-- Tests : 11 sur la collecte, environ 30 par moteur sur le site.
+- Tests : 17 sur la collecte, environ 30 par moteur sur le site.
 
 ## Prochaines actions
 
-1. Propriétaires de médias, sondages avec questions, votes nominatifs, comptes des partis.
-2. Déclarations publiques et positions au fil du temps.
-3. Usage de la force.
-4. Présidentielle 2027, en ligne avant le 15 mars.
+1. Nouvel accueil en réseau : cinq aperçus envoyés, choix du propriétaire attendu. Demandé : bulle « Réseau » au centre, recherche dictée, toutes les familles d'une fiche visibles ensemble, même taille, ordre alphabétique, style au choix du visiteur.
+2. Page par loi : qui a voté quoi, par groupe et par député.
+3. Affirmations vérifiées par profil.
+4. Déclarations publiques et positions au fil du temps.
+5. Usage de la force.
+6. Présidentielle 2027, en ligne avant le 15 mars.
 
 ## Dépend du propriétaire
 

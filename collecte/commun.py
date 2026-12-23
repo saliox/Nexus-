@@ -4,7 +4,7 @@ from datetime import date, datetime, timezone
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
-UA = {'User-Agent': 'NexusFrance/1.0 (+https://github.com/saliox/Nexus-)'}
+UA = {'User-Agent': 'Nexus/1.0 (+https://github.com/saliox/Nexus-)'}
 MOIS = {m: i + 1 for i, m in enumerate('janvier février mars avril mai juin juillet août septembre octobre novembre décembre'.split())}
 
 

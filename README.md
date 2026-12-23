@@ -1,4 +1,4 @@
-# Nexus France
+# Nexus
 
 Qui est lié à qui dans la vie publique française, et quel document le prouve.
 

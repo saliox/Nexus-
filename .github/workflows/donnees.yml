@@ -25,6 +25,7 @@ jobs:
           path: .cache-collecte
           key: collecte-${{ github.run_id }}
           restore-keys: collecte-
+      - run: sudo apt-get install -y -qq poppler-utils >/dev/null
       - run: python3 tests/test_collecte.py
       - run: python3 collecte/construire.py 2>&1 | tee rapport.txt
         shell: bash

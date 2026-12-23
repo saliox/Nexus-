@@ -2,7 +2,7 @@
 import { lire, fiche, index, chercher } from './donnees.js';
 import { esc, nb, periode, TYPES, NOMS, forme, formeG, ligne, REL } from './outils.js';
 const $ = (s, p = document) => p.querySelector(s), $$ = (s, p = document) => [...p.querySelectorAll(s)];
-const PRIORITE = ['dossier', 'gouvernement', 'sanction', 'rattachement', 'client', 'membre', 'parrainage', 'groupe', 'enquete', 'organisme', 'etudes', 'commission', 'amitie'];
+const PRIORITE = ['dossier', 'propriete', 'gouvernement', 'sanction', 'rattachement', 'client', 'membre', 'parrainage', 'groupe', 'enquete', 'organisme', 'etudes', 'commission', 'amitie', 'commande', 'realise'];
 
 export async function vue(page, p, o) {
   const de = p.get('de'), vers = p.get('vers');
@@ -135,7 +135,7 @@ async function voisinage(page, id, o) {
   $$('[data-vue]', page).forEach(b => b.onclick = () => { forme_ = b.dataset.vue; $$('[data-vue]', page).forEach(x => x.setAttribute('aria-pressed', x === b)); rendre(); });
   $('#csv').onclick = () => {
     const c = s => `"${String(s ?? '').replace(/"/g, '""').replace(/^([=+\-@])/, "'$1")}"`;
-    const t = '\ufeffacteur_1;acteur_2;type;debut;fin;relation\n' + [...A.values()].flatMap(e => e.L.map(r => [N.get(e.a).n, N.get(e.b).n, r.t, r.deb, r.fin, r.ph].map(c).join(';'))).join('\n') + `\n"Nexus France, export du ${new Date().toISOString().slice(0, 10)}. Un lien ne prouve ni complicité ni faute."`;
+    const t = '\ufeffacteur_1;acteur_2;type;debut;fin;relation\n' + [...A.values()].flatMap(e => e.L.map(r => [N.get(e.a).n, N.get(e.b).n, r.t, r.deb, r.fin, r.ph].map(c).join(';'))).join('\n') + `\n"Nexus, export du ${new Date().toISOString().slice(0, 10)}. Un lien ne prouve ni complicité ni faute."`;
     const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([t], { type: 'text/csv' })), download: 'nexus-reseau.csv' }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   };
   addEventListener('resize', () => { clearTimeout(redim); redim = setTimeout(() => forme_ === 'schema' && $('#monde') && cadrer(), 200); }, { signal: o.signal });

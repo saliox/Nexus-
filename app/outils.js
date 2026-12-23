@@ -6,7 +6,7 @@ const M = 'janvier février mars avril mai juin juillet août septembre octobre 
 export const jour = d => { if (!d) return ''; const [a, m, j] = d.slice(0, 10).split('-'); return m ? `${+j === 1 ? '1er' : +j} ${M[m - 1]} ${a}` : a; };
 export const euros = v => { const f = (x, u) => x.toLocaleString('fr-FR', { maximumFractionDigits: 2 }) + '\u00a0' + u; return v >= 1e9 ? f(v / 1e9, 'Md€') : v >= 1e6 ? f(v / 1e6, 'M€') : f(v, '€'); };
 export const periode = (a, b) => a && b ? (a.slice(0, 4) === b.slice(0, 4) ? a.slice(0, 4) : `${a.slice(0, 4)}–${b.slice(0, 4)}`) : a ? `depuis ${a.slice(0, 4)}` : b ? `jusqu’en ${b.slice(0, 4)}` : '';
-export const TYPES = { personne: ['pe', 'Responsable public'], representant: ['ri', 'Représentant d’intérêts'], organisation: ['or', 'Organisation'], parti: ['or', 'Parti politique'], institution: ['in', 'Institution'], decision: ['do', 'Décision'], dossier: ['do', 'Dossier'] };
+export const TYPES = { personne: ['pe', 'Responsable public'], representant: ['ri', 'Représentant d’intérêts'], organisation: ['or', 'Organisation'], parti: ['or', 'Parti politique'], institution: ['in', 'Institution'], decision: ['do', 'Décision'], dossier: ['do', 'Dossier'], proprietaire: ['pe', 'Propriétaire de médias'], media: ['or', 'Média'], sondage: ['do', 'Sondage'] };
 export const NOMS = Object.keys(TYPES);
 const formes = { pe: '<circle cx="12" cy="12" r="9"/>', or: '<rect x="4" y="4" width="16" height="16" rx="2"/>', ri: '<path d="M12 2l10 10-10 10L2 12z"/>', in: '<path d="M7 3.5h10l5 8.5-5 8.5H7L2 12z"/>', do: '<path d="M3 20V5h7l2 3h9v12z"/>' };
 export const forme = t => { const k = TYPES[t]?.[0] || 'or'; return `<svg class="f t-${k}" viewBox="0 0 24 24" aria-hidden="true">${formes[k]}</svg>`; };
@@ -21,6 +21,9 @@ export const symbole = e => {
 export const REL = {
   dossier: ['Dossiers', 'Acteurs du dossier', (a, b, d) => `${a}, ${d || 'cité'} dans « ${b} »`],
   sanction: ['Décisions de sanction', 'Entreprises sanctionnées', (a, b, d) => `${a}, sanctionnée${d > 0 ? ' à hauteur de ' + euros(+d) : ''} : ${b}`],
+  propriete: ['Possède', 'Propriétaires', (a, b, d) => `${a} possède ${d ? (/contr/.test(d) ? 'le contrôle de ' : d + ' de ') : ''}${b}`],
+  commande: ['Sondages commandés', 'Commandé par', (a, b) => `${a} a commandé le sondage « ${b} »`],
+  realise: ['Sondages réalisés', 'Réalisé par', (a, b) => `${a} a réalisé le sondage « ${b} »`],
   gouvernement: ['Fonctions gouvernementales', 'Membres du gouvernement', (a, b, d) => `${a}, ${d || 'membre'}, ${b}`],
   groupe: ['Groupes politiques', 'Membres', (a, b, d) => `${a} a siégé au groupe ${b}${d ? ` (${d})` : ''}`],
   rattachement: ['Rattachements à un parti', 'Parlementaires rattachés', (a, b) => `${a} s’est rattaché à ${b} pour l’aide publique aux partis`],

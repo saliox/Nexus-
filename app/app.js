@@ -261,7 +261,7 @@ function vueDossier(f) {
   const d = f.dossier, ap = s => (s || []).map(n => ` <a class="ap" href="#s${n}" data-source="${n}" aria-label="Source ${n}">${n}</a>`).join('');
   const bloc = b => `<p>${esc(b.t)}${ap(b.s)}</p>`;
   poser(`${fermeture}<article class="fiche"><span class="onglet">${esc(d.domaine)}</span><div class="feuille"><h1 tabindex="-1">${esc(d.titre)}</h1>
-    <dl class="etat"><div><dt>Procédure</dt><dd>${symbole(d.procedure)}${esc(d.procedure)}</dd></div><div><dt>Preuve</dt><dd>${esc(d.preuve)}</dd></div><div><dt>Vérifié</dt><dd class="n">${jour(d.verifie_le)}${(Date.now() - new Date(d.verifie_le)) / 864e5 > (/cours|appel|contest/.test(d.procedure) ? 30 : 183) ? ' (à revérifier)' : ''}</dd></div></dl>
+    <dl class="etat"><div><dt>Procédure</dt><dd>${symbole(d.procedure)}${esc(d.procedure)}</dd></div><div><dt>Preuve</dt><dd>${esc(d.preuve)}</dd></div><div><dt>Consulté</dt><dd class="n">${jour(d.verifie_le)}${(Date.now() - new Date(d.verifie_le)) / 864e5 > (/cours|appel|contest|nquête|examen|inconnue|renvoi/.test(d.procedure) ? 30 : 183) ? ' (à revérifier)' : ''}</dd></div></dl>
     ${d.resume.map(bloc).join('')}
     <div class="actions"><a class="bouton" href="#/?de=${f.id}">Voir le réseau</a><a class="bouton creux" href="dossiers/${esc(f.id.slice(8))}.html">Page à partager</a><a class="bouton creux" href="${SIGNAL}&title=${encodeURIComponent('Erreur : ' + d.titre)}" rel="noopener">Signaler une erreur</a></div>
     <h2>Chronologie</h2><ol class="chrono">${d.chronologie.map(c => `<li><b>${c.d.length > 4 && c.d.length < 10 ? jour(c.d + '-01').replace(/^1er /, '') : jour(c.d)}</b>${esc(c.t)}${ap(c.s)}</li>`).join('')}</ol>

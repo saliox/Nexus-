@@ -38,7 +38,7 @@ def dossier(nom, d):
     lignes = ''.join(f"<tr><td data-l=\"Acteur\"><a href=\"{lien(a)}\">{e(a['nom'])}</a></td><td data-l=\"Rôle\">{e(a['role'])}</td><td data-l=\"Étape\">{e(a['etape'])}</td>" + (f"<td class=\"num\" data-l=\"Montant\">{euros(a['montant']) if a.get('montant') else 'Non documenté'}</td>" if montants else '') + '</tr>' for a in d['acteurs'])
     reponses = ''.join(f"<p><b>{e(r['de'])}</b> : {e(r['t'])}{ap(r.get('s'))}</p>" for r in d.get('reponses', [])) or '<p>Aucune réponse relevée dans les documents consultés.</p>'
     return f'''<article class="fiche"><span class="onglet">{e(d['domaine'])}</span><h1>{e(d['titre'])}</h1>
-<dl class="etat"><div><dt>Procédure</dt><dd>{e(d['procedure'])}</dd></div><div><dt>Preuve</dt><dd>{e(d['preuve'])}</dd></div><div><dt>Vérifié</dt><dd>{jour(d['verifie_le'])}</dd></div></dl>
+<dl class="etat"><div><dt>Procédure</dt><dd>{e(d['procedure'])}</dd></div><div><dt>Preuve</dt><dd>{e(d['preuve'])}</dd></div><div><dt>Consulté</dt><dd>{jour(d['verifie_le'])}</dd></div></dl>
 {''.join(map(bloc, d['resume']))}
 <p class="actions"><a class="bouton" href="../#/fiche/dossier-{e(nom)}">Ouvrir dans le réseau</a></p>
 <h2>Chronologie</h2><ol class="chrono">{''.join(f"<li><b>{jour(c['d'])}</b>{e(c['t'])}{ap(c.get('s'))}</li>" for c in d['chronologie'])}</ol>
@@ -60,7 +60,7 @@ def publier(sortie=RACINE):
     for n, d in L:
         resume = re.sub(r'\s+', ' ', d['resume'][0]['t'])
         (D / f'{n}.html').write_text(coquille(d['titre'], resume[:300], f'dossiers/{n}.html', dossier(n, d), extra=f"<meta property=\"article:modified_time\" content=\"{d['verifie_le']}\">"), encoding='utf-8')
-    liste = ''.join(f"<li><h2><a href=\"{n}.html\">{e(d['titre'])}</a></h2><p>{e(d['accroche'])}</p><p class=\"note\">{e(d['domaine'])}. {e(d['procedure'])}. Vérifié le {jour(d['verifie_le'])}.</p></li>" for n, d in L)
+    liste = ''.join(f"<li><h2><a href=\"{n}.html\">{e(d['titre'])}</a></h2><p>{e(d['accroche'])}</p><p class=\"note\">{e(d['domaine'])}. {e(d['procedure'])}. Sources consultées le {jour(d['verifie_le'])}.</p></li>" for n, d in L)
     (D / 'index.html').write_text(coquille('Affaires et dossiers', f'{len(L)} dossiers rédigés à partir de documents publics, avec leurs sources et le stade exact de chaque procédure.', 'dossiers/', f'<h1>Affaires et dossiers</h1><p class="intro">{len(L)} dossiers, du plus récent au plus ancien. L’étape de la procédure et la date de vérification sont toujours indiquées.</p><ul class="liste">{liste}</ul>'), encoding='utf-8')
     recents = sorted(L, key=lambda x: (x[1]['verifie_le'], x[1]['date'], x[0]), reverse=True)[:30]
     maj = max((d['verifie_le'] for _, d in L), default=date.today().isoformat())

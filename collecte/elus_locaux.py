@@ -21,7 +21,7 @@ def lignes(octets):
     return list(f), f.fieldnames
 
 
-lieu_dit = lambda s: re.sub(r"(?<=[-' ])(De|Du|Des|La|Le|Les|Sur|Sous|En|Et|L|D|Aux|Au|Lès)(?=[-' ])", lambda m: m[0].lower(), propre(s))
+lieu_dit = lambda s: re.sub(r"(?<=[-' ])(De|Du|Des|La|Le|Les|Sur|Sous|En|Et|L|D|Aux|Au|Lès)(?=[-' ])", lambda m: m[0].lower(), re.sub(r'^(Cc|Ca|Cu)(?= )', lambda m: m[0].upper(), propre(s)))
 
 
 def lire(genre, octets):
@@ -54,7 +54,8 @@ def collecter(fichiers=None):
     T = {g: lire(g, b) for g, b in fichiers.items()}
     if len(fichiers) > 2 and (len(T.get('maires', [])) < 30000 or len(T.get('dep', [])) < 3500 or len(T.get('reg', [])) < 1500): raise ValueError('Volume anormal : ' + str({g: len(L) for g, L in T.items()}))
     deps = {}
-    for x in csv.DictReader(io.StringIO(texte(fichiers['maires'])), delimiter=';') if 'maires' in fichiers else []: deps[propre(x['Code du département']) or propre(list(x.values())[2])] = propre(x['Libellé du département']) or propre(list(x.values())[3])
+    for x in csv.DictReader(io.StringIO(texte(fichiers['maires'])), delimiter=';') if 'maires' in fichiers else []: deps[propre(x['Code du département']) or propre(list(x.values())[2])] = lieu_dit(x['Libellé du département']) or lieu_dit(list(x.values())[3])
+    deps.pop('', None)
     r.annexes['elus'] = T; r.annexes['deps'] = dict(sorted(deps.items()))
     r.notes.append(', '.join(f'{g} : {len(L)}' for g, L in T.items()))
     return r

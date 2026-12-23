@@ -1,5 +1,5 @@
 // Coquille en cache, données toujours cherchées sur le réseau d'abord : une correction doit primer sur une copie locale.
-const V = 'nexus-8';
+const V = 'nexus-7f8038ac50';
 const COQUILLE = ['./', 'app/style.css', 'app/theme.js', 'app/app.js', 'app/donnees.js', 'app/outils.js', 'app/reseau.js', 'app/eventail.js', 'app/vues.js', 'app/vivant.js', 'app/rendu.js', 'app/votes.js', 'app/public.js', 'app/polices/source-serif.woff', 'app/polices/source-sans.woff2', 'app/icone.svg', 'pages/methode.html', 'pages/mentions.html', 'pages/corrections.html'];
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(COQUILLE))));
 self.addEventListener('message', e => { if (e.data === 'prendre') self.skipWaiting(); });

@@ -39,3 +39,11 @@ Avant chaque envoi qui touche `app/`, `pages/` ou `index.html` : `node tests/coq
 - `lisible.py` rend la casse et les accents aux noms en capitales, à partir des mots déjà écrits normalement dans les données.
 - `verifier.py` bloque la mise en ligne si une adresse électronique, un téléphone, une date de naissance ou un conjoint apparaît dans ces fichiers.
 - Le bloc « Affaires et enquêtes » vient du champ `aff` de chaque fiche, écrit par `construire.dossiers` à partir des dossiers rédigés.
+
+## Textes et argent public (décembre 2026)
+
+- `amendements.py` lit l'archive complète (390 Mo compressés, écrite sur disque) et garde trois choses : le nombre par député, les phrases qui nomment une origine, les textes identiques déposés par au moins trois groupes. La 16e législature, terminée, n'est lue qu'une fois. Adresse d'un amendement : `/dyn/{législature}/amendements/{texte}/{organe}/{numéro sans I- ni II-}`.
+- `relier_textes.py` reconnaît les organisations : table `redaction/origines.json` d'abord, puis noms exacts et uniques du répertoire, sur ce que la table n'a pas déjà reconnu. Une fédération locale porte souvent le nom de la nationale.
+- `constit.py` : fonds complet une fois, puis les ajouts. `presse.py`, `associations.py`, `conseil.py` : jeux annuels ou liste tenue à la main.
+- `locaux/noms/{deux lettres}.json` : index de recherche des élus locaux, chargé seulement si la recherche principale donne peu de résultats.
+- `sonde.py` sert à regarder une source avant d'écrire son collecteur. Elle ne publie rien.

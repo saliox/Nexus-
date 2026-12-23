@@ -316,4 +316,30 @@ class Deuxieme(unittest.TestCase):
         self.assertEqual(agenda.presences(zipper([r, r])), {'reunions': 2, 'elus': {'PA1': [2, 0, 0], 'PA2': [0, 2, 0]}})
 
 
+    def test_origine_des_amendements(self):
+        import amendements, relier_textes
+        dit = lambda t: [o for _, o in amendements.origine(t)]
+        self.assertEqual(dit("Il faut agir. Cet amendement a été travaillé avec la FNSEA."), ['la FNSEA'])
+        self.assertEqual(dit("Cet amendement est issu d’une proposition de Chambres d’agriculture France."), ['Chambres d’agriculture France'])
+        self.assertEqual(dit("Cet amendement, proposé par Jeunes Agriculteurs, vise à aider."), ['Jeunes Agriculteurs'])
+        for t in ("Cet amendement a été travaillé avec des associations de terrain.", "Cet amendement est proposé par le Gouvernement.", "Cet amendement a été travaillé avec Mme Fictive.", "Cet amendement est issu d’une proposition de nos collègues du groupe Test.", "Le programme agit en lien avec le HCR.", "Propositions formulées par les Socialistes. Cet amendement vise à aider."): self.assertEqual(dit(t), [], t)
+        F = {'siren-781565825': {'t': 'representant', 'n': 'FNSEA'}, 'siren-1': {'t': 'representant', 'n': 'Fédération locale', 'al': ["Fédération Nationale des Syndicats d'Exploitants Agricoles"]}, 'siren-2': {'t': 'representant', 'n': 'Armateurs de Fiction'}}
+        lire = relier_textes.lecteur(F, lambda n: n)
+        self.assertEqual(lire(["la Fédération nationale des syndicats d'exploitants agricoles (FNSEA)"]), {'FNSEA': 'siren-781565825'})  # jamais la fédération locale
+        self.assertEqual(lire(['les Armateurs de Fiction et la CFDT']), {'CFDT': None, 'Armateurs de Fiction': 'siren-2'}); self.assertEqual(lire(['la mobilisation de tous']), {})
+        self.assertEqual(relier_textes.lien_amendement('AMANR5L17PO1', '1906A', 'CION_FIN', 'I-CF308'), '17/amendements/1906A/CION_FIN/CF308')
+
+    def test_conseil_constitutionnel(self):
+        import constit, relier_textes
+        x = '<NATURE>AN</NATURE><TITRE>A.N., Vienne (1ère circ.), Mme Zoé FICTIVE</TITRE><DATE_DEC>2025-02-14</DATE_DEC><NUMERO>2024-1</NUMERO><SOLUTION>Inéligibilité</SOLUTION><URL_CC>http://www.conseil-constitutionnel.fr/decision/x</URL_CC><CONTENU>Au vu de la situation de Mme Zoé FICTIVE, candidate. Article 1er. Mme Zoé FICTIVE est déclarée inéligible à tout mandat pour une durée d’un an.</CONTENU>'
+        d = constit.lire(x); self.assertEqual(d[6:], ['Zoé FICTIVE', 'un an']); self.assertTrue(d[5].startswith('https://')); self.assertIsNone(constit.lire(x.replace('>AN<', '>QPC<')))
+        f = lambda lieu, an: {'t': 'personne', 'n': 'Zoé Fictive', 'camp': [[an, 'Législatives', lieu, 0, 0, 0, 0, 0, 0, 'R', '']]}
+        self.assertTrue(relier_textes.meme_siege(f('Vienne - 1re circonscription', '2024'), 'vienne', '1', '2025-02-14', 'AN')); self.assertFalse(relier_textes.meme_siege(f('Vienne - 2e circonscription', '2024'), 'vienne', '1', '2025-02-14', 'AN')); self.assertFalse(relier_textes.meme_siege(f('Vienne - 1re circonscription', '2012'), 'vienne', '1', '2025-02-14', 'AN'))
+
+    def test_subventions(self):
+        import associations
+        b = 'Programme;SIREN;SIRET;Dénomination;Montant\n163;111111111;x;ASSO TEST;100,50\n101;111111111;x;ASSO TEST;900.0\n163;"NR\nCHORUS";x;SANS NUMERO;50.0\n'.encode()
+        self.assertEqual(associations.lire(b)['A'], {'111111111': ['ASSO TEST', 1000, [['101', 900], ['163', 100]], 2]})
+
+
 if __name__ == '__main__': unittest.main()

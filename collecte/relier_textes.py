@@ -189,3 +189,12 @@ def conseil(F, rec, ecrire):
         L.append([f['id'] if 'id' in f else f'siren-{s}', n, g, m.get('n', 0), m.get('cadres', 0), [[a[1], a[2]] for a in m.get('acheteurs', [])[:6]], m.get('ans', []), (m.get('derniers') or [])[:3], f.get('nact') or 0])
     if L: ecrire('conseil.json', sorted(L, key=lambda x: norm(x[1])))
     print('cabinets de conseil :', len(L), 'dont', sum(1 for x in L if x[3]), 'avec des marchés publics')
+
+
+# ---------- pouvoirs sans vote ordinaire ----------
+def exception(rec, ecrire):
+    X = annexe(rec, 'exception', 'exception')
+    if not X: return
+    A = Counter(o[1][:4] for o in X['ordonnances']); R = Counter(o[1][:4] for o in X['ordonnances'] if o[5])
+    ecrire('exception.json', {**X, 'ordonnances': X['ordonnances'][:400], 'n': len(X['ordonnances']), 'annees': [[a, A[a], R[a]] for a in sorted(A)]})
+    print('ordonnances :', len(X['ordonnances']), '; dissolutions :', len(X['dissolutions']))

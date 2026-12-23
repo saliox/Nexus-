@@ -1,0 +1,137 @@
+{
+ "verifie_le": "2026-12-23",
+ "relu": false,
+ "titre": "Titres-restaurant : sanction confirmée puis remise en cause",
+ "domaine": "Concurrence",
+ "date": "2019-12-17",
+ "accroche": "415 M€ de sanctions en 2019. L’affaire doit être rejugée.",
+ "procedure": "Sanction contestée, affaire renvoyée en appel",
+ "resume": [
+  {
+   "t": "L’Autorité de la concurrence a infligé près de 415 millions d’euros à Edenred, Up, Natixis Intertitres, Sodexo Pass France et à leur organisme commun.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "La cour d’appel de Paris a confirmé la décision en 2023. La Cour de cassation a annulé cet arrêt le 15 octobre 2025 : l’affaire doit être rejugée.",
+   "s": [
+    2,
+    3
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "L’Autorité leur reproche d’avoir échangé chaque mois leurs parts de marché entre 2010 et 2015.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Elle leur reproche aussi des accords, de 2002 à 2018, pour freiner l’entrée de concurrents et des titres dématérialisés.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2019-12-17",
+   "t": "Sanctions de près de 415 millions d’euros.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2023-11-16",
+   "t": "La cour d’appel de Paris confirme la décision.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2025-10-15",
+   "t": "La Cour de cassation annule l’arrêt en toutes ses dispositions et renvoie l’affaire.",
+   "s": [
+    3
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-edenred-france",
+   "nom": "Edenred France",
+   "role": "Émetteur de titres-restaurant",
+   "etape": "sanction administrative contestée",
+   "type": "organisation"
+  },
+  {
+   "id": "nom-up",
+   "nom": "Up",
+   "role": "Émetteur de titres-restaurant",
+   "etape": "sanction administrative contestée",
+   "type": "organisation"
+  },
+  {
+   "id": "nom-natixis-intertitres",
+   "nom": "Natixis Intertitres",
+   "role": "Émetteur de titres-restaurant",
+   "etape": "sanction administrative contestée",
+   "type": "organisation"
+  },
+  {
+   "id": "nom-sodexo-pass-france",
+   "nom": "Sodexo Pass France",
+   "role": "Émetteur de titres-restaurant",
+   "etape": "sanction administrative contestée",
+   "type": "organisation"
+  },
+  {
+   "id": "nom-autorite-de-la-concurrence",
+   "nom": "Autorité de la concurrence",
+   "role": "Auteur de la sanction",
+   "etape": "autorité",
+   "type": "institution",
+   "qualite": "Autorité administrative indépendante"
+  }
+ ],
+ "limites": [
+  "Aucune décision définitive n’a été trouvée au 23 décembre 2026.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "L’Autorité inflige des sanctions d’un total de près de 415 millions d’euros",
+   "editeur": "Autorité de la concurrence",
+   "url": "https://www.autoritedelaconcurrence.fr/fr/communiques-de-presse/lautorite-de-la-concurrence-inflige-des-sanctions-dun-total-de-pres-de-415",
+   "date": "2019-12-18",
+   "primaire": true,
+   "lecture": "extrait lu",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 2,
+   "titre": "Décision 19-D-25 et ses suites",
+   "editeur": "Autorité de la concurrence",
+   "url": "https://www.autoritedelaconcurrence.fr/fr/decision/relative-des-pratiques-mises-en-oeuvre-dans-le-secteur-des-titres-restaurant-0",
+   "date": "2019-12-17",
+   "primaire": true,
+   "lecture": "résumé et liste des recours lus",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 3,
+   "titre": "Arrêt de la Cour de cassation",
+   "editeur": "Cour de cassation",
+   "url": "https://www.autoritedelaconcurrence.fr/sites/default/files/appealsd/2025-11/19D25.pdf",
+   "date": "2025-10-15",
+   "primaire": true,
+   "lecture": "dispositif lu",
+   "consulte_le": "2026-12-23"
+  }
+ ],
+ "preuve": "Source primaire consultée",
+ "reponses": []
+}

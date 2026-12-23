@@ -1,0 +1,169 @@
+{
+ "verifie_le": "2026-12-23",
+ "relu": false,
+ "titre": "Transport de colis : vingt entreprises sanctionnées pour entente",
+ "domaine": "Concurrence",
+ "date": "2015-12-15",
+ "accroche": "672 M€ en 2015. Montants réduits en appel, définitifs en 2021.",
+ "procedure": "Sanction définitive, montants réduits en appel",
+ "resume": [
+  {
+   "t": "Vingt entreprises de transport de colis et leur syndicat ont été sanctionnés en 2015 pour s’être concertés sur leurs hausses de tarifs.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "La cour d’appel de Paris a réduit plusieurs amendes en 2018. La Cour de cassation a rejeté les pourvois en 2021.",
+   "s": [
+    2,
+    3
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Les échanges ont eu lieu de 2004 à 2010, surtout lors de réunions tenues au sein du syndicat professionnel TLF. Ils étaient tenus secrets.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Selon l’Autorité, les petites et moyennes entreprises clientes ont été les principales victimes.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "En appel, l’amende de Geodis est passée de 196,1 à 166,2 millions d’euros, celle de Chronopost de 99 à 92,3 millions.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2004-09",
+   "t": "Début des échanges.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2010-09",
+   "t": "Fin des échanges.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2015-12-15",
+   "t": "Sanctions de 672 millions d’euros.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2018-07-19",
+   "t": "La cour d’appel de Paris annule et réduit une partie des sanctions.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2021-09-22",
+   "t": "La Cour de cassation rejette les pourvois.",
+   "s": [
+    3
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-geodis",
+   "nom": "Geodis",
+   "role": "Entreprise sanctionnée",
+   "etape": "sanction administrative définitive",
+   "type": "organisation",
+   "montant": 166154000.0
+  },
+  {
+   "id": "nom-chronopost",
+   "nom": "Chronopost",
+   "role": "Entreprise sanctionnée",
+   "etape": "sanction administrative définitive",
+   "type": "organisation",
+   "montant": 92276000.0
+  },
+  {
+   "id": "nom-dhl-express-france-sas",
+   "nom": "DHL Express (France) SAS",
+   "role": "Entreprise sanctionnée",
+   "etape": "sanction administrative définitive",
+   "type": "organisation",
+   "montant": 69874000.0
+  },
+  {
+   "id": "nom-dpd-france",
+   "nom": "DPD France",
+   "role": "Entreprise sanctionnée",
+   "etape": "sanction administrative définitive",
+   "type": "organisation",
+   "montant": 43675000.0
+  },
+  {
+   "id": "nom-dachser-france",
+   "nom": "Dachser France",
+   "role": "Entreprise sanctionnée",
+   "etape": "sanction administrative définitive",
+   "type": "organisation",
+   "montant": 29997000.0
+  },
+  {
+   "id": "nom-autorite-de-la-concurrence",
+   "nom": "Autorité de la concurrence",
+   "role": "Auteur de la sanction",
+   "etape": "autorité",
+   "type": "institution",
+   "qualite": "Autorité administrative indépendante"
+  }
+ ],
+ "limites": [
+  "Seules les cinq entreprises dont le montant d’appel a été lu sont listées ici. Les autres figurent sur la fiche de la décision 15-D-19.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Communiqué sur la décision 15-D-19",
+   "editeur": "Autorité de la concurrence",
+   "url": "https://www.autoritedelaconcurrence.fr/fr/communiques-de-presse/lautorite-de-la-concurrence-rend-aujourdhui-une-decision-par-laquelle-elle",
+   "date": "2015-12-15",
+   "primaire": true,
+   "lecture": "extrait lu",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 2,
+   "titre": "Arrêt de la cour d’appel de Paris, RG 16/01270",
+   "editeur": "Cour d’appel de Paris",
+   "url": "https://www.autoritedelaconcurrence.fr/sites/default/files/docs/ca_15d19.pdf",
+   "date": "2018-07-19",
+   "primaire": true,
+   "lecture": "dispositif lu",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 3,
+   "titre": "Arrêt de la Cour de cassation",
+   "editeur": "Cour de cassation",
+   "url": "https://www.autoritedelaconcurrence.fr/sites/default/files/appealsd/2021-09/cass_15d19.pdf",
+   "date": "2021-09-22",
+   "primaire": true,
+   "lecture": "dispositif lu",
+   "consulte_le": "2026-12-23"
+  }
+ ],
+ "preuve": "Source primaire consultée",
+ "reponses": []
+}

@@ -1,5 +1,5 @@
 import { lire, fiche, activites, index, chercher, norm } from './donnees.js';
-import { esc, lien, nb, jour, euros, periode, TYPES, NOMS, forme, ligne, symbole, REL } from './outils.js';
+import { esc, lien, nb, jour, euros, periode, TYPES, NOMS, forme, ligne, symbole, REL, barres, avatar } from './outils.js';
 
 const $ = (s, p = document) => p.querySelector(s), $$ = (s, p = document) => [...p.querySelectorAll(s)];
 const page = $('#contenu');
@@ -9,21 +9,23 @@ let tour = 0; // évite qu'une page lente écrase la suivante
 const poser = html => { page.innerHTML = html; };
 const champ = (q = '', id = 'q', texte = 'Nom, entreprise, dossier…') => `<form class="champ" role="search" data-cherche><input type="search" id="${id}" name="q" value="${esc(q)}" placeholder="${texte}" aria-label="Rechercher une personne, une organisation ou un dossier" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button>Chercher</button></form>`;
 const pile = D => `<ul class="pile">${D.map(d => `<li><span class="onglet">${esc(d.domaine)}</span><a class="chemise" href="#/fiche/${d.id}"><h3>${esc(d.titre)}</h3><p>${esc(d.accroche)}</p></a></li>`).join('')}</ul>`;
+const fermeture = '<button type="button" class="rond fermer-f" data-fermer aria-label="Fermer la fiche"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>';
 const plusieurs = (n, un, des) => `${nb(n)} ${n > 1 ? des : un}`;
 
-/* ---------- accueil : réseau vivant, ou version écrite si l'appareil ne sait pas l'afficher ---------- */
-const vivant = $('#vivant'); let reseauVivant, sansImage = false;
-const immersif = oui => { document.body.classList.toggle('immersif', oui); vivant.hidden = !oui; oui ? reseauVivant?.reveiller() : reseauVivant?.dormir(); };
+/* ---------- accueil : éventail ou branches, et version écrite si l'appareil ne sait pas les afficher ---------- */
+const MODES = { eventail: { boite: $('#eventail') }, branches: { boite: $('#vivant') } }; let mode = 'eventail', sansImage = false, retour = '#/'; try { if (localStorage.getItem('allure') === 'branches') mode = 'branches'; } catch { }
+const immersif = oui => { document.body.classList.toggle('immersif', oui); document.body.classList.toggle('nuit', oui && mode === 'branches'); if (!oui) document.body.classList.remove('feuillet'); for (const [k, m] of Object.entries(MODES)) { const la = oui && k === mode; m.boite.hidden = !la; la ? m.vue?.reveiller() : m.vue?.dormir(); } $('#allure').textContent = mode === 'eventail' ? 'Voir en branches' : 'Voir en éventail'; };
+const vers = i => i === 'racine' ? '#/' : '#/?de=' + encodeURIComponent(i);
 async function accueil(p) {
-  const id = p.get('de') || 'racine', t = tour;
+  const id = p.get('de') || 'racine', t = tour; retour = location.hash || '#/'; if (document.body.classList.contains('feuillet')) { document.body.classList.remove('feuillet'); MODES[mode].vue?.recadrer?.(); }
   if (!sansImage) {
-    if (!reseauVivant) {
-      immersif(true);
-      const [{ monter }, arbre] = await Promise.all([import('./vivant.js'), lire('accueil.json')]); if (t !== tour) return;
-      reseauVivant = monter(vivant, { arbre, fiche, ouvrir: i => { location.hash = i === 'racine' ? '#/' : '#/?de=' + encodeURIComponent(i); }, informer: mot });
-      sansImage = !reseauVivant; if (reseauVivant) window.reseauVivant = reseauVivant;
+    const M = MODES[mode];
+    if (!M.vue) {
+      immersif(true); const commun = { fiche, ouvrir: i => { location.hash = vers(i); }, informer: mot, montrerFiche: i => { location.hash = '#/fiche/' + encodeURIComponent(i); } };
+      if (mode === 'eventail') M.vue = (await import('./eventail.js')).monter(M.boite, { ...commun, lire }); else { const [{ monter }, arbre] = await Promise.all([import('./vivant.js'), lire('accueil.json')]); M.vue ||= monter(M.boite, { ...commun, arbre }); }
+      if (t !== tour) return; sansImage = !M.vue; window.reseauVivant = MODES.branches.vue; window.eventail = MODES.eventail.vue;
     }
-    if (reseauVivant) { immersif(true); poser(''); await reseauVivant.montrer(id); const h = $('h1', vivant); if (h && t === tour) document.title = id === 'racine' ? 'Nexus' : h.textContent + ' | Nexus'; return; }
+    if (M.vue) { immersif(true); poser(''); if (M.id !== id) { M.id = id; await M.vue.montrer(id); } const h = $('h1', M.boite); if (h && t === tour) document.title = id === 'racine' ? 'Nexus' : h.textContent + ' | Nexus'; return; }
   }
   immersif(false);
   if (id !== 'racine' && !id.includes('|')) { location.replace('#/fiche/' + encodeURIComponent(id)); return; }
@@ -55,7 +57,7 @@ async function recherche(p) {
 let effacer; function mot(t, url) { const m = $('#mot'); m.textContent = t; if (url) { const a = Object.assign(document.createElement('a'), { href: lien(url), rel: 'noopener', textContent: 'Ouvrir la source' }); m.append(' ', a); } m.hidden = false; clearTimeout(effacer); effacer = setTimeout(() => { m.hidden = true; }, 5000); }
 {
   const q = $('#q'), res = $('#res'), menu = $('#menu'), volet = $('#volet'), fermer = () => { res.hidden = true; }; let m;
-  const choix = l => document.body.classList.contains('immersif') ? '#/?de=' + encodeURIComponent(l[0]) : '#/fiche/' + encodeURIComponent(l[0]);
+  const choix = l => (document.body.classList.contains('immersif') ? '#/?de=' : '#/fiche/') + encodeURIComponent(l[0]);
   let demande = 0; const voir = async () => { const v = q.value.trim(), t = ++demande; if (v.length < 2) return fermer(); const r = await chercher(v, undefined, 7); if (t !== demande) return; res.innerHTML = (r.approche ? '<h2>À l’orthographe proche</h2>' : '') + (r.total ? `<ul class="liste">${r.lignes.map(l => ligne(l[0], NOMS[l[1]], l[2], l[3], '', choix(l))).join('')}</ul>${r.total > 7 ? `<p class="src"><a href="#/recherche?q=${encodeURIComponent(v)}">Voir les ${nb(r.total)} résultats</a></p>` : ''}` : `<p class="src">Aucun résultat pour « ${esc(v)} ». Vérifie l’orthographe ou essaie un seul mot.</p>`); res.hidden = false; };
   q.addEventListener('focus', () => { index().catch(() => { }); if (q.value.trim().length > 1 && document.body.classList.contains('immersif')) voir(); });
   q.addEventListener('input', () => { clearTimeout(m); m = setTimeout(voir, 110); });
@@ -93,10 +95,10 @@ async function acteurs(p) {
     ${pages > 1 ? `<nav class="actions" aria-label="Pages">${n > 1 ? `<a class="bouton creux" href="${url({ p: n - 1 })}">Page précédente</a>` : ''}${n < pages ? `<a class="bouton creux" href="${url({ p: n + 1 })}">Page suivante</a>` : ''}</nav>` : ''}`);
 }
 async function listeDossiers(p) {
-  poser(`<h1 tabindex="-1">Dossiers</h1><p class="squelette">Chargement…</p>`);
-  const D = await lire('dossiers.json'), d = p.get('d') || '', doms = [...new Set(D.map(x => x.domaine))].sort();
-  const L = D.filter(x => !d || x.domaine === d);
-  poser(`<h1 tabindex="-1">Dossiers</h1><p class="intro">Chaque dossier est rédigé après lecture des documents. L’étape de la procédure et la date de vérification sont toujours indiquées.</p>
+  poser(`<h1 tabindex="-1">Affaires et dossiers</h1><p class="squelette">Chargement…</p>`);
+  const k = tour, D = await lire('dossiers.json'), d = p.get('d') || '', doms = [...new Set(D.map(x => x.domaine))].sort();
+  if (k !== tour) return; const L = D.filter(x => !d || x.domaine === d);
+  poser(`<h1 tabindex="-1">Affaires et dossiers</h1><p class="intro">Chaque dossier est rédigé après lecture des documents. L’étape de la procédure et la date de vérification sont toujours indiquées.</p>
     <form class="filtres" data-filtres><label>Domaine<select name="d"><option value="">Tous</option>${doms.map(x => `<option${x === d ? ' selected' : ''}>${esc(x)}</option>`).join('')}</select></label></form>
     <p class="note" role="status">${plusieurs(L.length, 'dossier', 'dossiers')}</p>${pile(L)}
     <h2>Sondages</h2><p>Tous les sondages électoraux depuis 2016 : qui les commande, quelles questions sont posées, quels candidats manquent. <a href="#/sondages">Voir les sondages</a></p>
@@ -104,10 +106,10 @@ async function listeDossiers(p) {
 }
 
 /* ---------- fiche ---------- */
-const ORDRE = ['dossier', 'propriete', 'commande', 'realise', 'gouvernement', 'groupe', 'rattachement', 'sanction', 'client', 'membre', 'parrainage', 'enquete', 'organisme', 'commission', 'etudes', 'amitie'];
+const ORDRE = ['dossier', 'propriete', 'dirige', 'marche', 'commande', 'realise', 'gouvernement', 'groupe', 'rattachement', 'sanction', 'client', 'membre', 'parrainage', 'enquete', 'organisme', 'commission', 'etudes', 'amitie'];
 let etatSources;
-const releve = async cles => { etatSources ||= (await lire('etat.json')).sources; return cles.map(c => etatSources.find(s => s.nom === c)).filter(Boolean).map(s => `<a href="${lien(s.url)}" rel="noopener">${esc(s.editeur)}, ${esc(s.titre.toLowerCase())}</a>${s.releve ? `, relevé du ${jour(s.releve)}` : ''}`).join(' ; '); };
-const SRC = { groupe: ['assemblee', 'senat', 'europe'], rattachement: ['assemblee'], commission: ['assemblee'], etudes: ['assemblee'], amitie: ['assemblee'], enquete: ['assemblee'], organisme: ['assemblee'], gouvernement: ['gouvernement', 'assemblee'], client: ['lobbying'], membre: ['lobbying'], sanction: ['concurrence'], parrainage: ['parrainages'], propriete: ['medias'], commande: ['sondages'], realise: ['sondages'] };
+const releve = async cles => { etatSources ||= (await lire('etat.json')).sources; return cles.map(c => etatSources.find(s => s.nom === c)).filter(Boolean).map(s => `<a href="${lien(s.url)}" rel="noopener">${esc(s.editeur)}, ${esc(s.titre[0].toLowerCase() + s.titre.slice(1))}</a>${s.releve ? `, relevé du ${jour(s.releve)}` : ''}`).join(' ; '); };
+const SRC = { groupe: ['assemblee', 'senat', 'europe'], rattachement: ['assemblee'], commission: ['assemblee'], etudes: ['assemblee'], amitie: ['assemblee'], enquete: ['assemblee'], organisme: ['assemblee'], gouvernement: ['gouvernement', 'assemblee'], client: ['lobbying'], membre: ['lobbying'], sanction: ['concurrence'], parrainage: ['parrainages'], propriete: ['medias'], dirige: ['entreprises'], marche: ['marches'], commande: ['sondages'], realise: ['sondages'] };
 const srcDe = (t, f, L) => t !== 'groupe' ? SRC[t] : [...new Set(L.map(r => { const x = r[1] ? f.id : r[2]; return x.startsWith('senat') ? 'senat' : x.startsWith('pe-') ? 'europe' : 'assemblee'; }))];
 
 async function vueFiche(id) {
@@ -120,26 +122,32 @@ async function vueFiche(id) {
   for (const r of f.r || []) (G[r[0] + r[1]] ||= []).push(r);
   const S = [];
   if (f.mandats?.length) S.push(`<h2>Mandats</h2><ul class="liste mandats">${f.mandats.map(m => `<li><b>${esc(m[0])}</b>${m[1] && m[1] !== 'France' ? `, ${esc(m[1])}` : ''}<br><span class="note">${m[2] ? (m[3] ? `Du ${jour(m[2])} au ${jour(m[3])}` : `Depuis le ${jour(m[2])}`) : 'Dates non documentées'}${m[4] ? `. ${esc(m[4])}` : ''}</span></li>`).join('')}</ul><p class="src">Source : ${await releve([...new Set(f.mandats.map(m => /^Sénat/.test(m[0]) ? 'senat' : /europ/.test(m[0]) ? 'europe' : /^Président/.test(m[0]) ? 'gouvernement' : 'assemblee'))])}</p>`);
-  if (f.dits?.length) S.push(`<h2>Ce que la personne a déclaré publiquement</h2>${f.dits.map(d => `<div class="citation"><b>${esc(d.sujet)}</b><p>${esc(d.texte)}</p><p class="src">${jour(d.date)}. <a href="${lien(d.source.url)}" rel="noopener">${esc(d.source.titre)}</a></p></div>`).join('')}`);
+  if (f.dits?.length) S.push(`<h2>Déclarations publiques</h2><p class="note">Ce que la personne a dit elle-même.</p>${f.dits.map(d => `<div class="citation"><b>${esc(d.sujet)}</b><p>${esc(d.texte)}</p><p class="src">${jour(d.date)}. <a href="${lien(d.source.url)}" rel="noopener">${esc(d.source.titre)}</a></p></div>`).join('')}`);
+  if (f.cand || f.pr22) S.push(`<h2>Présidentielle</h2>${f.cand ? `<p><b>2027</b> : ${f.cand[0] === 'declaree' ? 'candidature déclarée' : 'candidature évoquée, sans annonce'}${f.cand[1] ? `. ${esc(f.cand[1])}` : ''}. <a href="${lien(f.cand[2])}" rel="noopener">Source</a>, relevé du ${jour(f.cand[3])}.</p>` : ''}${f.pr22 ? `<p><b>2022</b> : ${f.pr22[0][1].toLocaleString('fr-FR')} % des voix au premier tour (${nb(f.pr22[0][0])})${f.pr22[1] ? `, ${f.pr22[1][1].toLocaleString('fr-FR')} % au second (${nb(f.pr22[1][0])})` : ''}.${f.pr22[2] ? ` Compte de campagne : ${euros(f.pr22[2][1])} de dépenses retenues, ${euros(f.pr22[2][2])} remboursés par l’État.` : ''}</p>` : ''}<p class="src"><a href="#/presidentielle">Comparer avec les autres candidats</a>. Sources : ${await releve(['presidentielle'])}</p>`);
+  if (f.verif) S.push(`<h2>Affirmations vérifiées <span class="note">${f.verif.length}</span></h2><p class="note">Le média choisit ce qu’il vérifie : ce nombre ne mesure pas la fiabilité de la personne.</p><ul class="liste">${f.verif.map(v => `<li class="act"><p>« ${esc(v.dit)} »</p><p class="etiq"><b>${esc(v.verdict)}</b>, selon ${esc(v.media)}, ${jour(v.date)}. <a href="${lien(v.url)}" rel="noopener">Lire la vérification</a></p></li>`).join('')}</ul><p class="src">Source : ${await releve(['verifications'])}. <a href="#/verifications">Toutes les vérifications</a></p>`);
   const fil = positions(f); if (fil) S.push(fil + `<p class="src">Sources : ${await releve(['assemblee', 'senat', 'europe'].filter(s => (f.r || []).some(r => r[0] === 'groupe' && !r[1] && srcDe('groupe', f, [r])[0] === s) || (s === 'assemblee' && G.rattachement0)))}</p>`);
   if (f.votes) S.push(`<h2 id="votes">Votes à l’Assemblée nationale</h2><div class="cadre" tabindex="0" role="region" aria-label="Tableau"><table><thead><tr><th>Législature</th><th class="num">Votes exprimés</th><th class="num">Différents du groupe</th></tr></thead><tbody>${f.votes.map(v => `<tr><td>${v[0]}e</td><td class="num">${nb(v[1])}</td><td class="num">${nb(v[2])}${v[1] ? ` (${(v[2] / v[1] * 100).toLocaleString('fr-FR', { maximumFractionDigits: 1 })} %)` : ''}</td></tr>`).join('')}</tbody></table></div><div id="zv"><p class="actions"><button class="bouton creux" type="button" data-votes="${esc(f.id)}">Chercher dans ses votes</button></p></div><p class="src">Source : ${await releve(['votes'])}. Un scrutin sans vote ne prouve pas une absence : l’élu pouvait être en commission ou avoir choisi de ne pas voter.</p>`);
   if (f.comptes) S.push(await vueComptes(f));
   if (f.montants) S.push(`<h2>Montants par entreprise</h2><div class="cadre" tabindex="0" role="region" aria-label="Tableau"><table><thead><tr><th>Entreprise</th><th class="num">Sanction</th></tr></thead><tbody>${[...f.montants].sort((a, b) => b[1] - a[1]).map(([e, v]) => `<tr><td><a href="#/fiche/${encodeURIComponent(e)}">${esc((f.r.find(r => r[2] === e) || [])[3] || e)}</a></td><td class="num">${euros(v)}</td></tr>`).join('')}</tbody></table></div><p class="avert">Montants publiés par l’Autorité. Un recours a pu les modifier ou annuler la décision : cette page ne suit pas encore les recours. Source : ${await releve(['concurrence'])}</p>`);
+  if (f.missions) S.push(`<h2>Missions auprès d’un ministre</h2><p class="note">Un parlementaire en mission aide un ministre pendant quelques mois. Il n’est pas membre du gouvernement.</p><ul class="liste mandats">${f.missions.map(m => `<li><b>${esc(m[0])}</b><br><span class="note">${m[2] ? `Du ${jour(m[1])} au ${jour(m[2])}` : `Depuis le ${jour(m[1])}`}</span></li>`).join('')}</ul><p class="src">Source : ${await releve(['assemblee'])}</p>`);
+  if (f.marches?.derniers) { const m = f.marches; S.push(`<h2>Marchés publics</h2><p>${plusieurs(m.n, 'marché distinct', 'marchés distincts')} dans les données publiées par les acheteurs${m.cadres ? `, dont ${plusieurs(m.cadres, 'accord-cadre', 'accords-cadres')}` : ''}.</p><p class="avert">Nexus n’affiche pas de total en euros : les données répètent un marché à chaque modification, et beaucoup de montants sont des plafonds, pas des dépenses. Obtenir un marché n’a rien d’irrégulier.</p>${m.ans.length > 1 ? `<h3>Marchés par année de notification</h3>${barres(m.ans, nb)}` : ''}<h3>Les plus récents</h3><ul class="liste">${m.derniers.map(g => `<li class="act"><p>${esc(g[1])}</p><p class="etiq">${g[3] ? jour(g[3]) + '. ' : ''}${esc(g[2])}. ${g[0] ? `<b>${euros(g[0])}</b> ${g[5] ? 'au plus (accord-cadre)' : 'annoncés'}` : 'Montant absent ou jugé aberrant'}. Identifiant ${esc(g[4])}</p></li>`).join('')}</ul><p class="src">Source : ${await releve(['marches'])}</p>`); }
   if (f.exercices?.length) S.push(`<h2>Moyens déclarés</h2><div class="cadre" tabindex="0" role="region" aria-label="Tableau"><table class="empile"><caption>Fourchettes déclarées par l’organisation elle-même. Source : ${await releve(['lobbying'])}</caption><thead><tr><th>Exercice</th><th>Dépenses de lobbying</th><th class="num">Salariés dédiés</th><th class="num">Actions</th></tr></thead><tbody>${f.exercices.map(e => `<tr><td data-l="Exercice">${e[0]?.slice(0, 4) === e[1]?.slice(0, 4) ? e[0]?.slice(0, 4) : `${e[0]?.slice(0, 4)}–${e[1]?.slice(0, 4)}`}</td><td data-l="Dépenses">${esc(e[2] || (e[7] ? 'Déclaration manquante' : 'Non déclarées'))}</td><td class="num" data-l="Salariés">${e[4] ?? '–'}</td><td class="num" data-l="Actions">${nb(e[5])}</td></tr>`).join('')}</tbody></table></div>`);
   if (f.secteurs?.length) S.push(`<h2>Secteurs d’activité</h2><p>${f.secteurs.map(esc).join(', ')}</p><p class="src">Source : ${await releve(['lobbying'])}</p>`);
   if (f.nact) S.push(`<h2 id="actions">Actions de lobbying déclarées</h2><div id="act"><button class="bouton creux" type="button" data-act="${esc(f.id)}">Afficher ${plusieurs(f.nact, 'action', 'actions')}</button></div>`);
   for (const t of ORDRE) for (const sens of [0, 1]) {
     const L = G[t + sens]; if (!L) continue;
-    S.push(`<section data-rel="${t + sens}"><h2>${REL[t][sens]} <span class="note">${nb(L.length)}</span></h2>${rendreRel(L, 12)}<p class="src">Source : ${await releve(srcDe(t, f, L))}${t === 'rattachement' ? '. Le rattachement est déclaré chaque année pour répartir l’aide publique. Il peut différer du groupe politique.' : ''}</p></section>`);
+    S.push(`<section data-rel="${t + sens}"><h2>${REL[t][sens]} <span class="note">${nb(L.length)}</span></h2>${rendreRel(L, 12)}<p class="src">Source : ${await releve(srcDe(t, f, L))}${t === 'rattachement' ? '. Le rattachement est déclaré chaque année pour répartir l’aide publique. Il peut différer du groupe politique.' : t === 'gouvernement' && f.rappro ? '. Ces fonctions sont rapprochées par le nom et la période, sans identifiant commun entre les sources.' : ''}</p></section>`);
   }
   if (f.voir) S.push(`<h2>Même nom, à vérifier</h2><p class="note">Ces fiches portent un nom identique mais aucun identifiant commun ne prouve qu’il s’agit de la même entité.</p><ul class="liste">${f.voir.map(v => ligne(v[0], 'organisation', v[1], '')).join('')}</ul>`);
   const vie = f.naiss ? `Né${/^(Députée|Sénatrice)/.test(f.mandats?.[0]?.[0] || '') ? 'e' : ''} en ${f.naiss}${f.deces ? `, décès en ${f.deces}` : ''}` : '';
-  poser(`<article class="fiche k-${c}"><span class="onglet p">${genre}</span><div class="feuille"><h1 tabindex="-1">${esc(f.n)}</h1><p class="chapo">${esc(f.s)}</p>
-    <p class="note">${[vie, f.prof, f.al?.length ? 'Aussi connu sous : ' + f.al.join(', ') : '', f.ville, f.inscrit ? `Inscrit depuis le ${jour(f.inscrit)}` : '', f.cesse ? `Désinscrit le ${jour(f.cesse)}` : '', f.date ? jour(f.date) : '', f.total ? `Total : ${euros(f.total)}` : ''].filter(Boolean).map(esc).join('. ')}</p>
+  if (k !== tour) return;
+  const rail = S.map((s, i) => [i, (s.match(/<h2[^>]*>([^<]+)/) || [])[1]?.trim()]).filter(x => x[1]);
+  poser(`${fermeture}<article class="fiche k-${c}"><div class="feuille"><header class="ft">${avatar(f.t, f.n)}<div><h1 tabindex="-1">${esc(f.n)}</h1><p class="chapo">${esc(f.s)}</p></div></header>
+    <p class="note">${[genre, vie, f.prof, f.al?.length ? 'Aussi connu sous : ' + f.al.join(', ') : '', f.ville, f.inscrit ? `Inscrit depuis le ${jour(f.inscrit)}` : '', f.cesse ? `Désinscrit le ${jour(f.cesse)}` : '', f.date ? jour(f.date) : '', f.total ? `Total : ${euros(f.total)}` : ''].filter(Boolean).map(esc).join('. ')}</p>
     <p class="note">${(f.liens || []).map(l => `<a href="${lien(l[1])}" rel="noopener">${esc(l[0])}</a>`).join(', ')}</p>
-    ${f.rappro ? '<p class="avert">Les fonctions gouvernementales sont rapprochées par le nom et la période, sans identifiant commun entre les sources.</p>' : ''}
     <div class="actions">${f.r?.length ? `<a class="bouton" href="#/?de=${encodeURIComponent(f.id)}">Voir le réseau</a>` : ''}<a class="bouton creux" href="${SIGNAL}&title=${encodeURIComponent('Erreur : ' + f.n)}&fiche=${encodeURIComponent(location.href)}" rel="noopener">Signaler une erreur</a></div>
-    ${S.join('')}</div></article>`);
+    ${rail.length > 2 ? `<nav class="rail" aria-label="Sur cette fiche">${rail.map(([i, n]) => `<a href="#sec${i}" data-sec="${i}">${n}</a>`).join('')}</nav>` : ''}
+    ${S.map((s, i) => `<div id="sec${i}">${s}</div>`).join('')}</div></article>`);
   titre(f.n);
   page.addEventListener('click', plus, { signal: arret.signal });
   function plus(e) {
@@ -189,7 +197,7 @@ async function chaine(id, prof = 0, vus = new Set()) { // remonte les propriéta
 async function vueSondage(f) {
   const k = tour, d = f.sd, Q = d.questions || [], V = Q.filter(q => q[2]), tous = [...new Set(V.flatMap(q => q[1]))], com = (f.r || []).filter(r => r[0] === 'commande'), inst = (f.r || []).find(r => r[0] === 'realise');
   const prop = (await Promise.all(com.map(async c => { const h = await chaine(c[2]); return h ? `<p>${esc(c[3])} appartient à :</p>${h}` : `<p>Propriétaire de ${esc(c[3])} non renseigné dans la source utilisée.</p>`; }))).join(''), src = await releve(['sondages']), srcM = com.length ? await releve(['medias']) : ''; if (k !== tour) return;
-  poser(`<article class="fiche"><span class="onglet">Sondage</span><div class="feuille"><h1 tabindex="-1">${esc(d.objet || 'Sondage')}</h1><p class="chapo">${esc(f.s)}</p>
+  poser(`${fermeture}<article class="fiche"><span class="onglet">Sondage</span><div class="feuille"><h1 tabindex="-1">${esc(d.objet || 'Sondage')}</h1><p class="chapo">${esc(f.s)}</p>
     <dl class="etat"><div><dt>Institut</dt><dd>${inst ? `<a href="#/fiche/${encodeURIComponent(inst[2])}">${esc(inst[3])}</a>` : 'Non reconnu dans le titre'}</dd></div><div><dt>Commandé par</dt><dd>${com.length ? com.map(c => `<a href="#/fiche/${encodeURIComponent(c[2])}">${esc(c[3])}</a>`).join(', ') : esc(d.commande || d.pour || 'Non indiqué dans le titre de la notice')}</dd></div><div><dt>Publié</dt><dd class="n">${f.date.length > 7 ? jour(f.date) : jour(f.date + '-01').replace(/^1er /, '')}</dd></div>${d.terrain ? `<div><dt>Terrain</dt><dd class="n">du ${esc(d.terrain)}</dd></div>` : ''}<div><dt>Échantillon</dt><dd class="n">${d.n ? nb(d.n) + ' personnes' : 'Non lu automatiquement'}</dd></div><div><dt>Sans opinion</dt><dd class="n">${Q.length ? (d.sans_avis ? 'La notice mentionne les personnes qui ne se prononcent pas' : 'Aucune mention trouvée dans la notice') : 'Notice pas encore lue'}</dd></div></dl>
     <p class="actions"><a class="bouton" href="${lien(f.liens[0][1])}" rel="noopener">Ouvrir la notice officielle</a><a class="bouton creux" href="#/?de=${f.id}">Voir le réseau</a></p>
     ${prop ? `<h2>À qui appartient le commanditaire</h2>${prop}<p class="src">Source : ${srcM}</p>` : ''}
@@ -238,7 +246,7 @@ async function montrerActions(b) {
 function vueDossier(f) {
   const d = f.dossier, ap = s => (s || []).map(n => ` <a class="ap" href="#s${n}" data-source="${n}" aria-label="Source ${n}">${n}</a>`).join('');
   const bloc = b => `<p>${esc(b.t)}${ap(b.s)}</p>`;
-  poser(`<article class="fiche"><span class="onglet">${esc(d.domaine)}</span><div class="feuille"><h1 tabindex="-1">${esc(d.titre)}</h1>
+  poser(`${fermeture}<article class="fiche"><span class="onglet">${esc(d.domaine)}</span><div class="feuille"><h1 tabindex="-1">${esc(d.titre)}</h1>
     <dl class="etat"><div><dt>Procédure</dt><dd>${symbole(d.procedure)}${esc(d.procedure)}</dd></div><div><dt>Preuve</dt><dd>${esc(d.preuve)}</dd></div><div><dt>Vérifié</dt><dd class="n">${jour(d.verifie_le)}${(Date.now() - new Date(d.verifie_le)) / 864e5 > (/cours|appel|contest/.test(d.procedure) ? 30 : 183) ? ' (à revérifier)' : ''}</dd></div></dl>
     ${d.resume.map(bloc).join('')}
     <div class="actions"><a class="bouton" href="#/?de=${f.id}">Voir le réseau</a><a class="bouton creux" href="${SIGNAL}&title=${encodeURIComponent('Erreur : ' + d.titre)}" rel="noopener">Signaler une erreur</a></div>
@@ -253,13 +261,13 @@ function vueDossier(f) {
 }
 
 /* ---------- chiffres ---------- */
-const barres = (L, fmt = nb) => { const m = Math.max(...L.map(l => l[1])), h = 30; return `<svg class="barres" viewBox="0 0 640 ${L.length * h}" role="img" aria-label="Graphique en barres, détail dans le tableau">${L.map(([n, v], i) => `<text class="l" x="0" y="${i * h + 20}">${esc(n)}</text><rect x="70" y="${i * h + 6}" width="${Math.max(2, v / m * 440)}" height="18" rx="2"/><text x="${78 + v / m * 440}" y="${i * h + 20}">${fmt(v)}</text>`).join('')}</svg>`; };
 async function chiffres() {
-  poser('<h1 tabindex="-1">Chiffres</h1><p class="squelette">Chargement…</p>');
+  poser('<h1 tabindex="-1">Chiffres</h1><p class="squelette">Chargement…</p>'); const k = tour;
   const S = (await lire('etat.json')).stats;
   const A = Object.entries(S.activites_annee).filter(([a]) => a >= '2017' && +a <= new Date().getFullYear()).sort(), C = Object.entries(S.sanctions_annee).sort();
   const maxC = C.reduce((a, b) => b[1][1] > a[1][1] ? b : a), maxA = A.reduce((a, b) => b[1] > a[1] ? b : a);
   const [sl, sc, se] = [await releve(['lobbying']), await releve(['concurrence']), await releve(['assemblee', 'senat', 'europe'])];
+  if (k !== tour) return;
   poser(`<h1 tabindex="-1">Chiffres</h1><p class="intro">Calculés à chaque mise à jour à partir des registres. Une hausse peut venir d’une obligation nouvelle ou de meilleures déclarations, pas seulement d’une activité plus forte.</p>
     <h2>Actions de lobbying déclarées par année</h2><p>Le maximum est atteint en ${maxA[0]}, avec ${nb(maxA[1])} actions. L’année en cours est incomplète : les déclarations arrivent l’année suivante. Les exercices les plus anciens ne sont plus publiés par la Haute Autorité.</p>${barres(A)}<p class="src">Source : ${sl}</p>
     <h2>Domaines les plus visés</h2><div class="cadre" tabindex="0" role="region" aria-label="Tableau"><table><thead><tr><th>Domaine</th><th class="num">Actions</th></tr></thead><tbody>${S.domaines.slice(0, 15).map(([d, n]) => `<tr><td>${esc(d)}</td><td class="num">${nb(n)}</td></tr>`).join('')}</tbody></table></div>
@@ -290,12 +298,12 @@ const outils = { page, poser, lire, titre, releve: c => releve(c), actuel: () =>
 const ROUTES = {
   '': ['reseau', '', (_, p) => accueil(p)], recherche: ['chercher', 'Recherche', (_, p) => recherche(p)], acteurs: ['acteurs', 'Acteurs', (_, p) => acteurs(p)], dossiers: ['dossiers', 'Dossiers', (_, p) => listeDossiers(p)],
   fiche: ['', '', vueFiche], reseau: ['chemins', 'Chemins et tableau', async (_, p) => (await import('./reseau.js')).vue(page, p, { champ, titre, signal: arret.signal, actuel: (k => () => k === tour)(tour) })],
-  chiffres: ['chiffres', 'Chiffres', chiffres], sondages: ['sondages', 'Sondages', (_, p) => sondages(p)], medias: ['medias', 'Médias et propriétaires', medias], votes: ['votes', 'Votes des lois', async (_, p) => (await import('./votes.js')).liste(outils, p)], vote: ['votes', 'Vote', async (id, p) => (await import('./votes.js')).scrutin(outils, id, p)], methode: ['methode', 'Méthode', () => fixe('methode', 'Méthode')], mentions: ['methode', 'Mentions légales', () => fixe('mentions', 'Mentions légales')], corrections: ['methode', 'Corrections', () => fixe('corrections', 'Corrections')]
+  chiffres: ['chiffres', 'Chiffres', chiffres], sondages: ['sondages', 'Sondages', (_, p) => sondages(p)], medias: ['medias', 'Médias et propriétaires', medias], votes: ['votes', 'Votes des lois', async (_, p) => (await import('./votes.js')).liste(outils, p)], dates: ['dates', 'Dates', async (_, p) => (await import('./vues.js')).dates(outils, p)], carte: ['carte', 'Carte', async (_, p) => (await import('./vues.js')).carte(outils, p)], synthese: ['synthese', 'Synthèse', async () => (await import('./vues.js')).synthese(outils)], presidentielle: ['presidentielle', 'Présidentielle 2027', async (_, p) => (await import('./public.js')).presidentielle(outils, p)], force: ['force', 'Violences policières et usage de la force', async (_, p) => (await import('./public.js')).force(outils, p)], verifications: ['verifications', 'Affirmations vérifiées', async (_, p) => (await import('./public.js')).verifications(outils, p)], vote: ['votes', 'Vote', async (id, p) => (await import('./votes.js')).scrutin(outils, id, p)], methode: ['methode', 'Méthode', () => fixe('methode', 'Méthode')], mentions: ['methode', 'Mentions légales', () => fixe('mentions', 'Mentions légales')], corrections: ['methode', 'Corrections', () => fixe('corrections', 'Corrections')]
 };
 async function aller(premier) {
-  if (/^#s\d+$/.test(location.hash)) return;
-  tour++; arret.abort(); arret = new AbortController(); $('#res').hidden = true;
-  const [chemin, req] = location.hash.replace(/^#\/?/, '').split('?'), [nom, ...reste] = chemin.split('/'), r = ROUTES[nom] || ROUTES[''], id = decodeURIComponent(reste.join('/')); if (r !== ROUTES['']) immersif(false);
+  if (/^#s(ec)?\d+$/.test(location.hash)) return;
+  const ici = location.hash; tour++; arret.abort(); arret = new AbortController(); $('#res').hidden = true;
+  const [chemin, req] = location.hash.replace(/^#\/?/, '').split('?'), [nom, ...reste] = chemin.split('/'), r = ROUTES[nom] || ROUTES[''], id = decodeURIComponent(reste.join('/')); if (r === ROUTES.fiche && document.body.classList.contains('immersif')) { document.body.classList.add('feuillet'); MODES[mode].vue?.recadrer?.(); } else if (r !== ROUTES['']) immersif(false);
   titre(r[1]);
   const actif = nom === 'fiche' ? (id.startsWith('dossier-') ? 'dossiers' : 'acteurs') : r[0];
   $$('[data-nav]').forEach(a => a.dataset.nav === actif ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
@@ -305,7 +313,8 @@ async function aller(premier) {
     console.error(e); if (k !== tour) return;
     poser(`<h1 tabindex="-1">Données indisponibles</h1><p>${navigator.onLine === false ? 'Tu es hors ligne et cette page n’a jamais été ouverte sur cet appareil.' : 'Le chargement a échoué. Le site est peut-être en cours de mise à jour.'}</p><p class="actions"><button class="bouton" type="button" data-reessayer>Réessayer</button></p>`);
   }
-  if (!premier && k === tour) { scrollTo(0, 0); ($('h1', document.body.classList.contains('immersif') ? vivant : page) || page).focus({ preventScroll: true }); }
+  if (k === tour) page.dataset.pret = ici;
+  if (!premier && k === tour) { scrollTo(0, 0); page.scrollTop = 0; const nu = document.body.classList.contains('immersif') && !document.body.classList.contains('feuillet'); ($('h1', nu ? MODES[mode].boite : page) || page).focus({ preventScroll: true }); }
 }
 addEventListener('hashchange', () => aller());
 document.addEventListener('submit', e => {
@@ -316,13 +325,17 @@ const filtrer = f => { const o = new URLSearchParams(new FormData(f)); const t =
 document.addEventListener('change', e => { const f = e.target.closest('[data-filtres]'); if (f) filtrer(f); });
 document.addEventListener('click', e => {
   const s = e.target.closest('[data-source]'); if (s) { e.preventDefault(); const c = document.getElementById('s' + s.dataset.source); c.scrollIntoView({ block: 'center' }); c.tabIndex = -1; c.focus({ preventScroll: true }); }
+  const sec = e.target.closest('[data-sec]'); if (sec) { e.preventDefault(); const c = document.getElementById('sec' + sec.dataset.sec), h = $('h2', c); c.scrollIntoView({ block: 'start' }); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
+  if (e.target.closest('[data-fermer]')) location.hash = retour;
+  if (e.target.closest('#allure')) { mode = mode === 'eventail' ? 'branches' : 'eventail'; try { localStorage.setItem('allure', mode); } catch { } aller(); }
   if (e.target.closest('.evite')) { e.preventDefault(); page.focus(); }
   if (e.target.closest('[data-reessayer]')) aller();
   const a = e.target.closest('[data-act]'); if (a) montrerActions(a);
   const v = e.target.closest('[data-votes]'); if (v) montrerVotes(v);
-  if (e.target.id === 'theme') { const r = document.documentElement, n = r.dataset.theme === 'clair' ? 'sombre' : 'clair'; r.dataset.theme = n; try { localStorage.setItem('theme', n); } catch { } nomTheme(); }
+  if (e.target.id === 'theme') { const r = document.documentElement, n = r.dataset.theme === 'clair' ? 'sombre' : 'clair'; r.dataset.theme = n; try { localStorage.setItem('apparence', n); } catch { } nomTheme(); }
 });
 const nomTheme = () => { $('#theme').textContent = document.documentElement.dataset.theme === 'clair' ? 'Passer au thème sombre' : 'Passer au thème clair'; };
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('feuillet') && !e.target.closest('.haut,.volet')) location.hash = retour; });
 nomTheme(); aller(true);
 
 /* ---------- hors ligne et mises à jour ---------- */

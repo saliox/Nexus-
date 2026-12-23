@@ -1,0 +1,34 @@
+{
+ "verifie_le": "2026-12-23",
+ "calendrier": {
+  "source": {"titre": "Présidentielle : comment voter ?", "editeur": "Gouvernement", "url": "https://www.info.gouv.fr/grand-dossier/chacun-pour-tous/election-presidentielle-2027-comment-participer-au-vote"},
+  "dates": [
+   ["2027-02", "Décret qui convoque les électeurs, au plus tard au début du mois. Les parrainages s’ouvrent le lendemain."],
+   ["2027-03-12", "Dernier jour pour s’inscrire sur les listes électorales. Fin des parrainages à 18 heures."],
+   ["2027-03-26", "Date limite de publication de la liste officielle des candidats."],
+   ["2027-04-05", "Début de la campagne officielle."],
+   ["2027-04-18", "Premier tour. Le 17 avril dans sept territoires d’outre-mer."],
+   ["2027-05-02", "Second tour. Le 1er mai dans ces mêmes territoires."]
+  ]
+ },
+ "comptes": {
+  "2022": {
+   "source": {"titre": "Rapport d’activité 2022, page 33", "editeur": "Commission nationale des comptes de campagne et des financements politiques", "url": "https://medias.vie-publique.fr/data_storage_s3/rapport/pdf/289883.pdf"},
+   "colonnes": ["Dépenses déclarées", "Dépenses retenues", "Remboursement de l’État"],
+   "lignes": {
+    "Emmanuel Macron": [16699980, 16535603, 10463959],
+    "Marine Le Pen": [11483385, 10671587, 10220842],
+    "Jean-Luc Mélenchon": [13685064, 13519579, 7629786],
+    "Éric Zemmour": [10976228, 10826804, 7804225],
+    "Valérie Pécresse": [14324135, 13554449, 785423],
+    "Yannick Jadot": [5162965, 5016727, 651661],
+    "Jean Lassalle": [813060, 812595, 770991],
+    "Fabien Roussel": [4016174, 3880949, 754886],
+    "Nicolas Dupont-Aignan": [871410, 857428, 728884],
+    "Anne Hidalgo": [3744225, 3709765, 800423],
+    "Philippe Poutou": [819686, 810556, 794406],
+    "Nathalie Arthaud": [891099, 889844, 786686]
+   }
+  }
+ }
+}

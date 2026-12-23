@@ -56,6 +56,12 @@ def propre(s):
     return re.sub(r'\s+', ' ', str(s)).strip() if s else ''
 
 
+def sans_contact(s):
+    """Retire courriels et téléphones qu'une source aurait laissés dans un champ de texte libre."""
+    s = re.sub(r'[\w.+-]+@[\w-]+(?:\.[\w-]+)+', '', propre(s)); s = re.sub(r'(?<![\d-])(?:\+33 ?|0)[1-9](?:[ .-]?\d\d){4}(?!\d)', '', s)
+    return re.sub(r'\(\s*\)', '', s).strip(' ,;:-').replace('  ', ' ')
+
+
 def titre_nom(s):
     """DE LA TOUR -> de la Tour. Ne touche pas aux noms déjà en casse mixte."""
     s = propre(s)

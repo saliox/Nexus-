@@ -1,5 +1,5 @@
 // Échappe tout, puis pose les espaces insécables de la typographie française.
-export const esc = s => String(s ?? '').replace(/« /g, '«\u00a0').replace(/ (»|[:;?!%€])/g, '\u00a0$1').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+export const esc = s => String(s ?? '').replace(/« /g, '«\u00a0').replace(/(\d) (?=\d{3}(?!\d))/g, '$1\u202f').replace(/ (»|[:;?!%€])/g, '\u00a0$1').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 export const lien = u => /^https?:\/\//i.test(u || '') ? esc(u) : '#';
 export const nb = n => Number(n).toLocaleString('fr-FR');
 const M = 'janvier février mars avril mai juin juillet août septembre octobre novembre décembre'.split(' ');
@@ -10,6 +10,8 @@ export const TYPES = { personne: ['pe', 'Responsable public'], representant: ['r
 export const NOMS = Object.keys(TYPES);
 const formes = { pe: '<circle cx="12" cy="12" r="9"/>', mp: '<circle cx="12" cy="12" r="9"/>', me: '<path d="M3 4h18v12h-8l-4 4.5V16H3z"/>', so: '<path d="M3 21V12h5v9zM9.5 21V4h5v17zM16 21v-6h5v6z"/>', or: '<rect x="4" y="4" width="16" height="16" rx="2"/>', ri: '<path d="M12 2l10 10-10 10L2 12z"/>', in: '<path d="M7 3.5h10l5 8.5-5 8.5H7L2 12z"/>', do: '<path d="M3 20V5h7l2 3h9v12z"/>' };
 export const forme = t => { const k = TYPES[t]?.[0] || 'or'; return `<svg class="f t-${k}" viewBox="0 0 24 24" aria-hidden="true">${formes[k]}</svg>`; };
+// initiales dans la forme du type : cercle pour une personne, carré pour une organisation, losange, hexagone, chemise
+export const avatar = (t, n) => { const k = TYPES[t]?.[0] || 'or', m = n.replace(/\([^)]*\)/g, '').split(' ').filter(x => /^[\p{Lu}\d]/u.test(x)); return `<svg class="avatar a-${k}" viewBox="0 0 24 24" aria-hidden="true">${formes[k]}<text x="12" y="${k === 'me' ? 12.6 : k === 'do' ? 16.8 : 14.7}">${esc((m[0]?.[0] || n[0] || '') + (m[1]?.[0] || ''))}</text></svg>`; };
 export const formeG = (t, x, y, e = 1) => { const k = TYPES[t]?.[0] || 'or'; return `<g class="t-${k}" transform="translate(${x - 12 * e} ${y - 12 * e}) scale(${e})">${formes[k]}</g>`; };
 export const ligne = (id, type, nom, s, d = '', url) => `<li><a class="ligne" href="${url || '#/fiche/' + encodeURIComponent(id)}">${forme(type)}<span><b>${esc(nom)}</b>${s ? `<span class="s">${esc(s)}</span>` : ''}</span><span class="d">${esc(d)}</span></a></li>`;
 // étape de procédure : symbole sans couleur, toujours doublé d'un libellé
@@ -22,6 +24,8 @@ export const REL = {
   dossier: ['Dossiers', 'Acteurs du dossier', (a, b, d) => `${a}, ${d || 'cité'} dans « ${b} »`],
   sanction: ['Décisions de sanction', 'Entreprises sanctionnées', (a, b, d) => `${a}, sanctionnée${d > 0 ? ' à hauteur de ' + euros(+d) : ''} : ${b}`],
   propriete: ['Possède', 'Propriétaires', (a, b, d) => `${a} possède ${d ? (/contr/.test(d) ? 'le contrôle de ' : d + ' de ') : ''}${b}`],
+  dirige: ['Fonctions dans des entreprises', 'Dirigeants connus du registre', (a, b, d) => `${a} exerce une fonction dans ${b}${d ? ` (${d.toLowerCase()})` : ''}`],
+  marche: ['Principaux acheteurs publics', 'Entreprises titulaires de marchés', (a, b, d) => `${a} est titulaire de marchés publics passés par ${b}${d ? ` (${d})` : ''}`],
   commande: ['Sondages commandés', 'Commandé par', (a, b) => `${a} a commandé le sondage « ${b} »`],
   realise: ['Sondages réalisés', 'Réalisé par', (a, b) => `${a} a réalisé le sondage « ${b} »`],
   gouvernement: ['Fonctions gouvernementales', 'Membres du gouvernement', (a, b, d) => `${a}, ${d || 'membre'}, ${b}`],
@@ -36,3 +40,5 @@ export const REL = {
   etudes: ['Groupes d’études', 'Membres', (a, b, d) => `${a} a participé au groupe d’études ${b}${d ? ` (${d})` : ''}`],
   amitie: ['Groupes d’amitié', 'Membres', (a, b, d) => `${a} a participé au groupe d’amitié ${b}${d ? ` (${d})` : ''}`]
 };
+// barres horizontales : un vrai tableau, lisible au lecteur d'écran et sans style écrit dans le HTML
+export const barres = (L, fmt = nb, titre = 'Année') => { const m = Math.max(...L.map(l => l[1])) || 1; return `<table class="barres"><thead class="cache"><tr><th>${titre}</th><th></th><th>Valeur</th></tr></thead><tbody>${L.map(([n, v]) => `<tr><th scope="row">${esc(n)}</th><td><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect width="${Math.max(.6, v / m * 100).toFixed(1)}" height="10"/></svg></td><td class="num">${fmt(v)}</td></tr>`).join('')}</tbody></table>`; };

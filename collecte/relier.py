@@ -30,7 +30,7 @@ def votes_senat(F, alias, rec, ecrire):
     T = {f'{an}-{n}': (t, ok) for an, L in C['titres'].items() for n, t, ok in L}
     L = sorted((k for k in S if k in T and S[k][0]), key=lambda k: (S[k][0], int(k.split('-')[1]))); n = 0
     G = {norm(f['n']).removeprefix('groupe ').removeprefix('du ').removeprefix('des '): i for i, f in F.items() if i.startswith('senat-groupe-')}; inconnus, D = Counter(), defaultdict(dict)
-    G |= {a: G[b] for a, b in {'communiste republicain citoyen et ecologiste kanaky': 'crce kanaky', 'communiste republicain citoyen et ecologiste': 'crce kanaky', 'rassemblement democratique et social europeen': 'rdse', 'union centriste': 'union centriste et independants'}.items() if b in G and a not in G}
+    G |= {a: G[b] for a, b in {'communiste republicain citoyen et ecologiste kanaky': 'crce kanaky', 'communiste republicain citoyen et ecologiste': 'crce kanaky', 'rassemblement democratique et social europeen': 'rdse', 'union centriste': 'union centriste et independants', 'socialiste et republicain': 'socialiste ecologiste et republicain', 'socialiste et apparentes': 'socialiste ecologiste et republicain', 'la republique en marche': 'rassemblement des democrates progressistes et independants'}.items() if b in G and a not in G}
     for i, k in enumerate(L):
         for nom, *v in S[k][2]:
             c = re.sub(r'^groupe (?:du |des |de l |de la )?', '', norm(nom)); g = G.get(c)

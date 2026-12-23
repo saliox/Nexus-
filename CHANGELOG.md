@@ -2,6 +2,11 @@
 
 ## 23 décembre 2026
 
+- Affaires et enquêtes en tête de fiche : dossier, étape exacte et ce qu'elle veut dire, réponse, sources. Même présentation pour tous.
+- Intérêts déclarés des élus et des ministres : actions, fonctions, activités, indemnités. Page par grande société.
+- Maires et élus locaux de chaque département. Réserve parlementaire. Questions des députés et questions identiques. Présence en commission.
+- Dossier : kits de campagne du Front national (2012).
+- Audit : votes des sénateurs réparés, 19 000 noms lisibles, ministres en double réunis, 213 particuliers retirés, page qui sautait au chargement.
 - Votes de chaque élu, loi par loi : Assemblée, Sénat, Parlement européen. Pour chaque loi, position de chaque groupe. Filtres : séance de nuit, veille d'interruption, peu de votants, thème.
 - Article 49.3 : texte, chaque utilisation depuis 1958, rappel sur la fiche du gouvernement, du parti et du Premier ministre.
 - Voyages et cadeaux déclarés par les députés et les sénateurs, par pays et par payeur. Répertoire de l'influence étrangère (HATVP).

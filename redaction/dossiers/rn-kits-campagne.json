@@ -1,0 +1,164 @@
+{
+ "verifie_le": "2026-12-23",
+ "relu": false,
+ "formations": [
+  "Rassemblement national"
+ ],
+ "titre": "Kits de campagne de 2012 : le Rassemblement national condamné",
+ "domaine": "Financement politique",
+ "date": "2024-06-19",
+ "accroche": "250 000 € d’amende pour recel d’abus de biens sociaux. Condamnation définitive.",
+ "procedure": "Condamnation définitive du parti",
+ "resume": [
+  {
+   "t": "La Cour de cassation a rejeté le pourvoi du Rassemblement national le 19 juin 2024. Sa condamnation à 250 000 euros d’amende est définitive.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Le parti est condamné pour recel d’abus de biens sociaux dans l’affaire des kits de campagne des législatives de 2012.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "L’association Jeanne vendait aux candidats du Front national des kits à 16 650 euros, fournis par la société Riwal. Les frais de campagne sont ensuite remboursés par l’État.",
+   "s": [
+    2,
+    3
+   ]
+  },
+  {
+   "t": "En première instance, en 2020, le parti avait été relaxé de l’accusation d’escroquerie et condamné à 18 750 euros d’amende.",
+   "s": [
+    4
+   ]
+  },
+  {
+   "t": "Le tribunal retenait notamment un prêt sans intérêt de plusieurs millions d’euros accordé par Riwal au parti.",
+   "s": [
+    5
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2012",
+   "t": "Élections législatives concernées.",
+   "s": [
+    3
+   ]
+  },
+  {
+   "d": "2020-06-16",
+   "t": "Premier jugement : relaxe pour escroquerie, 18 750 euros d’amende pour recel.",
+   "s": [
+    4
+   ]
+  },
+  {
+   "d": "2023-03-15",
+   "t": "La cour d’appel de Paris porte l’amende du parti à 250 000 euros.",
+   "s": [
+    3
+   ]
+  },
+  {
+   "d": "2024-06-19",
+   "t": "La Cour de cassation rejette les pourvois.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-rattachement-rassemblement-national",
+   "nom": "Rassemblement national",
+   "role": "Condamné à 250 000 € d’amende pour recel d’abus de biens sociaux. Relaxé pour escroquerie en 2020",
+   "etape": "condamnation définitive",
+   "type": "organisation",
+   "montant": 250000
+  },
+  {
+   "id": "nom-association-jeanne",
+   "nom": "Association Jeanne",
+   "role": "Vendait les kits aux candidats, jugée en appel",
+   "etape": "suite inconnue",
+   "type": "organisation",
+   "qualite": "Association de financement politique"
+  },
+  {
+   "id": "nom-riwal",
+   "nom": "Riwal",
+   "role": "Fabriquait les kits, jugée en appel",
+   "etape": "suite inconnue",
+   "type": "organisation",
+   "qualite": "Société de communication"
+  }
+ ],
+ "limites": [
+  "Sept personnes ont aussi été jugées en appel. Elles ne sont pas nommées ici.",
+  "La peine définitive de Jeanne et de Riwal n’est pas donnée dans les sources lues.",
+  "La position du parti n’a pas été relevée dans les sources lues.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Affaire des kits de campagne : condamnation définitive du RN (pourvoi 23-82.194)",
+   "editeur": "Le Monde du droit",
+   "url": "https://www.lemondedudroit.fr/public/282-droit-public-general/93446-affaire-des-kits-de-campagne-condamnation-definitive-du-rn.html",
+   "date": "2024-06-19",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 2,
+   "titre": "La Cour de cassation valide la condamnation du RN",
+   "editeur": "Europe 1",
+   "url": "https://www.europe1.fr/Police-Justice/la-cour-de-cassation-valide-la-condamnation-du-rn-dans-laffaire-des-kits-de-campagne-4253667",
+   "date": "2024-06-19",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 3,
+   "titre": "Le Rassemblement national condamné en appel",
+   "editeur": "24matins",
+   "url": "https://www.24matins.fr/affaire-des-kits-de-campagne-le-rassemblement-national-condamne-a-une-amende-1354772",
+   "date": "2023-03-15",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 4,
+   "titre": "Procès du FN : 18 750 euros d’amende",
+   "editeur": "La Libre, avec AFP",
+   "url": "https://www.lalibre.be/international/europe/2020/06/16/proces-du-fn-en-france-18750-euros-damende-pour-recel-dabus-de-biens-sociaux-DZ2PKM6HLBBLXBGMF4LEQE5TTI/",
+   "date": "2020-06-16",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 5,
+   "titre": "France’s far-right party convicted",
+   "editeur": "Courthouse News",
+   "url": "https://www.courthousenews.com/frances-far-right-party-convicted-of-fraud/",
+   "date": "2020-06-16",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  }
+ ],
+ "preuve": "Recoupé par des sources indépendantes",
+ "reponses": []
+}

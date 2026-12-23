@@ -1,37 +1,38 @@
-"""Relevé d'échantillons (outil de développement, lancé à la main)."""
+"""Sonde : regarde la structure réelle des sources avant d'écrire un collecteur. Lancée à la main, ne publie rien."""
 import json, re
-from html import unescape
-from pathlib import Path
-from urllib.parse import quote, urljoin
 from commun import telecharger, texte
-
 S = {}
-import signal
-def trop(*_): raise TimeoutError('45 secondes')
-signal.signal(signal.SIGALRM, trop)
-def essai(nom, f):
-    signal.alarm(45)
-    try: S[nom] = f()
-    except BaseException as e: S[nom] = f'ÉCHEC {type(e).__name__} {e}'[:300]
-    signal.alarm(0); Path('sonde.json').write_text(json.dumps(S, ensure_ascii=False, indent=0), encoding='utf-8')
-def lire(u): return texte(telecharger(u, essais=2, delai=60))
-net = lambda t: re.sub(r'\s+', ' ', unescape(re.sub('<[^>]+>', ' ', t))).strip()
-def page(u, n=2500, m=90):
-    h = lire(u); corps = re.sub(r'(?s)<(script|style|nav|header|footer).*?</\1>', ' ', h)
-    return {'octets': len(h), 'tables': [re.sub(r'\s+', ' ', t)[:1800] for t in re.findall(r'(?s)<table.*?</table>', h)[:2]], 'texte': net(corps)[:n], 'liens': [[net(t)[:120], urljoin(u, l)] for l, t in re.findall(r'(?s)<a[^>]+href="([^"#]+)"[^>]*>(.*?)</a>', corps) if net(t)][:m]}
-API = 'https://www.data.gouv.fr/api/1/'
-def jeux(q): return [[d['title'], d['id'], (d.get('organization') or {}).get('name'), d['last_update'][:10], [[r['title'][:80], r['format'], r['url'][:200]] for r in d['resources'][:4]]] for d in json.loads(lire(q))['data']]
-def gh(r): return [[x['tag_name'], x['published_at'][:10], [[a['name'], a['size']] for a in x['assets']][:30]] for x in json.loads(lire(f'https://api.github.com/repos/{r}/releases?per_page=2'))]
-import gzip, io, subprocess, tempfile, zipfile
-def pdf(u, mot, n=6000):
-    with tempfile.NamedTemporaryFile(suffix='.pdf') as f:
-        f.write(telecharger(u)); f.flush(); x = subprocess.run(['pdftotext', '-layout', f.name, '-'], capture_output=True, text=True).stdout
-    i = x.find(mot); return [len(x), x[max(i, 0):max(i, 0) + n]]
-lk = lambda h, m='': sorted({(net(b)[:120], a) for a, b in re.findall(r'(?s)<a[^>]+href="([^"]+)"[^>]*>(.*?)</a>', h) if re.search(m, a + b, re.I)})[:60]
-B = 'https://www.autoritedelaconcurrence.fr'
-def dispo(u, m=2600):
-    with tempfile.NamedTemporaryFile(suffix='.pdf') as f:
-        f.write(telecharger(B + u)); f.flush(); x = subprocess.run(['pdftotext', f.name, '-'], capture_output=True, text=True).stdout
-    i = max(x.rfind('PAR CES MOTIFS'), x.rfind('Par ces motifs')); return [len(x), re.sub(r'\s+', ' ', x[i:i + m])]
-for k, u in {'apple ca': '/sites/default/files/appealsd/2022-10/Arr%C3%AAt%20RG%2020-08582.pdf', 'messagerie ca': '/sites/default/files/docs/ca_15d19.pdf'}.items(): essai(k, lambda: [m for m in re.findall(r'[^;]*euros[^;]*;', dispo(u, 60000)[1])][:40])
-Path('sonde.json').write_text(json.dumps(S, ensure_ascii=False, indent=0), encoding='utf-8')
+
+
+def essai(nom):
+    def d(f):
+        try: S[nom] = f()
+        except Exception as x: S[nom] = f'ÉCHEC {type(x).__name__} {x}'
+    return d
+
+
+@essai('reserve senat')
+def _():
+    out = []
+    for a in (2014, 2016, 2017):
+        b = telecharger(f'https://data.senat.fr/data/reserve/reserve{a}.csv'); t = texte(b).splitlines(); out.append([a, len(b), b[:4].hex(), len(t), t[:8], t[-3:]])
+    return out
+
+
+@essai('avis hatvp')
+def _():
+    p = texte(telecharger('https://www.hatvp.fr/consulter-les-deliberations-et-avis/')); q = re.sub(r'(?s)<(script|style|svg)[^>]*>.*?</\1>', '', p); i = max(q.find('élibération'), 0)
+    a = re.findall(r'(?s)<script[^>]*>((?:(?!</script>).){0,3000}ajax(?:(?!</script>).){0,3000})</script>', p)[:3]
+    return [len(q), [re.sub(r'\s+', ' ', q[m.start() - 700:m.start() + 900]) for m in list(re.finditer(r'(?i)avis-?\d{4}|deliberation|Reconversion|mobilité', q))[8:12]], a, sorted({x for x in re.findall(r'href="(https://www\.hatvp\.fr/[^"]+)"', p) if re.search(r'avis|delib|wordpress/wp-content/uploads', x)})[:40]]
+
+
+@essai('hatvp api')
+def _():
+    out = []
+    for u in ('https://www.hatvp.fr/wp-json/wp/v2/types', 'https://www.hatvp.fr/wp-json/wp/v2/search?search=mobilit%C3%A9&per_page=5', 'https://www.hatvp.fr/livraison/opendata/avis.csv', 'https://www.hatvp.fr/open-data/'):
+        try: t = texte(telecharger(u, essais=1)); out.append([u, len(t), t[:900] if 'open-data' not in u else re.findall(r'href="([^"]+\.(?:csv|json|xml|zip|xlsx?))"', t)])
+        except Exception as x: out.append([u, str(x)])
+    return out
+
+
+print(json.dumps(S, ensure_ascii=False, indent=1))

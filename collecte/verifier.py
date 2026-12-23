@@ -60,6 +60,12 @@ for x in json.loads((R / 'redaction' / 'fuites.json').read_text(encoding='utf-8'
         for a in x[k]: exige(a.get('s') and all(1 <= i <= n_s for i in a['s']), f"Fuite {x['id']} : affirmation sans source : {a['t'][:60]}")
     exige(x['preuve'] in ('officiel', 'documents', 'allegation') and x.get('pays') and x.get('verifie_le'), f"Fuite {x['id']} incomplète")
     exige(not x.get('personnes') or x.get('accord_editeur'), f"Fuite {x['id']} : elle vise une personne, accord de l’éditeur requis")
+# données ajoutées sur les élus : ni contact, ni date de naissance, ni conjoint
+for dossier in ('interets', 'locaux', 'reserve', 'questions'):
+    for p in sorted((D / dossier).glob('*.json')) if (D / dossier).exists() else []:
+        t = p.read_text(encoding='utf-8')
+        exige(not re.search(r'[\w.+-]+@[\w-]+\.[a-z]{2,}|(?<![\d-])0[1-9](?:[ .]\d\d){4}(?!\d)|"(?:nom|employeur|activite)?[Cc]onjoint"|"naiss', t), f'Donnée privée dans {dossier}/{p.name}')
+        if dossier == 'locaux': exige(not re.search(r'"19\d\d-\d\d-\d\d"', t), f'Date de naissance possible dans {p.name}')
 P = D / 'presidentielle.json'
 if P.exists():
     for c in json.loads(P.read_text(encoding='utf-8'))['candidats']: exige(c[4].startswith('https://') and c[0] in ids, f'Candidature sans source ou sans fiche : {c[1]}')

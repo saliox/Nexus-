@@ -1,6 +1,7 @@
 """Outils partagés par les collecteurs. Bibliothèque standard uniquement."""
 import csv, io, json, re, time, unicodedata
 from datetime import date, datetime, timezone
+from http.client import IncompleteRead
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
@@ -9,20 +10,26 @@ MOIS = {m: i + 1 for i, m in enumerate('janvier février mars avril mai juin jui
 
 
 def telecharger(url, essais=3, accept=None, delai=300):
-    """Télécharge en HTTPS, trois tentatives au plus."""
+    """Télécharge en HTTPS, trois tentatives au plus. Un gros fichier coupé en route reprend là où il s'est arrêté, si le serveur le permet."""
     if not url.startswith('https://'):
         raise ValueError(f'HTTPS exigé : {url}')
-    for n in range(essais):
+    debut, n = b'', 0
+    while n < essais:
+        n += 1
         try:
-            with urlopen(Request(url, headers={**UA, **({'Accept': accept} if accept else {})}), timeout=delai) as r:
-                return r.read()
+            with urlopen(Request(url, headers={**UA, **({'Accept': accept} if accept else {}), **({'Range': f'bytes={len(debut)}-'} if debut else {})}), timeout=delai) as r:
+                if debut and r.status != 206: debut = b''
+                try: return debut + r.read()
+                except IncompleteRead as e:
+                    if len(e.partial) > 1_000_000 and r.headers.get('Accept-Ranges') == 'bytes': debut += e.partial; n -= 1; continue  # il avance : la tentative ne compte pas
+                    if n == essais: raise
         except HTTPError as e:
-            if e.code in (400, 401, 403, 404, 410) or n == essais - 1:
+            if e.code in (400, 401, 403, 404, 410) or n == essais:
                 raise
         except OSError:
-            if n == essais - 1:
+            if n == essais:
                 raise
-        time.sleep(4 * (n + 1))
+        time.sleep(4 * n)
 
 
 def texte(octets):

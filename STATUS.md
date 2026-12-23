@@ -6,7 +6,7 @@
 - Cinq vues : réseau, affaires, dates, carte des élus, synthèse. La fiche s'ouvre par-dessus le réseau.
 - Collecte quotidienne : Assemblée nationale (2002 à aujourd'hui), Sénat et gouvernements (1959), Parlement européen (1979), HATVP lobbying et déclarations d'intérêts, Autorité de la concurrence (2009), parrainages 2017 et 2022, propriétaires de médias (édition de décembre 2024), sondages électoraux depuis 2016, votes nominatifs à l'Assemblée depuis 2012, comptes des partis (CNCCFP), candidatures 2027 (Hémicycle), résultats 2022, affirmations vérifiées (franceinfo).
 - Pages : votes des lois par groupe et par député, présidentielle 2027 et comparateur, violences policières et usage de la force, affirmations vérifiées, dossiers, sondages, médias, chiffres, chemins.
-- Tests : 36 sur la collecte, environ 60 par moteur sur le site, accessibilité automatique (axe).
+- Tests : 42 sur la collecte, environ 70 par moteur sur le site, accessibilité automatique (axe), stabilité du chargement.
 
 - Fonctions de direction d'entreprise (418) et marchés publics par entreprise (3 637 entreprises), sans total en euros.
 - Contrôle mensuel (`controle.yml`) : liens morts, dossiers à revérifier, sources silencieuses, un ticket par problème.
@@ -18,11 +18,14 @@
 - Enquêtes et fuites de documents : `redaction/fuites.json`, six fiches.
 - Autorités : concurrence avec les recours, AMF, CNIL, conventions judiciaires. Comptes de campagne par élu.
 - Sondages : commanditaire, noms ajoutés ou retirés entre deux vagues, mises au point officielles.
-- 25 dossiers rédigés.
+- 26 dossiers rédigés. Les affaires sont en haut de la fiche de chaque personne, parti ou entreprise, avec l'étape exacte et la réponse.
+- Contenu des déclarations d'intérêts (892 élus et ministres reconnus), actions déclarées dans 36 grandes sociétés.
+- Élus locaux : 34 845 maires, 4 049 conseillers départementaux, 1 749 conseillers régionaux, 1 224 responsables d'intercommunalité.
+- Réserve parlementaire de 2013 à 2017, bénéficiaire par bénéficiaire. Questions des députés depuis 2022 (43 455) et textes identiques. Présence en commission depuis 2022.
 
 ## En cours
 
-- Affaires visant des responsables politiques : six dossiers publiés avec l'accord du propriétaire. Prochain lot : PS, écologistes, Reconquête, LR, Renaissance, Horizons, PCF, mêmes critères.
+- Affaires visant des responsables politiques : six dossiers publiés avec l'accord du propriétaire. Onze autres sont rédigés et attendent son accord. Ensuite : Éric Zemmour, Édouard Philippe, Rachida Dati, Jean-Noël Guérini.
 - Déclarations et votes mis côte à côte : à rédiger, même nombre de sujets pour chaque parti.
 
 ## Prochaines actions
@@ -30,8 +33,9 @@
 1. Revérifier le dossier MoDem début janvier (délai de pourvoi) et le dossier FN-RN après le 4 mars 2027. Vérifier le caractère définitif de la condamnation de Jérôme Cahuzac.
 2. Présidentielle : passer à la liste officielle le 26 mars 2027, programmes, soutiens.
 3. Lois sur la surveillance et les libertés : expliquer chaque texte après lecture. Aujourd'hui, un filtre par thème les réunit.
-4. DGCCRF : le site refuse la lecture automatique (403). Demander un accès ou un jeu de données ouvert.
-5. Épingler les actions GitHub par empreinte : lecture des dépôts `actions/*` refusée depuis l'espace de travail.
+4. Avis de la HATVP sur les passages du public au privé : la recherche du site refuse la lecture automatique (403).
+5. DGCCRF : le site refuse la lecture automatique (403). Demander un accès ou un jeu de données ouvert.
+6. Épingler les actions GitHub par empreinte : lecture des dépôts `actions/*` refusée depuis l'espace de travail.
 
 ## Dépend du propriétaire
 

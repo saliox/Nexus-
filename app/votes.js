@@ -30,7 +30,7 @@ const CHAMBRES = {
   },
   async senat(o, f) {
     const E = await o.lire('votes/senat.json'), T = [], fait = (v, c, plus) => T.push({ titre: v[2], date: v[1], ok: v[3], c, off: v[4], ...plus });
-    if (f.vse) { const r = await o.lire(`votes/senat/${f.id}.json`); E.votes.forEach((v, i) => { const c = r[i]; if (c && c !== '.') fait(v, c); }); }
+    if (f.vse) { const r = await o.lire(`votes/senat/${f.id.toLowerCase()}.json`); E.votes.forEach((v, i) => { const c = r[i]; if (c && c !== '.') fait(v, c); }); }
     else for (const [i, n] of Object.entries(E.groupes[f.id] || {})) fait(E.votes[i], majorite(n), { n });
     return T;
   }

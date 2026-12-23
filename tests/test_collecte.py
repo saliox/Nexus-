@@ -167,6 +167,16 @@ class Deuxieme(unittest.TestCase):
         f = lambda *R: entreprises.fonctions(R, 'Fictive', 'Zoé', '1970-01')
         self.assertEqual(f(x('5710')), [['123456789', 'SOCIÉTÉ', 'Président de SAS']]); self.assertEqual(f(x('6540'), x('1000'), x('5710', date_de_naissance='1970-02'), x('5710', prenoms='ANNE ZOÉ'), x('5710', nom='FICTIVE-MARTIN')), [])
 
+    def test_gouvernements(self):
+        pers = lambda i, n, M: {'id': i, 't': 'personne', 'n': n, 'naiss': '1970-01-01', 'ministres': M}
+        F = {'gouv-1': {'id': 'gouv-1', 't': 'institution', 'n': 'Gouvernement Fictif', 'debut': '2024-12-13'},
+             'an-1': pers('an-1', 'Zoé Test', [['MINISTERE', 'Ministère du test', '', 'Ministre', '2024-12-23', '2025-09-09']]), 'an-2': pers('an-2', 'Luc Test', [['MINISTERE', 'Ministère du test', '', 'en mission', '2025-01-10', '2025-07-01']]), 'an-3': pers('an-3', 'Ana Test', [])}
+        R = []; rec = {'gouvernement': {'annexes': {'presidents': [], 'fonctions': [['Zoé', 'Test', 'Ministre du test', 'gouv-1', '2024-12-23', None], ['Ana', 'Test', 'Ministre', 'gouv-1', '2024-12-23', None]]}}, 'assemblee': {'annexes': {'gouvernements': [['FICTIF', '2024-12-14', '2025-09-09']]}}}
+        construire.gouvernements(F, R, rec)
+        self.assertEqual([i for i in F if i.startswith('gouv')], ['gouv-1'])  # une seule fiche pour les deux sources
+        self.assertEqual(sorted((r[0], r[4]) for r in R), [('an-1', '2025-09-09'), ('an-3', '2025-09-09')])
+        self.assertEqual(F['an-2']['missions'], [['Ministère du test', '2025-01-10', '2025-07-01']])  # en mission : pas ministre
+
     def test_sans_contact(self):
         from commun import sans_contact
         self.assertEqual(sans_contact('Travaux (jean.dupont@ville.fr) lot 2'), 'Travaux  lot 2'.replace('  ', ' '))
@@ -177,8 +187,9 @@ class Deuxieme(unittest.TestCase):
     def test_marches(self):
         t = 'uid,titulaire_id,titulaire_typeIdentifiant,acheteur_id,acheteur_nom,objet,montant,montant_rationalise,montant_anomalie,techniques,dateNotification,donneesActuelles\n'
         l = 'a1,12345678900011,SIRET,98765432100011,Mairie,Travaux,100,100,,Sans objet,2024-05-01,true\n'; m = l.replace('a1', 'a2').replace(',100,100,,', ',9000000000,9000000000,true,')
-        M, n = marches.agreger(io.StringIO(t + l + l + m + l.replace('a1', 'a3').replace('true', 'false') + l.replace('123456789', '111111111')), {'123456789'})
-        self.assertEqual(n, 5); self.assertEqual({k: M['123456789'][k] for k in ('n', 'total', 'aberrants')}, {'n': 2, 'total': 100, 'aberrants': 1}); self.assertEqual(list(M), ['123456789']); self.assertEqual(M['123456789']['ans'], [['2024', 2, 100]])
+        v = l.replace('a1', 'a4').replace('2024-05-01', '2023-02-01')  # même marché, autre version
+        M, n = marches.agreger(io.StringIO(t + l + l + m + v + l.replace('a1', 'a3').replace('true', 'false') + l.replace('123456789', '111111111')), {'123456789'})
+        x = M['123456789']; self.assertEqual(n, 6); self.assertEqual((x['n'], x['sans'], list(M)), (2, 1, ['123456789'])); self.assertEqual(x['ans'], [['2023', 1], ['2024', 1]]); self.assertEqual(x['acheteurs'], [['987654321', 'Mairie', 2]]); self.assertNotIn('total', x)
 
 
 if __name__ == '__main__': unittest.main()

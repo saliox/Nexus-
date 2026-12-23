@@ -5,7 +5,7 @@ from datetime import date
 from pathlib import Path
 
 import assemblee, carte, concurrence, declarations, entreprises, europe, gouvernement, lobbying, marches, medias, parrainages, partis, presidentielle, senat, sondages, verifications, votes
-from commun import iso, maintenant, norm, propre, slug, titre_nom, sans_contact
+from commun import iso, maintenant, norm, propre, slug, titre_nom
 
 RACINE = Path(__file__).resolve().parents[1]
 SORTIE, CACHE = RACINE / 'donnees', RACINE / '.cache-collecte'
@@ -108,7 +108,7 @@ def gouvernements(F, R, rec):
             confirme = any(m[0] == 'MINISTERE' and m[4] and deb and abs((date.fromisoformat(m[4]) - date.fromisoformat(deb)).days) < 45 for m in F[id].get('ministres', []))
             if not confirme and not F[id].get('ministres'): F[id]['rappro'] = 1
             if not fin:
-                fin = max((m[5] for m in F[id].get('ministres', []) if m[4] and deb and m[4] <= deb and m[5]), default=None)
+                fin = max((m[5] for m in F[id].get('ministres', []) if m[4] and deb and m[4] <= deb and m[5] and m[5] > deb), default=None)
         else:
             id = 'min-' + slug(nom_c)
             F.setdefault(id, {'id': id, 't': 'personne', 'n': nom_c, 'nom': [nom, prenom]})
@@ -118,15 +118,26 @@ def gouvernements(F, R, rec):
         id = trouver(A, F, nom_c, deb) or 'min-' + slug(nom_c)
         f = F.setdefault(id, {'id': id, 't': 'personne', 'n': nom_c, 'nom': [nom, prenom]})
         f.setdefault('mandats', []).append(['Président de la République', 'France', deb, fin, None, None])
-    # suite du fichier historique : l'Assemblée publie les gouvernements récents
-    suite = sorted([x for x in (an or {'annexes': {}})['annexes'].get('gouvernements', []) if x[1] and x[1] > '2024-12-13'], key=lambda x: x[1])
+    # suite du fichier historique : l'Assemblée publie les gouvernements récents. Le dernier gouvernement commun aux deux sources n'a qu'une fiche.
+    ecart = lambda a, b: abs((date.fromisoformat(a) - date.fromisoformat(b)).days)
+    suite, ids = sorted([x for x in (an or {'annexes': {}})['annexes'].get('gouvernements', []) if x[1] and x[1] > '2024-12-13'], key=lambda x: x[1]), {}
     for lib, deb, fin in suite:
-        F[f'gouv-{slug(lib)}-{deb[:4]}'] = {'id': f'gouv-{slug(lib)}-{deb[:4]}', 't': 'institution', 'n': 'Gouvernement ' + re.sub(r'\b(Ii|Iii|Iv)\b', lambda m: m[0].upper(), titre_nom(lib)), 's': f'Gouvernement formé en {deb[:4]}', 'debut': deb, 'fin': fin}
+        meme = next((i for i, f in F.items() if i.startswith('gouv-') and f.get('debut') and ecart(f['debut'], deb) < 5), None)
+        ids[lib, deb] = gid = meme or f'gouv-{slug(lib)}-{deb[:4]}'
+        F.setdefault(gid, {'id': gid, 't': 'institution', 'n': 'Gouvernement ' + re.sub(r'\b(Ii|Iii|Iv)\b', lambda m: m[0].upper(), titre_nom(lib)), 's': f'Gouvernement formé en {deb[:4]}', 'debut': deb})['fin'] = fin
+    N = []
     for id, f in list(F.items()):
         for genre, lib, _, qual, deb, fin in f.pop('ministres', []) if f['t'] == 'personne' else []:
+            if genre != 'MINISTERE': continue
+            if 'en mission' in (qual or '').lower():  # un parlementaire en mission aide un ministre, il n'est pas membre du gouvernement
+                f.setdefault('missions', []).append([lib, deb, fin]); continue
             cible = [x for x in suite if deb and x[1] <= deb <= (x[2] or AUJ)]
-            if genre == 'MINISTERE' and cible:
-                R.append([id, 'gouvernement', f'gouv-{slug(cible[-1][0])}-{cible[-1][1][:4]}', deb, fin, lib if not qual or qual.lower() in lib.lower() else f'{qual}, {lib}', None])
+            if cible: N.append([id, 'gouvernement', ids[cible[-1][0], cible[-1][1]], deb, fin, lib if not qual or qual.lower() in lib.lower() else f'{qual}, {lib}', None])
+        if f.get('missions'): f['missions'].sort(key=lambda m: m[1] or '', reverse=True)
+    deja = {(r[0], r[2]) for r in N}  # à fiche égale, l'Assemblée donne les dates de fin que le fichier historique n'a plus
+    R[:] = [r for r in R if r[1] != 'gouvernement' or (r[0], r[2]) not in deja] + N
+    for r in R:
+        if r[1] == 'gouvernement' and not r[4] and F[r[2]].get('fin'): r[4] = F[r[2]]['fin']
 
 
 def presidentielles(F, R, rec):
@@ -405,20 +416,17 @@ def relier_verifications(F, rec):
 
 
 def relier_marches(F, R, rec):
-    """Montants par entreprise, et une relation avec ses cinq premiers acheteurs publics."""
+    """Marchés par entreprise, et une relation avec les acheteurs publics qui lui en ont attribué le plus."""
     M = (rec.get('marches') or {'annexes': {}})['annexes'].get('marches', {})
-    euros = lambda v: f'{v / 1e9:.1f} Md€'.replace('.', ',') if v >= 1e9 else f'{v / 1e6:.1f} M€'.replace('.', ',') if v >= 1e6 else f'{v / 1e3:.0f} k€'
     for s, m in M.items():
         id = f'siren-{s}'
-        if id not in F: continue
-        for x in m['acheteurs']: x[1] = sans_contact(x[1])
-        for x in m['gros']: x[1], x[2] = sans_contact(x[1]), sans_contact(x[2])
+        if id not in F or 'derniers' not in m: continue
         F[id]['marches'] = m
-        for a, nom, n, total in m['acheteurs'][:5]:
-            if not nom or a == s or not a.isdigit() or total < 1e5: continue
+        for a, nom, n in m['acheteurs'][:5]:
+            if not nom or a == s or not a.isdigit(): continue
             aid = f'siren-{a}'
             F.setdefault(aid, {'id': aid, 't': 'institution', 'n': titre_nom(nom), 's': 'Acheteur public', 'liens': [['Annuaire des entreprises', f'https://annuaire-entreprises.data.gouv.fr/entreprise/{a}']]})
-            R.append([id, 'marche', aid, None, None, f"{n} marché{'s' if n > 1 else ''}, {euros(total)}", None])
+            R.append([id, 'marche', aid, None, None, f"{n} marché{'s' if n > 1 else ''}", None])
     return len(M)
 
 

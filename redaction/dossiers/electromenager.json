@@ -1,0 +1,183 @@
+{
+ "verifie_le": "2026-12-23",
+ "relu": false,
+ "titre": "Électroménager : prix de revente fixés",
+ "domaine": "Concurrence",
+ "date": "2024-12-19",
+ "accroche": "611 M€ d’amendes. Recours en cours.",
+ "procedure": "Sanction contestée en appel",
+ "preuve": "Source primaire consultée",
+ "resume": [
+  {
+   "t": "L’Autorité de la concurrence a sanctionné dix fabricants et deux distributeurs pour avoir fixé, directement ou non, les prix de vente au détail. Total : 611 millions d’euros.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Les faits reprochés à SEB vont de novembre 2008 à octobre 2013, ceux reprochés à Boulanger de juin 2010 à octobre 2013.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Un autre grief, portant sur un échange de données de ventes entre fabricants, a été abandonné par un non-lieu.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Dix entreprises n’ont pas contesté les faits et ont transigé. SEB et Boulanger les ont contestés.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2013-10",
+   "t": "Fin des pratiques reprochées à SEB et Boulanger.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2024-12-19",
+   "t": "Décision de sanction 24-D-11.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "siren-300349636",
+   "nom": "SEB",
+   "role": "Sanctionnée, a contesté les faits",
+   "etape": "sanction administrative contestée",
+   "type": "organisation",
+   "montant": 189500000.0
+  },
+  {
+   "id": "nom-darty",
+   "nom": "Darty",
+   "role": "Sanctionnée, n’a pas contesté",
+   "etape": "sanction administrative",
+   "type": "organisation",
+   "montant": 109000000.0
+  },
+  {
+   "id": "siren-347384570",
+   "nom": "Boulanger",
+   "role": "Sanctionnée, a contesté les faits",
+   "etape": "sanction administrative contestée",
+   "type": "organisation",
+   "montant": 84350000.0
+  },
+  {
+   "id": "nom-bsh",
+   "nom": "BSH",
+   "role": "Sanctionnée, à l’origine d’une demande de clémence",
+   "etape": "sanction administrative",
+   "type": "organisation",
+   "montant": 54000000.0
+  },
+  {
+   "id": "nom-electrolux",
+   "nom": "Electrolux",
+   "role": "Sanctionnée, n’a pas contesté",
+   "etape": "sanction administrative",
+   "type": "organisation",
+   "montant": 44500000.0
+  },
+  {
+   "id": "nom-whirlpool",
+   "nom": "Whirlpool",
+   "role": "Sanctionnée, aussi comme successeur d’Indesit pour 27,75 M€",
+   "etape": "sanction administrative",
+   "type": "organisation",
+   "montant": 72250000.0
+  },
+  {
+   "id": "nom-candy-hoover",
+   "nom": "Candy Hoover",
+   "role": "Sanctionnée, n’a pas contesté",
+   "etape": "sanction administrative",
+   "type": "organisation",
+   "montant": 22750000.0
+  },
+  {
+   "id": "nom-lg",
+   "nom": "LG",
+   "role": "Sanctionnée, n’a pas contesté",
+   "etape": "sanction administrative",
+   "type": "organisation",
+   "montant": 15500000.0
+  },
+  {
+   "id": "nom-miele",
+   "nom": "Miele",
+   "role": "Sanctionnée, n’a pas contesté",
+   "etape": "sanction administrative",
+   "type": "organisation",
+   "montant": 14250000.0
+  },
+  {
+   "id": "nom-smeg",
+   "nom": "Smeg",
+   "role": "Sanctionnée, n’a pas contesté",
+   "etape": "sanction administrative",
+   "type": "organisation",
+   "montant": 4800000.0
+  },
+  {
+   "id": "nom-eberhardt",
+   "nom": "Eberhardt",
+   "role": "Sanctionnée, n’a pas contesté",
+   "etape": "sanction administrative",
+   "type": "organisation",
+   "montant": 100000.0
+  },
+  {
+   "id": "nom-autorite-de-la-concurrence",
+   "nom": "Autorité de la concurrence",
+   "role": "Autorité qui a sanctionné",
+   "etape": "autorité",
+   "type": "institution",
+   "qualite": "Autorité administrative indépendante"
+  }
+ ],
+ "reponses": [],
+ "limites": [
+  "L’Autorité indique un recours pendant sans préciser quelles entreprises l’ont formé. Les deux qui contestaient les faits sont marquées comme contestant la sanction : à confirmer.",
+  "La période reprochée aux autres entreprises n’est pas donnée dans le résumé consulté.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Décision 24-D-11 du 19 décembre 2024",
+   "editeur": "Autorité de la concurrence",
+   "url": "https://www.autoritedelaconcurrence.fr/fr/decision/relative-des-pratiques-mises-en-oeuvre-dans-le-secteur-de-la-fabrication-et-de-la-1",
+   "date": "2024-12-19",
+   "primaire": true,
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 2,
+   "titre": "État des recours contre les décisions de 2024",
+   "editeur": "Autorité de la concurrence",
+   "url": "https://www.autoritedelaconcurrence.fr/fr/entityprint/pdf/node/10075",
+   "primaire": true,
+   "consulte_le": "2026-12-23"
+  }
+ ],
+ "corrections": [
+  {
+   "d": "2026-12-23",
+   "t": "Ajout des montants par entreprise et du recours."
+  }
+ ]
+}

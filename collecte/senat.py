@@ -21,7 +21,7 @@ def collecter(general=None, mandats=None, groupes=None):
         pid, nom, prenom = f"senat-{s['Matricule']}", propre(s['Nom_usuel']), propre(s['Prenom_usuel'])
         titre = 'Sénateur' if s['Qualite'] == 'M.' else 'Sénatrice'
         L = sorted(sieges.get(s['Matricule'], []), key=lambda x: x[0] or '')
-        r.fiche(pid, 'personne', f'{prenom} {nom}', nom=[nom, prenom], naiss=iso(s.get('Date_naissance')), deces=iso(s.get('Date_de_deces')), prof=propre(s.get('Description_de_la_profession')) or None,
+        r.fiche(pid, 'personne', f'{prenom} {nom}', nom=[nom, prenom], naiss=iso(s.get('Date_naissance')), deces=iso(s.get('Date_de_deces')), prof=propre(s.get('Description_de_la_profession')) or None, siege=s['Etat'] == 'ACTIF',
                 mandats=[[titre, propre(s.get('Circonscription')), d, f, c, None] for d, f, c in L],
                 liens=[['Fiche Sénat', 'https://www.senat.fr/senateur/' + norm(nom).replace(' ', '_') + '_' + norm(prenom).replace(' ', '_') + s['Matricule'].lower() + '.html']])
     vus = {}

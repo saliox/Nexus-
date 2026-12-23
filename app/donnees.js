@@ -20,11 +20,13 @@ export async function fiche(id) {
 }
 export const activites = async id => (await lire(`activites/${part(id)}.json`))[id] || [];
 
-let idx;
-export async function index() {
-  if (idx) return idx;
-  const { lignes, facettes, types } = await lire('index.json');
-  idx = { lignes, facettes, types, rang: new Map(lignes.map((l, i) => [l[0], i])), mots: lignes.map(l => (norm(l[2]) + ' ' + norm(l[4])).split(' ')), plein: lignes.map(l => norm(l[2])) };
+let idx, complet;
+const ajouter = L => { for (const l of L) { idx.rang.set(l[0], idx.lignes.length); idx.lignes.push(l); const n = norm(l[2]); idx.plein.push(n); idx.mots.push((l[4] ? n + ' ' + norm(l[4]) : n).split(' ')); } };
+// Les acteurs d'abord. Les organisations seulement citées arrivent ensuite, sans bloquer la première recherche.
+export async function index(tout = false) {
+  if (!idx) { const { lignes, facettes, types } = await lire('index.json'); if (!idx) { idx = { lignes: [], facettes, types, rang: new Map(), mots: [], plein: [] }; ajouter(lignes); } }
+  complet ||= lire('index-organisations.json').then(o => { ajouter(o.lignes.map(l => [l[0], 2, l[1], l[2] || 'Citée dans le répertoire des représentants d’intérêts', l[3], l[4], 1, -1])); idx.complet = true; }).catch(() => { complet = null; });
+  if (tout) await complet;
   return idx;
 }
 function proche(a, b, max) { // distance d'édition bornée, inversion de lettres comprise
@@ -42,8 +44,9 @@ function proche(a, b, max) { // distance d'édition bornée, inversion de lettre
   }
   return p[b.length];
 }
-export async function chercher(q, filtre = () => true, limite = 60) {
-  const I = await index(), mots = norm(q).split(' ').filter(Boolean), nq = mots.join(' ');
+const toutes = () => true;
+export async function chercher(q, filtre = toutes, limite = 60) {
+  const I = await index(filtre === toutes ? false : true), mots = norm(q).split(' ').filter(Boolean), nq = mots.join(' ');
   if (!mots.length) return { total: 0, lignes: [], approche: false };
   const passe = flou => {
     const out = [];
@@ -67,6 +70,7 @@ export async function chercher(q, filtre = () => true, limite = 60) {
     return out.sort((a, b) => b[0] - a[0]);
   };
   let r = passe(false), approche = false;
+  if (r.length < 8 && !I.complet) { await complet; r = passe(false); }
   if (!r.length) { r = passe(true); approche = r.length > 0; }
   return { total: r.length, lignes: r.slice(0, limite).map(x => x[1]), approche };
 }

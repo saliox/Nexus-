@@ -51,7 +51,7 @@ async function recherche(p) {
 async function acteurs(p) {
   const t = p.get('t') || 'personne', g = p.get('g') || '', a = p.get('a') ?? (t === 'personne' ? '1' : ''), n = Math.max(1, +p.get('p') || 1), q = p.get('q') || '';
   poser(`<h1 tabindex="-1">Acteurs</h1><p class="squelette">Chargement de l’annuaire…</p>`);
-  const k = tour, I = await index(); if (k !== tour) return;
+  const k = tour, I = await index(t === 'organisation'); if (k !== tour) return;
   const mots = norm(q).split(' ').filter(Boolean);
   let L = I.lignes.filter((l, i) => NOMS[l[1]] === t && (!a || l[6]) && (!g || I.facettes[l[7]] === g) && mots.every(m => I.mots[i].some(w => w.startsWith(m))));
   const tri = p.get('o') || (t === 'personne' ? 'nom' : 'liens');
@@ -160,13 +160,13 @@ const barres = (L, fmt = nb) => { const m = Math.max(...L.map(l => l[1])), h = 3
 async function chiffres() {
   poser('<h1 tabindex="-1">Chiffres</h1><p class="squelette">Chargement…</p>');
   const S = (await lire('etat.json')).stats;
-  const A = Object.entries(S.activites_annee).filter(([a]) => a >= '2017').sort(), C = Object.entries(S.sanctions_annee).sort();
+  const A = Object.entries(S.activites_annee).filter(([a]) => a >= '2017' && +a <= new Date().getFullYear()).sort(), C = Object.entries(S.sanctions_annee).sort();
   const maxC = C.reduce((a, b) => b[1][1] > a[1][1] ? b : a), maxA = A.reduce((a, b) => b[1] > a[1] ? b : a);
   poser(`<h1 tabindex="-1">Chiffres</h1><p class="intro">Calculés à chaque mise à jour à partir des registres. Une hausse peut venir d’une obligation nouvelle ou de meilleures déclarations, pas seulement d’une activité plus forte.</p>
-    <h2>Actions de lobbying déclarées par année</h2><p>Le maximum est atteint en ${maxA[0]}, avec ${nb(maxA[1])} actions. L’année en cours est incomplète : les déclarations arrivent l’année suivante.</p>${barres(A)}
+    <h2>Actions de lobbying déclarées par année</h2><p>Le maximum est atteint en ${maxA[0]}, avec ${nb(maxA[1])} actions. L’année en cours est incomplète : les déclarations arrivent l’année suivante. Les exercices les plus anciens ne sont plus publiés par la Haute Autorité.</p>${barres(A)}
     <h2>Domaines les plus visés</h2><div class="cadre"><table><thead><tr><th>Domaine</th><th class="num">Actions</th></tr></thead><tbody>${S.domaines.slice(0, 15).map(([d, n]) => `<tr><td>${esc(d)}</td><td class="num">${nb(n)}</td></tr>`).join('')}</tbody></table></div>
     <h2>Publics contactés</h2><div class="cadre"><table><thead><tr><th>Catégorie</th><th class="num">Actions</th></tr></thead><tbody>${S.publics.slice(0, 8).map(([d, n]) => `<tr><td>${esc(d)}</td><td class="num">${nb(n)}</td></tr>`).join('')}</tbody></table></div>
-    <h2>Dépenses de lobbying les plus élevées</h2><p class="note">Dernier exercice déclaré. Le registre publie des fourchettes, pas des montants exacts. À fourchette égale, l’ordre suit le nombre d’actions.</p><div class="cadre"><table class="empile"><thead><tr><th>Organisation</th><th>Fourchette</th><th class="num">Exercice</th></tr></thead><tbody>${S.depenses.slice(0, 40).map(d => `<tr><td data-l="Organisation"><a href="#/fiche/${encodeURIComponent(d[0])}">${esc(d[1])}</a></td><td data-l="Fourchette">${esc(d[2])}</td><td class="num" data-l="Exercice">${d[4]}</td></tr>`).join('')}</tbody></table></div>
+    <h2>Dépenses de lobbying les plus élevées</h2><p class="note">Dernier exercice déclaré. Le registre publie des fourchettes, pas des montants exacts. Les exercices sans aucune action déclarée sont écartés, car ils contiennent des erreurs de saisie. À fourchette égale, l’ordre suit le nombre d’actions.</p><div class="cadre"><table class="empile"><thead><tr><th>Organisation</th><th>Fourchette</th><th class="num">Exercice</th></tr></thead><tbody>${S.depenses.slice(0, 40).map(d => `<tr><td data-l="Organisation"><a href="#/fiche/${encodeURIComponent(d[0])}">${esc(d[1])}</a></td><td data-l="Fourchette">${esc(d[2])}</td><td class="num" data-l="Exercice">${d[4]}</td></tr>`).join('')}</tbody></table></div>
     <h2>Sanctions de l’Autorité de la concurrence</h2><p>L’année ${maxC[0]} totalise ${euros(maxC[1][1])}, avant recours éventuels.</p>${barres(C.map(([a, v]) => [a, v[1]]), euros)}
     <div class="cadre"><table><thead><tr><th>Année</th><th class="num">Décisions</th><th class="num">Montant</th></tr></thead><tbody>${C.map(([a, v]) => `<tr><td>${a}</td><td class="num">${v[0]}</td><td class="num">${euros(v[1])}</td></tr>`).join('')}</tbody></table></div>
     <h2>Élus en fonction par groupe</h2><div class="cadre"><table><thead><tr><th>Groupe</th><th class="num">Élus</th></tr></thead><tbody>${Object.entries(S.elus).sort((a, b) => b[1] - a[1]).map(([g, n]) => `<tr><td><a href="#/acteurs?t=personne&a=1&g=${encodeURIComponent(g)}">${esc(g)}</a></td><td class="num">${n}</td></tr>`).join('')}</tbody></table></div>`);

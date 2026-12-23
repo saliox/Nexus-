@@ -1,0 +1,234 @@
+{
+ "verifie_le": "2026-12-23",
+ "relu": false,
+ "titre": "Eaux minérales : traitements interdits",
+ "domaine": "Eau et alimentation",
+ "date": "2025-05-14",
+ "accroche": "Rapports du Sénat. Enquêtes judiciaires en cours.",
+ "procedure": "Informations judiciaires en cours",
+ "preuve": "Source primaire consultée",
+ "resume": [
+  {
+   "t": "Nestlé Waters et Sources Alma ont utilisé sur des eaux minérales naturelles des traitements que la réglementation interdit. Deux rapports du Sénat documentent ces pratiques et la réaction de l’État.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "La commission d’enquête du Sénat juge cette réaction tardive, insuffisante et peu transparente.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Sources Alma : après le signalement d’un salarié, des perquisitions ont eu lieu en décembre 2020. La répression des fraudes a relevé des traitements interdits et des étiquetages non conformes.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "t": "Nestlé Waters a reconnu le 31 août 2021, auprès du cabinet de la ministre de l’Industrie, l’usage de filtres à charbon actif et de lampes à ultraviolets.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Les traitements ont cessé fin 2022 dans les Vosges et en août 2023 dans le Gard. Ils ont été remplacés par une microfiltration dont la légalité est discutée.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "La Commission européenne n’a pas été informée entre août 2021 et janvier 2024.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2020-12",
+   "t": "Perquisitions chez Sources Alma.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2021-08-31",
+   "t": "Nestlé Waters reconnaît les traitements auprès du gouvernement.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2024-01-30",
+   "t": "Révélations du Monde et de Radio France.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2024-09-10",
+   "t": "Validation à Épinal d’une convention judiciaire d’intérêt public avec Nestlé Waters.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2024-10-16",
+   "t": "Rapport d’information du Sénat n° 42.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2025-02",
+   "t": "Deux informations judiciaires ouvertes à Paris après des plaintes de Foodwatch.",
+   "s": [
+    3
+   ]
+  },
+  {
+   "d": "2025-05-14",
+   "t": "Rapport de la commission d’enquête du Sénat n° 628.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2025-11-18",
+   "t": "Le tribunal judiciaire de Nanterre, statuant en référé, rejette la demande de retrait des bouteilles Perrier déposée par l’UFC-Que Choisir.",
+   "s": [
+    4
+   ]
+  },
+  {
+   "d": "2026-05-19",
+   "t": "Perquisitions sur plusieurs sites de Nestlé Waters, selon la presse.",
+   "s": [
+    5
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-nestle-waters",
+   "nom": "Nestlé Waters",
+   "role": "Mise en cause. A signé une convention judiciaire à Épinal pour les sites des Vosges",
+   "etape": "information judiciaire",
+   "type": "organisation"
+  },
+  {
+   "id": "nom-sources-alma",
+   "nom": "Sources Alma",
+   "role": "Mise en cause",
+   "etape": "information judiciaire",
+   "type": "organisation"
+  },
+  {
+   "id": "siren-795067164",
+   "nom": "Foodwatch",
+   "role": "Partie plaignante",
+   "etape": "partie plaignante",
+   "type": "organisation"
+  },
+  {
+   "id": "siren-377750203",
+   "nom": "UFC-Que Choisir",
+   "role": "Demanderesse, déboutée en référé en novembre 2025",
+   "etape": "partie plaignante",
+   "type": "organisation"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Nestlé Waters",
+   "t": "invoque des écarts microbiologiques liés au changement climatique et la sécurité des consommateurs. L’entreprise dit n’avoir détecté aucun risque sanitaire sur les produits finis.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "de": "Nestlé Waters",
+   "t": "a salué la décision de novembre 2025, qui confirme selon elle que la sécurité des eaux Perrier a toujours été garantie.",
+   "s": [
+    6
+   ]
+  }
+ ],
+ "limites": [
+  "Aucune condamnation n’a été prononcée. Une information judiciaire n’est pas une mise en examen.",
+  "Les perquisitions de mai 2026 reposent sur une seule source de presse.",
+  "La réponse de Sources Alma n’a pas été trouvée dans les documents consultés.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Eaux minérales naturelles : préserver la pureté à la source, synthèse du rapport n° 628",
+   "editeur": "Sénat",
+   "url": "https://www.senat.fr/rap/r24-628-1/r24-628-1-syn.pdf",
+   "date": "2025-05-14",
+   "primaire": true,
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 2,
+   "titre": "Contrôle des traitements des eaux minérales, rapport d’information n° 42",
+   "editeur": "Sénat",
+   "url": "https://www.senat.fr/rap/r24-042/r24-0422.html",
+   "date": "2024-10-16",
+   "primaire": true,
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 3,
+   "titre": "Deux informations judiciaires ouvertes après les plaintes de Foodwatch",
+   "editeur": "France 3 Régions",
+   "url": "https://france3-regions.franceinfo.fr/occitanie/gard/nimes/scandale-des-eaux-minerales-traitees-deux-informations-judiciaires-ouvertes-apres-les-plaintes-de-l-association-foodwatch-3107764.html",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 4,
+   "titre": "Nestlé Waters peut continuer la vente de Perrier",
+   "editeur": "Le Club des juristes",
+   "url": "https://www.leclubdesjuristes.com/en-bref/nestle-waters-peut-continuer-la-vente-de-perrier-sous-lappellation-eau-minerale-naturelle-12999/",
+   "date": "2025-11-18",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 5,
+   "titre": "La justice frappe à la porte des usines Perrier et Vittel",
+   "editeur": "Entrevue",
+   "url": "https://entrevue.fr/police-justice/eaux-minerales-contaminees-la-justice-frappe-a-la-porte-des-usines-perrier-et-vittel/",
+   "date": "2026-05-19",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 6,
+   "titre": "Perrier : le tribunal de Nanterre donne raison à Nestlé Waters",
+   "editeur": "Objectif Gard",
+   "url": "https://www.objectifgard.com/economie/vergeze-perrier-le-tribunal-de-nanterre-donne-raison-a-nestle-waters-155611.php",
+   "date": "2025-11-18",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  }
+ ],
+ "corrections": [
+  {
+   "d": "2026-12-23",
+   "t": "Les deux rapports du Sénat étaient confondus. Ils sont maintenant distingués."
+  }
+ ]
+}

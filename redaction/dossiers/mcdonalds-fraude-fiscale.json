@@ -1,0 +1,126 @@
+{
+ "verifie_le": "2026-12-23",
+ "relu": false,
+ "titre": "McDonald’s : accord pour des faits de fraude fiscale",
+ "domaine": "Fiscalité",
+ "date": "2022-06-16",
+ "accroche": "1,245 Md€ au total. Poursuites éteintes par un accord.",
+ "procedure": "Convention judiciaire, poursuites éteintes",
+ "preuve": "Source primaire consultée",
+ "resume": [
+  {
+   "t": "Trois sociétés du groupe McDonald’s ont conclu avec le parquet national financier une convention judiciaire d’intérêt public, validée le 16 juin 2022.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "L’amende est de 508 millions d’euros. Avec le règlement conclu avec l’administration fiscale, le total atteint 1,245 milliard d’euros.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "L’enquête portait notamment sur le doublement des redevances payées par les entités françaises aux sociétés détentrices de la marque.",
+   "s": [
+    3
+   ]
+  },
+  {
+   "t": "L’enquête a suivi une plainte du comité d’entreprise de McDonald’s Ouest Parisien.",
+   "s": [
+    4
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2016",
+   "t": "Ouverture de l’enquête préliminaire.",
+   "s": [
+    4
+   ]
+  },
+  {
+   "d": "2022-05-31",
+   "t": "Signature de la convention.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2022-06-16",
+   "t": "Validation par le président du tribunal judiciaire de Paris.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "siren-722003936",
+   "nom": "McDonald’s France",
+   "role": "Signataire de l’accord",
+   "etape": "convention judiciaire d’intérêt public",
+   "type": "organisation",
+   "montant": 508000000.0
+  },
+  {
+   "id": "nom-parquet-national-financier",
+   "nom": "Parquet national financier",
+   "role": "Autorité de poursuite",
+   "etape": "autorité",
+   "type": "institution",
+   "qualite": "Autorité judiciaire"
+  }
+ ],
+ "reponses": [],
+ "limites": [
+  "Une convention judiciaire n’est pas une condamnation.",
+  "L’amende est partagée entre trois sociétés du groupe. Elle est affichée ici pour la société française.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Communiqué du procureur de la République financier",
+   "editeur": "Parquet national financier",
+   "url": "https://www.tribunal-de-paris.justice.fr/sites/default/files/2022-06/CP%20CJIP%20MC%20DONALD%27S%2016%20JUIN%202022.pdf",
+   "date": "2022-06-16",
+   "primaire": true,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 2,
+   "titre": "Amende d’intérêt public de 508 millions d’euros",
+   "editeur": "Le Club des juristes",
+   "url": "https://www.leclubdesjuristes.com/justice/amende-dinteret-public-de-508-millions-deuros-mcdo-na-pas-la-frite-630/",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 3,
+   "titre": "Ça se passe comme ça devant le PNF",
+   "editeur": "Option Finance",
+   "url": "https://www.lpalaw.com/wp-content/uploads/2022/07/2022.07-Option-Finance-PNF.pdf",
+   "date": "2022-07-11",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 4,
+   "titre": "McDonald’s va payer plus d’un milliard d’euros en France",
+   "editeur": "Option Finance",
+   "url": "https://www.optionfinance.fr/info-financiere-en-continu/d/2022-06-16-la-valeur-du-jour-a-wall-street-fraude-fiscale-mcdonalds-va-payer-plus-dun-milliard-deuros-en-france-pour-eviter-des-poursuites.html",
+   "date": "2022-06-16",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  }
+ ]
+}

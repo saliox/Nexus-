@@ -144,7 +144,7 @@ async function voisinage(page, id, o) {
 
 async function chemin(page, a, b, o) {
   page.innerHTML = '<p class="squelette">Recherche d’un chemin…</p>';
-  const [I, G] = await Promise.all([index(), lire('graphe.json')]); if (!o.actuel()) return;
+  const [I, G] = await Promise.all([index(true), lire('graphe.json')]); if (!o.actuel()) return;
   const ra = I.rang.get(a), rb = I.rang.get(b), exclus = new Set(['groupe', 'gouvernement', 'etudes', 'parrainage'].map(g => G.genres.indexOf(g)));
   if (ra == null || rb == null) { page.innerHTML = '<h1 tabindex="-1">Acteur introuvable</h1><p><a href="#/reseau">Recommencer</a></p>'; return; }
   const V = new Map(), E = G.aretes, ajout = (x, y) => { let s = V.get(x); if (!s) V.set(x, s = []); s.push(y); };

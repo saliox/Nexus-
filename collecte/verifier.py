@@ -8,8 +8,9 @@ pb = []
 def exige(c, m):
     if not c: pb.append(m)
 index = json.loads((D / 'index.json').read_text(encoding='utf-8'))
-ids = {l[0] for l in index['lignes']}
-exige(len(ids) == len(index['lignes']), 'Identifiants en double dans l’index')
+lignes = index['lignes'] + json.loads((D / 'index-organisations.json').read_text(encoding='utf-8'))['lignes']
+ids = {l[0] for l in lignes}
+exige(len(ids) == len(lignes), 'Identifiants en double dans l’index')
 n, orphelines = 0, 0
 for p in sorted((D / 'fiches').glob('*.json')):
     t = p.read_text(encoding='utf-8')

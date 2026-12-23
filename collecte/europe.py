@@ -40,7 +40,7 @@ def collecter(cache=None):
     for m, d in zip(tous, details):
         i, a = m['identifier'], actuels.get(m['identifier'])
         nom, prenom = titre_nom(m['familyName']), titre_nom(m['givenName'])
-        M = [['Député européen', 'France', x, y, None, None] for x, y in d.get('mandats', [])] or [['Député européen', 'France', None, None, None, None]]
+        M = [['Membre du Parlement européen', 'France', x, y, None, None] for x, y in d.get('mandats', [])] or [['Membre du Parlement européen', 'France', None, None, None, None]]
         r.fiche(f'pe-{i}', 'personne', f'{prenom} {nom}', nom=[nom, prenom], naiss=d.get('naiss'), deces=d.get('deces'), mandats=M, ue=bool(a),
                 liens=[['Fiche Parlement européen', f'https://www.europarl.europa.eu/meps/fr/{i}']])
         if a and (g := propre(a.get('api:political-group'))):

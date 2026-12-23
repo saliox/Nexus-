@@ -61,8 +61,11 @@ def collecter(octets=None):
                 genre_fiche = {'GP': 'Groupe parlementaire à l’Assemblée nationale', 'PARPOL': 'Parti ou groupement politique', 'COMPER': 'Commission permanente de l’Assemblée nationale',
                                'GE': 'Groupe d’études de l’Assemblée nationale', 'GEVI': 'Groupe d’études à vocation internationale', 'GA': 'Groupe d’amitié de l’Assemblée nationale',
                                'CNPE': 'Commission d’enquête de l’Assemblée nationale', 'ORGEXTPARL': 'Organisme extraparlementaire', 'DELEG': 'Délégation de l’Assemblée nationale'}[o['codeType']]
-                r.fiche(oid, 'parti' if o['codeType'] == 'PARPOL' else 'institution', o['libelle'], s=genre_fiche + (f', {leg}e législature' if leg and not reunir else ''),
-                        al=[x for x in {nul(o.get('libelleAbrev')), nul(o.get('libelleAbrege'))} if x and x != o['libelle'] and len(x) < 40],
+                libelle = propre(o['libelle'])
+                if o['codeType'] == 'GA' and 'amiti' not in libelle.lower(): libelle = 'Groupe d’amitié ' + libelle
+                if o['codeType'] == 'GE' and 'groupe' not in libelle.lower(): libelle = 'Groupe d’études ' + libelle[:1].lower() + libelle[1:] if libelle[:2] != libelle[:2].upper() else 'Groupe d’études ' + libelle
+                r.fiche(oid, 'parti' if o['codeType'] == 'PARPOL' else 'institution', libelle, s=genre_fiche + (f', {leg}e législature' if leg and not reunir else ''),
+                        al=[x for x in {nul(o.get('libelleAbrev')), nul(o.get('libelleAbrege'))} if x and x != o['libelle'] and 1 < len(x) < 40 and x not in ('GE', 'GA')],
                         fin=iso((o.get('viMoDe') or {}).get('dateFin')) if not reunir else None)
                 q = nul((m.get('infosQualite') or {}).get('libQualite'))
                 r.relation(pid, genre, oid, iso(m.get('dateDebut')), iso(m.get('dateFin')), q if q and q != 'Membre' else None)

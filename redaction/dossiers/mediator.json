@@ -1,0 +1,129 @@
+{
+ "verifie_le": "2026-12-23",
+ "relu": false,
+ "titre": "Mediator : condamnation des laboratoires Servier",
+ "domaine": "Santé",
+ "date": "2023-12-20",
+ "accroche": "Condamnation en appel. Pourvoi annoncé.",
+ "procedure": "Condamnation non définitive, pourvoi annoncé",
+ "preuve": "Source primaire consultée",
+ "resume": [
+  {
+   "t": "La cour d’appel de Paris a condamné le 20 décembre 2023 les laboratoires Servier pour tromperie aggravée, homicides et blessures involontaires, obtention frauduleuse d’autorisation et escroquerie.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Elle leur impose de rembourser environ 415 millions d’euros à l’assurance maladie et aux complémentaires santé.",
+   "s": [
+    3
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "En première instance, en 2021, le tribunal avait écarté l’escroquerie. La cour d’appel l’a retenue.",
+   "s": [
+    1,
+    3
+   ]
+  },
+  {
+   "t": "Le procès en appel a duré 99 audiences.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2021-03",
+   "t": "Condamnation en première instance, relaxe pour l’escroquerie.",
+   "s": [
+    4
+   ]
+  },
+  {
+   "d": "2023-12-20",
+   "t": "Arrêt de la cour d’appel de Paris. Servier annonce un pourvoi en cassation.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "siren-085480796",
+   "nom": "Laboratoires Servier",
+   "role": "Condamnée en appel",
+   "etape": "condamnation non définitive",
+   "type": "organisation"
+  },
+  {
+   "id": "nom-assurance-maladie",
+   "nom": "Assurance maladie",
+   "role": "Partie civile, indemnisée",
+   "etape": "partie plaignante",
+   "type": "institution",
+   "qualite": "Organisme public"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Servier",
+   "t": "juge la décision « décevante à bien des égards » et a formé un pourvoi en cassation.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "limites": [
+  "L’issue du pourvoi n’a pas été retrouvée. Tant qu’elle n’est pas connue, la condamnation est présentée comme non définitive.",
+  "Une personne physique a aussi été condamnée. Elle n’est pas nommée ici.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Décision de la cour d’appel de Paris dans le dossier dit du Mediator",
+   "editeur": "Cour d’appel de Paris",
+   "url": "https://www.cours-appel.justice.fr/sites/default/files/2023-12/Communiqu%C3%A9%20de%20presse_Cour%20d%27appel%20de%20Paris_20_12_2023_MEDIATOR.pdf",
+   "date": "2023-12-20",
+   "primaire": true,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 2,
+   "titre": "Servier condamné en appel à rembourser plus de 415 millions",
+   "editeur": "Le Quotidien du médecin",
+   "url": "https://cardiologie.lequotidiendumedecin.fr/sante-societe/politique-de-sante/mediator-servier-condamne-en-appel-rembourser-plus-de-415-millions-la-secu",
+   "date": "2023-12-20",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 3,
+   "titre": "L’Assurance Maladie se félicite de la condamnation",
+   "editeur": "Assurance maladie, copie Université Paris-Saclay",
+   "url": "https://ecampus.paris-saclay.fr/pluginfile.php/3367702/mod_resource/content/1/20231220_CP%20Mediator.pdf",
+   "date": "2023-12-20",
+   "primaire": true,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 4,
+   "titre": "Le procès en appel du Mediator",
+   "editeur": "Prescrire",
+   "url": "https://prescrire.org/Fr/9A4FAE604CBB4AF99663191FF6077915/Download.aspx",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  }
+ ]
+}

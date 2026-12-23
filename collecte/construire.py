@@ -69,7 +69,7 @@ def fusionner_personnes(F, R):
                 alias[id] = autre
                 g['mandats'] = g.get('mandats', []) + f.get('mandats', [])
                 g['liens'] = g.get('liens', []) + f.get('liens', [])
-                for k in ('prof', 'deces', 'hatvp', 'ue', 'ministres'):
+                for k in ('prof', 'deces', 'hatvp', 'ue', 'ministres', 'siege'):
                     if f.get(k) and not g.get(k): g[k] = f[k]
                 break
         else:
@@ -118,12 +118,12 @@ def gouvernements(F, R, rec):
     # suite du fichier historique : l'Assemblée publie les gouvernements récents
     suite = sorted([x for x in (an or {'annexes': {}})['annexes'].get('gouvernements', []) if x[1] and x[1] > '2024-12-13'], key=lambda x: x[1])
     for lib, deb, fin in suite:
-        F[f'gouv-{slug(lib)}-{deb[:4]}'] = {'id': f'gouv-{slug(lib)}-{deb[:4]}', 't': 'institution', 'n': 'Gouvernement ' + titre_nom(lib), 's': f'Gouvernement formé en {deb[:4]}', 'debut': deb, 'fin': fin}
+        F[f'gouv-{slug(lib)}-{deb[:4]}'] = {'id': f'gouv-{slug(lib)}-{deb[:4]}', 't': 'institution', 'n': 'Gouvernement ' + re.sub(r'\b(Ii|Iii|Iv)\b', lambda m: m[0].upper(), titre_nom(lib)), 's': f'Gouvernement formé en {deb[:4]}', 'debut': deb, 'fin': fin}
     for id, f in list(F.items()):
         for genre, lib, _, qual, deb, fin in f.pop('ministres', []) if f['t'] == 'personne' else []:
             cible = [x for x in suite if deb and x[1] <= deb <= (x[2] or AUJ)]
             if genre == 'MINISTERE' and cible:
-                R.append([id, 'gouvernement', f'gouv-{slug(cible[-1][0])}-{cible[-1][1][:4]}', deb, fin, f'{qual}, {lib}' if qual else lib, None])
+                R.append([id, 'gouvernement', f'gouv-{slug(cible[-1][0])}-{cible[-1][1][:4]}', deb, fin, lib if not qual or qual.lower() in lib.lower() else f'{qual}, {lib}', None])
 
 
 def presidentielles(F, R, rec):
@@ -143,7 +143,7 @@ def presidentielles(F, R, rec):
             id = cand[(an, brut)] = candidat(brut, an)
             F[id].setdefault('pres', []).append([int(an), n])
             totaux[an].append([id, n])
-    role = {'an': 'Député', 'senat': 'Sénat', 'pe': 'Député européen'}
+    role = {'an': 'Député', 'senat': 'Sénat', 'pe': 'Membre du Parlement'}
     perdus = 0
     for an, ch, nom, prenom, dep, brut, quand, page in p['annexes']['parrainages']:
         actif = lambda f: any(m[0].startswith(role[ch]) and (ch == 'pe' or 'europ' not in m[0]) and (not m[2] or m[2] <= quand) and (not m[3] or m[3] >= quand) for m in f.get('mandats', []))
@@ -193,7 +193,9 @@ def consolider(R):
     return sorted(out, key=lambda r: tuple(x or '' for x in r))
 
 
-def an4(x): return x[:4] if x else '?'
+def duree(a, b):
+    a, b = (a or '?')[:4], b[:4] if b else ''
+    return a if a == b else f'{a}–{b}' if b else f'depuis {a}'
 
 
 def resumer(F, R):
@@ -203,19 +205,25 @@ def resumer(F, R):
         if f['t'] != 'personne': continue
         M = f['mandats'] = sorted(f.get('mandats', []), key=lambda m: (m[2] or '', m[0]), reverse=True)
         gvt = sorted([r for r in sortants[id] if r[1] == 'gouvernement'], key=lambda r: r[3] or '', reverse=True)
-        en_cours = [m for m in M if not m[3] and m[2] and not f.get('deces') and (m[0] != 'Député européen' or f.get('ue'))]
-        if f.pop('ue', None) and not any(m[0] == 'Député européen' for m in en_cours): en_cours.append(['Député européen', 'France', None, None, None, None])
+        en_cours = [m for m in M if not m[3] and m[2] and not f.get('deces') and (m[0] != 'Membre du Parlement européen' or f.get('ue')) and (not m[0].startswith('Sénat') or f.get('siege'))]
+        f.pop('siege', None)
+        if f.pop('ue', None) and not any(m[0] == 'Membre du Parlement européen' for m in en_cours): en_cours.append(['Membre du Parlement européen', 'France', None, None, None, None])
         groupe = next((F[r[2]] for r in sorted(sortants[id], key=lambda r: r[3] or '', reverse=True) if r[1] == 'groupe' and not r[4]), None)
         ministre = [r for r in gvt if not r[4] and (r[3] or '') > '2025-06']
         if ministre: s, f['actif'] = ministre[0][5], 1
         elif en_cours:
             m = en_cours[0]; f['actif'] = 1
             s = m[0] + (f' ({m[1]})' if m[1] and m[1] != 'France' else '') + (f", {(groupe.get('al') or [groupe['n']])[0] if len(groupe['n']) > 34 else groupe['n']}" if groupe else '')
-        elif gvt and (not M or 'remier' in (gvt[0][5] or '')): s = f"{gvt[0][5]} ({an4(gvt[0][3])}–{an4(gvt[0][4])})"
+        elif any(m[0].startswith('Président de la Rép') for m in M):
+            P = [m for m in M if m[0].startswith('Président de la Rép')]; s = f"Président de la République ({duree(min(m[2] for m in P), None if not P[0][3] else max(m[3] for m in P))})"
+            if not P[0][3]: f['actif'] = 1
+        elif any((r[5] or '').lower().startswith('premier ministre') for r in gvt):
+            P = [r for r in gvt if (r[5] or '').lower().startswith('premier ministre')]; s = f"Premier ministre ({duree(min(r[3] for r in P), max(r[4] or '' for r in P) or None)})"
+        elif gvt and not M: s = f"{gvt[0][5]} ({duree(gvt[0][3], gvt[0][4])})"
         elif M:
             deb, fin = min((m[2] for m in M if m[2]), default=None), max((m[3] for m in M if m[3]), default=None)
             noms = list(dict.fromkeys(m[0] for m in M))
-            s = ', '.join(noms[:2]) + (f' ({an4(deb)}–{an4(fin)})' if deb else '')
+            s = ', '.join(noms[:2]) + (f' ({duree(deb, fin)})' if deb else '')
         elif f.get('pres'): s = 'Proposé au parrainage présidentiel en ' + ' et '.join(str(p[0]) for p in sorted(f['pres']))
         else: s = 'Personnalité politique'
         f['s'] = s
@@ -295,7 +303,11 @@ def principal():
     fac = sorted({f['fac'] for f in F.values() if f.get('fac')})
     index = sorted(([id, TYPES.index(f['t']), f['n'], f.get('s', ''), '|'.join(f.get('al', [])), poids[id], f.get('actif', 0) if f['t'] == 'personne' else 0 if f.get('cesse') or f.get('fin') else 1,
                      fac.index(f['fac']) if f.get('fac') else -1] for id, f in F.items()), key=lambda x: (-x[5], x[0]))
-    ecrire(SORTIE / 'index.json', {'types': TYPES, 'facettes': fac, 'lignes': index})
+    # deux index : les acteurs d'abord, les organisations seulement citées ensuite
+    index.sort(key=lambda x: x[1] == 2)
+    n = sum(x[1] != 2 for x in index)
+    ecrire(SORTIE / 'index.json', {'types': TYPES, 'facettes': fac, 'lignes': index[:n]})
+    ecrire(SORTIE / 'index-organisations.json', {'lignes': [[x[0], x[2], '' if x[3].startswith('Citée dans le répertoire') else x[3], x[4], x[5]] for x in index[n:]]})
     rang = {x[0]: i for i, x in enumerate(index)}
     genres = ['client', 'membre', 'sanction', 'dossier', 'parrainage', 'gouvernement', 'rattachement', 'organisme', 'enquete', 'etudes', 'groupe']
     ecrire(SORTIE / 'graphe.json', {'genres': genres, 'aretes': [v for r in R if r[1] in genres for v in (rang[r[0]], rang[r[2]], genres.index(r[1]))]})
@@ -304,7 +316,7 @@ def principal():
     stats = {'fiches': Counter(f['t'] for f in F.values()), 'relations': Counter(r[1] for r in R), 'activites': sum(map(len, act.values())),
              'activites_annee': Counter(a[0] for L in act.values() for a in L), 'domaines': Counter(dico['domaines'][d] for L in act.values() for a in L for d in a[2]).most_common(40),
              'publics': Counter(re.split(' - ', dico['publics'][d])[0] for L in act.values() for a in L for d in a[3]).most_common(12),
-             'depenses': [[id, f['n'], f['exercices'][k][2], f['exercices'][k][3], f['exercices'][k][0][:4], f['nact']] for id, f in F.items() if f.get('exercices') for k in [next((i for i, e in enumerate(f['exercices']) if e[2]), None)] if k is not None],
+             'depenses': [[id, f['n'], f['exercices'][k][2], f['exercices'][k][3], f['exercices'][k][0][:4], f['nact']] for id, f in F.items() if f.get('exercices') for k in [next((i for i, e in enumerate(f['exercices']) if e[2] and e[5]), None)] if k is not None],
              'sanctions_annee': {}, 'elus': Counter(f['fac'] for f in F.values() if f.get('fac') and f.get('actif')), 'actifs': sum(1 for f in F.values() if f.get('actif')), 'fusions': len(alias), 'parrainages': totaux}
     stats['depenses'] = sorted(stats['depenses'], key=lambda x: (-x[3], -x[5], x[1]))[:100]
     for f in F.values():

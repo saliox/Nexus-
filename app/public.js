@@ -65,3 +65,23 @@ export async function verifications(o, p) {
     <p class="note" role="status">${o.plusieurs(L.length, 'vérification', 'vérifications')}</p><ul class="liste">${L.slice(0, 200).map(l => `<li class="act"><p>« ${esc(l[2])} »</p><p class="etiq">${l[0] ? `<a href="${va(l[0])}">${esc(l[1])}</a>` : esc(l[1])}${l[7] ? `, ${jour(l[7])}` : ''}</p><p class="etiq"><b>${esc(l[3])}</b>, selon ${esc(l[4])}. <a href="${lien(l[6])}" rel="noopener">Lire la vérification du ${jour(l[5])}</a></p></li>`).join('')}</ul>
     <p class="src">Source : ${src}. Une affirmation est rattachée à une fiche seulement si le média nomme son auteur et si ce nom est unique dans le registre.</p>`);
 }
+
+/* ---------- décisions des autorités ---------- */
+const AUT = { adlc: ['Autorité de la concurrence', 'concurrence'], amf: ['Autorité des marchés financiers', 'amf'], cjip: ['Conventions judiciaires', 'cjip'], cnil: ['CNIL', 'cnil'] };
+export async function autorites(o, p) {
+  o.poser('<h1 tabindex="-1">Décisions des autorités</h1><p class="squelette">Chargement…</p>');
+  const encore = o.actuel(), D = await o.lire('autorites.json'), a = AUT[p.get('a')] ? p.get('a') : 'adlc', q = p.get('q') || '', src = await o.releve([AUT[a][1]]); if (!encore()) return;
+  const onglets = `<nav class="sommaire" aria-label="Autorité"><ul>${Object.entries(AUT).map(([k, v]) => `<li><a href="#/autorites?a=${k}"${k === a ? ' aria-current="true"' : ''}>${v[0]}</a></li>`).join('')}</ul></nav>`;
+  const filtre = `<form class="filtres" data-filtres><input type="hidden" name="a" value="${a}"><label>${a === 'cnil' ? 'Activité ou manquement' : 'Entreprise ou sujet'}<input class="texte" name="q" value="${esc(q)}" autocomplete="off"></label></form>`;
+  const TEXTE = { adlc: 'Sanctions depuis 2009. Un recours a pu les modifier ou les annuler : cette liste ne le suit pas encore.', amf: 'Décisions de la commission des sanctions depuis 2020. Seules les sociétés sont nommées. Les décisions qui ne visent que des particuliers ne sont pas reprises.', cjip: 'Accords signés par des entreprises avec le parquet national financier. L’entreprise paie une amende et les poursuites s’arrêtent. Ce n’est pas une condamnation.', cnil: 'Sanctions pour non-respect des données personnelles. La CNIL décrit souvent l’organisme sans le nommer : Nexus ne cherche pas à l’identifier.' };
+  let corps;
+  if (a === 'cnil') {
+    if (!D.cnil) corps = '<p>Source momentanément indisponible.</p>';
+    else { const L = D.cnil.decisions.filter(d => !q || norm(d[1] + ' ' + d[2].join(' ')).includes(norm(q)));
+      corps = `<h2>Amendes par année</h2>${barres(D.cnil.annees, euros)}<p class="note">Totaux publiés par la CNIL, avant recours éventuels.</p><h2>Décisions</h2>${filtre}<p class="note" role="status">${o.plusieurs(L.length, 'décision', 'décisions')}</p><ul class="liste">${L.slice(0, 120).map(d => `<li class="act"><p>${esc(d[1])}</p><p class="etiq"><b>${jour(d[0])}</b>. ${esc(d[3])}${d[6] ? '. Procédure simplifiée' : ''}</p><p class="etiq">${d[2].map(esc).join(' ; ')}</p>${d[5] ? `<p class="etiq"><a href="${lien(d[5])}" rel="noopener">Lire la délibération</a></p>` : ''}</li>`).join('')}</ul>${L.length > 120 ? '<p class="note">Les 120 plus récentes sont affichées. Ajoute un mot pour préciser.</p>' : ''}`; }
+  } else {
+    const L = D.decisions.filter(d => d[2] === a && (!q || norm(d[1] + ' ' + d[6].map(x => x[1]).join(' ')).includes(norm(q)))), total = L.reduce((n, d) => n + d[4], 0);
+    corps = `${filtre}<p class="note" role="status">${o.plusieurs(L.length, 'décision', 'décisions')}${a === 'adlc' && total ? `, ${euros(total)} au total avant recours` : ''}</p><ul class="liste">${L.map(d => `<li class="act"><p><a href="${va(d[0])}">${esc(d[1].replace(/^Convention judiciaire : /, ''))}</a></p><p class="etiq">${d[3] ? `<b>${jour(d[3])}</b>. ` : ''}${d[4] ? euros(d[4]) : a === 'adlc' ? '' : 'Montant à lire dans le document'}${d[5] ? '. Recours signalé' : ''}</p><p class="etiq">${d[7].map(l => `<a href="${lien(l[1])}" rel="noopener">${esc(l[0])}</a>`).join(', ')}</p></li>`).join('')}</ul>`;
+  }
+  o.poser(`<h1 tabindex="-1">Décisions des autorités</h1><p class="intro">${TEXTE[a]}</p>${onglets}${corps}<p class="src">Source : ${src}. La répression des fraudes (DGCCRF) refuse la lecture automatique de son site : ses décisions ne sont pas encore reprises.</p>`);
+}

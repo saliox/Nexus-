@@ -22,6 +22,7 @@ export const symbole = e => {
 // [titre vu depuis l'origine, titre vu depuis la cible, phrase]
 export const REL = {
   dossier: ['Dossiers', 'Acteurs du dossier', (a, b, d) => `${a}, ${d || 'cité'} dans « ${b} »`],
+  convention: ['Conventions judiciaires', 'Entreprise signataire', (a, b, d) => `${a} a signé une convention judiciaire d’intérêt public${d > 0 ? `, ${euros(+d)} d’amende` : ''}. Ce n’est pas une condamnation`],
   sanction: ['Décisions de sanction', 'Entreprises sanctionnées', (a, b, d) => `${a}, sanctionnée${d > 0 ? ' à hauteur de ' + euros(+d) : ''} : ${b}`],
   propriete: ['Possède', 'Propriétaires', (a, b, d) => `${a} possède ${d ? (/contr/.test(d) ? 'le contrôle de ' : d + ' de ') : ''}${b}`],
   dirige: ['Fonctions dans des entreprises', 'Dirigeants connus du registre', (a, b, d) => `${a} exerce une fonction dans ${b}${d ? ` (${d.toLowerCase()})` : ''}`],

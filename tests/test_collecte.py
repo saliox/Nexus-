@@ -2,7 +2,7 @@
 import io, json, sys, unittest, zipfile
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'collecte'))
-import assemblee, commun, concurrence, construire, controle, declarations, entreprises, lobbying, marches, medias, partis, presidentielle, senat, sondages, verifications, votes  # noqa: E402
+import amf, assemblee, campagnes, cjip, cnil, commun, concurrence, construire, controle, declarations, entreprises, lobbying, marches, medias, partis, presidentielle, senat, sondages, verifications, votes  # noqa: E402
 
 NUL = {'@xsi:nil': 'true'}
 
@@ -184,6 +184,36 @@ class Deuxieme(unittest.TestCase):
         self.assertEqual(len(list(controle.a_reverifier(docs, date(2026, 8, 1)))), 2)
         self.assertEqual(len(list(controle.silencieuses([{'titre': 'S', 'releve': '2026-01-01T03:00Z'}, {'titre': 'T', 'releve': '2026-02-14T03:00Z'}], date(2026, 2, 15)))), 1)
         self.assertEqual(sorted(controle.adresses({'sources': [{'url': 'https://a.fr/x'}], 'k': {'url': 'http://b.fr'}})), ['https://a.fr/x'])
+
+    def test_amf_sans_particuliers(self):
+        t = 'SAN-2099-01 - Décision du 20 janvier 2099 à l’égard '
+        for suite, attendu in (('de la société Alpha Gestion et de M. Yves Fictif', ['Alpha Gestion']), ('de MM. A Fictif et B Fictif', []), ('des sociétés Alpha, BETA et de…', ['Alpha', 'BETA']), ('de Mme C Fictive et de la société Crédit et Finance', ['Crédit et Finance'])):
+            self.assertEqual(amf.societes(t + suite), attendu)
+        self.assertEqual(amf.lire(f'<h1>{t}de la société Alpha Gestion et de M. Yves Fictif</h1><p>a formé un recours</p>'), ['2099-01-20', ['Alpha Gestion'], 1, 1])
+
+    def test_cjip(self):
+        self.assertEqual(cjip.montants('L’amende d’intérêt public est fixée à 1 234 567 euros. Le chiffre d’affaires : 99 000 000 euros.'), {1234567})
+        self.assertEqual(cjip.siren('ALPHA, immatriculée au RCS de Nanterre sous le numéro 552 100 554, dont le siège'), '552100554')
+        self.assertEqual([x[0] for x in cjip.conventions('<a href="/a b.pdf">CJIP ALPHA</a><a href="/c.pdf">Communiqué de presse</a>')], ['ALPHA'])
+
+    def test_cnil(self):
+        self.assertEqual((cnil.euros('Amende administrative de 27 millions d’euros'), cnil.euros('Amende de 15 000 euros'), cnil.euros('Rappel à l’ordre')), (27000000, 15000, None))
+        self.assertEqual(cnil.annees('Année,2012,2013\nTOTAL,36000,33000'), [['2012', 36000], ['2013', 33000]])
+
+    def test_campagnes(self):
+        T = ['candidat', 'nom', 'scrutin', 'circonscription', 'département', 'depenses totales retenues', 'recettes totales retenues', 'dons retenus', 'apport retenu', 'apport personnel retenu', 'RFE', 'decision']
+        L = campagnes.lire([['', ''], T, ['1', 'M. LE FICTIF-DUPONT Jean Marie', '2', 'Ain - 1re circonscription', 'Ain', '36436', '37000', '100', '0', '200', '300', 'AR'], ['2', 'Mme X Y', '2', 'Ain', 'Ain', '-', '-', '', '', '', '', '']])
+        self.assertEqual(L, [['LE FICTIF-DUPONT', 'Jean Marie', 'Ain', 'Ain - 1re circonscription', 36436, 37000, 100, 0, 200, 300, 'AR']])
+        F = {'an-1': {'id': 'an-1', 't': 'personne', 'n': 'Jean Marie Le Fictif-Dupont', 'naiss': '1970-01-01', 'mandats': [['Député', 'Ain, 1re circonscription', '2017-06-18', None, None, None]]}}
+        self.assertEqual(construire.relier_campagnes(F, {'campagnes': {'annexes': {'campagnes': {'x': ['2017', 'Législatives', L]}}}}), 1)
+        F['an-1']['mandats'][0][1] = 'Nord, 1re circonscription'; F['an-1'].pop('camp')
+        self.assertEqual(construire.relier_campagnes(F, {'campagnes': {'annexes': {'campagnes': {'x': ['2017', 'Législatives', L]}}}}), 0)
+
+    def test_pages(self):
+        import tempfile, xml.dom.minidom, pages
+        with tempfile.TemporaryDirectory() as d:
+            n = pages.publier(Path(d)); xml.dom.minidom.parse(f'{d}/atom.xml'); xml.dom.minidom.parse(f'{d}/sitemap.xml')
+            self.assertEqual(len(list(Path(d, 'dossiers').glob('*.html'))), n + 1); self.assertNotIn('<script', Path(d, 'dossiers', 'index.html').read_text())
 
     def test_sans_contact(self):
         from commun import sans_contact

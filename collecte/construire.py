@@ -4,14 +4,14 @@ from collections import Counter, defaultdict
 from datetime import date
 from pathlib import Path
 
-import assemblee, carte, concurrence, declarations, entreprises, europe, gouvernement, lobbying, marches, medias, parrainages, partis, presidentielle, senat, sondages, verifications, votes
+import amf, assemblee, campagnes, carte, cjip, cnil, concurrence, declarations, entreprises, europe, gouvernement, lobbying, marches, medias, parrainages, partis, presidentielle, senat, sondages, verifications, votes
 from commun import iso, maintenant, norm, propre, slug, titre_nom
 
 RACINE = Path(__file__).resolve().parents[1]
 SORTIE, CACHE = RACINE / 'donnees', RACINE / '.cache-collecte'
 SOURCES = {'assemblee': assemblee, 'senat': senat, 'gouvernement': gouvernement, 'europe': europe, 'lobbying': lobbying, 'concurrence': concurrence, 'parrainages': parrainages, 'declarations': declarations,
-           'medias': medias, 'sondages': sondages, 'partis': partis, 'votes': votes, 'presidentielle': presidentielle, 'verifications': verifications, 'entreprises': entreprises, 'marches': marches, 'carte': carte}
-AVEC_CACHE, AVEC_RECOLTES = {'europe', 'sondages', 'votes', 'verifications'}, {'entreprises', 'marches'}  # ces deux-là partent des acteurs déjà récoltés
+           'medias': medias, 'sondages': sondages, 'partis': partis, 'votes': votes, 'presidentielle': presidentielle, 'verifications': verifications, 'entreprises': entreprises, 'marches': marches, 'carte': carte, 'campagnes': campagnes, 'cjip': cjip, 'amf': amf, 'cnil': cnil}
+AVEC_CACHE, AVEC_RECOLTES = {'europe', 'sondages', 'votes', 'verifications', 'campagnes', 'cjip', 'amf'}, {'entreprises', 'marches'}  # ces deux-là partent des acteurs déjà récoltés
 TYPES = ['personne', 'representant', 'organisation', 'parti', 'institution', 'decision', 'dossier', 'proprietaire', 'media', 'sondage']
 AUJ = date.today().isoformat()
 PARTS = 256
@@ -430,6 +430,27 @@ def relier_marches(F, R, rec):
     return len(M)
 
 
+def relier_campagnes(F, rec):
+    """Compte de campagne rattaché si le nom est unique dans le registre et si un mandat existe dans le même département."""
+    E, n = (rec.get('campagnes') or {'annexes': {}})['annexes'].get('campagnes', {}), 0
+    A = annuaire(F); cle = lambda s: re.sub(r'\b0?1 ?ere\b|\bdepartement (?:de|du|des|d|de la)\b', '', norm(s)).strip()
+    for id, (an, genre, L) in E.items():
+        for nom, prenom, dept, circo, dep, recettes, dons, partis, perso, rfe, dec in L:
+            C = A.get(norm(f'{prenom} {nom}'), [])
+            if len(C) != 1: continue
+            f = F[C[0]]
+            if genre == 'Européennes':
+                if not any('europ' in m[0] for m in f.get('mandats', [])) and not f.get('cand') and not f.get('pres'): continue
+                lieu = 'Tête de liste'
+            else:
+                if not any(m[1] and cle(dept) and cle(m[1].split(',')[0]) == cle(dept) for m in f.get('mandats', [])): continue
+                lieu = circo or dept
+            f.setdefault('camp', []).append([an, genre, lieu, dep, recettes, dons, partis, perso, rfe, dec, f'https://www.data.gouv.fr/datasets/{id}']); n += 1
+    for f in F.values():
+        if f.get('camp'): f['camp'].sort(key=lambda x: x[0], reverse=True)
+    return n
+
+
 def testes(F, tab):
     """Rattache à chaque personnalité les sondages où son nom figure parmi les hypothèses."""
     noms = defaultdict(list)
@@ -495,7 +516,7 @@ def accueil(F, rel, poids, tab, V, stats, P27=None, force=None, verifs=()):
                 g = V[leg]['groupes'][i] if V[leg].get('groupes') else []
                 texte = sujet_loi(x[2])
                 scr.append([f'#/vote/{leg}-{x[0]}', texte[:90], -1, x[4] + x[5], ('adopté le ' if x[3] else 'rejeté le ') + '/'.join(reversed(x[1].split('-'))), [[a[0], F[a[0]]['n'] if a[0] in F else 'Groupe', TYPES.index('institution'), a[2] + a[3] + a[4], {'p': 'pour', 'c': 'contre', 'a': 'abstention'}.get(a[1], 'partagé') if a[2] + a[3] + a[4] else 'aucun vote'] for a in g]])
-    dec = sorted(par('decision'), key=lambda i: (-(F[i].get('total') or 0), i))[:16]
+    dec = sorted((i for i in par('decision') if not F[i].get('genre')), key=lambda i: (-(F[i].get('total') or 0), i))[:16]
     gouv = sorted((i for i in F if i.startswith('gouv-')), key=lambda i: max((r[5] or '' for r in rel[i]), default=''), reverse=True)[:14]
     B = [['dossiers', 'Affaires', 'dossier', stats['fiches']['dossier'], '#/dossiers', [noeud(i) for i in sorted(par('dossier'), key=lambda i: F[i]['date'], reverse=True)[:18]]],
          ['elus', 'Élus et dirigeants', 'personne', stats['fiches']['personne'], '#/acteurs?t=personne', [noeud(i) for i in elus]],
@@ -561,7 +582,8 @@ def eventail(F, rel, poids, tab, V, P27, force, verifs):
     fam = {'Société commerciale': 'Entreprises', 'Cabinet de conseil': 'Cabinets de conseil', "Cabinet d'avocats": 'Cabinets d’avocats', 'Association': 'Associations', 'Fondation': 'Fondations', 'Chambre consulaire': 'Chambres consulaires', 'Établissement public': 'Établissements publics',
            'Organisation professionnelle': 'Organisations professionnelles', 'Organisation syndicale et professionnelle': 'Organisations professionnelles', 'Fédération professionnelle': 'Organisations professionnelles', 'Syndicat': 'Organisations professionnelles'}
     B.append(['lobby', 'Lobbying', 'representant', '#/acteurs?t=representant', groupes(par('representant'), lambda i: fam.get(sorte(i), 'Autres organisations'))])
-    B.append(['decisions', 'Sanctions', 'decision', '#/acteurs?t=decision&o=liens', groupes(par('decision'), lambda i: (F[i].get('date') or '?')[:4], lambda n: n)])
+    AUT = {None: 'Autorité de la concurrence', 'amf': 'Autorité des marchés financiers', 'cjip': 'Conventions judiciaires'}
+    B.append(['decisions', 'Décisions', 'decision', '#/autorites', groupes(par('decision'), lambda i: AUT[F[i].get('genre')], None, lambda n: '#/autorites?a=' + next(k or 'adlc' for k, v in AUT.items() if v == n))])
     B.append(['medias', 'Médias et milliardaires', 'media', '#/medias', groupes(par('proprietaire'), lambda i: 'Propriétaires', lien=lambda n: '#/medias') + groupes(par('media'), lambda i: {'Presse': 'Presse', 'Télévision': 'Télévision', 'Radio': 'Radio', 'Site': 'Sites'}.get(F[i]['s'].split(' ')[0].split(',')[0], 'Autres médias'))])
     B.append(['sondages', 'Sondages', 'sondage', '#/sondages', groupes(par('sondage'), lambda i: (F[i].get('date') or '?')[:4], lambda n: n)])
     if verifs: B.append(['verifications', 'Affirmations vérifiées', 'verif', '#/verifications', [[n, '#/verifications', [[f'#/verifications?q={urllib.parse.quote(v[1])}', f'{v[1]} : {v[2]}'[:90], 1] for v in verifs if v[3] == n]] for n in sorted({v[3] for v in verifs})]])
@@ -596,8 +618,8 @@ def dates(F, rel, V, P27, force):
         if f['t'] == 'dossier':
             for c in f['dossier']['chronologie']: E.append([c['d'], 'affaire', f['n'].split(' : ')[0], c['t'], '#/fiche/' + id])
         elif f['t'] == 'decision' and f.get('date'):
-            noms = [r[3] for r in rel[id] if r[0] == 'sanction']
-            E.append([f['date'], 'sanction', re.sub(r'^Décision \S+ : ?', '', f['n'])[:140], [len(noms), f.get('total') or 0], '#/fiche/' + id])
+            noms = [r[3] for r in rel[id] if r[0] in ('sanction', 'convention')]
+            E.append([f['date'], 'convention' if f.get('genre') == 'cjip' else 'sanction', re.sub(r'^Décision \S+ : ?', '', f['n'])[:140], [len(noms), f.get('total') or 0], '#/fiche/' + id])
         elif id.startswith('gouv-'):
             d = f.get('debut') or min((r[5] for r in rel[id] if r[5]), default=None)
             if d: E.append([d, 'gouvernement', f['n'], '', '#/fiche/' + id])
@@ -624,7 +646,7 @@ def principal():
     alias = fusionner_personnes(F, R)
     gouvernements(F, R, rec); totaux = presidentielles(F, R, rec); declarations_interets(F, rec)
     tab_sondages = relier_sondages(F, R, rec); relier_partis(F, rec); V, par_elu = relier_votes(F, rec)
-    P27 = presidentielle_2027(F, rec, tab_sondages); verifs = relier_verifications(F, rec); relier_marches(F, R, rec)
+    P27 = presidentielle_2027(F, rec, tab_sondages); verifs = relier_verifications(F, rec); relier_marches(F, R, rec); print('comptes de campagne rattachés :', relier_campagnes(F, rec))
     testes(F, tab_sondages)
     D = dossiers(F, R)
     R = consolider([r for r in R if r[0] in F and r[2] in F])
@@ -666,9 +688,10 @@ def principal():
     ecrire(SORTIE / 'index.json', {'types': TYPES, 'facettes': fac, 'lignes': index[:n]})
     ecrire(SORTIE / 'index-organisations.json', {'lignes': [[x[0], x[2], '' if x[3].startswith('Citée dans le répertoire') else x[3], x[4], x[5]] for x in index[n:]]})
     rang = {x[0]: i for i, x in enumerate(index)}
-    genres = ['client', 'membre', 'sanction', 'dossier', 'parrainage', 'gouvernement', 'rattachement', 'organisme', 'enquete', 'etudes', 'groupe', 'propriete', 'commande', 'realise']
+    genres = ['client', 'membre', 'sanction', 'dossier', 'parrainage', 'gouvernement', 'rattachement', 'organisme', 'enquete', 'etudes', 'groupe', 'propriete', 'commande', 'realise', 'convention']
     ecrire(SORTIE / 'graphe.json', {'genres': genres, 'aretes': [v for r in R if r[1] in genres for v in (rang[r[0]], rang[r[2]], genres.index(r[1]))]})
     ecrire(SORTIE / 'dossiers.json', D)
+    ecrire(SORTIE / 'autorites.json', {'cnil': (rec.get('cnil') or {'annexes': {}})['annexes'].get('cnil'), 'decisions': sorted(([id, f['n'], f.get('genre') or 'adlc', f.get('date'), f.get('total') or 0, f.get('recours', 0), [[r[2], r[3]] for r in rel[id] if r[0] in ('sanction', 'convention')], f['liens']] for id, f in F.items() if f['t'] == 'decision'), key=lambda x: (x[3] or '', x[0]), reverse=True)})
     ecrire(SORTIE / 'sondages.json', tab_sondages)
     ecrire(SORTIE / 'proprietaires.json', [[id, f['n'], f['s'], f.get('milliardaire', 0)] for id, f in sorted(F.items(), key=lambda x: x[1]['n']) if f['t'] == 'proprietaire'])
     if rec.get('partis'): ecrire(SORTIE / 'comptes-libelles.json', rec['partis']['annexes']['libelles'])
@@ -694,7 +717,7 @@ def principal():
              'scrutins': sum(len(x['scrutins']) for x in V.values()), 'sanctions_annee': {}, 'elus': Counter(f['fac'] for f in F.values() if f.get('fac') and f.get('actif')), 'actifs': sum(1 for f in F.values() if f.get('actif')), 'fusions': len(alias), 'parrainages': totaux}
     stats['depenses'] = sorted(stats['depenses'], key=lambda x: (-x[3], -x[5], x[1]))[:100]
     for f in F.values():
-        if f['t'] == 'decision' and f.get('date'):
+        if f['t'] == 'decision' and f.get('date') and not f.get('genre'):
             a = stats['sanctions_annee'].setdefault(f['date'][:4], [0, 0]); a[0] += 1; a[1] += f['total']
     sources = sum(len(d['dossier']['sources']) for d in F.values() if d['t'] == 'dossier')
     force = json.loads((RACINE / 'redaction' / 'usage-force.json').read_text(encoding='utf-8'))

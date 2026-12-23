@@ -292,7 +292,8 @@ def resumer(F, R):
             if not P[0][3]: f['actif'] = 1
         elif any((r[5] or '').lower().startswith('premier ministre') for r in gvt):
             P = [r for r in gvt if (r[5] or '').lower().startswith('premier ministre')]; s = f"Premier ministre ({duree(min(r[3] for r in P), max(r[4] or '' for r in P) or None)})"
-        elif gvt and not M: s = f"{gvt[0][5]} ({duree(gvt[0][3], gvt[0][4])})"
+        elif gvt and not M:  # même fonction dans plusieurs gouvernements de suite : une seule période
+            G2 = [r for r in gvt if norm(r[5]) == norm(gvt[0][5])]; s = f"{gvt[0][5]} ({duree(min(r[3] for r in G2 if r[3]), gvt[0][4])})"
         elif M:
             deb, fin = min((m[2] for m in M if m[2]), default=None), max((m[3] for m in M if m[3]), default=None)
             noms = list(dict.fromkeys(m[0] for m in M))

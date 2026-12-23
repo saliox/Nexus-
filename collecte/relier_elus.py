@@ -88,11 +88,15 @@ def locaux(F, rec, dico, ecrire):
 def reserve(F, A, trouver, alias, rec, dico, ecrire):
     C = annexe(rec, 'reserve')
     if not C: return
-    P, inconnus, G, an_tot = defaultdict(list), Counter(), defaultdict(Counter), defaultdict(lambda: [0, 0])
+    P, inconnus, vus, an_tot = defaultdict(list), Counter(), {}, defaultdict(lambda: [0, 0])
+    def elu(qui, ch, an):  # le Sénat écrit « NOM Prénom » : on essaie aussi en remettant le nom à la fin, et il faut un mandat dans cette assemblée cette année-là
+        T = qui.split(' '); mandat = lambda f: any(('Sénat' if ch == 'senat' else 'Député') in m[0] and (m[2] or '')[:4] <= str(an) <= (m[3] or '9999')[:4] for m in f.get('mandats', []))
+        return next((i for k in range(len(T)) if (i := trouver(A, F, ' '.join(T[k:] + T[:k]), f'{an}-06-30', mandat))), None)
     for L in C.values():
         for ch, an, qui, ben, obj, v, grp in L:
             an_tot[f'{an}-{ch}'][0] += v; an_tot[f'{an}-{ch}'][1] += 1
-            id = alias.get(qui, qui) if qui.startswith('an-PA') else trouver(A, F, qui, f'{an}-06-30', lambda f: any(('Sénat' if ch == 'senat' else 'Député') in m[0] and (m[2] or '')[:4] <= str(an) <= (m[3] or '9999')[:4] for m in f.get('mandats', [])))
+            if (qui, ch, an) not in vus: vus[qui, ch, an] = alias.get(qui, qui) if qui.startswith('an-PA') else elu(qui, ch, an)
+            id = vus[qui, ch, an]
             if id not in F: inconnus[qui] += 1; continue
             P[id].append([an, lisible(ben, dico), lisible(obj, dico), v, ch])
     for id, L in P.items():

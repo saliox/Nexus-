@@ -2,7 +2,7 @@
 import io, json, sys, unittest, zipfile
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'collecte'))
-import assemblee, commun, concurrence, construire, declarations, lobbying, senat  # noqa: E402
+import assemblee, commun, concurrence, construire, declarations, lobbying, medias, partis, senat, sondages, votes  # noqa: E402
 
 NUL = {'@xsi:nil': 'true'}
 
@@ -90,6 +90,58 @@ class Divers(unittest.TestCase):
         m = "id_decision,sous_titre,date_decision_datetime,liste_secteurs,url_site\n24-D-00,relative à des essais,2024-10-29,\"['Énergie']\",https://example.org\n".encode()
         r = concurrence.collecter(s, m)
         self.assertEqual(r.fiches['adlc-24-D-00']['total'], 30); self.assertEqual(len(r.relations), 2)
+
+
+class Sondages(unittest.TestCase):
+    def test_etiquettes(self):
+        e = sondages.etiquette('10443 Pres Baromètre image RN VERIAN Le Monde 18 décembre', 2026, 12)
+        self.assertEqual([e[k] for k in ('num', 'date', 'theme', 'institut', 'commande', 'objet')], ['10443', '2026-12-18', 'Présidentielle', 'Verian', 'Le Monde', 'Baromètre image RN'])
+        e = sondages.etiquette('10041 Mun Paris CLUSTER 17 L&#039;Opinion 23 decembre', 2025, 12)
+        self.assertEqual([e[k] for k in ('date', 'theme', 'institut', 'commande', 'objet')], ['2025-12-23', 'Municipales', 'Cluster17', "L'Opinion", 'Paris'])
+        e = sondages.etiquette('9266 P. OW Cnews V4', 2021, 12); self.assertEqual([e['institut'], e['commande'], e['date']], ['OpinionWay', 'Cnews', '2021-12'])
+
+    def test_questions(self):
+        t = '''Etude Institut réalisée pour Le Journal auprès d'un échantillon de 1 534 personnes. Terrain du 24 au 26 novembre 2026.
+
+Si le 1er tour de l'élection présidentielle avait lieu dimanche prochain, pour quelle candidature
+voteriez-vous ? (Hypothèse 1)
+• Nathalie Arthaud
+• Jean-Luc Mélenchon
+• Marine LE PEN
+• Abstention
+
+Si le 1er tour de l'élection présidentielle avait lieu dimanche prochain, pour quelle candidature
+voteriez-vous ? (Hypothèse 2)
+• Jean-Luc Mélenchon
+• Bruno Retailleau
+• Marine Le Pen
+
+NSP = 3 %'''
+        a = sondages.analyser(t)
+        self.assertEqual([q[1] for q in a['questions']], [['Nathalie Arthaud', 'Jean-Luc Mélenchon', 'Marine Le Pen'], ['Jean-Luc Mélenchon', 'Bruno Retailleau', 'Marine Le Pen']])
+        self.assertTrue(all(q[2] for q in a['questions'])); self.assertEqual([a['n'], a['terrain'], a['sans_avis'], a['pour']], [1534, '24 au 26 novembre 2026', 1, 'Le Journal'])
+
+    def test_silence(self):
+        from datetime import datetime
+        self.assertTrue(sondages.silence(datetime(2027, 4, 17, 9))); self.assertTrue(sondages.silence(datetime(2027, 4, 18, 19, 59))); self.assertFalse(sondages.silence(datetime(2027, 4, 18, 20, 1))); self.assertFalse(sondages.silence(datetime(2027, 4, 16, 23)))
+
+
+class Deuxieme(unittest.TestCase):
+    def test_votes(self):
+        b = io.BytesIO()
+        g = lambda o, maj, **n: {'organeRef': o, 'vote': {'positionMajoritaire': maj, 'decompteNominatif': {k: {'votant': v} for k, v in n.items()}}}
+        with zipfile.ZipFile(b, 'w') as z: z.writestr('json/V1.json', json.dumps({'scrutin': {'numero': '1', 'dateScrutin': '2025-01-02', 'titre': 'essai.', 'sort': {'code': 'adopté'}, 'syntheseVote': {'decompte': {'pour': '2', 'contre': '1', 'abstentions': '0'}},
+            'ventilationVotes': {'organe': {'groupes': {'groupe': [g('PO1', 'pour', pours=[{'acteurRef': 'PA1'}, {'acteurRef': 'PA2'}], contres={'acteurRef': 'PA3'})]}}}}}))
+        v = votes.depouiller(b.getvalue()); self.assertEqual(v['scrutins'][0][:7], [1, '2025-01-02', 'essai', 1, 2, 1, 0]); self.assertEqual(v['votes'], {'an-PA1': 'p', 'an-PA2': 'p', 'an-PA3': 'C'})
+
+    def test_medias(self):
+        T = {'personnes': 'Nom\trangChallenges2024\tmilliardaireForbes2024\nA B\t3\tx\n', 'medias': 'Nom\tType\tPeriodicite\tEchelle\tPrix\tDisparu\nJournal\tPresse\t\t\t\t\n', 'organisations': 'nom\tcommentaire\nHolding\t\n',
+             'personne-media': 'id\torigine\tqualificatif\tvaleur\tcible\n', 'personne-organisation': 'id\torigine\tqualificatif\tvaleur\tcible\tcommentaire\n1\tA B\tégal à\t100.00%\tHolding\t\n', 'organisation-organisation': 'id\torigine\tqualificatif\tvaleur\tcible\tcommentaire\n', 'organisation-media': 'id\torigine\tqualificatif\tvaleur\tcible\n1\tHolding\tégal à\t27.50%\tJournal\n2\tInconnue\tégal à\t1%\tJournal\n'}
+        r = medias.collecter(T.__getitem__); self.assertEqual([x[:3] + [x[5]] for x in r.relations], [['prop-a-b', 'propriete', 'groupe-holding', '100 %'], ['groupe-holding', 'propriete', 'media-journal', '27,50 %']]); self.assertEqual(len(r.notes), 1)
+
+    def test_partis(self):
+        c = 'Nom_du_parti;Unite_monetaire;Exercice;Aide_publique_1ere_fraction;Aide_publique_2nde_fraction;Dons_de_personne_physique;Total_des_produits_I_+_III_+_V;Total_des_charges_II_+_IV_+VI_+_VII_+_VIII_+_IX\nPARTI FICTIF;EUR;2024;10;5;3;20;18\n'
+        self.assertEqual(partis.collecter({'2024': c.encode()}).annexes['comptes']['parti fictif']['ans'][0][:4], ['2024', 20, 18, [15, 3, 0, 0, 0]])
 
 
 if __name__ == '__main__': unittest.main()

@@ -6,9 +6,14 @@ from urllib.parse import quote, urljoin
 from commun import telecharger, texte
 
 S = {}
+import signal
+def trop(*_): raise TimeoutError('45 secondes')
+signal.signal(signal.SIGALRM, trop)
 def essai(nom, f):
+    signal.alarm(45)
     try: S[nom] = f()
-    except Exception as e: S[nom] = f'ÉCHEC {type(e).__name__} {e}'[:300]
+    except BaseException as e: S[nom] = f'ÉCHEC {type(e).__name__} {e}'[:300]
+    signal.alarm(0); Path('sonde.json').write_text(json.dumps(S, ensure_ascii=False, indent=0), encoding='utf-8')
 def lire(u): return texte(telecharger(u, essais=2, delai=60))
 net = lambda t: re.sub(r'\s+', ' ', unescape(re.sub('<[^>]+>', ' ', t))).strip()
 def page(u, n=2500, m=90):

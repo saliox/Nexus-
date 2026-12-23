@@ -1,80 +1,87 @@
-"""Relève le statut et la structure réelle des sources officielles, avant d'écrire un collecteur."""
-import io, json, re, sys, zipfile
-from concurrent.futures import ThreadPoolExecutor
+"""Relevé d'échantillons réels des sources officielles (outil de développement)."""
+import collections, io, json, zipfile
 from pathlib import Path
-from urllib.parse import quote
 from urllib.request import Request, urlopen
-
 UA = {'User-Agent': 'NexusFrance/1.0 (+https://github.com/saliox/Nexus-)'}
-AN = 'https://data.assemblee-nationale.fr/static/openData/repository/17/amo/'
-URLS = f"""
-https://www.hatvp.fr/agora/opendata/agora_repertoire_opendata.json
-https://www.hatvp.fr/livraison/opendata/liste.csv
-{AN}deputes_actifs_mandats_actifs_organes/AMO10_deputes_actifs_mandats_actifs_organes.json.zip
-{AN}tous_acteurs_mandats_organes_xi_legislature/AMO30_tous_acteurs_tous_mandats_tous_organes_historique.json.zip
-https://data.assemblee-nationale.fr/acteurs/historique-des-deputes
-https://data.assemblee-nationale.fr/acteurs/deputes-en-exercice
-https://data.senat.fr/data/senateurs/ODSEN_GENERAL.json
-https://data.senat.fr/data/senateurs/ODSEN_ELUSEN.csv
-https://data.senat.fr/data/senateurs/ODSEN_HISTOGROUPES.csv
-https://data.senat.fr/les-senateurs/
-https://www.senat.fr/api-senat/senateurs.json
-https://www.europarl.europa.eu/meps/fr/full-list/xml?country=FR
-https://data.europarl.europa.eu/api/v2/meps?country-of-representation=FR&format=application%2Fld%2Bjson&offset=0&limit=5
-https://recherche-entreprises.api.gouv.fr/search?q=nestle&per_page=2
-https://www.autoritedelaconcurrence.fr/fr/liste-des-decisions-et-avis
-https://www.cnil.fr/fr/les-sanctions-prononcees-par-la-cnil
-""".split()
-RECHERCHES = ['gouvernements Vème République', 'élection présidentielle résultats', 'candidats élection présidentielle', 'comptes partis politiques CNCCFP',
-    'comptes de campagne', 'aide publique partis politiques', 'réserve parlementaire', 'sanctions CNIL', 'autorité de la concurrence', 'sanctions AMF',
-    'répertoire national des élus', 'HATVP', 'cour des comptes rapports', 'convention judiciaire intérêt public', 'marchés publics données essentielles', 'députés depuis 1789', 'parrainages présidentielle']
-
-def squelette(o, d=0):
-    if d > 8: return '…'
-    if isinstance(o, dict): return {k: squelette(v, d + 1) for k, v in list(o.items())[:60]}
-    if isinstance(o, list): return [f'x{len(o)}'] + ([squelette(o[0], d + 1)] if o else [])
-    return o[:80] if isinstance(o, str) else o
-
-def sonde(u):
-    r = {'url': u}
-    try:
-        with urlopen(Request(u, headers=UA), timeout=180) as x:
-            b = x.read()
-            r.update(statut=x.status, type=x.headers.get('Content-Type'), modifie=x.headers.get('Last-Modified'), octets=len(b))
-        if b[:2] == b'PK':
-            z = zipfile.ZipFile(io.BytesIO(b)); vus = {}
-            for f in z.namelist(): vus.setdefault('/'.join(f.split('/')[:-1]), []).append(f)
-            r['dossiers'] = {k: len(v) for k, v in vus.items()}
-            r['exemples'] = {v[len(v) // 2]: squelette(json.loads(z.read(v[len(v) // 2]))) for v in list(vus.values())[:5] if v[0].endswith('.json')}
-        elif b.lstrip()[:1] in (b'[', b'{'):
-            r['squelette'] = squelette(json.loads(b))
-        elif 'html' in (r['type'] or ''):
-            t = b.decode('utf-8', 'replace')
-            r['titre'] = (re.search(r'<title>(.*?)</title>', t, re.S) or ['', ''])[1].strip()[:150]
-            r['liens'] = sorted(set(re.findall(r'href="([^"]+\.(?:zip|csv|json|xml|xlsx)[^"]*)"', t)))[:60]
-        else:
-            try: t = b.decode('utf-8')
-            except UnicodeDecodeError: t = b.decode('cp1252', 'replace'); r['encodage'] = 'cp1252'
-            r['debut'] = t[:3000]
-    except Exception as e: r['erreur'] = f'{type(e).__name__}: {e}'
-    return r
-
-def cherche(q):
-    try:
-        with urlopen(Request(f'https://www.data.gouv.fr/api/1/datasets/?q={quote(q)}&page_size=8', headers=UA), timeout=90) as x: o = json.load(x)
-        out = []
-        for d in o['data']:
-            j = {'titre': d['title'], 'org': (d.get('organization') or {}).get('name'), 'maj': str(d.get('last_update'))[:10], 'licence': d.get('license'), 'id': d['id']}
-            res = d.get('resources')
-            if isinstance(res, dict) and res.get('href'):
-                with urlopen(Request(res['href'], headers=UA), timeout=90) as y: res = json.load(y).get('data')
-            j['fichiers'] = [[(f.get('title') or '')[:70], f.get('format'), f.get('filesize'), f.get('url')] for f in (res or [])[:8]]
-            out.append(j)
-        return {'recherche': q, 'jeux': out}
-    except Exception as e: return {'recherche': q, 'erreur': f'{type(e).__name__}: {e}'}
-
-if __name__ == '__main__':
-    with ThreadPoolExecutor(6) as p:
-        a = list(p.map(sonde, sys.argv[1:] or URLS)); b = [] if sys.argv[1:] else list(p.map(cherche, RECHERCHES))
-    Path('sonde.json').write_text(json.dumps({'sources': a, 'data_gouv': b}, ensure_ascii=False, indent=1), encoding='utf-8')
-    for r in a: print(r['url'], r.get('statut'), r.get('octets'), r.get('erreur', ''))
+def lit(u):
+    with urlopen(Request(u, headers=UA), timeout=300) as x: return x.read()
+def coupe(o, d=0, n=3):
+    if isinstance(o, dict): return {k: coupe(v, d + 1, n) for k, v in o.items() if not k.startswith('@xmlns')}
+    if isinstance(o, list): return [f'x{len(o)}'] + [coupe(v, d + 1, n) for v in o[:n]]
+    return o[:220] if isinstance(o, str) else o
+R = {}
+def bloc(nom):
+    def deco(f):
+        try: R[nom] = f()
+        except Exception as e: R[nom] = f'ERREUR {type(e).__name__}: {e}'
+    return deco
+D = 'https://static.data.gouv.fr/resources/'
+@bloc('csv')
+def _():
+    out = {}
+    for n, u in {
+        'gouv': D + 'historique-des-gouvernements-de-la-veme-republique/20250313-105416/liste-membres-gouvernements-5eme-republique.csv',
+        'pm': D + 'historique-des-gouvernements-de-la-veme-republique/20250313-105416/liste-premiers-ministres-5eme-republique.csv',
+        'presidents': D + 'historique-des-gouvernements-de-la-veme-republique/20250313-105416/liste-presidents-5eme-republique.csv',
+        'adlc_sanctions': D + 'entreprises-sanctionnees-financierement-par-lautorite-de-la-concurrence-depuis-2009/4a21efdb-e11b-4f5e-9b77-df5790899453/20261220-110024/sanctions-depuis-2009.csv',
+        'adlc_meta': D + 'decisions-publiees-par-lautorite-de-la-concurrence-depuis-1988/f5311517-e389-4951-9196-3daf3f3a7193/20261220-110023/metadata-publications-adlc.csv',
+        'parrainages22': D + 'parrainages-des-candidats-a-lelection-presidentielle-francaise-de-2022/20220307-183308/parrainagestotal.csv',
+        'parrainages17': D + 'parrainages/20170320-103202/parrainagestotal.csv',
+        'rne_regions': D + 'repertoire-national-des-elus-1/20261120-104618/elus-conseiller-regional-cr.csv',
+        'pres1969': D + 'election-presidentielle-1969-resultats-par-departement/20160821-230214/France-politique.fr_Presidentielle_1969.csv',
+        'candidats2027': 'https://hemicycle-france.fr/data/export/candidatures-presidentielle-2027.csv',
+        'elusen': 'https://data.senat.fr/data/senateurs/ODSEN_ELUSEN.csv', 'histo': 'https://data.senat.fr/data/senateurs/ODSEN_HISTOGROUPES.csv',
+        'elueur': 'https://data.senat.fr/data/senateurs/ODSEN_ELUEUR.csv'}.items():
+        try:
+            b = lit(u)
+            try: t = b.decode('utf-8-sig'); e = 'utf-8'
+            except UnicodeDecodeError: t = b.decode('cp1252', 'replace'); e = 'cp1252'
+            L = [l for l in t.splitlines() if not l.startswith('%')]
+            out[n] = {'enc': e, 'lignes': len(L), 'tete': [l[:900] for l in L[:4]], 'fin': L[-1][:300]}
+        except Exception as x: out[n] = str(x)
+    return out
+@bloc('hatvp')
+def _():
+    P = json.loads(lit('https://www.hatvp.fr/agora/opendata/agora_repertoire_opendata.json'))['publications']
+    c = collections.Counter(p['categorieOrganisation']['label'] for p in P)
+    t = collections.Counter(p.get('typeIdentifiantNational') for p in P)
+    riche = max((p for p in P if p.get('clients')), key=lambda p: len(p['clients']) if len(p['clients']) < 12 else 0)
+    act = next(p for p in P if p['denomination'].upper().startswith('MEDEF') or 'MOUVEMENT DES ENTREPRISES' in p['denomination'].upper())
+    return {'categories': c.most_common(), 'types': t.most_common(), 'cles': collections.Counter(k for p in P for k in p).most_common(), 'client': coupe(riche), 'activites': coupe(act, n=2)}
+@bloc('an')
+def _():
+    z = zipfile.ZipFile(io.BytesIO(lit('https://data.assemblee-nationale.fr/static/openData/repository/17/amo/tous_acteurs_mandats_organes_xi_legislature/AMO30_tous_acteurs_tous_mandats_tous_organes_historique.json.zip')))
+    org, act, types, leg = {}, None, collections.Counter(), collections.Counter()
+    ex = {}
+    for n in z.namelist():
+        if '/organe/' in n:
+            o = json.loads(z.read(n))['organe']; types[o['codeType']] += 1
+            if o['codeType'] in ('GP', 'PARPOL', 'MINISTERE', 'GOUVERNEMENT', 'COMPER', 'ASSEMBLEE') and o['codeType'] not in ex: ex[o['codeType']] = coupe(o)
+    m = collections.Counter()
+    for n in z.namelist():
+        if '/acteur/' in n:
+            a = json.loads(z.read(n))['acteur']; M = (a.get('mandats') or {}).get('mandat') or []; M = M if isinstance(M, list) else [M]
+            for x in M: m[x['typeOrgane']] += 1
+            if any(x['typeOrgane'] == 'ASSEMBLEE' for x in M): leg.update({x.get('legislature') for x in M if x['typeOrgane'] == 'ASSEMBLEE'})
+            if a['etatCivil']['ident']['nom'] == 'Habib' : act = a
+    ass = [coupe(x) for x in act['mandats']['mandat'] if x['typeOrgane'] in ('ASSEMBLEE', 'GP', 'PARPOL')][:4] if act else None
+    if act: act = {k: coupe(v) for k, v in act.items() if k != 'mandats'}
+    return {'types_organes': types.most_common(), 'types_mandats': m.most_common(), 'legislatures': leg.most_common(), 'ex': ex, 'acteur': act, 'mandats': ass}
+@bloc('pe')
+def _():
+    B = 'https://data.europarl.europa.eu/api/v2/'
+    H = {**UA, 'Accept': 'application/ld+json'}
+    o = {}
+    for k, u in {'courants': B + 'meps/show-current?country-of-representation=FR&format=application%2Fld%2Bjson&offset=0&limit=100', 'tous': B + 'meps?country-of-representation=FR&format=application%2Fld%2Bjson&offset=0&limit=1000', 'un': B + 'meps/96742?format=application%2Fld%2Bjson'}.items():
+        try:
+            j = json.loads(lit(u)); o[k] = {'n': len(j['data']), 'ex': coupe(j['data'][:1], n=3)}
+        except Exception as e: o[k] = str(e)
+    return o
+@bloc('cnccfp')
+def _():
+    j = json.loads(lit('https://www.data.gouv.fr/api/1/organizations/?q=cnccfp'))['data']; out = []
+    for g in j[:2]:
+        d = json.loads(lit(f"https://www.data.gouv.fr/api/1/datasets/?organization={g['id']}&page_size=100"))['data']
+        for x in d: out.append([x['title'], x['id'], str(x.get('last_update'))[:10]])
+    return out
+Path('sonde.json').write_text(json.dumps(R, ensure_ascii=False, indent=1), encoding='utf-8')

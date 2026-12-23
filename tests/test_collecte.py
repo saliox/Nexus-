@@ -297,6 +297,7 @@ class Deuxieme(unittest.TestCase):
         self.assertEqual(elus_locaux.lire('maires', t.encode()), [['01', "L'Abergement-de-Varey", 'Anne Marie Martin', '1967-07-22', 'Maire', '2026-03-23']])
         N = relier_elus.par_naissance({'a': {'t': 'personne', 'n': 'Anne Martin', 'naiss': '1967-07-22', 'nom': ['Martin', 'Anne']}}); self.assertEqual(relier_elus.reconnaitre(N, 'Anne Marie Martin', '1967-07-22'), 'a'); self.assertIsNone(relier_elus.reconnaitre(N, 'Anne Martin', '1967-07-23'))
         self.assertEqual(reserve.lire('nom;prenom;groupe;beneficiaire;adresse;descriptif;programme_budgetaire;montant\nABAD;Damien;LR;Club;Ici;Aide;1;3000.00'.encode(), 2016, 'an'), [['an', 2016, 'Damien Abad', 'Club', 'Aide', 3000, 'LR']])
+        self.assertEqual(reserve.lire('Désignation du destinataire de la subvention;Montant;Sénateur;Dpt (ou pays);Ministère;Programme action;Nature;Groupe;Lien notice;\nAUMETZ;7410.00;ABATE Patrick;Moselle;Intérieur;122-01;un écran;CRC;x;'.encode('cp1252'), 2017, 'senat'), [['senat', 2017, 'Abate Patrick', 'AUMETZ', 'un écran', 7410, 'CRC']])
         F = {'siren-1': {'t': 'organisation', 'n': 'DURAND PIERRE'}, 'siren-2': {'t': 'organisation', 'n': 'PIERRE FABRE SA'}, 'siren-3': {'t': 'representant', 'n': 'DURAND PIERRE'}}; self.assertEqual(list(particuliers.candidats(F, {'pierre'})), ['siren-1'])
 
     def test_questions_presences(self):

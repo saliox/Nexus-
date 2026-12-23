@@ -46,7 +46,7 @@ def collecter(octets=None):
         if not sieges and not ministres:
             continue  # sénateurs : la source primaire est le Sénat
         naiss = nul(naissance.get('dateNais'))
-        r.fiche(pid, 'personne', f"{ident['prenom']} {ident['nom']}", nom=[ident['nom'], ident['prenom']], naiss=naiss, deces=nul(a['etatCivil'].get('dateDeces')),
+        r.fiche(pid, 'personne', f"{ident['prenom']} {ident['nom']}", fem=1 if ident.get('civ') in ('Mme', 'Mlle') else None, nom=[ident['nom'], ident['prenom']], naiss=naiss, deces=nul(a['etatCivil'].get('dateDeces')),
                 prof=nul((a.get('profession') or {}).get('libelleCourant')), mandats=sorted(sieges, key=lambda s: s[2] or ''), hatvp=nul(a.get('uri_hatvp')),
                 liens=[['Fiche Assemblée nationale', f"https://www.assemblee-nationale.fr/dyn/deputes/{pid[3:]}"]], ministres=ministres)
         for m in mandats:

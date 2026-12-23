@@ -48,7 +48,7 @@ def recolter():
             continue
         e.update(releve=r['releve'], notes=r['notes'][:5], fiches=len(r['fiches']), relations=len(r['relations']))
         recoltes[nom], etat[nom] = r, e
-        print(f"{nom:14} {e['etat']:6} {len(r['fiches']):6} fiches {len(r['relations']):6} relations {time.time() - t:5.0f} s")
+        print(f"{nom:14} {e['etat']:6} {len(r['fiches']):6} fiches {len(r['relations']):6} relations {time.time() - t:5.0f} s", flush=True)
     return recoltes, etat
 
 
@@ -162,7 +162,8 @@ def declarations_interets(F, rec):
     for id, f in F.items():
         if f['t'] != 'personne': continue
         lien = str(f.pop('hatvp', '') or '')
-        u = next((u for u in D if lien.rstrip('/').endswith(u)), None) if lien else None
+        u = '/pages_nominatives/' + lien.rstrip('/').rsplit('/', 1)[-1] if lien else None
+        u = u if u in D else None
         if not u and f.get('mandats') and any(not m[3] for m in f['mandats']) and len(A[norm(f['n'])]) == 1:
             c = [x for x in par_nom.get(norm(f['n']), []) if re.search('depute|senat|europ|gouvernement', norm(' '.join(D[x]['mandats'])))]
             u = c[0] if len(c) == 1 else None

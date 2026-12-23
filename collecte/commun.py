@@ -107,8 +107,8 @@ class Recolte:
     def __init__(self):
         self.fiches, self.relations, self.notes, self.annexes = {}, [], [], {}
 
-    def fiche(self, id, type, nom, **champs):
-        f = self.fiches.setdefault(id, {'id': id, 't': type, 'n': propre(nom)})
+    def fiche(self, id, type, libelle, /, **champs):
+        f = self.fiches.setdefault(id, {'id': id, 't': type, 'n': propre(libelle)})
         for k, v in champs.items():
             if v not in (None, '', [], {}):
                 f[k] = v

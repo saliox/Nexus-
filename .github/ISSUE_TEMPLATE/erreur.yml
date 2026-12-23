@@ -1,0 +1,22 @@
+name: Signaler une erreur
+description: Une information fausse, périmée, incomplète ou injuste
+title: "Erreur : "
+body:
+  - type: input
+    id: fiche
+    attributes: {label: Adresse de la page concernée}
+    validations: {required: true}
+  - type: textarea
+    id: erreur
+    attributes: {label: Ce qui est faux et ce qu'il faudrait lire}
+    validations: {required: true}
+  - type: input
+    id: source
+    attributes: {label: Lien vers un document qui le montre}
+  - type: dropdown
+    id: qualite
+    attributes:
+      label: Tu écris en tant que
+      options: [Lecteur, Personne ou organisation concernée, Journaliste ou chercheur]
+  - type: markdown
+    attributes: {value: "Cette page est publique. N'y écris ni adresse, ni téléphone, ni information privée. Pour un droit de réponse, indique-le dans le titre."}

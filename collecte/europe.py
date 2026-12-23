@@ -1,5 +1,7 @@
 """Eurodéputés élus en France depuis 1979 et groupe actuel."""
 import json
+from concurrent.futures import ThreadPoolExecutor
+
 from commun import Recolte, propre, telecharger, titre_nom
 
 B = 'https://data.europarl.europa.eu/api/v2/'
@@ -23,22 +25,22 @@ def collecter(cache=None):
     actuels = {m['identifier']: m for m in json.loads(telecharger(B + 'meps/show-current?' + Q + '200', accept='application/ld+json'))['data']}
     if len(tous) < 500:
         raise ValueError(f'Volume anormal : {len(tous)} eurodéputés')
-    import concurrent.futures, time
+    # L'interface limite à 500 requêtes par 5 minutes : 420 nouvelles fiches par passage, les élus actuels d'abord.
+    neufs = [m['identifier'] for m in sorted(tous, key=lambda m: m['identifier'] not in actuels) if m['identifier'] not in cache]
+    permis = set(neufs[:420])
     def un(m):
         try:
-            neuf = m['identifier'] not in cache
-            d = detail(m['identifier'], cache)
-            if neuf: time.sleep(.6)
-            return d
+            return detail(m['identifier'], cache) if m['identifier'] in cache or m['identifier'] in permis else {}
         except Exception as e:
             r.notes.append(f"Détail manquant pour {m['label']} : {type(e).__name__}")
             return {}
-    with concurrent.futures.ThreadPoolExecutor(2) as p:
+    if len(neufs) > 420: r.notes.append(f'{len(neufs) - 420} anciens eurodéputés seront détaillés aux prochains passages.')
+    with ThreadPoolExecutor(6) as p:
         details = list(p.map(un, tous))
     for m, d in zip(tous, details):
         i, a = m['identifier'], actuels.get(m['identifier'])
         nom, prenom = titre_nom(m['familyName']), titre_nom(m['givenName'])
-        M = [['Député européen' if True else '', 'France', x, y, None, None] for x, y in d.get('mandats', [])] or [['Député européen', 'France', None, None, None, None]]
+        M = [['Député européen', 'France', x, y, None, None] for x, y in d.get('mandats', [])] or [['Député européen', 'France', None, None, None, None]]
         r.fiche(f'pe-{i}', 'personne', f'{prenom} {nom}', nom=[nom, prenom], naiss=d.get('naiss'), deces=d.get('deces'), mandats=M, ue=bool(a),
                 liens=[['Fiche Parlement européen', f'https://www.europarl.europa.eu/meps/fr/{i}']])
         if a and (g := propre(a.get('api:political-group'))):

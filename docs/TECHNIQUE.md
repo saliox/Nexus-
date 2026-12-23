@@ -30,3 +30,12 @@ Voir la page Méthode du site : la liste, la licence et l'état sont calculés �
 Avant chaque envoi qui touche `app/`, `pages/` ou `index.html` : `node tests/coquille.mjs --ecrire`. La version du cache est l'empreinte des fichiers ; les tests refusent un oubli. En ligne, le réseau passe toujours avant le cache, qui sert hors ligne ou après 3,5 secondes sans réponse. `tests/maj.mjs` rejoue un visiteur bloqué sur une ancienne version.
 
 `v1` pour préparer, `main` pour publier. Tests sur Chromium, Firefox et WebKit, puis axe. Le robot committe `donnees/` et demande la mise en ligne.
+
+## Données sur les élus (décembre 2026)
+
+- `interets.py` lit `declarations.xml` (86 Mo) et ne garde que les déclarations d'intérêts (types DI). `elus_locaux.py`, `reserve.py`, `questions.py`, `agenda.py` (présence). `relier_elus.py` les rattache par identifiant, ou par nom et date de naissance.
+- Sorties : `interets/`, `reserve/`, `questions/` découpés comme les fiches (`part(id)`), `locaux/` par département ou région, plus un fichier de liste par page.
+- `particuliers.py` interroge l'Annuaire des entreprises pour chaque nom qui ressemble à celui d'une personne et retire les entrepreneurs individuels.
+- `lisible.py` rend la casse et les accents aux noms en capitales, à partir des mots déjà écrits normalement dans les données.
+- `verifier.py` bloque la mise en ligne si une adresse électronique, un téléphone, une date de naissance ou un conjoint apparaît dans ces fichiers.
+- Le bloc « Affaires et enquêtes » vient du champ `aff` de chaque fiche, écrit par `construire.dossiers` à partir des dossiers rédigés.

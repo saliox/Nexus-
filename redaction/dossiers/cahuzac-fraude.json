@@ -1,0 +1,70 @@
+{
+ "verifie_le": "2026-12-23",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "titre": "Comptes à l’étranger de Jérôme Cahuzac",
+ "domaine": "Fiscalité",
+ "date": "2018-05-15",
+ "accroche": "Condamné en appel en 2018.",
+ "procedure": "Condamnation en appel, suite à vérifier",
+ "preuve": "Source primaire consultée",
+ "resume": [
+  {
+   "t": "La cour d’appel de Paris a confirmé le 15 mai 2018 la culpabilité de l’ancien ministre du Budget pour fraude fiscale, blanchiment et déclaration mensongère à la Haute Autorité.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "La peine : quatre ans de prison dont deux avec sursis, 300 000 euros d’amende et cinq ans d’inéligibilité. Le premier jugement prévoyait trois ans ferme.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "L’amende s’ajoute aux pénalités fiscales déjà infligées.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2018-05-15",
+   "t": "Arrêt de la cour d’appel de Paris.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA706",
+   "nom": "Jérôme Cahuzac",
+   "role": "Condamné en appel",
+   "etape": "suite inconnue",
+   "type": "personne",
+   "montant": 300000
+  }
+ ],
+ "reponses": [],
+ "limites": [
+  "Le caractère définitif de la condamnation n’a pas encore été vérifié dans une source lue.",
+  "Les autres condamnés, sans mandat public, ne sont pas nommés.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Communiqué oral du parquet général, 15 mai 2018",
+   "editeur": "Cour d’appel de Paris, parquet général",
+   "url": "https://www.cours-appel.justice.fr/sites/default/files/2018-06/ComPresse_Cahuzac.pdf",
+   "date": "2018-05-15",
+   "primaire": true,
+   "consulte_le": "2026-12-23",
+   "lecture": "extrait consulté"
+  }
+ ]
+}

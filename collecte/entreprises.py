@@ -7,7 +7,7 @@ from commun import Recolte, norm, propre, telecharger, texte
 
 API = 'https://recherche-entreprises.api.gouv.fr/search?'
 SOURCE = {'titre': 'Dirigeants inscrits au registre national des entreprises', 'editeur': 'Annuaire des entreprises, données INPI et Insee', 'licence': 'Licence Ouverte 2.0', 'url': 'https://annuaire-entreprises.data.gouv.fr/', 'frequence': 'chaque personne est relue tous les quinze jours'}
-PAR_PASSAGE, FRAICHEUR = 1300, 15
+PAR_PASSAGE, RELECTURES, FRAICHEUR = 1300, 180, 10  # la première collecte dure trente minutes ; ensuite, les plus anciennes sont relues par petits lots
 # Propriétaires de médias : la société repère donne le mois de naissance, jamais le nom seul.
 REPERES = {'prop-bernard-arnault': ('ARNAULT', 'BERNARD', '775670417'), 'prop-vincent-bollore': ('BOLLORE', 'VINCENT', '056801046'), 'prop-rodolphe-saade': ('SAADE', 'RODOLPHE', '562024422'), 'prop-xavier-niel': ('NIEL', 'XAVIER', '520230590'),
            'prop-arnaud-lagardere': ('LAGARDERE', 'ARNAUD', 'LAGARDERE SA'), 'prop-nicolas-beytout': ('BEYTOUT', 'NICOLAS', 'BEY MEDIAS'), 'prop-matthieu-pigasse': ('PIGASSE', 'MATTHIEU', 'COMBAT HOLDING'), 'prop-patrick-drahi': ('DRAHI', 'PATRICK', 'ALTICE'),
@@ -74,8 +74,12 @@ def collecter(cache=None, recoltes=None):
         else: print('repère non trouvé :', n, p)
     if len(faire) < 500: raise ValueError(f'Volume anormal : {len(faire)} personnes')
     actifs, lus, echecs = {x[0] for x in faire}, 0, 0
-    for id, n, p, m in faire:
-        if id in cache and (auj - date.fromisoformat(cache[id][0])).days < FRAICHEUR or lus >= PAR_PASSAGE: continue
+    relus = 0
+    for id, n, p, m in sorted(faire, key=lambda x: cache[x[0]][0] if x[0] in cache else ''):
+        if id in cache:
+            if (auj - date.fromisoformat(cache[id][0])).days < FRAICHEUR or relus >= RELECTURES: continue
+            relus += 1
+        if lus >= PAR_PASSAGE: continue
         try: cache[id] = [auj.isoformat(), chercher(n, p, m), m]
         except Exception as e:
             echecs += 1

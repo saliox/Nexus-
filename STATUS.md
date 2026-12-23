@@ -8,19 +8,20 @@
 - Pages : votes des lois par groupe et par député, présidentielle 2027 et comparateur, violences policières et usage de la force, affirmations vérifiées, dossiers, sondages, médias, chiffres, chemins.
 - Tests : 21 sur la collecte, environ 45 par moteur sur le site, accessibilité automatique (axe).
 
+- Fonctions de direction d'entreprise (418) et marchés publics par entreprise (3 637 entreprises), sans total en euros.
+- Contrôle mensuel (`controle.yml`) : liens morts, dossiers à revérifier, sources silencieuses, un ticket par problème.
+
 ## En cours
 
-- Fonctions de direction d'entreprise des élus et propriétaires de médias (API Recherche d'entreprises).
-- Marchés publics par entreprise (DECP).
+- Affaires visant des responsables politiques : six dossiers publiés avec l'accord du propriétaire. Prochain lot : PS, écologistes, Reconquête, LR, Renaissance, mêmes critères.
 
 ## Prochaines actions
 
-1. Affaires visant des responsables politiques, tous partis : dossiers à soumettre au propriétaire, un par un (accord obligatoire).
+1. Revérifier le dossier MoDem début janvier (délai de pourvoi) et le dossier FN-RN après le 4 mars 2027. Vérifier le caractère définitif de la condamnation de Jérôme Cahuzac.
 2. Autres autorités : CNIL, AMF, DGCCRF, conventions judiciaires d'intérêt public.
 3. Comptes de campagne par candidat (CNCCFP, 2014 à 2024).
 4. Présidentielle : passer à la liste officielle le 26 mars 2027, programmes, soutiens.
-5. Doublons de gouvernements entre les deux sources (Bayrou, Barnier).
-6. Contrôle mensuel des liens morts et des dossiers à revérifier.
+5. Épingler les actions GitHub par empreinte : lecture des dépôts `actions/*` refusée depuis l'espace de travail.
 
 ## Dépend du propriétaire
 

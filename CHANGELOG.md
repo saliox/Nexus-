@@ -2,6 +2,8 @@
 
 ## 23 décembre 2026
 
+- Six dossiers judiciaires sur des responsables politiques : FN-RN, MoDem, LFI, financement libyen, François Fillon, Jérôme Cahuzac.
+- Contrôle mensuel des liens morts et des dossiers à revérifier.
 - Nouveau dessin : fond clair, éventail où chaque fiche a sa case, fiche posée sur le réseau, vues Dates, Carte et Synthèse. L'ancien réseau reste disponible (« Voir en branches »).
 - Fonctions en entreprise des élus et des propriétaires de médias. Marchés publics par entreprise.
 - Présidentielle 2027 : candidatures, calendrier, comparateur, résultats et comptes de 2022.

@@ -1,0 +1,183 @@
+{
+ "verifie_le": "2026-12-23",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "titre": "Assistants parlementaires européens du MoDem : relaxe de François Bayrou",
+ "domaine": "Corruption et probité",
+ "date": "2026-12-17",
+ "accroche": "François Bayrou relaxé deux fois. Huit condamnations en appel.",
+ "procedure": "Relaxe et condamnations en appel, délai de pourvoi en cours",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "François Bayrou a été relaxé en première instance, en février 2024, puis en appel, le 17 décembre 2026. La cour juge les preuves insuffisantes à son égard.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "La même cour a condamné six anciens élus ou cadres, ainsi que l’UDF et le MoDem.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Le dossier porte sur une dizaine de contrats. Le Parlement européen évalue son préjudice à 300 000 euros.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Selon la cour, il est difficile de croire que François Bayrou ne savait rien, mais aucune trace écrite ne le montre. Elle ne retient pas non plus l’idée d’un système organisé.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Le parquet général avait demandé deux ans de prison avec sursis contre lui.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2024-02",
+   "t": "Première instance : François Bayrou est relaxé, d’autres prévenus sont condamnés. Le parquet fait appel.",
+   "s": [
+    3
+   ]
+  },
+  {
+   "d": "2026-09-09",
+   "t": "Ouverture du procès en appel.",
+   "s": [
+    3
+   ]
+  },
+  {
+   "d": "2026-12-17",
+   "t": "La cour d’appel confirme la relaxe de François Bayrou et condamne huit prévenus.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA410",
+   "nom": "François Bayrou",
+   "role": "Relaxé faute de preuves suffisantes",
+   "etape": "relaxe",
+   "type": "personne"
+  },
+  {
+   "id": "pe-28214",
+   "nom": "Jean-Luc Bennahmias",
+   "role": "Condamné pour détournement de fonds publics, prison avec sursis",
+   "etape": "condamnation non définitive",
+   "type": "personne"
+  },
+  {
+   "id": "pe-4338",
+   "nom": "Thierry Cornillet",
+   "role": "Condamné pour détournement de fonds publics, prison avec sursis",
+   "etape": "condamnation non définitive",
+   "type": "personne"
+  },
+  {
+   "id": "pe-4336",
+   "nom": "Janelly Fourtou",
+   "role": "Relaxée en appel",
+   "etape": "relaxe",
+   "type": "personne"
+  },
+  {
+   "id": "pe-28209",
+   "nom": "Anne Laperrouze",
+   "role": "Condamnée en première instance à douze mois de prison avec sursis. Elle a retiré son appel.",
+   "etape": "condamnation définitive",
+   "type": "personne",
+   "montant": 15000
+  },
+  {
+   "id": "pe-2326",
+   "nom": "Bernard Lehideux",
+   "role": "Condamné pour détournement de fonds publics, prison avec sursis",
+   "etape": "condamnation non définitive",
+   "type": "personne"
+  },
+  {
+   "id": "an-PA2161",
+   "nom": "Michel Mercier",
+   "role": "Condamné pour complicité : vingt mois de prison avec sursis, 20 000 € d’amende",
+   "etape": "condamnation non définitive",
+   "type": "personne",
+   "montant": 20000
+  },
+  {
+   "id": "an-rattachement-mouvement-democrate",
+   "nom": "Mouvement démocrate",
+   "role": "Condamné pour complicité et recel",
+   "etape": "condamnation non définitive",
+   "type": "organisation",
+   "montant": 200000
+  },
+  {
+   "id": "cnccfp-union-pour-la-democratie-francaise",
+   "nom": "Union pour la démocratie française",
+   "role": "Condamnée pour complicité et recel",
+   "etape": "condamnation non définitive",
+   "type": "organisation",
+   "montant": 100000
+  }
+ ],
+ "reponses": [
+  {
+   "de": "François Bayrou",
+   "t": "parle d’une « victoire judiciaire » et affirme que son parti a toujours respecté les règles.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "L’arrêt date du 17 décembre 2026 : des pourvois peuvent encore être annoncés. À revérifier début janvier.",
+  "Aucun communiqué officiel de la cour n’a été trouvé. Le dossier s’appuie sur la presse.",
+  "Deux condamnés ne sont pas nommés : la source lue ne donne pas leur nom.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "François Bayrou à nouveau relaxé en appel, huit autres prévenus condamnés",
+   "editeur": "Ouest-France",
+   "url": "https://www.ouest-france.fr/politique/francois-bayrou/affaire-des-assistants-deurodeputes-du-modem-francois-bayrou-a-nouveau-relaxe-en-appel-22960da6-f9fb-11f1-8d3c-6c4c1e8f88a2",
+   "date": "2026-12-17",
+   "primaire": false,
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 2,
+   "titre": "François Bayrou à nouveau relaxé en appel",
+   "editeur": "ICI",
+   "url": "https://www.ici.fr/nouvelle-aquitaine/pyrenees-atlantiques-64/pau/proces-des-assistants-parlementaires-du-modem-francois-bayrou-a-nouveau-relaxe-en-appel-7785382",
+   "date": "2026-12-17",
+   "primaire": false,
+   "consulte_le": "2026-12-23",
+   "lecture": "extrait consulté"
+  },
+  {
+   "n": 3,
+   "titre": "Le procès en appel de François Bayrou fixé à l’automne 2026",
+   "editeur": "Toute l’Europe",
+   "url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/affaire-des-assistants-parlementaires-du-modem-le-proces-en-appel-de-francois-bayrou-fixe-a-l-automne-2026/",
+   "primaire": false,
+   "consulte_le": "2026-12-23",
+   "lecture": "extrait consulté"
+  }
+ ]
+}

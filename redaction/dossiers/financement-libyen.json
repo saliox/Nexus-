@@ -1,0 +1,178 @@
+{
+ "verifie_le": "2026-12-23",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "titre": "Soupçons de financement libyen de la campagne de 2007",
+ "domaine": "Corruption et probité",
+ "date": "2026-11-30",
+ "accroche": "Condamnations et relaxes en appel. Pourvoi annoncé.",
+ "procedure": "Condamnations en appel, pourvoi annoncé",
+ "preuve": "Source primaire consultée",
+ "resume": [
+  {
+   "t": "Le 30 novembre 2026, la cour d’appel de Paris a condamné Nicolas Sarkozy, Claude Guéant et Brice Hortefeux pour association de malfaiteurs. Les faits sont antérieurs à l’élection de 2007.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Nicolas Sarkozy est relaxé des trois autres accusations : corruption, financement illégal de campagne et recel. Il a annoncé un pourvoi en cassation : la condamnation n’est pas définitive.",
+   "s": [
+    1,
+    3
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Pour la corruption, la cour écarte la responsabilité de Nicolas Sarkozy à cause de l’immunité attachée à la fonction de président.",
+   "s": [
+    1,
+    4
+   ]
+  },
+  {
+   "t": "Nicolas Sarkozy est condamné à cinq ans de prison, 100 000 euros d’amende et cinq ans d’inéligibilité. La cour n’a pas ordonné son incarcération.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Éric Woerth, relaxé en première instance, est condamné en appel pour complicité de financement illégal de campagne.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Trois autres prévenus sont entièrement relaxés.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2025-09-25",
+   "t": "Jugement de première instance.",
+   "s": [
+    5
+   ]
+  },
+  {
+   "d": "2026-03-16",
+   "t": "Ouverture du procès en appel, qui dure jusqu’au 27 mai.",
+   "s": [
+    4
+   ]
+  },
+  {
+   "d": "2026-11-30",
+   "t": "Arrêt de la cour d’appel. Les avocats de Nicolas Sarkozy annoncent un pourvoi.",
+   "s": [
+    1,
+    3
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA427486",
+   "nom": "Claude Guéant",
+   "role": "Condamné pour association de malfaiteurs, et pour corruption, trafic d’influence et blanchiment dans d’autres volets : cinq ans de prison",
+   "etape": "condamnation non définitive",
+   "type": "personne"
+  },
+  {
+   "id": "an-PA312975",
+   "nom": "Brice Hortefeux",
+   "role": "Condamné pour association de malfaiteurs : deux ans à domicile sous surveillance électronique. Relaxé pour le financement de campagne.",
+   "etape": "condamnation non définitive",
+   "type": "personne",
+   "montant": 50000
+  },
+  {
+   "id": "pe-4339",
+   "nom": "Nicolas Sarkozy",
+   "role": "Condamné pour association de malfaiteurs, relaxé des trois autres accusations",
+   "etape": "condamnation non définitive",
+   "type": "personne",
+   "montant": 100000
+  },
+  {
+   "id": "an-PA2960",
+   "nom": "Éric Woerth",
+   "role": "Condamné pour complicité de financement illégal de campagne : six mois de prison avec sursis",
+   "etape": "condamnation non définitive",
+   "type": "personne",
+   "montant": 3750
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Nicolas Sarkozy",
+   "t": "conteste la décision et annonce un pourvoi en cassation.",
+   "s": [
+    3
+   ]
+  }
+ ],
+ "limites": [
+  "Le dépôt effectif des pourvois n’a pas été vérifié.",
+  "Les intermédiaires et personnes sans mandat public ne sont pas nommés.",
+  "L’arrêt, long de plus de 500 pages, n’a pas été lu : le dossier s’appuie sur le communiqué et le tableau de la cour.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Décision du 30 novembre 2026, affaire dite « du financement libyen »",
+   "editeur": "Cour d’appel de Paris",
+   "url": "https://www.cours-appel.justice.fr/sites/default/files/2026-11/communiqu%C3%A9%20de%20presse%20-%20affaire%20du%20financement%20libyen%20CA%20Paris.pdf",
+   "date": "2026-11-30",
+   "primaire": true,
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 2,
+   "titre": "Tableau récapitulatif des condamnations",
+   "editeur": "Cour d’appel de Paris",
+   "url": "https://www.cours-appel.justice.fr/sites/default/files/2026-11/tableau%20r%C3%A9capitulatif%20des%20condamnations%20-%20affaire%20du%20financement%20libyen.pdf",
+   "date": "2026-11-30",
+   "primaire": true,
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 3,
+   "titre": "Condamné en appel, Nicolas Sarkozy va se pourvoir en cassation",
+   "editeur": "France 24",
+   "url": "https://www.france24.com/fr/france/20261130-france-en-direct-nicolas-sarkozy-fixe-cour-appel-paris-dans-affaire-du-financement-libyen-de-sa-campagne-presidentielle-de-2012",
+   "date": "2026-11-30",
+   "primaire": false,
+   "consulte_le": "2026-12-23",
+   "lecture": "extrait consulté"
+  },
+  {
+   "n": 4,
+   "titre": "L’arrêt de la cour d’appel de Paris",
+   "editeur": "Le Club des juristes",
+   "url": "https://www.leclubdesjuristes.com/en-bref/proces-en-appel-du-financement-libyen-decision-de-la-cour-dappel-attendue-ce-lundi-30-novembre-18743/",
+   "date": "2026-11-30",
+   "primaire": false,
+   "consulte_le": "2026-12-23",
+   "lecture": "extrait consulté"
+  },
+  {
+   "n": 5,
+   "titre": "Réaction du premier président au jugement du 25 septembre 2025",
+   "editeur": "Cour d’appel de Paris",
+   "url": "https://www.cours-appel.justice.fr/sites/default/files/2025-09/CP_PP_Paris_d%C3%A9cision_TJ_Paris_25_09_25.pdf",
+   "date": "2025-09-27",
+   "primaire": true,
+   "consulte_le": "2026-12-23",
+   "lecture": "titre consulté"
+  }
+ ]
+}

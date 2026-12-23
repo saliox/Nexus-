@@ -1,0 +1,28 @@
+name: Contrôle mensuel
+# Cherche liens morts, dossiers à revérifier et sources silencieuses. Ouvre un ticket par problème, sans doublon.
+on:
+  schedule:
+    - cron: '41 4 3 * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: controle
+jobs:
+  controle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: python3 collecte/controle.py > problemes.jsonl
+      - name: Ouvrir les tickets manquants
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          gh issue list --state open --limit 300 --json title --jq '.[].title' > ouverts.txt
+          head -n 25 problemes.jsonl | while IFS= read -r l; do
+            titre=$(jq -r .titre <<<"$l")
+            grep -Fxq -- "$titre" ouverts.txt || jq -r .texte <<<"$l" | gh issue create --title "$titre" --body-file -
+          done

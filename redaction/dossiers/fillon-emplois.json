@@ -1,0 +1,193 @@
+{
+ "verifie_le": "2026-12-23",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "titre": "Emplois fictifs à l’Assemblée nationale : François Fillon",
+ "domaine": "Corruption et probité",
+ "date": "2026-01-09",
+ "accroche": "Condamnation définitive depuis janvier 2026.",
+ "procedure": "Condamnation définitive, procédure terminée",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "François Fillon est définitivement condamné à quatre ans de prison avec sursis, 375 000 euros d’amende et cinq ans d’inéligibilité, pour l’emploi fictif de son épouse comme assistante parlementaire.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "La Cour de cassation a confirmé sa culpabilité le 24 avril 2024, mais a demandé un nouveau procès sur la peine.",
+   "s": [
+    3
+   ]
+  },
+  {
+   "t": "En 2022, la cour d’appel avait prononcé quatre ans de prison dont un an ferme, et dix ans d’inéligibilité. La peine finale est plus légère.",
+   "s": [
+    4,
+    2
+   ]
+  },
+  {
+   "t": "La Cour européenne des droits de l’homme a rejeté son recours le 23 octobre 2025.",
+   "s": [
+    5
+   ]
+  },
+  {
+   "t": "La peine de son ancien suppléant, trois ans de prison avec sursis, a été confirmée en 2024.",
+   "s": [
+    7
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2017",
+   "t": "Une enquête est ouverte pendant la campagne présidentielle.",
+   "s": [
+    6
+   ]
+  },
+  {
+   "d": "2022-05-09",
+   "t": "Condamnation par la cour d’appel de Paris.",
+   "s": [
+    4
+   ]
+  },
+  {
+   "d": "2024-04-24",
+   "t": "La Cour de cassation confirme la culpabilité et renvoie sur la peine.",
+   "s": [
+    3
+   ]
+  },
+  {
+   "d": "2025-06-17",
+   "t": "La cour d’appel fixe une nouvelle peine, entièrement avec sursis.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2025-10-23",
+   "t": "Rejet du recours européen.",
+   "s": [
+    5
+   ]
+  },
+  {
+   "d": "2026-01-09",
+   "t": "La Cour de cassation constate que François Fillon retire son pourvoi.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA1310",
+   "nom": "François Fillon",
+   "role": "Condamné notamment pour détournement de fonds publics",
+   "etape": "condamnation définitive",
+   "type": "personne",
+   "montant": 375000
+  },
+  {
+   "id": "an-PA266782",
+   "nom": "Marc Joulaud",
+   "role": "Ancien suppléant, condamné à trois ans de prison avec sursis",
+   "etape": "condamnation définitive",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "François Fillon",
+   "t": "a toujours contesté les accusations.",
+   "s": [
+    3
+   ]
+  }
+ ],
+ "limites": [
+  "Penelope Fillon, également condamnée, n’a pas de mandat public : elle n’a pas de fiche.",
+  "Les arrêts n’ont pas été lus en entier.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "La peine de François Fillon est définitive",
+   "editeur": "Le Temps, avec AFP",
+   "url": "https://www.letemps.ch/monde/europe/la-peine-de-francois-fillon-dans-l-affaire-des-emplois-fictifs-de-son-epouse-est-definitive",
+   "date": "2026-02-16",
+   "primaire": false,
+   "consulte_le": "2026-12-23",
+   "lecture": "extrait consulté"
+  },
+  {
+   "n": 2,
+   "titre": "François Fillon se désiste de son pourvoi",
+   "editeur": "Le Club des juristes",
+   "url": "https://www.leclubdesjuristes.com/en-bref/penelopegate-francois-fillon-se-desiste-de-son-pourvoi-en-cassation-14293/",
+   "date": "2026-02-16",
+   "primaire": false,
+   "consulte_le": "2026-12-23",
+   "lecture": "extrait consulté"
+  },
+  {
+   "n": 3,
+   "titre": "François Fillon définitivement coupable, un nouveau jugement prévu pour sa peine",
+   "editeur": "Public Sénat",
+   "url": "https://www.publicsenat.fr/actualites/politique/emplois-fictifs-francois-fillon-definitivement-coupable-un-nouveau-jugement-prevu-pour-determiner-sa-peine",
+   "date": "2024-04-24",
+   "primaire": false,
+   "consulte_le": "2026-12-23",
+   "lecture": "extrait consulté"
+  },
+  {
+   "n": 4,
+   "titre": "François Fillon de retour devant la cour d’appel",
+   "editeur": "Le Club des juristes",
+   "url": "https://www.leclubdesjuristes.com/en-bref/affaire-des-emplois-fictifs-francois-fillon-de-retour-devant-la-cour-dappel-de-paris-10494/",
+   "date": "2025-04-29",
+   "primaire": false,
+   "consulte_le": "2026-12-23",
+   "lecture": "extrait consulté"
+  },
+  {
+   "n": 5,
+   "titre": "La CEDH rejette le recours de François Fillon",
+   "editeur": "Le Club des juristes",
+   "url": "https://www.leclubdesjuristes.com/en-bref/emplois-fictifs-la-cedh-rejette-le-recours-de-francois-fillon-12599/",
+   "date": "2025-10-23",
+   "primaire": false,
+   "consulte_le": "2026-12-23",
+   "lecture": "extrait consulté"
+  },
+  {
+   "n": 6,
+   "titre": "Affaire Fillon : l’épilogue d’une saga judiciaire… ou presque",
+   "editeur": "Dalloz Actualité",
+   "url": "https://www.dalloz-actualite.fr/flash/affaire-fillon-l-epilogue-d-une-saga-judiciaire-ou-presque",
+   "primaire": false,
+   "consulte_le": "2026-12-23",
+   "lecture": "extrait consulté"
+  },
+  {
+   "n": 7,
+   "titre": "François Fillon définitivement coupable, nouveau procès concernant la peine",
+   "editeur": "RTBF",
+   "url": "https://www.rtbf.be/article/emplois-fictifs-fillon-definitivement-coupable-nouveau-proces-concernant-la-peine-11364244",
+   "date": "2024-04-24",
+   "primaire": false,
+   "consulte_le": "2026-12-23",
+   "lecture": "extrait consulté"
+  }
+ ]
+}

@@ -316,7 +316,7 @@ def dossiers(F, R):
         id = 'dossier-' + p.stem
         for a in d['acteurs']:
             F.setdefault(a['id'], {'id': a['id'], 't': a.get('type', 'organisation'), 'n': a['nom'], 's': a.get('qualite', 'Citée dans un dossier')})
-            R.append([a['id'], 'dossier', id, d['date'], None, a['role'], None])
+            R.append([a['id'], 'dossier', id, d['date'], None, a['role'].rstrip('.') + (f" ({a['etape']})" if a.get('type') == 'personne' else ''), None])  # pour une personne, l'étape exacte suit partout le rôle
         F[id] = {'id': id, 't': 'dossier', 'n': d['titre'], 's': d['domaine'], 'date': d['date'], 'dossier': d}
         D.append({k: d[k] for k in ('titre', 'domaine', 'date', 'accroche', 'procedure', 'verifie_le')} | {'id': id, 'nacteurs': len(d['acteurs']), 'nsources': len(d['sources'])})
     p = RACINE / 'redaction' / 'declarations-publiques.json'

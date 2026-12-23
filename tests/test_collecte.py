@@ -2,7 +2,7 @@
 import io, json, sys, unittest, zipfile
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'collecte'))
-import assemblee, commun, concurrence, construire, declarations, lobbying, medias, partis, senat, sondages, votes  # noqa: E402
+import assemblee, commun, concurrence, construire, declarations, lobbying, medias, partis, presidentielle, senat, sondages, verifications, votes  # noqa: E402
 
 NUL = {'@xsi:nil': 'true'}
 
@@ -142,6 +142,23 @@ class Deuxieme(unittest.TestCase):
     def test_partis(self):
         c = 'Nom_du_parti;Unite_monetaire;Exercice;Aide_publique_1ere_fraction;Aide_publique_2nde_fraction;Dons_de_personne_physique;Total_des_produits_I_+_III_+_V;Total_des_charges_II_+_IV_+VI_+_VII_+_VIII_+_IX\nPARTI FICTIF;EUR;2024;10;5;3;20;18\n'
         self.assertEqual(partis.collecter({'2024': c.encode()}).annexes['comptes']['parti fictif']['ans'][0][:4], ['2024', 20, 18, [15, 3, 0, 0, 0]])
+
+
+    def test_presidentielle(self):
+        c = 'nom,parti,famille_politique,statut,date_annonce,source,mis_a_jour\n' + ''.join(f'Zoé Fictive{i},Parti {i},X,Candidature déclarée,récit,https://exemple.fr/{i},2026-12-21\n' for i in range(12))
+        t = 'cand_nom,cand_prenom,cand_nb_voix,cand_rapport_exprim\nFICTIVE1,Zoé,100,12.50\n'
+        r = presidentielle.collecter(c.encode(), {1: t.encode(), 2: t.encode()}); C = r.annexes['candidats']
+        self.assertEqual(C[1], ['Zoé Fictive1', 'Parti 1', 'declaree', 'https://exemple.fr/1', '2026-12-21']); self.assertNotIn('récit', json.dumps(C)); self.assertEqual(r.annexes['resultats']['2022']['Zoé Fictive1'][1], [100, 12.5])
+        with self.assertRaises(ValueError): presidentielle.collecter(c.replace('déclarée', 'surprise').encode(), {1: t.encode(), 2: t.encode()})
+        F = {'an-1': {'id': 'an-1', 't': 'personne', 'n': 'Zoé Fictive1', 'mandats': [1]}}; tab = {'noms': ['Zoé Fictive1', 'Autre Personne'], 'lignes': [['1', construire.AUJ, 'Présidentielle', 'I', None, 1, 1, [[0, 1]], 0, []]]}
+        p = construire.presidentielle_2027(F, {'presidentielle': r.etat()}, tab); x = next(c for c in p['candidats'] if c[0] == 'an-1'); self.assertEqual(x[5], 1); self.assertEqual(p['autres'], [[None, 'Autre Personne', 1]]); self.assertEqual([c[1] for c in p['candidats']], sorted(c[1] for c in p['candidats']))
+
+    def test_verifications(self):
+        c = {'@type': 'ClaimReview', 'claimReviewed': 'Une phrase', 'itemReviewed': {'author': {'name': 'Zoé Fictive'}, 'datePublished': '2026-01-01'}, 'reviewRating': {'alternateName': 'Faux'}, 'datePublished': '2026-01-02'}
+        page = '<script type="application/ld+json">' + json.dumps([c, {**c, 'itemReviewed': {}}]) + '</script>'; V = verifications.lire(page, 'https://exemple.fr/a')
+        self.assertEqual([(v['auteur'], v['verdict'], v['date']) for v in V], [('Zoé Fictive', 'Faux', '2026-01-02')])
+        F = {'an-1': {'t': 'personne', 'n': 'Zoé Fictive'}}; rec = {'verifications': {'annexes': {'verifications': V}}}; self.assertEqual(construire.relier_verifications(F, rec)[0][0], 'an-1'); self.assertEqual(len(F['an-1']['verif']), 1)
+        F = {'an-1': {'t': 'personne', 'n': 'Zoé Fictive'}, 'an-2': {'t': 'personne', 'n': 'Zoé Fictive'}}; self.assertIsNone(construire.relier_verifications(F, rec)[0][0])  # homonymes : pas de rattachement
 
 
 if __name__ == '__main__': unittest.main()

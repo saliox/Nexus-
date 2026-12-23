@@ -38,6 +38,24 @@ for p in sorted((R / 'redaction' / 'dossiers').glob('*.json')):
         exige(a['etape'] in etapes, f"{p.name} : étape inconnue {a['etape']}")
         exige(a.get('type') != 'personne' or d.get('accord_editeur'), f"{p.name} : {a['nom']} est une personne physique, accord de l’éditeur requis")
     for s in d['sources']: exige(s['url'].startswith('https://') and s.get('consulte_le'), f"{p.name} : source {s['n']} incomplète")
+# pages rédigées à la main : chaque phrase a une source lue et datée, et un chiffre dit « officiel » vient d'une source officielle
+def sourcees(nom, X):
+    S = {s['n']: s for s in X['sources']}
+    for s in X['sources']: exige(s['url'].startswith('https://') and s.get('consulte_le') and s.get('nature') in ('officiel', 'justice', 'media', 'asso', 'etude'), f"{nom} : source {s['n']} incomplète")
+    blocs = [('texte', b) for b in X.get('cadre', [])] + [(k, b) for p in X['parties'] for k in ('texte', 'constats', 'series', 'decisions') for b in p.get(k, [])] + [('tableau', p['tableau']) for p in X['parties'] if p.get('tableau')]
+    for genre, b in blocs:
+        dit = (b.get('t') or b.get('quoi') or b.get('titre'))[:60]
+        exige(b.get('s') and set(b['s']) <= set(S), f'{nom} : affirmation sans source : {dit}')
+        if b.get('nature') == 'officiel': exige(any(S[i]['nature'] == 'officiel' for i in b['s']), f'{nom} : chiffre dit officiel sans source officielle : {dit}')
+        if genre == 'constats': exige(b.get('nature') in ('officiel', 'media', 'asso'), f'{nom} : nature du chiffre absente : {dit}')
+    return len(blocs)
+nb = sourcees('usage-force.json', json.loads((R / 'redaction' / 'usage-force.json').read_text(encoding='utf-8')))
+for x in json.loads((R / 'redaction' / 'declarations-publiques.json').read_text(encoding='utf-8')):
+    exige(x['source']['url'].startswith('https://') and x.get('date') and x['texte'], f"Déclaration publique incomplète : {x['personne']}")
+P = D / 'presidentielle.json'
+if P.exists():
+    for c in json.loads(P.read_text(encoding='utf-8'))['candidats']: exige(c[4].startswith('https://') and c[0] in ids, f'Candidature sans source ou sans fiche : {c[1]}')
+print(f'{nb} affirmations rédigées contrôlées sur l’usage de la force')
 print(f'{n} fiches contrôlées, {len(pb)} problème(s)')
 for x in pb[:40]: print(' -', x)
 sys.exit(bool(pb))

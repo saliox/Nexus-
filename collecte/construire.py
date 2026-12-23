@@ -1,17 +1,17 @@
 """Assemble les récoltes en fichiers publiables. Une source en panne garde sa dernière version valide."""
-import gzip, json, re, shutil, sys, time, traceback
+import gzip, json, random, re, shutil, sys, time, traceback
 from collections import Counter, defaultdict
 from datetime import date
 from pathlib import Path
 
-import assemblee, concurrence, declarations, europe, gouvernement, lobbying, medias, parrainages, partis, senat, sondages, votes
+import assemblee, concurrence, declarations, europe, gouvernement, lobbying, medias, parrainages, partis, presidentielle, senat, sondages, verifications, votes
 from commun import iso, maintenant, norm, propre, slug, titre_nom
 
 RACINE = Path(__file__).resolve().parents[1]
 SORTIE, CACHE = RACINE / 'donnees', RACINE / '.cache-collecte'
 SOURCES = {'assemblee': assemblee, 'senat': senat, 'gouvernement': gouvernement, 'europe': europe, 'lobbying': lobbying, 'concurrence': concurrence, 'parrainages': parrainages, 'declarations': declarations,
-           'medias': medias, 'sondages': sondages, 'partis': partis, 'votes': votes}
-AVEC_CACHE = {'europe', 'sondages', 'votes'}
+           'medias': medias, 'sondages': sondages, 'partis': partis, 'votes': votes, 'presidentielle': presidentielle, 'verifications': verifications}
+AVEC_CACHE = {'europe', 'sondages', 'votes', 'verifications'}
 TYPES = ['personne', 'representant', 'organisation', 'parti', 'institution', 'decision', 'dossier', 'proprietaire', 'media', 'sondage']
 AUJ = date.today().isoformat()
 PARTS = 256
@@ -277,6 +277,7 @@ def resumer(F, R):
             deb, fin = min((m[2] for m in M if m[2]), default=None), max((m[3] for m in M if m[3]), default=None)
             noms = list(dict.fromkeys(m[0] for m in M))
             s = ', '.join(noms[:2]) + (f' ({duree(deb, fin)})' if deb else '')
+        elif f.get('cand'): s = ('Candidature déclarée' if f['cand'][0] == 'declaree' else 'Candidature évoquée') + ' à la présidentielle de 2027'
         elif f.get('pres'): s = 'Proposé au parrainage présidentiel en ' + ' et '.join(str(p[0]) for p in sorted(f['pres']))
         else: s = 'Personnalité politique'
         f['s'] = s
@@ -344,6 +345,64 @@ def lois(V):
     return sorted(out, key=lambda t: (t[3], t[1]), reverse=True)
 
 
+def presidentielle_2027(F, rec, tab):
+    """Candidatures annoncées, résultats et comptes de 2022. Mêmes champs pour tous, ordre alphabétique."""
+    p = rec.get('presidentielle')
+    if not p: return None
+    red = json.loads((RACINE / 'redaction' / 'presidentielle.json').read_text(encoding='utf-8'))
+    A = annuaire(F)
+    def fiche_de(nom):
+        c = A.get(norm(nom), [])
+        if len(c) == 1: return c[0]
+        if c: print('candidature homonyme, fiche séparée :', nom)
+        id = 'cand-' + slug(nom)
+        F.setdefault(id, {'id': id, 't': 'personne', 'n': nom, 'nom': [nom.split(' ', 1)[-1], nom.split(' ')[0]]})
+        return id
+    limite = f'{int(AUJ[:4]) - 1}{AUJ[4:]}'
+    recents = [l for l in tab['lignes'] if l[1] >= limite and l[7] and l[2] == 'Présidentielle']
+    presence = Counter(norm(tab['noms'][h]) for l in recents for h in {h for q in l[7] for h in q})
+    C, vus = [], set()
+    for nom, parti, statut, source, maj in p['annexes']['candidats']:
+        id = fiche_de(nom); vus.add(norm(nom))
+        if not F[id].get('mandats'): F[id]['n'] = nom  # le fichier des gouvernements écrit « De Villepin »
+        F[id]['cand'] = [statut, parti, source, maj]
+        F[id].setdefault('liens', []).append(['Annonce de la candidature', source])
+        C.append([id, F[id]['n'], statut, parti, source, presence.get(norm(nom), 0)])
+    cle = lambda c: (norm(' '.join(c[1].split(' ')[1:])), c[1])
+    noms_c = {norm(n): n for n in tab['noms']}
+    autres = []
+    for n, k in presence.items():
+        if n in vus: continue
+        c = A.get(n, [])
+        autres.append([c[0] if len(c) == 1 else None, noms_c[n], k])
+    comptes = red['comptes']['2022']['lignes']
+    R = []
+    for nom, t in p['annexes']['resultats']['2022'].items():
+        id = fiche_de(nom); c = next((v for k, v in comptes.items() if norm(k) == norm(nom)), None)
+        F[id]['pr22'] = [t.get(1), t.get(2), c]
+        F[id].setdefault('liens', [])
+        R.append([id, F[id]['n'], t.get(1), t.get(2), c])
+    return {'maj': max(c[4] or '' for c in p['annexes']['candidats']), 'recents': len(recents), 'candidats': sorted(C, key=cle), 'autres': sorted(autres, key=cle), 'calendrier': red['calendrier'],
+            'resultats2022': sorted(R, key=cle), 'colonnes': red['comptes']['2022']['colonnes'], 'source_comptes': red['comptes']['2022']['source']}
+
+
+def relier_verifications(F, rec):
+    """Rattache une vérification à la personne ou au parti dont l'affirmation est vérifiée, jamais aux personnes seulement citées."""
+    V = (rec.get('verifications') or {'annexes': {}})['annexes'].get('verifications', [])
+    noms = defaultdict(list)
+    for id, f in F.items():
+        if f['t'] in ('personne', 'parti'): noms[norm(f['n'])].append(id)
+    out = []
+    for v in V:
+        L = noms.get(norm(v['auteur']), [])
+        id = L[0] if len(L) == 1 else None
+        if id: F[id].setdefault('verif', []).append({k: v[k] for k in ('dit', 'verdict', 'media', 'date', 'url')})
+        out.append([id, v['auteur'], v['dit'], v['verdict'], v['media'], v['date'], v['url'], v.get('dit_le')])
+    for f in F.values():
+        if f.get('verif'): f['verif'].sort(key=lambda v: v['date'], reverse=True)
+    return sorted(out, key=lambda v: (v[5], v[6]), reverse=True)
+
+
 def testes(F, tab):
     """Rattache à chaque personnalité les sondages où son nom figure parmi les hypothèses."""
     noms = defaultdict(list)
@@ -382,7 +441,7 @@ def voisinage(F, rel, poids):
     return court, feuilles
 
 
-def accueil(F, rel, poids, tab, V, stats):
+def accueil(F, rel, poids, tab, V, stats, P27=None, force=None, verifs=()):
     """Petit arbre de l'accueil. Chaque choix suit une règle chiffrée, la même pour tous, décrite dans la méthode."""
     court, feuilles = voisinage(F, rel, poids)
     noeud = lambda id, n=8: [id, court(F[id]), TYPES.index(F[id]['t']), poids[id], '', feuilles(id, n)]
@@ -420,6 +479,22 @@ def accueil(F, rel, poids, tab, V, stats):
          ['decisions', 'Sanctions', 'decision', stats['fiches']['decision'], '#/acteurs?t=decision', [noeud(i) for i in dec]],
          ['sondages', 'Sondages', 'sondage', stats['fiches']['sondage'], '#/sondages', [noeud('sondage-' + l[0], 6) for l in tab['lignes'][:16]]],
          ['votes', 'Votes des lois', 'vote', stats['scrutins'], '#/votes', scr]]
+    if P27:  # ordre tiré au sort chaque jour : aucun candidat n'est mis en avant
+        C = [c for c in P27['candidats'] if c[2] == 'declaree']; random.Random(AUJ).shuffle(C)
+        B.append(['presidentielle', 'Présidentielle 2027', 'personne', len(C), '#/presidentielle', [noeud(c[0], 6) for c in C]])
+    if force:
+        M = {'officiel': 'chiffre officiel', 'media': 'décompte d’un média', 'asso': 'témoignages reçus'}
+        H = []
+        for p in force['parties']:
+            K = [[None, s['titre'] + ', ' + a, TYPES.index('institution'), v, f'{v:,}'.replace(',', '\u202f')] for s in p.get('series', []) for a, v in s['donnees'][-1:]] + [[None, c['quoi'].split(',')[0][:70], TYPES.index('institution'), c['n'], f"{c['n']:,}".replace(',', '\u202f') + ', ' + M[c['nature']]] for c in p.get('constats', [])] + [[None, d['nom'], TYPES.index('institution'), 1, d['issue'] + ', ' + d['d'][:4]] for d in p.get('decisions', [])]
+            H.append([f"#/force?p={p['cle']}", p['titre'], -1, max(1, len(K)), f"{len(K)} {'éléments' if len(K) > 1 else 'élément'}" if K else 'déclarations', K[:9]])
+        B.append(['force', 'Usage de la force', 'force', sum(len(p.get('series', [])) + len(p.get('constats', [])) + len(p.get('decisions', [])) for p in force['parties']), '#/force', H])
+    if verifs:
+        G = defaultdict(list)
+        for v in verifs:
+            if v[0]: G[v[0]].append(v)
+        noms = sorted(G); random.Random(AUJ).shuffle(noms)
+        B.append(['verifications', 'Affirmations vérifiées', 'vote', len(verifs), '#/verifications', [[i, court(F[i]), TYPES.index(F[i]['t']), len(G[i]), '', [[None, v[3], TYPES.index('institution'), 1, f'{v[4]}, {v[5][:4]}'] for v in G[i][:8]]] for i in noms[:18]]])
     return {'construit': maintenant(), 'types': TYPES + ['vote'], 'compte': stats['fiches'], 'branches': B}
 
 
@@ -436,6 +511,7 @@ def principal():
     alias = fusionner_personnes(F, R)
     gouvernements(F, R, rec); totaux = presidentielles(F, R, rec); declarations_interets(F, rec)
     tab_sondages = relier_sondages(F, R, rec); relier_partis(F, rec); V, par_elu = relier_votes(F, rec)
+    P27 = presidentielle_2027(F, rec, tab_sondages); verifs = relier_verifications(F, rec)
     testes(F, tab_sondages)
     D = dossiers(F, R)
     R = consolider([r for r in R if r[0] in F and r[2] in F])
@@ -508,7 +584,11 @@ def principal():
         if f['t'] == 'decision' and f.get('date'):
             a = stats['sanctions_annee'].setdefault(f['date'][:4], [0, 0]); a[0] += 1; a[1] += f['total']
     sources = sum(len(d['dossier']['sources']) for d in F.values() if d['t'] == 'dossier')
-    ecrire(SORTIE / 'accueil.json', accueil(F, rel, poids, tab_sondages, V, stats))
+    force = json.loads((RACINE / 'redaction' / 'usage-force.json').read_text(encoding='utf-8'))
+    ecrire(SORTIE / 'usage-force.json', force)
+    if P27: ecrire(SORTIE / 'presidentielle.json', P27)
+    ecrire(SORTIE / 'verifications.json', {'lignes': verifs, 'types': {v[0]: F[v[0]]['t'] for v in verifs if v[0]}, 'noms': {v[0]: F[v[0]]['n'] for v in verifs if v[0]}})
+    ecrire(SORTIE / 'accueil.json', accueil(F, rel, poids, tab_sondages, V, stats, P27, force, verifs))
     ecrire(SORTIE / 'etat.json', {'construit': maintenant(), 'sources': list(etat.values()), 'stats': stats, 'sources_dossiers': sources, 'verifies': None})
     taille = sum(p.stat().st_size for p in SORTIE.rglob('*') if p.is_file())
     print(json.dumps({'fiches': stats['fiches'], 'relations': stats['relations'], 'total_relations': len(R), 'activites': stats['activites'], 'fusions': len(alias), 'grandes': gros, 'Mo': round(taille / 1e6, 1)}, ensure_ascii=False))

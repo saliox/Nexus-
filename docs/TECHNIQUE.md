@@ -1,0 +1,29 @@
+# Technique
+
+## Architecture
+
+- Site statique, modules ES, aucune dépendance, aucune compilation. GitHub Pages sert la branche `main`.
+- `collecte/` : un fichier par source, bibliothèque standard Python. Chaque collecteur rend `fiches`, `relations`, `notes`, `annexes`. En cas de panne, la dernière version valide est reprise du cache.
+- `collecte/construire.py` : réunit, rapproche, écrit `donnees/`. `collecte/verifier.py` : bloque la publication.
+- `redaction/` : ce qui est écrit à la main, avec sources (`dossiers/`, `usage-force.json`, `declarations-publiques.json`, `presidentielle.json`).
+- `app/app.js` : routes et fiches. `app/vivant.js` et `app/rendu.js` : réseau de l'accueil. `app/votes.js`, `app/public.js`, `app/reseau.js` : chargés à la demande.
+
+## Décisions
+
+- Pas de cadriciel : 45 Ko de JavaScript compressé, et rien à mettre à jour.
+- WebGL 2 pour l'accueil : plusieurs milliers de branches et de points, impossible en SVG sur téléphone. Repli écrit, et équivalent texte toujours présent.
+- Fiches réparties en 256 fichiers par FNV-1a, même calcul en Python et en JavaScript.
+- Deux fiches de personnes ne sont réunies que si la date de naissance et le nom concordent.
+- Politique de sécurité : `default-src 'self'`. Pas de style ni de script écrit dans le HTML.
+
+## Identifiants
+
+`an-` Assemblée, `senat-` Sénat, `pe-` Parlement européen, `siren-` entreprises, `gouv-` gouvernements, `min-` ministres sans fiche parlementaire, `cand-` candidats sans autre identifiant, `prop-` et `media-` propriétaires et médias, `sondage-`, `dossier-`.
+
+## Sources
+
+Voir la page Méthode du site : la liste, la licence et l'état sont calculés à chaque mise à jour.
+
+## Publication
+
+`v1` pour préparer, `main` pour publier. Tests sur Chromium, Firefox et WebKit, puis axe. Le robot committe `donnees/` et demande la mise en ligne.

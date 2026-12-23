@@ -38,7 +38,7 @@ def dossier(nom, d):
     lignes = ''.join(f"<tr><td data-l=\"Acteur\"><a href=\"{lien(a)}\">{e(a['nom'])}</a></td><td data-l=\"Rôle\">{e(a['role'])}</td><td data-l=\"Étape\">{e(a['etape'])}</td>" + (f"<td class=\"num\" data-l=\"Montant\">{euros(a['montant']) if a.get('montant') else 'Non documenté'}</td>" if montants else '') + '</tr>' for a in d['acteurs'])
     reponses = ''.join(f"<p><b>{e(r['de'])}</b> : {e(r['t'])}{ap(r.get('s'))}</p>" for r in d.get('reponses', [])) or '<p>Aucune réponse relevée dans les documents consultés.</p>'
     return f'''<article class="fiche"><span class="onglet">{e(d['domaine'])}</span><h1>{e(d['titre'])}</h1>
-<dl class="etat"><div><dt>Procédure</dt><dd>{e(d['procedure'])}</dd></div><div><dt>Preuve</dt><dd>{e(d['preuve'])}</dd></div><div><dt>Vérifié</dt><dd>{jour(d['verifie_le'])}</dd></div></dl>
+<dl class="etat"><div><dt>Procédure</dt><dd>{e(d['procedure'])}</dd></div><div><dt>Preuve</dt><dd>{e(d['preuve'])}</dd></div><div><dt>Sources lues</dt><dd>{jour(d['verifie_le'])}</dd></div></dl>
 {''.join(map(bloc, d['resume']))}
 <p class="actions"><a class="bouton" href="../#/fiche/dossier-{e(nom)}">Ouvrir dans le réseau</a></p>
 <h2>Chronologie</h2><ol class="chrono">{''.join(f"<li><b>{jour(c['d'])}</b>{e(c['t'])}{ap(c.get('s'))}</li>" for c in d['chronologie'])}</ol>

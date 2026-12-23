@@ -2,6 +2,11 @@
 
 ## 23 décembre 2026
 
+- Origine des amendements : les organisations que les députés citent eux-mêmes comme auteurs ou partenaires du texte, par organisation, par groupe et par député. Amendements identiques déposés par plusieurs groupes.
+- Conseil constitutionnel : lois validées ou censurées, reliées aux votes. Inéligibilités, annulations et déchéances sur la fiche des élus.
+- Aides à la presse par titre et par groupe. Subventions de l'État aux associations. Marchés publics des grands cabinets de conseil.
+- Cinq dossiers : Éric Zemmour, Édouard Philippe, Rachida Dati, Jean-Noël Guérini, Claude Guéant.
+- Menu rangé en familles, chiffres clés en tête de fiche, maires et élus locaux dans la recherche.
 - Affaires et enquêtes en tête de fiche : dossier, étape exacte et ce qu'elle veut dire, réponse, sources. Même présentation pour tous.
 - Intérêts déclarés des élus et des ministres : actions, fonctions, activités, indemnités. Page par grande société.
 - Maires et élus locaux de chaque département. Réserve parlementaire. Questions des députés et questions identiques. Présence en commission.

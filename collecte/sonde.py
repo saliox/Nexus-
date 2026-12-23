@@ -1,38 +1,38 @@
 """Sonde : regarde la structure réelle des sources avant d'écrire un collecteur. Lancée à la main, ne publie rien."""
-import json, re
-from commun import telecharger, texte
+import io, json, re, tarfile, time, urllib.parse, zipfile
+from collections import Counter
+from urllib.request import Request, urlopen
+from commun import UA, telecharger, texte
 S = {}
 
 
 def essai(nom):
     def d(f):
+        t = time.time()
         try: S[nom] = f()
         except Exception as x: S[nom] = f'ÉCHEC {type(x).__name__} {x}'
+        S[nom + ' (s)'] = round(time.time() - t)
     return d
 
 
-@essai('reserve senat')
+def gouv(q, n=6):
+    d = json.loads(texte(telecharger('https://www.data.gouv.fr/api/1/datasets/?page_size=%d&q=%s' % (n, q))))
+    return [[x['title'][:110], x['id'], (x.get('organization') or {}).get('name'), x['last_modified'][:10], [[r['title'][:60], r['format'], r.get('filesize'), r['url'][-110:]] for r in x['resources'][:7]]] for x in d['data']]
+
+
+@essai('constit')
 def _():
-    out = []
-    for a in (2014, 2016, 2017):
-        b = telecharger(f'https://data.senat.fr/data/reserve/reserve{a}.csv'); t = texte(b).splitlines(); out.append([a, len(b), b[:4].hex(), len(t), t[:8], t[-3:]])
-    return out
-
-
-@essai('avis hatvp')
-def _():
-    p = texte(telecharger('https://www.hatvp.fr/consulter-les-deliberations-et-avis/')); q = re.sub(r'(?s)<(script|style|svg)[^>]*>.*?</\1>', '', p); i = max(q.find('élibération'), 0)
-    a = re.findall(r'(?s)<script[^>]*>((?:(?!</script>).){0,3000}ajax(?:(?!</script>).){0,3000})</script>', p)[:3]
-    return [len(q), [re.sub(r'\s+', ' ', q[m.start() - 700:m.start() + 900]) for m in list(re.finditer(r'(?i)avis-?\d{4}|deliberation|Reconversion|mobilité', q))[8:12]], a, sorted({x for x in re.findall(r'href="(https://www\.hatvp\.fr/[^"]+)"', p) if re.search(r'avis|delib|wordpress/wp-content/uploads', x)})[:40]]
-
-
-@essai('hatvp api')
-def _():
-    out = []
-    for u in ('https://www.hatvp.fr/wp-json/wp/v2/types', 'https://www.hatvp.fr/wp-json/wp/v2/search?search=mobilit%C3%A9&per_page=5', 'https://www.hatvp.fr/livraison/opendata/avis.csv', 'https://www.hatvp.fr/open-data/'):
-        try: t = texte(telecharger(u, essais=1)); out.append([u, len(t), t[:900] if 'open-data' not in u else re.findall(r'href="([^"]+\.(?:csv|json|xml|zip|xlsx?))"', t)])
-        except Exception as x: out.append([u, str(x)])
-    return out
+    import random, constit as K
+    from commun import propre
+    from html import unescape
+    random.seed(5); b = telecharger(K.B + 'Freemium_constit_global_20261108-140000.tar.gz', delai=400); t = tarfile.open(fileobj=io.BytesIO(b)); X = []; C = Counter()
+    for m in t:
+        if not m.name.endswith('.xml'): continue
+        x = t.extractfile(m).read().decode('utf-8', 'replace'); d = K.lire(x)
+        if not d or d[1] not in ('AN', 'SEN', 'D') or not re.search('nélig|chéance|nnulation', d[4]): continue
+        C[(d[1], d[4][:30], bool(d[6]), bool(d[7]))] += 1; X.append(d + [K.dispositif(propre(unescape(re.sub(r'<[^>]+>', ' ', x[x.find('<CONTENU'):]))))[:330]])
+    muets = [d for d in X if not d[6] and 'nélig' in d[4]]; vus = [d for d in X if re.search('ROUSSEAU|Rousseau|LAUSSUCQ|Laussucq|BAR.GES|Pradi|MARGUERITTE|Polutele|POLUTELE|MARAIS|Vojetta|VOJETTA|DESCROZAILLE|SIMIAN', str(d))]
+    return {'compte': [[*k, v] for k, v in C.most_common()], 'muets': random.sample(muets, min(25, len(muets))), 'connus': vus, 'hasard': random.sample(X, 25), 'noms': sorted({d[6] for d in X if d[6] and len(d[6]) > 32})[:40]}
 
 
 print(json.dumps(S, ensure_ascii=False, indent=1))

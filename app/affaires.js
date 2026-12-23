@@ -19,6 +19,9 @@ const SENS = { // ce que chaque étape veut dire, en une phrase
 };
 const NEUTRES = new Set(['autorité', 'partie plaignante']), maj = s => s[0].toUpperCase() + s.slice(1);
 const rejets = f => (f.camp || []).filter(c => c[9] === 'R');
+// décision du Conseil constitutionnel rendue dans les trois ans qui suivent l'élection
+const suite = (f, c) => (f.cc || []).find(d => /AN|SEN/.test(d[1]) && +d[0].slice(0, 4) - +c[0].slice(0, 4) >= 0 && +d[0].slice(0, 4) - +c[0].slice(0, 4) <= 3);
+const JUGE = d => /^Non lieu/.test(d[3]) ? 'Le Conseil constitutionnel n’a pas prononcé d’inéligibilité' : /^In/.test(d[3]) ? `Le Conseil constitutionnel l’a déclaré inéligible${d[5] ? ` pendant ${d[5]}` : ''}` : `Conseil constitutionnel : ${d[3].toLowerCase()}`;
 
 export function affaires(f) {
   const A = [...(f.aff || [])].sort((a, b) => NEUTRES.has(a[5]) - NEUTRES.has(b[5]) || b[3].localeCompare(a[3])), E = [...(f.fui || [])].sort((a, b) => b[3].localeCompare(a[3])), R = rejets(f), n = A.length + E.length + R.length;
@@ -27,7 +30,7 @@ export function affaires(f) {
   const cartes = [
     ...A.map(([id, t, dom, d, role, etape, montant, dit, ns, vu]) => carte(dom, t, '#/fiche/' + encodeURIComponent(id), `<p class="stade">${symbole(etape)}<b>${esc(maj(etape))}</b></p>${SENS[etape] ? `<p class="etiq">${SENS[etape]}</p>` : ''}<p>${esc(role)}.${montant && !/€|euro/.test(role) ? ` Montant : ${euros(montant)}.` : ''}</p>${dit.length ? `<p class="dit"><b>Réponse :</b> ${dit.map(esc).join(' ')}</p>` : ''}<p class="etiq">${jour(d)}. ${ns > 1 ? `${ns} sources consultées` : 'Une source consultée'} le ${jour(vu)}.</p>`)),
     ...E.map(([id, t, role, d, media]) => carte('Enquête de presse', t, '#/fuites?e=' + encodeURIComponent(id), `<p class="stade">${symbole('')}<b>Pas une procédure judiciaire</b></p><p>Rôle : ${esc(role)}.</p><p class="etiq">${jour(d)}. Révélé par ${esc(media)}. Être cité ne prouve aucune faute.</p>`)),
-    ...R.map(c => carte('Compte de campagne', `${c[1]} ${c[0]} : compte rejeté par la commission de contrôle`, lien(c[10]), `<p class="stade">${symbole('en cours')}<b>Décision administrative</b></p><p class="etiq">Le juge de l’élection examine ensuite le compte et peut décider autrement. Nexus ne suit pas encore ces décisions.</p>`))
+    ...R.map(c => carte('Compte de campagne', `${c[1]} ${c[0]} : compte rejeté par la commission de contrôle`, lien(c[10]), `${(d => d ? `<p class="stade">${symbole(/^Non lieu/.test(d[3]) ? 'non-lieu' : 'décision définitive')}<b>${esc(JUGE(d))}</b></p><p class="etiq">${jour(d[0])}. <a href="${lien(d[4])}" rel="noopener">Décision officielle</a></p>` : `<p class="stade">${symbole('en cours')}<b>Décision administrative</b></p><p class="etiq">Le juge de l’élection examine ensuite le compte et peut décider autrement. Nexus n’a pas retrouvé sa décision au nom de cette personne.</p>`)(suite(f, c))}`))
   ];
   const ouverte = pers && A.some(a => /enqu|information|examen|renvoi|non définitive|suite inconnue|témoin/.test(a[5]));
   return `<section class="affaires"><h2>Affaires et enquêtes <span class="note">${nb(n)}</span></h2>${ouverte ? '<p class="note">Toute personne est présumée innocente tant qu’elle n’est pas condamnée définitivement.</p>' : ''}<ul>${cartes.slice(0, 6).join('')}</ul>${cartes.length > 6 ? `<details><summary><b>Voir les ${cartes.length - 6} autres</b></summary><ul>${cartes.slice(6).join('')}</ul></details>` : ''}</section>`;

@@ -1,0 +1,960 @@
+{
+"explication": "Organisations citées par les députés dans l’exposé de leurs amendements. Le motif est cherché dans le texte sans accents ni ponctuation. Troisième champ : fiche du répertoire des représentants d’intérêts, quand l’organisation y figure sous ce numéro. Les associations d’élus et les syndicats de salariés, en partie dispensés d’inscription, n’en ont pas toujours. La fiche nommée « FNSEA » au répertoire (781565825) est celle du département de la Vienne : la fédération nationale n’y a pas été retrouvée, elle n’est donc reliée à aucune fiche.",
+"organisations": [
+[
+"FNSEA",
+"(?<!ja )fnsea(?! (?:\\d|centre|cvl|nouvelle|auvergne|eure|de |du |des ))|federation nationale des syndicats d exploitants agricoles",
+null
+],
+[
+"Jeunes Agriculteurs",
+"jeunes agriculteurs(?! (?:\\d|de |du |des |d |centre|grand|nouvelle|auvergne|hauts|bourgogne|occitanie|normandie|bretagne))|\\bja\\b",
+"siren-784853970"
+],
+[
+"FDSEA (fédérations départementales de la FNSEA)",
+"fdsea ?\\d*|federations? departementales? des syndicats d exploitants|fnsea (?:\\d\\d|centre|cvl|nouvelle|auvergne|eure)",
+null
+],
+[
+"Chambres d’agriculture France",
+"chambres? d agriculture(?: de)? france|\\bchambres d agriculture(?! (?:de |du |des |d |france))",
+"siren-180070047"
+],
+[
+"Confédération paysanne",
+"confederation paysanne",
+"siren-383316916"
+],
+[
+"Coordination rurale",
+"coordination rurale",
+"siren-401348552"
+],
+[
+"Fédération nationale d’agriculture biologique (FNAB)",
+"federation nationale d agriculture biologique|\\bfnab\\b",
+null
+],
+[
+"Maison de la bio",
+"maison de la bio\\b",
+"siren-753847128"
+],
+[
+"Synabio",
+"synabio",
+null
+],
+[
+"Départements de France",
+"departements? de france|\\badf\\b",
+null
+],
+[
+"Régions de France",
+"regions? de france",
+null
+],
+[
+"France urbaine",
+"france urbaine",
+null
+],
+[
+"Intercommunalités de France",
+"intercommunalites de france",
+null
+],
+[
+"Association des maires de France (AMF)",
+"association des maires(?: de france| et)|\\bamf (?:et|departements|france)|maires de france",
+null
+],
+[
+"Association des maires ruraux de France",
+"maires ruraux|\\bamrf\\b",
+null
+],
+[
+"Association nationale des élus de la montagne",
+"elus de la montagne|\\banem\\b",
+null
+],
+[
+"ESS France",
+"\\bess france\\b",
+"rna-W751226598"
+],
+[
+"UDES, employeurs de l’économie sociale et solidaire",
+"employeurs de l economie sociale|\\budes\\b",
+"siren-410168512"
+],
+[
+"Le Mouvement associatif",
+"mouvement associatif",
+"siren-430349100"
+],
+[
+"Mouvement Impact France",
+"mouvement impact france|impact france",
+null
+],
+[
+"France générosités",
+"france generosites",
+"siren-497918375"
+],
+[
+"Centre français des fonds et fondations",
+"fonds et fondations",
+"siren-444560080"
+],
+[
+"FAIR",
+"\\bfair\\b",
+null
+],
+[
+"CG Scop",
+"\\bcg ?scop\\b|confederation generale des scop",
+"siren-784853632"
+],
+[
+"FEDOM, entreprises des outre-mer",
+"\\bfedom\\b|entreprises des outre mer",
+"siren-393411855"
+],
+[
+"France Assos Santé",
+"france assos? sante",
+null
+],
+[
+"Union sociale pour l’habitat (USH)",
+"union sociale pour l habitat(?! outre)|\\bush\\b",
+null
+],
+[
+"Fondation pour le logement des défavorisés (ex-Abbé Pierre)",
+"fondation pour le logement|abbe pierre",
+"siren-345282016"
+],
+[
+"Fédération des acteurs de la solidarité (FAS)",
+"acteurs de la solidarite|\\bfas\\b",
+"siren-308401090"
+],
+[
+"Fédération des entreprises d’insertion",
+"entreprises d insertion",
+"siren-352766463"
+],
+[
+"Collectif IAE, insertion par l’activité économique",
+"collectif iae",
+null
+],
+[
+"Coorace",
+"coorace",
+null
+],
+[
+"Ordre des experts-comptables",
+"ordre (?:national )?des experts comptables",
+null
+],
+[
+"Conseil national des barreaux",
+"conseil national des barreaux|\\bcnb\\b",
+"siren-391576964"
+],
+[
+"Syndicat des avocats de France",
+"syndicat des avocats de france",
+null
+],
+[
+"France Universités",
+"france universites",
+"siren-504248626"
+],
+[
+"France Nature Environnement",
+"france nature environnement|\\bfne\\b",
+"siren-784263303"
+],
+[
+"Fondation pour la nature et l’homme",
+"fondation pour la nature et l homme",
+"siren-412884454"
+],
+[
+"Réseau Action Climat",
+"reseau action climat|\\brac\\b",
+"siren-422466201"
+],
+[
+"Canopée",
+"canopee",
+"siren-842504235"
+],
+[
+"Greenpeace France",
+"greenpeace",
+"siren-350149530"
+],
+[
+"WWF France",
+"\\bwwf\\b",
+"siren-302518667"
+],
+[
+"One Voice",
+"one ?voice",
+"siren-419697990"
+],
+[
+"L214",
+"\\bl ?214\\b",
+"siren-503960643"
+],
+[
+"Convergence animaux politique",
+"convergence animaux politique",
+"rna-W911002178"
+],
+[
+"SPA",
+"societe protectrice des animaux|\\bspa\\b",
+"siren-775691991"
+],
+[
+"Pollinis",
+"pollinis",
+"rna-W751214814"
+],
+[
+"Transport & Environment",
+"transport (?:et |& )?environnement|transport environment",
+"siren-889176467"
+],
+[
+"Reclaim Finance",
+"reclaim finance",
+"siren-879939171"
+],
+[
+"Zero Waste France",
+"zero waste",
+"siren-422203026"
+],
+[
+"Terre de liens",
+"terre de liens",
+"siren-480509645"
+],
+[
+"Réseau Civam",
+"reseau civam",
+"siren-775682230"
+],
+[
+"Solidarité paysans",
+"solidarite paysans",
+"rna-W931000558"
+],
+[
+"Mountain Wilderness",
+"mountain wilderness",
+null
+],
+[
+"Amorce",
+"\\bamorce\\b",
+null
+],
+[
+"ADMD, droit de mourir dans la dignité",
+"mourir dans la dignite|\\badmd\\b",
+"siren-321581340"
+],
+[
+"Société française de soins palliatifs (SFAP)",
+"soins palliatifs|\\bsfap\\b",
+null
+],
+[
+"Jalmalv",
+"jalmalv",
+null
+],
+[
+"Medef",
+"\\bmedef\\b(?! (?:de |du |des |d |corse|gironde|manche|lyon|haute|finistere|bretagne|nouvelle))|mouvement des entreprises de france",
+"siren-784668618"
+],
+[
+"CPME",
+"\\bcpme\\b|confederation des petites et moyennes entreprises|confederation des pme",
+null
+],
+[
+"U2P",
+"\\bu2p\\b|entreprises de proximite",
+"siren-349681098"
+],
+[
+"Capeb",
+"\\bcapeb\\b",
+"siren-775682107"
+],
+[
+"Fédération française du bâtiment",
+"\\bffb\\b(?! (?:de |du |des |bas|haut|grand|nouvelle|\\d))|federation francaise du batiment",
+"siren-784668642"
+],
+[
+"CCI France",
+"cci france",
+"siren-187500020"
+],
+[
+"CMA France",
+"cma france|chambres de metiers et de l artisanat france",
+"siren-187500046"
+],
+[
+"UNICEF France",
+"unicef",
+"siren-784671695"
+],
+[
+"Collectif Handicaps",
+"collectif handicaps?\\b",
+"siren-883234619"
+],
+[
+"APF France handicap",
+"apf france",
+"siren-775688732"
+],
+[
+"Unapei",
+"unapei",
+"siren-784412215"
+],
+[
+"Fédération hospitalière de France (FHF)",
+"federation hospitaliere de france|\\bfhf\\b",
+"siren-784546582"
+],
+[
+"Fehap",
+"\\bfehap\\b",
+"siren-775666209"
+],
+[
+"Fédération de l’hospitalisation privée",
+"hospitalisation privee|\\bfhp\\b",
+null
+],
+[
+"Unicancer",
+"unicancer",
+"siren-314559139"
+],
+[
+"Ligue contre le cancer",
+"ligue (?:nationale )?contre le cancer",
+"siren-775664717"
+],
+[
+"Nexem",
+"nexem",
+"siren-817664659"
+],
+[
+"Uniopss",
+"uniopss",
+"siren-775672223"
+],
+[
+"Unccas",
+"unccas",
+null
+],
+[
+"Cnape",
+"\\bcnape\\b",
+"siren-784411951"
+],
+[
+"Addictions France",
+"addictions? france",
+"siren-775660087"
+],
+[
+"Fédération Addiction",
+"federation addiction",
+null
+],
+[
+"Mutualité française",
+"mutualite francaise(?! (?:bourgogne|bretagne|normandie|grand|hauts|occitanie))",
+"siren-304426240"
+],
+[
+"MGEN",
+"\\bmgen\\b",
+"siren-775685399"
+],
+[
+"France Assureurs",
+"france assureurs",
+"siren-784409013"
+],
+[
+"MSA",
+"\\bccmsa\\b|\\bmsa\\b|mutualite sociale agricole",
+"siren-302990445"
+],
+[
+"Ordre des médecins",
+"ordre (?:national )?des medecins|\\bcnom\\b",
+"siren-784302846"
+],
+[
+"CSMF",
+"\\bcsmf\\b",
+"siren-784311672"
+],
+[
+"Ordre des infirmiers",
+"ordre (?:national )?des infirmiers",
+"siren-511026965"
+],
+[
+"Convergence infirmière",
+"convergence infirmiere",
+null
+],
+[
+"Union de syndicats de pharmaciens d’officine (USPO)",
+"pharmaciens d officine|\\buspo\\b",
+"siren-442322053"
+],
+[
+"Leem, entreprises du médicament",
+"\\bleem\\b|entreprises du medicament",
+"siren-784668543"
+],
+[
+"G5 Santé",
+"\\bg5 sante\\b",
+"siren-489472829"
+],
+[
+"Upsa",
+"\\bupsa\\b",
+"siren-803247956"
+],
+[
+"Novartis",
+"novartis",
+"siren-410349070"
+],
+[
+"MSD",
+"\\bmsd\\b",
+"siren-417890589"
+],
+[
+"Action santé mondiale",
+"action sante mondiale",
+"siren-521296202"
+],
+[
+"Sidaction",
+"sidaction",
+"siren-398945543"
+],
+[
+"Médecins du monde",
+"medecins du monde",
+"siren-321018749"
+],
+[
+"CFDT",
+"\\bcfdt\\b",
+null
+],
+[
+"CGT",
+"\\bcgt\\b|confederation generale du travail",
+null
+],
+[
+"Force ouvrière",
+"force ouvriere",
+null
+],
+[
+"UNSA",
+"\\bunsa\\b",
+null
+],
+[
+"Snetap-FSU",
+"snetap",
+null
+],
+[
+"FSU",
+"(?<!snetap )(?<!snuep )\\bfsu\\b",
+null
+],
+[
+"Fédération française des télécoms",
+"federation francaise des telecoms?",
+"siren-502086325"
+],
+[
+"Numeum",
+"numeum",
+"siren-384719001"
+],
+[
+"France Digitale",
+"france digitale",
+"siren-791772445"
+],
+[
+"France Invest",
+"france invest",
+"siren-349165779"
+],
+[
+"Mobilians",
+"mobilians",
+"siren-775688450"
+],
+[
+"NégoA",
+"negoa",
+"siren-332276898"
+],
+[
+"Fedene",
+"\\bfedene\\b|services energie environnement",
+"siren-384882577"
+],
+[
+"CNAOC",
+"\\bcnaoc\\b|confederation nationale des (?:producteurs de vins|appellations d origine)",
+null
+],
+[
+"FNPL, producteurs de lait",
+"\\bfnpl\\b|federation nationale des producteurs de lait",
+"siren-428435176"
+],
+[
+"Cniel",
+"\\bcniel\\b",
+"siren-300817954"
+],
+[
+"La Coopération agricole",
+"cooperation agricole",
+"siren-784179665"
+],
+[
+"FNEDT",
+"\\bfnedt\\b|entrepreneurs des territoires",
+"siren-784450835"
+],
+[
+"Fédération nationale des Cuma",
+"\\bcuma\\b",
+"siren-784263790"
+],
+[
+"Union des industries textiles",
+"industries textiles",
+"siren-784357352"
+],
+[
+"Fédération française des entreprises de crèches",
+"entreprises de creches",
+"siren-520603978"
+],
+[
+"Unea, entreprises adaptées",
+"\\bunea\\b|entreprises adaptees",
+"siren-411811938"
+],
+[
+"Syndicat des énergies renouvelables",
+"energies renouvelables|\\ble ser\\b",
+"siren-419710280"
+],
+[
+"France renouvelables",
+"france renouvelables",
+null
+],
+[
+"France hydrogène",
+"france hydrogene",
+"siren-419636303"
+],
+[
+"France hydroélectricité",
+"france hydroelectricite",
+"siren-420030967"
+],
+[
+"Enerplan",
+"enerplan",
+"siren-344808902"
+],
+[
+"EDF",
+"\\bedf\\b",
+"siren-552081317"
+],
+[
+"SNCF",
+"\\bsncf\\b",
+"siren-808332670"
+],
+[
+"RATP",
+"\\bratp\\b",
+"siren-775663438"
+],
+[
+"Île-de-France Mobilités",
+"ile de france mobilites",
+null
+],
+[
+"Gart",
+"\\bgart\\b",
+null
+],
+[
+"Union des transports publics et ferroviaires",
+"transports publics et ferroviaires|\\butpf?\\b",
+"siren-784408643"
+],
+[
+"FNTR",
+"\\bfntr\\b|federation nationale des transports routiers",
+"siren-775671746"
+],
+[
+"OTRE",
+"\\botre\\b",
+"siren-434428470"
+],
+[
+"Territoires zéro chômeur de longue durée",
+"territoires? zero chomeurs?",
+"siren-824524144"
+],
+[
+"ATD Quart monde",
+"atd quart monde",
+"siren-775663149"
+],
+[
+"Secours catholique",
+"secours catholique",
+"siren-775666696"
+],
+[
+"Emmaüs",
+"\\bemmaus\\b",
+null
+],
+[
+"Mouvement Sol",
+"mouvement sol\\b",
+"siren-509005286"
+],
+[
+"Face à l’inceste",
+"face a l inceste",
+null
+],
+[
+"Fondation des femmes",
+"fondation des femmes",
+null
+],
+[
+"Transparency International France",
+"transparency",
+"siren-425138393"
+],
+[
+"Anticor",
+"\\banticor\\b",
+null
+],
+[
+"UFC-Que choisir",
+"que choisir",
+"siren-784672495"
+],
+[
+"CLCV",
+"\\bclcv\\b",
+null
+],
+[
+"Max Havelaar France",
+"max havelaar",
+"siren-388118549"
+],
+[
+"Oxfam France",
+"oxfam",
+"siren-349889154"
+],
+[
+"Coordination SUD",
+"coordination sud",
+null
+],
+[
+"France terre d’asile",
+"france terre d asile",
+"siren-784547507"
+],
+[
+"La Cimade",
+"\\bcimade\\b",
+"siren-775666597"
+],
+[
+"Ligue des droits de l’Homme",
+"ligue des droits de l homme|\\bldh\\b",
+null
+],
+[
+"Amnesty International",
+"amnesty",
+null
+],
+[
+"Institut pour la justice",
+"institut pour la justice",
+null
+],
+[
+"Syndicat de la famille (ex-Manif pour tous)",
+"syndicat de la famille",
+null
+],
+[
+"GénérationLibre",
+"generation ?libre",
+null
+],
+[
+"Ligue nationale de rugby",
+"ligue nationale de rugby",
+null
+],
+[
+"Fédération nationale des courses hippiques",
+"courses hippiques",
+"siren-417924701"
+],
+[
+"Citeo",
+"\\bciteo\\b",
+null
+],
+[
+"Unifab",
+"\\bunifab\\b",
+"siren-784668709"
+],
+[
+"SCPP",
+"\\bscpp\\b",
+"siren-333147122"
+],
+[
+"Syndeac",
+"syndeac",
+null
+],
+[
+"Ekhoscènes",
+"ekhoscenes",
+"siren-784409443"
+],
+[
+"FNADE",
+"\\bfnade\\b",
+"siren-784360182"
+],
+[
+"FNCCR",
+"\\bfnccr\\b",
+null
+],
+[
+"Confédération des buralistes",
+"buralistes",
+"siren-784359796"
+],
+[
+"UMIH",
+"\\bumih\\b",
+"siren-784357857"
+],
+[
+"Airbnb",
+"airbnb",
+"siren-750885410"
+],
+[
+"BlaBlaCar",
+"blablacar",
+"siren-491904546"
+],
+[
+"Stellantis",
+"stellantis",
+null
+],
+[
+"Fédération nationale du bois",
+"federation nationale du bois",
+"siren-784178014"
+],
+[
+"Fransylva",
+"fransylva",
+null
+],
+[
+"Vignerons de Champagne",
+"vignerons de (?:la )?champagne",
+"siren-780385860"
+],
+[
+"Maison des vins et spiritueux",
+"vins et (?:des )?spiritueux",
+"siren-443059746"
+],
+[
+"Ville de Paris",
+"ville de paris",
+null
+],
+[
+"CNIL",
+"\\bcnil\\b",
+null
+],
+[
+"LPO, protection des oiseaux",
+"\\blpo\\b|protection des oiseaux",
+"siren-784263287"
+],
+[
+"Union française de l’électricité (UFE)",
+"\\bufe\\b|union francaise de l electricite",
+"siren-432492007"
+],
+[
+"Adan, actifs numériques",
+"\\badan\\b|developpement des actifs numeriques",
+"siren-881258206"
+],
+[
+"Afac-Agroforesteries",
+"\\bafac\\b",
+null
+],
+[
+"Salariés et intersyndicale de l’IRSN",
+"(?:intersyndicale|syndicales|salaries) de l (?:irsn|institut de radioprotection)",
+null
+],
+[
+"AMF (sigle non précisé par le député)",
+"^(?:l )?amf$",
+null
+],
+[
+"Fondation Copernic",
+"fondation copernic",
+null
+],
+[
+"Collectif Alerte",
+"collectif alerte",
+null
+],
+[
+"Tiers-lieux (association nationale)",
+"association nationale des tiers lieux",
+null
+],
+[
+"Andeva, victimes de l’amiante",
+"\\bandeva\\b",
+null
+],
+[
+"Collectif Oui au train de nuit",
+"oui au train de nuit",
+null
+],
+[
+"TLF, transport et logistique",
+"\\btlf\\b(?! overseas)",
+null
+],
+[
+"AGPB, producteurs de blé",
+"\\bagpb\\b|producteurs de ble",
+null
+],
+[
+"Hespul",
+"\\bhespul\\b",
+null
+],
+[
+"Ligue nationale de basket",
+"ligue nationale de basket",
+null
+],
+[
+"CFE-CGC",
+"\\bcfe cgc\\b",
+null
+],
+[
+"Collectif Démocratie, éthique et solidarités",
+"collectif democratie ethique et solidarites",
+null
+],
+[
+"Coordination des employeurs publics territoriaux",
+"employeurs publics territoriaux",
+null
+]
+]
+}

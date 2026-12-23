@@ -18,19 +18,22 @@
 - Enquêtes et fuites de documents : `redaction/fuites.json`, six fiches.
 - Autorités : concurrence avec les recours, AMF, CNIL, conventions judiciaires. Comptes de campagne par élu.
 - Sondages : commanditaire, noms ajoutés ou retirés entre deux vagues, mises au point officielles.
-- 37 dossiers rédigés. Les affaires sont en haut de la fiche de chaque personne, parti ou entreprise, avec l'étape exacte et la réponse.
+- 42 dossiers rédigés. Les affaires sont en haut de la fiche de chaque personne, parti ou entreprise, avec l'étape exacte et la réponse.
 - Contenu des déclarations d'intérêts (892 élus et ministres reconnus), actions déclarées dans 36 grandes sociétés.
 - Élus locaux : 34 845 maires, 4 049 conseillers départementaux, 1 749 conseillers régionaux, 1 224 responsables d'intercommunalité.
 - Réserve parlementaire de 2013 à 2017, bénéficiaire par bénéficiaire. Questions des députés depuis 2022 (43 455) et textes identiques. Présence en commission depuis 2022.
 
+- Amendements de l'Assemblée (17e et 16e législatures) : origine déclarée par le député, textes identiques. Table des organisations : `redaction/origines.json`.
+- Conseil constitutionnel (fonds CONSTIT), aides à la presse, subventions de l'État aux associations, cabinets de conseil.
+
 ## En cours
 
-- Affaires visant des responsables politiques : 17 dossiers publiés avec l'accord du propriétaire. Le 23 décembre 2026, il a aussi donné un accord général pour les suivantes, « du moment que c'est sourcé et vérifié ». Chaque nouvelle affaire lui est signalée. L'accord au cas par cas reste nécessaire pour un policier ou un gendarme. Ensuite : Éric Zemmour, Édouard Philippe, Rachida Dati, Jean-Noël Guérini.
+- Affaires visant des responsables politiques : 22 dossiers publiés avec l'accord du propriétaire. Le 23 décembre 2026, il a aussi donné un accord général pour les suivantes, « du moment que c'est sourcé et vérifié ». Chaque nouvelle affaire lui est signalée. L'accord au cas par cas reste nécessaire pour un policier ou un gendarme.
 - Déclarations et votes mis côte à côte : à rédiger, même nombre de sujets pour chaque parti.
 
 ## Prochaines actions
 
-1. Revérifier le dossier MoDem début janvier (délai de pourvoi) et le dossier FN-RN après le 4 mars 2027. Vérifier le caractère définitif de la condamnation de Jérôme Cahuzac, les pourvois d'Olivier Dussopt et de Gaël Perdriau, la décision du juge pour Alexis Kohler, l'état de l'enquête sur Fabien Roussel.
+1. Revérifier le dossier MoDem début janvier (délai de pourvoi) et le dossier FN-RN après le 4 mars 2027. Vérifier le caractère définitif de la condamnation de Jérôme Cahuzac, les pourvois d'Olivier Dussopt et de Gaël Perdriau, la décision du juge pour Alexis Kohler, l'état de l'enquête sur Fabien Roussel, le jugement de Rachida Dati (21 janvier 2027), la suite de l'information judiciaire sur Édouard Philippe.
 2. Présidentielle : passer à la liste officielle le 26 mars 2027, programmes, soutiens.
 3. Lois sur la surveillance et les libertés : expliquer chaque texte après lecture. Aujourd'hui, un filtre par thème les réunit.
 4. Avis de la HATVP sur les passages du public au privé : la recherche du site refuse la lecture automatique (403).

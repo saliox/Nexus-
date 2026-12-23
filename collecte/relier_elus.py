@@ -84,6 +84,15 @@ def locaux(F, rec, dico, ecrire):
             T = norm(nom).split(' '); h = None if id else H.get(f'{norm(nom)}|{naiss}') or H.get(f"{T[0]} {' '.join(T[2:])}|{naiss}")
             B[terr if g != 'reg' else 'reg-' + slug(terr)][g].append([lieu, nom, fct if g != 'maires' else '', deb, id or 0] + ([h] if h else []))
     for t, x in B.items(): ecrire(f'locaux/{slug(t)}.json', {g: sorted(L, key=lambda y: (g != 'maires' and not y[2], norm(y[0]), norm(y[1]))) for g, L in x.items() if L})
+    # index de recherche : chaque élu est rangé sous les deux premières lettres de sa commune et de son nom, dans de petits fichiers
+    I, creux = defaultdict(set), set('saint sainte de du des la le les sur sous en et'.split())
+    for t, x in B.items():
+        for g, L in x.items():
+            for y in L:
+                l = (y[0] or ('' if g != 'reg' else t.removeprefix('reg-').replace('-', ' ').title()), y[1], {'maires': 'Maire', 'epci': y[2] or 'Président', 'dep': y[2] or 'Conseiller départemental', 'reg': y[2] or 'Conseiller régional'}[g], t, y[4])
+                for w in set(norm(f'{l[0]} {l[1]}').split(' ')) - creux:
+                    if len(w) > 1: I[w[:2]].add(l)
+    for k, L in I.items(): ecrire(f'locaux/noms/{k}.json', sorted(L, key=lambda y: tuple(map(str, y))))
     regs = sorted({t for t, *_ in E.get('reg', [])}); ecrire('locaux.json', {'deps': [[k, v, len(B[k]['maires'])] for k, v in deps.items() if k in B], 'regs': [[f'reg-{slug(t)}', t] for t in regs], 'n': {g: len(L) for g, L in E.items()}})
     print('élus locaux :', {g: len(L) for g, L in E.items()}, '; mandats rattachés à une fiche :', n)
 

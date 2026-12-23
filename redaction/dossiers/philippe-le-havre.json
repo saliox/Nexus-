@@ -1,0 +1,186 @@
+{
+ "verifie_le": "2026-12-23",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "Horizons"
+ ],
+ "titre": "Projet numérique au Havre : Édouard Philippe témoin assisté",
+ "domaine": "Marchés et aides publics",
+ "date": "2026-10-29",
+ "accroche": "Entendu par un juge, mais pas mis en examen. Une seconde enquête est ouverte.",
+ "procedure": "Information judiciaire en cours",
+ "resume": [
+  {
+   "t": "Édouard Philippe, maire du Havre et président de Horizons, est témoin assisté depuis le 29 octobre 2026. Il n’est pas mis en examen.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "L’enquête porte sur un projet de la communauté urbaine du Havre, une cité du numérique appelée LH French Tech.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Les faits examinés sont qualifiés de détournement de fonds publics, de favoritisme et de harcèlement moral.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "L’enquête vient d’une plainte déposée par une ancienne cadre de la communauté urbaine.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "En novembre 2026, le parquet du Havre a ouvert une autre enquête préliminaire pour des soupçons de détournement de fonds publics à la communauté urbaine.",
+   "s": [
+    3
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2023-12",
+   "t": "Plainte auprès du parquet national financier.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2024-04",
+   "t": "Perquisitions au Havre.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2025-06-19",
+   "t": "Nouvelle plainte, qui demande la saisie d’un juge.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-05-07",
+   "t": "Le parquet national financier demande l’ouverture d’une information judiciaire.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2026-10-20",
+   "t": "L’association Anticor se joint à la procédure.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-10-29",
+   "t": "Édouard Philippe est placé sous le statut de témoin assisté.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-11-24",
+   "t": "La presse révèle une seconde enquête, ouverte par le parquet du Havre.",
+   "s": [
+    3
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA345619",
+   "nom": "Édouard Philippe",
+   "role": "Entendu par le juge comme témoin assisté",
+   "etape": "témoin assisté",
+   "type": "personne"
+  },
+  {
+   "id": "siren-200084952",
+   "nom": "Le Havre Seine Métropole",
+   "role": "Communauté urbaine qui a porté le projet",
+   "etape": "information judiciaire",
+   "type": "organisation"
+  },
+  {
+   "id": "siren-533081782",
+   "nom": "Anticor",
+   "role": "Association partie civile",
+   "etape": "partie plaignante",
+   "type": "organisation"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Édouard Philippe",
+   "t": "« se félicite de cette décision favorable », qui confirme selon lui qu’il n’y a rien à lui reprocher.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "de": "Édouard Philippe",
+   "t": "s’était dit « innocent » en mai 2026.",
+   "s": [
+    4
+   ]
+  }
+ ],
+ "limites": [
+  "Un témoin assisté peut encore être mis en examen, ou mis hors de cause. Rien n’est jugé.",
+  "La plaignante n’est pas nommée ici. Les autres personnes entendues non plus.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Placement d’Édouard Philippe sous le statut de témoin assisté",
+   "editeur": "Le Club des juristes",
+   "url": "https://www.leclubdesjuristes.com/en-bref/placement-dedouard-philippe-sous-le-statut-de-temoin-assiste-dans-une-enquete-pour-detournement-de-fonds-publics-18148/",
+   "date": "2026-10-29",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 2,
+   "titre": "Communiqué du parquet national financier, LH French Tech",
+   "editeur": "Parquet national financier",
+   "url": "https://www.tribunal-de-paris.justice.fr/sites/default/files/2026-05/20260519-CP%20LH%20FRENCH%20TECH_0.pdf",
+   "date": "2026-05-19",
+   "primaire": true,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 3,
+   "titre": "Édouard Philippe visé par de nouveaux soupçons de détournement de fonds publics",
+   "editeur": "Euronews",
+   "url": "https://fr.euronews.com/2026/11/24/france-edouard-philippe-vise-par-de-nouveaux-soupcons-de-detournement-de-fonds-de-publics",
+   "date": "2026-11-24",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 4,
+   "titre": "Édouard Philippe se dit innocent",
+   "editeur": "Europe 1",
+   "url": "https://www.europe1.fr/node/978129",
+   "date": "2026-05",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  }
+ ],
+ "preuve": "Recoupé par des sources indépendantes"
+}

@@ -1,0 +1,158 @@
+{
+ "verifie_le": "2026-12-23",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "UMP et Les Républicains",
+  "Gouvernements d’Emmanuel Macron"
+ ],
+ "titre": "Honoraires versés par Renault-Nissan : jugement de Rachida Dati le 21 janvier 2027",
+ "domaine": "Corruption et probité",
+ "date": "2026-09-28",
+ "accroche": "Jugée en septembre 2026. Elle demande la relaxe. Rien n’est encore décidé.",
+ "procedure": "Renvoi devant le tribunal, jugement attendu le 21 janvier 2027",
+ "resume": [
+  {
+   "t": "Rachida Dati a été jugée du 16 au 28 septembre 2026 à Paris pour corruption et trafic d’influence. Le tribunal rendra son jugement le 21 janvier 2027.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Elle conteste les faits et demande la relaxe.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Le dossier porte sur 900 000 euros d’honoraires versés entre 2010 et 2012 par une filiale de Renault-Nissan, quand elle était députée européenne et avocate.",
+   "s": [
+    1,
+    4
+   ]
+  },
+  {
+   "t": "L’accusation estime que cet argent payait du lobbying au Parlement européen, interdit à une élue. La défense parle d’un vrai travail d’avocate.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Le parquet national financier a requis quatre ans de prison, dont deux ferme sous bracelet électronique, et cinq ans d’inéligibilité applicables tout de suite.",
+   "s": [
+    1,
+    3
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2010",
+   "t": "Début de la convention d’honoraires.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2025-07",
+   "t": "Les juges ordonnent un procès.",
+   "s": [
+    4
+   ]
+  },
+  {
+   "d": "2026-09-16",
+   "t": "Ouverture du procès.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-09-28",
+   "t": "Réquisitions du parquet, puis fin du procès.",
+   "s": [
+    1,
+    3
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA387829",
+   "nom": "Rachida Dati",
+   "role": "Jugée pour corruption et trafic d’influence. Le jugement n’est pas rendu",
+   "etape": "renvoi devant un tribunal",
+   "type": "personne"
+  },
+  {
+   "id": "siren-441639465",
+   "nom": "Renault",
+   "role": "Une filiale commune avec Nissan a versé les honoraires",
+   "etape": "aucune procédure",
+   "type": "organisation"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Rachida Dati",
+   "t": "affirme avoir fait un travail d’avocate et demande la relaxe.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "limites": [
+  "Des réquisitions sont une demande de l’accusation. Le tribunal peut suivre, réduire ou relaxer.",
+  "Ce dossier doit être mis à jour après le 21 janvier 2027.",
+  "Un ancien dirigeant étranger est aussi jugé. Il n’a pas de mandat public en France et n’est pas traité ici.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Procès de Rachida Dati : quatre ans de prison requis",
+   "editeur": "Public Sénat",
+   "url": "https://www.publicsenat.fr/actualites/societe/proces-de-rachida-dati-quatre-ans-de-prison-dont-deux-ans-ferme-sous-bracelet-electronique-requis-contre-lex-ministre",
+   "date": "2026-09-28",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 2,
+   "titre": "La réaction de la défense face aux réquisitions",
+   "editeur": "Le Club des juristes",
+   "url": "https://www.leclubdesjuristes.com/en-bref/proces-de-rachida-dati-la-reaction-de-la-defense-face-aux-requisitions-du-pnf-17505/",
+   "date": "2026-09-29",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 3,
+   "titre": "Quatre ans de prison requis contre Rachida Dati",
+   "editeur": "Euronews",
+   "url": "https://fr.euronews.com/2026/09/28/proces-dati-ghosn-quatre-ans-de-prison-requis-contre-rachida-dati-dont-deux-ferme",
+   "date": "2026-09-28",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 4,
+   "titre": "Rachida Dati sera jugée pour corruption et trafic d’influence en septembre 2026",
+   "editeur": "Public Sénat",
+   "url": "https://www.publicsenat.fr/actualites/politique/affaire-renault-nissan-rachida-dati-sera-jugee-pour-corruption-et-trafic-dinfluence-en-septembre-2026",
+   "date": "2025-07",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-23"
+  }
+ ],
+ "preuve": "Recoupé par des sources indépendantes"
+}

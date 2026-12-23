@@ -31,32 +31,53 @@
   <p class="note">Site citoyen indépendant</p>
   <nav aria-label="Rubriques"><ul>
     <li><a href="#/" data-nav="reseau">Réseau</a></li>
-    <li><a data-court="Affaires" href="#/dossiers" data-nav="dossiers">Affaires et dossiers</a></li>
-    <li><a data-court="Dates" href="#/dates" data-nav="dates">Frise des dates</a></li>
-    <li><a data-court="Carte" href="#/carte" data-nav="carte">Carte des élus</a></li>
     <li><a data-court="2027" href="#/presidentielle" data-nav="presidentielle">Présidentielle 2027</a></li>
-    <li><a data-court="Élus" href="#/acteurs?t=personne" data-nav="acteurs">Élus et dirigeants</a></li>
-    <li><a data-court="Élus locaux" href="#/locaux" data-nav="locaux">Maires et élus locaux</a></li>
-    <li><a data-court="Intérêts" href="#/interets" data-nav="interets">Intérêts déclarés des élus</a></li>
-    <li><a href="#/acteurs?t=representant">Lobbying</a></li>
-    <li><a data-court="Médias" href="#/medias" data-nav="medias">Médias et milliardaires</a></li>
-    <li><a href="#/acteurs?t=parti">Partis</a></li>
-    <li><a data-court="Voyages" href="#/etranger" data-nav="etranger">Voyages et cadeaux des élus</a></li>
-    <li><a data-court="Réserve" href="#/reserve" data-nav="reserve">Réserve parlementaire</a></li>
+  </ul>
+  <details name="menu"><summary><b>Explorer</b></summary><ul>
+    <li><a data-court="Carte" href="#/carte" data-nav="carte">Carte des élus</a></li>
+    <li><a data-court="Dates" href="#/dates" data-nav="dates">Frise des dates</a></li>
+    <li><a data-court="Chemins" href="#/reseau" data-nav="chemins">Chemins entre deux acteurs</a></li>
+    <li><a href="#/synthese" data-nav="synthese">Synthèse</a></li>
+    <li><a href="#/chiffres" data-nav="chiffres">Chiffres</a></li>
+  </ul></details>
+  <details name="menu"><summary><b>Affaires et enquêtes</b></summary><ul>
+    <li><a data-court="Affaires" href="#/dossiers" data-nav="dossiers">Affaires et dossiers</a></li>
     <li><a data-court="Fuites" href="#/fuites" data-nav="fuites">Enquêtes et fuites de documents</a></li>
     <li><a data-court="Décisions" href="#/autorites">Décisions des autorités</a></li>
-    <li><a href="#/sondages" data-nav="sondages">Sondages</a></li>
+    <li><a data-court="Police" href="#/force" data-nav="force">Violences policières et usage de la force</a></li>
+    <li><a data-court="Vérifications" href="#/verifications" data-nav="verifications">Affirmations vérifiées</a></li>
+  </ul></details>
+  <details name="menu"><summary><b>Élus, votes et lois</b></summary><ul>
+    <li><a data-court="Élus" href="#/acteurs?t=personne" data-nav="acteurs">Élus et dirigeants</a></li>
+    <li><a data-court="Élus locaux" href="#/locaux" data-nav="locaux">Maires et élus locaux</a></li>
+    <li><a href="#/acteurs?t=parti">Partis</a></li>
     <li><a data-court="Votes" href="#/votes" data-nav="votes">Votes des lois</a></li>
+    <li><a data-court="Origines" href="#/amendements" data-nav="amendements">Qui a écrit cet amendement ?</a></li>
+    <li><a data-court="Identiques" href="#/identiques" data-nav="identiques">Amendements identiques</a></li>
     <li><a data-court="Questions" href="#/questions" data-nav="questions">Questions identiques des députés</a></li>
     <li><a data-court="49.3" href="#/49-3" data-nav="art49">Article 49.3</a></li>
-    <li><a data-court="Vérifications" href="#/verifications" data-nav="verifications">Affirmations vérifiées</a></li>
-    <li><a data-court="Police" href="#/force" data-nav="force">Violences policières et usage de la force</a></li>
-    <li class="sep"><a href="#/chiffres" data-nav="chiffres">Chiffres</a></li>
-    <li><a data-court="Chemins" href="#/reseau" data-nav="chemins">Chemins entre deux acteurs</a></li>
+    <li><a data-court="Ordonnances" href="#/exception" data-nav="exception">Ordonnances, urgence, dissolutions</a></li>
+    <li><a data-court="Constitution" href="#/constitution" data-nav="constitution">Lois censurées, élus inéligibles</a></li>
+  </ul></details>
+  <details name="menu"><summary><b>Argent et influence</b></summary><ul>
+    <li><a data-court="Intérêts" href="#/interets" data-nav="interets">Intérêts déclarés des élus</a></li>
+    <li><a data-court="Voyages" href="#/etranger" data-nav="etranger">Voyages et cadeaux des élus</a></li>
+    <li><a href="#/acteurs?t=representant">Lobbying</a></li>
+    <li><a data-court="Subventions" href="#/subventions" data-nav="subventions">Subventions aux associations</a></li>
+    <li><a data-court="Conseil" href="#/conseil" data-nav="conseil">Cabinets de conseil</a></li>
+    <li><a data-court="Réserve" href="#/reserve" data-nav="reserve">Réserve parlementaire</a></li>
+  </ul></details>
+  <details name="menu"><summary><b>Médias et sondages</b></summary><ul>
+    <li><a data-court="Médias" href="#/medias" data-nav="medias">Médias et milliardaires</a></li>
+    <li><a data-court="Aides" href="#/aides-presse" data-nav="aides-presse">Aides à la presse</a></li>
+    <li><a href="#/sondages" data-nav="sondages">Sondages</a></li>
+  </ul></details>
+  <details name="menu"><summary><b>À propos</b></summary><ul>
     <li><a data-court="Méthode" href="#/methode" data-nav="methode">Méthode et sources</a></li>
     <li><a href="#/corrections">Corrections</a></li>
     <li><a data-court="Mentions" href="#/mentions">Mentions légales</a></li>
-  </ul></nav>
+  </ul></details>
+  </nav>
   <button type="button" class="lien" id="theme">Thème</button>
 </aside>
 <button type="button" class="voile" id="voile" tabindex="-1" aria-label="Fermer le menu"></button>

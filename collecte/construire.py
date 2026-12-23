@@ -303,6 +303,7 @@ def resumer(F, R):
         else: s = 'Personnalité politique'
         f['s'] = lisible.ministre(s)
         if groupe and en_cours: f['fac'] = groupe['n']
+        if f.get('prof'): f['prof'] = re.sub(r'^\(\d+\)\s*-\s*', '', f['prof'])
         if f.get('naiss'): f['naiss'] = int(f['naiss'][:4])
         if f.get('deces'): f['deces'] = int(f['deces'][:4])
 

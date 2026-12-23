@@ -21,7 +21,7 @@ def lignes(octets):
     return list(f), f.fieldnames
 
 
-lieu_dit = lambda s: re.sub(r"(?<=[-'])(De|Du|Des|La|Le|Les|Sur|Sous|En|Et|L|D|Aux|Au|Lès)(?=[-'])", lambda m: m[0].lower(), propre(s))
+lieu_dit = lambda s: re.sub(r"(?<=[-' ])(De|Du|Des|La|Le|Les|Sur|Sous|En|Et|L|D|Aux|Au|Lès)(?=[-' ])", lambda m: m[0].lower(), propre(s))
 
 
 def lire(genre, octets):
@@ -38,7 +38,7 @@ def lire(genre, octets):
         f = propre(x.get(fct) or '') if fct else 'Maire' if genre == 'maires' else ''
         if genre == 'epci' and not re.match(r'pr[ée]sident', f, re.I): continue
         if not propre(x[nom]): continue
-        out.append([propre(x[terr]) or propre(x.get(autre)), lieu_dit(x[lieu]), f"{titre_nom(x[prenom])} {titre_nom(x[nom])}", iso(x[naiss]), f, iso(x.get(dfct) or '') or iso(x[deb])])
+        out.append([lieu_dit(x[terr]) or propre(x.get(autre)), lieu_dit(x[lieu]), f"{titre_nom(x[prenom])} {titre_nom(x[nom])}", iso(x[naiss]), f, iso(x.get(dfct) or '') or iso(x[deb])])
     return out
 
 

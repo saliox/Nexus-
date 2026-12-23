@@ -16,7 +16,9 @@ def montant(s):
 
 def lire(octets, an, chambre):
     """[chambre, année, identifiant ou nom, bénéficiaire, objet, montant, groupe]"""
-    t = texte(octets); i = next(k for k, l in enumerate(t.splitlines()) if re.search(r'b[ée]n[ée]ficiaire', l, re.I)); t = '\n'.join(t.splitlines()[i:])
+    t = texte(octets); i = next((k for k, l in enumerate(t.splitlines()[:40]) if re.search(r'b[ée]n[ée]ficiaire', l, re.I) and re.search(r'montant|subvention', l, re.I)), None)
+    if i is None: raise ValueError(f'En-tête de {chambre} {an} non reconnu : ' + ' | '.join(l[:160] for l in t.splitlines()[:6]))
+    t = '\n'.join(t.splitlines()[i:])
     sep = max(';,\t', key=t.splitlines()[0].count); f = csv.DictReader(io.StringIO(t), delimiter=sep); C = {norm(c): c for c in f.fieldnames if c}
     def col(*M): return next((C[c] for m in M for c in C if re.search(m, c)), None)
     ben, obj, mt, nom, pre, grp, ida = col('^beneficiaire', 'beneficiaire'), col('descriptif', 'objet', 'nature', 'projet'), col('^montant', 'montant', 'subvention'), col(r'^nom( |$)', 'senateur', r'\bnom\b'), col('^prenom', 'prenom'), col('groupe'), col('id acteur')

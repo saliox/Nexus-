@@ -17,6 +17,9 @@ SOCIETES = {'siren-395030844': 'sanofi,sanofi aventis', 'siren-542051180': 'tota
             'siren-542039532': 'saint gobain,compagnie de saint gobain,st gobain'}
 
 
+COURTS = {'siren-552096281': 'Air Liquide', 'siren-542051180': 'TotalEnergies', 'siren-775670417': 'LVMH', 'siren-315065292': 'FDJ, Française des jeux', 'siren-632012100': 'L’Oréal', 'siren-552081317': 'EDF', 'siren-542039532': 'Saint-Gobain', 'siren-542107651': 'Engie', 'siren-552016628': 'Aéroports de Paris', 'siren-554501171': 'Casino', 'siren-493455042': 'BPCE', 'siren-483385142': 'Getlink'}
+
+
 def par_naissance(F):
     """« prénom nom|date de naissance » -> fiche. Une clé portée par deux fiches est écartée."""
     D = defaultdict(set)
@@ -62,7 +65,7 @@ def interets(F, R, rec, dico, ecrire):
             s = noms.get(norm(n)) or noms.get(re.sub(' +', ' ', formes.sub('', norm(n))).strip())
             if s: R.append([id, 'detient', s, d['depot'], None, f'{v} € déclarés' if v else 'montant non précisé', None]); T[s].append([id, F[id]['n'], v, d['depot']])
     ranger(P, 'interets', ecrire)
-    ecrire('interets.json', {'elus': sorted(([id, F[id]['n'], *F[id]['itv']] for id in P), key=lambda x: norm(x[1])), 'societes': sorted(([s, F[s]['n'], len({x[0] for x in L}), sorted(L, key=lambda x: norm(x[1]))] for s, L in T.items()), key=lambda x: (-x[2], x[1]))})
+    ecrire('interets.json', {'elus': sorted(([id, F[id]['n'], *F[id]['itv']] for id in P), key=lambda x: norm(x[1])), 'societes': sorted(([s, COURTS.get(s) or lisible(F[s]['n'], dico), len({x[0] for x in L}), sorted(L, key=lambda x: norm(x[1]))] for s, L in T.items()), key=lambda x: (-x[2], x[1]))})
     print('intérêts déclarés rattachés :', len(P), 'personnes sur', len(D), '; actions dans', len(T), 'grandes sociétés')
 
 
@@ -124,7 +127,7 @@ def questions(F, alias, rec, ecrire):
         L.sort(key=lambda q: (q[2], q[0]), reverse=True); QE = [q for q in L if q[1] == 'QE']
         F[id]['qst'] = [len(QE), len(L) - len(QE), sum(q[6] for q in QE), Counter(q[3] for q in L if q[3]).most_common(5), sum(q[7] in multi for q in QE)]
     ranger({id: [[q[0], q[2], q[4], q[3], q[5], q[6], len({x[1] for x in multi[q[7]]}) if q[7] in multi else 0] for q in L] for id, L in P.items()}, 'questions', ecrire)
-    G = sorted(([L[0][2][4], L[0][2][3], len({x[1] for x in L}), min(x[0] for x in L), max(x[0] for x in L), sorted({(x[1], F[x[1]]['n'], x[2][0]) for x in L}, key=lambda y: norm(y[1])), Counter(F[i].get('fac') or 'Ancien député' for i in {x[1] for x in L}).most_common()] for L in multi.values() if len({x[1] for x in L}) >= 4), key=lambda x: (-x[2], x[4]))
+    G = sorted(([L[0][2][4], L[0][2][3], len({x[1] for x in L}), min(x[0] for x in L), max(x[0] for x in L), sorted({(x[1], F[x[1]]['n'], x[2][0]) for x in L}, key=lambda y: norm(y[1])), Counter({x[1]: x[2][8] or 'Groupe non indiqué' for x in L}.values()).most_common()] for L in multi.values() if len({x[1] for x in L}) >= 4), key=lambda x: (-x[2], x[4]))
     ecrire('questions-identiques.json', G[:400]); print('questions :', sum(map(len, P.values())), 'pour', len(P), 'députés ;', len(multi), 'textes déposés par plusieurs députés,', len(G), 'par quatre ou plus')
 
 

@@ -1,0 +1,12 @@
+name: Sonde des sources
+on:
+  push: {branches: [v1], paths: ['collecte/sonde.py']}
+  workflow_dispatch:
+permissions: {contents: read}
+jobs:
+  sonde:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 collecte/sonde.py && cat sonde.json

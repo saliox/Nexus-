@@ -23,6 +23,12 @@ def plancher(tranche):
     return (v[0] if len(v) > 1 or '<' not in tranche else 0) if v else 0
 
 
+def site(u):
+    """Première adresse valable d'un champ saisi librement. Une adresse contenant @ est écartée."""
+    m = re.match(r'https?://[^\s;,@<>"]+(?=[\s;,]|$)', propre(u))
+    return m[0] if m and '.' in m[0] else None
+
+
 def tranche(s):
     s = propre(s).replace('> =', '≥').replace('>=', '≥').replace('< =', '≤').replace(' euros', ' €').replace(' et <', ', <')
     return s or None
@@ -63,7 +69,7 @@ def collecter(octets=None):
         cesse = iso(p.get('dateCessation'))
         r.fiche(oid, 'representant', nom, s=cat.replace(' (autre que cabinet d’avocats et société de conseil)', ''), al=[x for x in {propre(p['denomination']), propre(p.get('sigleHatvp')), propre(p.get('ancienNomHatvp'))} if x and x != nom],
                 ville=propre(p.get('ville')).title() or None, secteurs=secteurs, inscrit=iso(p.get('datePremierePublication')), cesse=cesse, exercices=exercices, nact=len(faits),
-                liens=[['Fiche HATVP', f"https://www.hatvp.fr/fiche-organisation/?organisation={p.get('identifiantNational')}"]] + ([['Site officiel', p['lienSiteWeb']]] if str(p.get('lienSiteWeb', '')).startswith('http') else []))
+                liens=[['Fiche HATVP', f"https://www.hatvp.fr/fiche-organisation/?organisation={p.get('identifiantNational')}"]] + ([['Site officiel', site(p.get('lienSiteWeb'))]] if site(p.get('lienSiteWeb')) else []))
         if faits:
             activites[oid] = faits
         for c in p.get('clients') or []:

@@ -5,7 +5,7 @@ on:
     - cron: '23 3 * * *'
   push:
     branches: [main, v1]
-    paths: ['collecte/**', 'redaction/**', '.github/workflows/donnees.yml']
+    paths: ['collecte/**', '!collecte/sonde.py', 'redaction/**', '.github/workflows/donnees.yml']
   workflow_dispatch:
 permissions:
   contents: write
@@ -25,12 +25,13 @@ jobs:
           path: .cache-collecte
           key: collecte-${{ github.run_id }}
           restore-keys: collecte-
+      - run: python3 tests/test_collecte.py
       - run: python3 collecte/construire.py 2>&1 | tee rapport.txt
         shell: bash
       - run: python3 collecte/verifier.py 2>&1 | tee -a rapport.txt
         shell: bash
       - uses: actions/cache/save@v4
-        if: success()
+        if: always()
         with:
           path: .cache-collecte
           key: collecte-${{ github.run_id }}

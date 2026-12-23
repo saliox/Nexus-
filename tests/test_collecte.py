@@ -76,6 +76,10 @@ class Lobbying(unittest.TestCase):
         self.assertEqual(r.relations[0][:3], ['siren-111111111', 'client', 'siren-222222222'])
 
 
+    def test_adresses(self):
+        for a, b in {'http://www.a.fr/x ;': 'http://www.a.fr/x', 'http://www.a.fr - https://b.fr': 'http://www.a.fr', 'http://moi@a.fr': None, 'a.fr': None, None: None}.items(): self.assertEqual(lobbying.site(a), b, a)
+
+
 class Divers(unittest.TestCase):
     def test_patrimoine_exclu(self):
         c = 'prenom;nom;type_mandat;type_document;date_publication;url_dossier\nZoé;Fictive;depute;dsp;2025-01-01;/pages_nominatives/zoe\nZoé;Fictive;depute;diam;2025-02-01;/pages_nominatives/zoe\n'

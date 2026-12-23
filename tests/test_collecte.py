@@ -239,6 +239,15 @@ class Deuxieme(unittest.TestCase):
         self.assertEqual(recours.suites('<h3>Recours et Pourvois</h3><p>Cette décision est définitive, elle n’a fait l’objet d’aucun recours dans les délais légaux.</p>'), 'definitive')
         self.assertEqual(recours.suites('<h3>Recours et Pourvois</h3><a href="/b c.pdf">Arrêt du 13 mai 2030 : rejet du pourvoi</a><a href="/a.pdf">Arrêt de la Cour d&#039;Appel de Paris du 6 octobre 2028 : réformation partielle.</a><h2>Pour aller plus loin</h2><a href="/x">Arrêt</a>'), [['2028-10-06', "Arrêt de la Cour d'Appel de Paris du 6 octobre 2028 : réformation partielle.", 'https://www.autoritedelaconcurrence.fr/a.pdf'], ['2030-05-13', 'Arrêt du 13 mai 2030 : rejet du pourvoi', 'https://www.autoritedelaconcurrence.fr/b%20c.pdf']])
 
+    def test_source_muette(self):
+        import tempfile, time, types, commun
+        m = types.SimpleNamespace(SOURCE={'titre': 'Muette', 'editeur': 'X', 'licence': '', 'url': 'https://exemple.fr', 'frequence': ''}, collecter=lambda: time.sleep(5)); b = types.SimpleNamespace(SOURCE=m.SOURCE, collecter=lambda: commun.Recolte()); avant = construire.SOURCES, construire.CACHE, dict(construire.LIMITES)
+        with tempfile.TemporaryDirectory() as d:
+            construire.SOURCES, construire.CACHE = {'muette': m, 'bonne': b}, Path(d); construire.LIMITES['muette'] = 1
+            try: R, E = construire.recolter()
+            finally: construire.SOURCES, construire.CACHE = avant[:2]; construire.LIMITES.pop('muette')
+        self.assertEqual((E['muette']['etat'], E['bonne']['etat'], list(R)), ('panne', 'ok', ['bonne']))
+
     def test_calendrier(self):
         import relier
         V = {'17': {'scrutins': [[1, '2030-02-01'], [2, '2030-02-02'], [3, '2030-03-01']], 'seances': ['a', 'b', 'c']}}

@@ -1,5 +1,5 @@
 """Assemble les récoltes en fichiers publiables. Une source en panne garde sa dernière version valide."""
-import gzip, json, random, re, shutil, sys, time, traceback, urllib.parse
+import gzip, json, random, re, shutil, signal, sys, time, traceback, urllib.parse
 from collections import Counter, defaultdict
 from datetime import date
 from pathlib import Path
@@ -30,7 +30,14 @@ def part(id):
     return f'{h % PARTS:02x}'
 
 
+# secondes accordées à une source : un site qui ne répond pas ne doit pas bloquer les autres
+LIMITES = {'entreprises': 2400, 'europe_votes': 1200, 'senat_votes': 1500, 'recours': 700, 'arcom': 500, 'lobbying': 500, 'sondages': 700, 'europe': 700, 'campagnes': 500, 'cjip': 500, 'amf': 500}
+class Depassement(BaseException): pass  # hors de Exception : aucun « except » de collecteur ne doit l'avaler
+def sonner(*_): raise Depassement('la source a mis trop de temps à répondre')
+
+
 def recolter():
+    signal.signal(signal.SIGALRM, sonner)
     CACHE.mkdir(exist_ok=True)
     recoltes, etat = {}, {}
     for nom, mod in SOURCES.items():
@@ -38,14 +45,15 @@ def recolter():
         e = {'nom': nom, **mod.SOURCE, 'releve': None, 'etat': 'ok', 'notes': []}
         ancien = json.loads(gzip.decompress(f.read_bytes())) if f.exists() else None
         try:
-            memoire = ancien['annexes'].get('cache') if ancien else None
+            memoire = ancien['annexes'].get('cache') if ancien else None; signal.alarm(LIMITES.get(nom, 240))
             r = (mod.collecter(memoire, recoltes) if nom in AVEC_RECOLTES else mod.collecter(memoire) if nom in AVEC_CACHE else mod.collecter()).etat()
             r['releve'] = maintenant()
             f.write_bytes(gzip.compress(json.dumps(r, ensure_ascii=False).encode()))
-        except Exception as x:
+        except (Exception, Depassement) as x:
             traceback.print_exc()
             e.update(etat='panne', erreur=f'{type(x).__name__}: {x}'[:300])
             r = ancien
+        finally: signal.alarm(0)
         if r is None:
             print(f'{nom} : aucune version valide'); etat[nom] = e
             continue

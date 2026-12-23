@@ -99,7 +99,7 @@ export async function conseil(o) {
   const T = [...D].sort((a, b) => b[3] - a[3]), bloc = g => `<ul class="liste">${T.filter(x => x[2] === g).map(x => `<li class="act"><p class="gp"><a href="${va(x[0])}"><b>${esc(x[1])}</b></a><b>${o.plusieurs(x[3], 'marché', 'marchés')}</b></p><p class="etiq">${x[5].length ? `Principaux acheteurs : ${x[5].slice(0, 4).map(a => `${esc(a[0])} (${a[1]})`).join(', ')}` : 'Aucun marché retrouvé à ce numéro'}${x[8] ? `. ${o.plusieurs(x[8], 'action de lobbying déclarée', 'actions de lobbying déclarées')}` : ''}</p></li>`).join('')}</ul>`, G = [...new Set(D.map(x => x[2]))].sort();
   o.poser(`<h1 tabindex="-1">Cabinets de conseil</h1><p class="intro">Les marchés publics obtenus par ${D.length} grands cabinets, et par qui ils sont payés.</p>
     <p class="avert">Nexus compte des marchés, pas des euros : les données officielles publient souvent un plafond, et non la dépense réelle. Un cabinet passe aussi par une centrale d’achat ou en sous-traitance d’un autre : ces contrats-là n’apparaissent pas à son nom.</p>
-    ${G.map(g => `<h2>${esc(g)}</h2>${bloc(g)}`).join('')}<p class="note">La liste des cabinets est tenue à la main. Pour en proposer un autre, utilise « Signaler une erreur » en bas de page.</p><p class="src">Source : ${src}</p>`);
+    ${G.map(g => `<h2>${esc(g)}</h2>${bloc(g)}`).join('')}<p class="note">La liste des cabinets est tenue à la main. McKinsey n’y est pas encore : sa filiale française n’a pas été retrouvée dans l’annuaire officiel. Pour en proposer un autre, utilise « Signaler une erreur » en bas de page.</p><p class="src">Source : ${src}</p>`);
 }
 
 const REG = { urgence: 'État d’urgence', sanitaire: 'État d’urgence sanitaire', exceptionnels: 'Pouvoirs exceptionnels (article 16)' };

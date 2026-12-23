@@ -300,6 +300,12 @@ class Deuxieme(unittest.TestCase):
         self.assertEqual(reserve.lire('Désignation du destinataire de la subvention;Montant;Sénateur;Dpt (ou pays);Ministère;Programme action;Nature;Groupe;Lien notice;\nAUMETZ;7410.00;ABATE Patrick;Moselle;Intérieur;122-01;un écran;CRC;x;'.encode('cp1252'), 2017, 'senat'), [['senat', 2017, 'ABATE Patrick', 'AUMETZ', 'un écran', 7410, 'CRC']])
         F = {'siren-1': {'t': 'organisation', 'n': 'DURAND PIERRE'}, 'siren-2': {'t': 'organisation', 'n': 'PIERRE FABRE SA'}, 'siren-3': {'t': 'representant', 'n': 'DURAND PIERRE'}}; self.assertEqual(list(particuliers.candidats(F, {'pierre'})), ['siren-1'])
 
+    def test_resume_fonction_la_plus_recente(self):
+        F = {'x': {'t': 'personne', 'n': 'Zoé Fictive', 'nom': ['Fictive', 'Zoé'], 'mandats': [['Membre du Parlement européen', 'France', '2009-07-14', '2019-07-01', None, None]]}, 'g': {'t': 'institution', 'n': 'G'},
+             'y': {'t': 'personne', 'n': 'Léo Fictif', 'nom': ['Fictif', 'Léo'], 'mandats': [['Député', 'Nord, 1re circonscription', '2007-06-20', '2012-06-19', '', '13']], 'loc': [['Maire', 'Lille', '2026-03-28']]}}
+        construire.resumer(F, [['x', 'gouvernement', 'g', '2024-01-11', '2026-02-01', 'Ministre, Ministère de la culture', None]])
+        self.assertEqual(F['x']['s'], 'Ministre de la culture (2024–2026)'); self.assertEqual(F['y']['s'], 'Maire (Lille), ancien député (2007–2012)')
+
     def test_ministre_sans_naissance(self):
         F = {'an-PA9': {'id': 'an-PA9', 't': 'personne', 'n': 'Pap Ndiaye', 'nom': ['Ndiaye', 'Pap'], 'ministres': [['MINISTERE', 'Éducation', '', 'Ministre', '2022-05-20', '2023-07-20']]}, 'an-PA8': {'id': 'an-PA8', 't': 'personne', 'n': 'Jean Homonyme', 'nom': ['Homonyme', 'Jean'], 'ministres': [['MINISTERE', 'X', '', 'Ministre', '2022-05-20', '2023-07-20']]}, 'g': {'t': 'institution', 'n': 'G'}}; R = []
         construire.gouvernements(F, R, {'gouvernement': {'annexes': {'fonctions': [['Pap', 'Ndiaye', "Ministre de l'éducation", 'g', '2022-05-21', '2023-07-20'], ['Jean', 'Homonyme', 'Ministre', 'g', '1970-01-01', '1971-01-01']], 'presidents': []}}})

@@ -11,6 +11,7 @@ const aller = async (p, u) => { await p.goto(base + u); await p.waitForFunction(
 const elu = 'an-PA720614', orga = 'siren-542051180', dossier = 'dossier-materiel-electrique';
 const PAGES = { accueil: '#/', dossiers: '#/dossiers', dossier: `#/fiche/${dossier}`, 'personne citée': '#/fiche/an-PA410', 'entreprise citée': '#/fiche/siren-300349636', élu: `#/fiche/${elu}`, organisation: `#/fiche/${orga}`, acteurs: '#/acteurs', 'réseau vivant': `#/?de=${elu}`, votes: '#/votes', dates: '#/dates', carte: '#/carte?d=14', synthèse: '#/synthese', présidentielle: '#/presidentielle?c1=an-PA2150&c2=an-PA720614', force: '#/force', vérifications: '#/verifications', chemins: `#/reseau?de=${orga}`, 'choix réseau': '#/reseau', chiffres: '#/chiffres', sondages: '#/sondages', médias: '#/medias', sondage: '#/fiche/sondage-2470', propriétaire: '#/fiche/prop-bernard-arnault', média: '#/fiche/media-l-opinion', parti: '#/fiche/an-rattachement-rassemblement-national', méthode: '#/methode', mentions: '#/mentions' };
 
+{ const { attendue, ecrite } = await import('./coquille.mjs'); dire(attendue() === ecrite(), 'la version du cache suit le code (sinon : node tests/coquille.mjs --ecrire)'); }
 for (const w of nom === 'chromium' ? [320, 390, 768, 1280, 1920, 3440] : [320, 1280]) {
   const p = await ouvrir({ viewport: { width: w, height: 800 } }); const mal = [];
   for (const [n, u] of Object.entries(PAGES)) { await aller(p, u); const d = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth); if (d > 0) mal.push(`${n} +${d}px`); }

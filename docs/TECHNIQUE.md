@@ -26,4 +26,6 @@ Voir la page Méthode du site : la liste, la licence et l'état sont calculés �
 
 ## Publication
 
+Avant chaque envoi qui touche `app/`, `pages/` ou `index.html` : `node tests/coquille.mjs --ecrire`. La version du cache est l'empreinte des fichiers ; les tests refusent un oubli.
+
 `v1` pour préparer, `main` pour publier. Tests sur Chromium, Firefox et WebKit, puis axe. Le robot committe `donnees/` et demande la mise en ligne.

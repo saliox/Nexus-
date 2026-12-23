@@ -18,30 +18,24 @@ API = 'https://www.data.gouv.fr/api/1/'
 def jeux(q): return [[d['title'], d['id'], (d.get('organization') or {}).get('name'), d['last_update'][:10], [[r['title'][:80], r['format'], r['url'][:200]] for r in d['resources'][:4]]] for d in json.loads(lire(q))['data']]
 def gh(r): return [[x['tag_name'], x['published_at'][:10], [[a['name'], a['size']] for a in x['assets']][:30]] for x in json.loads(lire(f'https://api.github.com/repos/{r}/releases?per_page=2'))]
 import gzip, io, subprocess, tempfile, zipfile
-HTV = 'https://github.com/HowTheyVote/data/releases/latest/download/'
-def gz(n, k=3): return texte(gzip.decompress(telecharger(HTV + n))).split('\n')[:k]
-for n in ('votes.csv.gz', 'members.csv.gz', 'groups.csv.gz', 'national_parties.csv.gz', 'group_memberships.csv.gz'): essai('htv ' + n, lambda: gz(n))
-def tete_gz(n):
-    from urllib.request import Request, urlopen
-    from commun import UA
-    with urlopen(Request(HTV + n, headers=UA), timeout=120) as r: return gzip.GzipFile(fileobj=io.BytesIO(r.read(200000))).read(1200).decode()
-essai('htv votes membres', lambda: tete_gz('member_votes.csv.gz'))
-def brut(u, a, n=2500): h = lire(u); i = max(h.find(a), 0); return [len(h), h[i:i + n]]
-essai('senat liste', lambda: brut('https://www.senat.fr/scrutin-public/scr2025.html', 'scr2025-3', 1800))
-essai('senat scrutin', lambda: brut('https://www.senat.fr/scrutin-public/2025/scr2025-100.html', 'senateur/', 2500)); essai('senat scrutin texte', lambda: page('https://www.senat.fr/scrutin-public/2025/scr2025-100.html', 2500, 5)['texte'])
-essai('arcom p1', lambda: brut('https://www.arcom.fr/se-documenter/espace-juridique/decisions?page=1', 'mettant en demeure', 1500)); essai('arcom p60', lambda: [l for l in page('https://www.arcom.fr/se-documenter/espace-juridique/decisions?page=60')['liens'] if '/decisions/' in l[1]][:12])
-essai('arcom decision', lambda: page('https://www.arcom.fr/se-documenter/espace-juridique/decisions/decision-du-2-decembre-2026-portant-sanction-lencontre-de-la-societe-dexploitation-dun-service-dinformation-sesi', 3500, 5)['texte'])
-def ressources(i): d = json.loads(lire(API + f'datasets/{i}/')); return [d['title'], d.get('license'), d['description'][:900], [[r['title'][:90], r['format'], r['url'], r.get('filesize')] for r in d['resources']]]
-essai('tantdeparole', lambda: ressources('6afdd1148cebd074e37794c6')); essai('scrutins 3 chambres', lambda: ressources('6aa126b722f207d2e45389be'))
 def pdf(u, mot, n=6000):
     with tempfile.NamedTemporaryFile(suffix='.pdf') as f:
         f.write(telecharger(u)); f.flush(); x = subprocess.run(['pdftotext', '-layout', f.name, '-'], capture_output=True, text=True).stdout
     i = x.find(mot); return [len(x), x[max(i, 0):max(i, 0) + n]]
-essai('an fiche 64', lambda: pdf('https://www.assemblee-nationale.fr/dyn/contenu/telechargement/629167/file/Fiche%2064%20-%20Responsabilit%C3%A9%20du%20Gouvernement.pdf', 'ANNEXE'))
-def agenda():
-    z = zipfile.ZipFile(io.BytesIO(telecharger('https://data.assemblee-nationale.fr/static/openData/repository/17/vp/reunions/Agenda.json.zip'))); L = z.namelist(); s = [n for n in L if 'IDS' in n or 'SEANCE' in n.upper()]
-    return [len(L), L[:3], len(s), json.loads(z.read(s[len(s) // 2] if s else L[0]))]
-essai('an agenda', agenda)
-for n, u in {'hatvp influence': 'https://www.hatvp.fr/influence-etrangere/', 'hatvp repertoire ie': 'https://www.hatvp.fr/le-repertoire-des-activites-dinfluence-etrangere/', 'hatvp opendata': 'https://www.hatvp.fr/open-data/', 'an deonto': 'https://www.assemblee-nationale.fr/dyn/deontologie', 'an voyages': 'https://www.assemblee-nationale.fr/dyn/deontologie/declarations-dons-avantages-invitations-voyages', 'senat obligations': 'https://www.senat.fr/connaitre-le-senat/role-et-fonctionnement/les-obligations-deontologiques-des-senateurs.html'}.items(): essai(n, lambda: page(u, 1800, 60))
-for q in ('influence étrangère', 'représentants intérêts étrangers HATVP', 'invitations déplacements parlementaires', 'dons avantages députés'): essai('jeux ' + q, lambda: jeux(API + 'datasets/?page_size=6&q=' + quote(q)))
+essai('senat cadeaux', lambda: pdf('https://www.senat.fr/fileadmin/cru-1797329324/Connaitre_le_Senat/Fiches_techniques/Deontologie/Liste_cadeaux_avantages_invitations.pdf', 'xx', 7000))
+essai('hatvp ie', lambda: page('https://www.hatvp.fr/repertoire-de-linfluence-etrangere/', 3500, 120))
+essai('hatvp ie html', lambda: re.findall(r'(?:https?:)?//[^"\' <>]+(?:json|csv|influence)[^"\' <>]*', lire('https://www.hatvp.fr/repertoire-de-linfluence-etrangere/'))[:40])
+essai('hatvp od', lambda: re.findall(r'href="([^"]+(?:json|csv|xml|influence)[^"]*)"', lire('https://www.hatvp.fr/open-data/'))[:40])
+for u in ('https://www.hatvp.fr/open-data-influence-etrangere/', 'https://www.hatvp.fr/influence-etrangere/repertoire/', 'https://www.hatvp.fr/agora/opendata/influence/agora_influence_etrangere.json'): essai(u, lambda: page(u, 900, 40))
+essai('an deonto liens', lambda: [l for l in page('https://www.assemblee-nationale.fr/dyn/deontologie', 10, 400)['liens']] + re.findall(r'href="([^"]*(?:deonto|don|voyage|invit)[^"]*)"', lire('https://www.assemblee-nationale.fr/dyn/deontologie')))
+def ressources(i): d = json.loads(lire(API + f'datasets/{i}/')); return [[r['title'][:90], r['format'], r['url']] for r in d['resources']]
+def tetes():
+    out = []
+    for t, f, u in ressources('6afdd1148cebd074e37794c6'):
+        try: x = telecharger(u, essais=1); out.append([t, u, len(x), texte(x)[:500]])
+        except Exception as e: out.append([t, u, str(e)[:80]])
+    return out
+essai('tdp', tetes)
+essai('arcom pages', lambda: [[k, len(re.findall('card-title', lire(f'https://www.arcom.fr/se-documenter/espace-juridique/decisions?page={k}')))] for k in (0, 10, 20, 30, 40, 50)])
+essai('arcom tags', lambda: sorted(set(re.findall(r'<option[^>]*value="(\d+)"[^>]*>([^<]+)</option>|name="([^"]*type[^"]*)"', lire('https://www.arcom.fr/se-documenter/espace-juridique/decisions'))))[:80])
 Path('sonde.json').write_text(json.dumps(S, ensure_ascii=False, indent=0), encoding='utf-8')

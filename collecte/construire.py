@@ -467,6 +467,19 @@ def relier_campagnes(F, rec):
     return n
 
 
+FAMILLES = {'rassemblement national': ('rassemblement national',), 'la france insoumise': ('la france insoumise',), 'parti socialiste': ('socialiste', 'nouvelle gauche'), 'les republicains': ('les republicains', 'droite republicaine', 'union pour un mouvement populaire', 'rassemblement union pour un mouvement populaire'),
+            'renaissance': ('renaissance', 'la republique en marche', 'ensemble pour la republique'), 'la republique en marche': ('la republique en marche', 'renaissance'), 'mouvement democrate': ('mouvement democrate', 'democrate', 'les democrates'), 'horizons': ('horizons',), 'parti communiste francais': ('gauche democrate et republicaine',),
+            'europe ecologie les verts': ('ecologiste',), 'les ecologistes': ('ecologiste',)}
+def groupes_des_partis(F, V):
+    """Groupe de l'Assemblée correspondant à chaque parti, par une table écrite à la main et publiée ici."""
+    G = {g[0] for x in V.values() for s in x.get('groupes', []) for g in s if g[0] in F}
+    for id, f in F.items():
+        if f['t'] == 'parti' and (P := next((v for k, v in FAMILLES.items() if norm(f['n']).startswith(k)), None)):
+            L = sorted((g for g in G if any(norm(F[g]['n']).removeprefix('groupe ').startswith(p) for p in P)), key=lambda g: F[g].get('s', ''), reverse=True)
+            if L: f['gpv'] = [[g, F[g]['n'], F[g].get('s', '')] for g in L]
+    for g in G: F[g]['gpv'] = [[g, F[g]['n'], F[g].get('s', '')]]
+
+
 def testes(F, tab):
     """Rattache à chaque personnalité les sondages où son nom figure parmi les hypothèses."""
     noms = defaultdict(list)
@@ -682,6 +695,7 @@ def principal():
     _, feuilles = voisinage(F, rel, poids)
     for id, f in F.items():  # peu de relations : on joint aussi celles des voisins, pour montrer la chaîne entière
         if f['t'] in ('proprietaire', 'media', 'dossier') and len(rel[id]) < 13: f['v2'] = {r[2]: L for r in rel[id] if (L := [x for x in feuilles(r[2], 7) if x[0] != id])}
+    groupes_des_partis(F, V)
     parts, gros = defaultdict(dict), 0
     for id, f in F.items():
         L = sorted(rel[id], key=lambda r: (r[0], r[5] or '', r[3]), reverse=True)
@@ -724,7 +738,13 @@ def principal():
         for k, s in enumerate(x['scrutins']):
             blocs[s[0] // 100][s[0]] = [k, s, ''.join(x['votes'][i][k] for i in E), [[rang_g[g[0]], *g[1:]] for g in x['groupes'][k]]]
         for b, c in blocs.items(): ecrire(SORTIE / 'votes' / 'detail' / f'{leg}-{b}.json', c)
-    ecrire(SORTIE / 'votes' / 'lois.json', lois(V))
+    LL, rangs, PG = lois(V), {k: {s[0]: i for i, s in enumerate(x['scrutins'])} for k, x in V.items()}, defaultdict(list)
+    for l in LL: l[4] = [[*v, rangs[str(l[0])][v[0]]] for v in l[4]]  # rang du scrutin : lit le vote d'un élu sans charger tous les scrutins
+    ecrire(SORTIE / 'votes' / 'lois.json', LL)
+    for i, l in enumerate(LL):  # position de chaque groupe au dernier vote sur l'ensemble du texte
+        if l[4] and (x := V.get(str(l[0]))) and x.get('groupes'):
+            for g in x['groupes'][rangs[str(l[0])][l[4][-1][0]]]: PG[g[0]].append([i, *g[1:5]])
+    ecrire(SORTIE / 'votes' / 'groupes.json', {'groupes': PG, 'noms': {g: F[g]['n'] for g in PG if g in F}})
 
     stats = {'fiches': Counter(f['t'] for f in F.values()), 'relations': Counter(r[1] for r in R), 'activites': sum(map(len, act.values())),
              'activites_annee': Counter(a[0] for L in act.values() for a in L), 'domaines': Counter(dico['domaines'][d] for L in act.values() for a in L for d in a[2]).most_common(40),

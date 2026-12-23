@@ -200,9 +200,9 @@ def constitution(F, A, rec, V, lois, ecrire):
 def presse(F, rec, nommer, ecrire):
     T = annexe(rec, 'presse', 'aides')
     if not T: return
-    cle = lambda s: re.sub(r'^(?:le|la|les|l) ', '', norm(re.sub(r'\([^)]*\)|\.fr\b|\.com\b', '', s))); M = defaultdict(list)
+    cle = lambda s: re.sub(r'^(?:le|la|les|l) ', '', norm(re.sub(r'\([^)]*\)|\.fr\b|\.com\b', '', re.split(r' ?/ | - |, ', s)[0]))); M = defaultdict(list)
     for id, f in F.items():
-        if f['t'] == 'media': M[cle(f['n'])].append(id)
+        if f['t'] == 'media' and re.match('Presse|Site', f.get('s') or ''): M[cle(f['n'])].append(id)  # jamais une radio ou une télévision du même nom
     lignes, n, der = [], 0, max(l[0] for L in T.values() for l in L)
     for nom, L in T.items():
         ids = M.get(cle(nom), []); id = ids[0] if len(ids) == 1 else None; joli = nommer(nom)

@@ -13,11 +13,11 @@
 
 ## En cours
 
-- Affaires visant des responsables politiques : six dossiers rédigés, hors dépôt, soumis au propriétaire le 23 décembre 2026.
+- Affaires visant des responsables politiques : six dossiers publiés avec l'accord du propriétaire. Prochain lot : PS, écologistes, Reconquête, LR, Renaissance, mêmes critères.
 
 ## Prochaines actions
 
-1. Publier les dossiers acceptés, tous ensemble pour garder l'équilibre entre partis. Revérifier le dossier MoDem début janvier (délai de pourvoi).
+1. Revérifier le dossier MoDem début janvier (délai de pourvoi) et le dossier FN-RN après le 4 mars 2027. Vérifier le caractère définitif de la condamnation de Jérôme Cahuzac.
 2. Autres autorités : CNIL, AMF, DGCCRF, conventions judiciaires d'intérêt public.
 3. Comptes de campagne par candidat (CNCCFP, 2014 à 2024).
 4. Présidentielle : passer à la liste officielle le 26 mars 2027, programmes, soutiens.

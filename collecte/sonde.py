@@ -36,51 +36,82 @@ def bdm(ids, d='1950'):
 
 
 
-EC = 'https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets'
+
+import html, subprocess
+EC = 'https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/'
 
 
-def ods(base, q, n=40):
-    x = j(base + '?limit=%d&where=%s' % (n, Q('search("%s")' % q)))
-    return [[d['dataset_id'], d['metas']['default'].get('title'), d['metas']['default'].get('records_count')] for d in x['results']]
+def lu(h):
+    f = '/tmp/%d.pdf' % abs(hash(h))
+    try:
+        b = telecharger(h, essais=1, delai=60)
+        if b[:4] == b'%PDF': open(f, 'wb').write(b); return re.sub(r'\s+', ' ', subprocess.run(['pdftotext', f, '-'], capture_output=True, text=True).stdout)[:12000]
+        if b[:2] == b'\x1f\x8b': b = gzip.decompress(b)
+        t = re.sub(r'(?s)<(script|style|nav|footer|aside)\b.*?</\1>', ' ', texte(b)); return ' | '.join(x for x in (propre(html.unescape(re.sub('<[^>]+>', ' ', x))) for x in re.findall(r'(?s)<(?:p|h1|h2|li)\b[^>]*>(.*?)</(?:p|h1|h2|li)>', t)) if len(x) > 55)[:6500]
+    except Exception as e: return repr(e)[:120]
 
 
-def serie(ids, d='1950'):
-    b = telecharger('https://bdm.insee.fr/series/sdmx/data/SERIES_BDM/%s?startPeriod=%s' % (ids, d), delai=60).decode()
-    return [[m[0], m[1], re.findall(r'TIME_PERIOD="([^"]+)" OBS_VALUE="([^"]+)"', m[2])[:3], len(re.findall('TIME_PERIOD=', m[2])), re.findall(r'TIME_PERIOD="([^"]+)" OBS_VALUE="([^"]+)"', m[2])[-1:]] for m in re.findall(r'<Series IDBANK="([^"]+)".*?TITLE_FR="([^"]+)"[^>]*>(.*?)</Series>', b, re.S)]
+def liens(h, motif):
+    """Résultats de la recherche d'un site : adresse et titre."""
+    try: t = texte(telecharger(h, essais=1, delai=40))
+    except Exception as e: return repr(e)[:100]
+    L = [[u, propre(html.unescape(re.sub('<[^>]+>', ' ', x)))[:140]] for u, x in re.findall(r'(?s)<a\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>', t)]
+    return [x for x in L if re.search(motif, x[0] + ' ' + x[1], re.I) and len(x[1]) > 25][:7]
 
 
-def flux(f, motif, n=60):
-    b = telecharger('https://bdm.insee.fr/series/sdmx/data/%s?lastNObservations=1' % f, delai=90).decode()
-    return [[a, t, o] for a, t, o in re.findall(r'<Series IDBANK="([^"]+)".*?TITLE_FR="([^"]+)"[^>]*>\\s*<Obs TIME_PERIOD="([^"]+)"', b, re.S) if re.search(motif, t, re.I)][:n]
+T0, C0, PS, CJ, GF = 'https://www.tribunal-de-paris.justice.fr/sites/default/files/', 'https://www.cours-appel.justice.fr/sites/default/files/', 'https://www.publicsenat.fr/actualites/', 'https://www.leclubdesjuristes.com/en-bref/', 'https://www.lagazettefrance.fr/article/'
+PAGES = [T0 + '2026-04/CP2026.02.2616%C3%A8mechambre_0.pdf', T0 + '2026-10/CP%202026.10.01%2031%C3%A8me%20chambre.pdf', T0 + '2026-10/CP%202026.09.28%2031%C3%A8me%20chambre.pdf', C0 + '2024-03/Communiqu%C3%A9%20de%20presse%20-%20d%C3%A9lib%C3%A9r%C3%A9%20WILDENSTEIN.pdf', C0 + '2024-03/Communiqu%C3%A9%20arr%C3%AAt%205-7_Cartel_jambons_2.pdf',
+    GF + 'le-senateur-d-extreme-droite-stephane-ravier-condamne-dans-un-dossier-juge-dans-un-autre', 'https://madeinmarseille.net/actualite/196354-stephane-ravier-condamne-en-appel-pour-lembauche-de-son-fils-a-la-mairie-des-13-14/', 'https://madeinmarseille.net/politique/municipales-2026/196708-candidate-sur-la-liste-rn-sandrine-dangio-est-condamne-par-la-justice/',
+    CJ + 'frejus-david-rachline-relaxe-pour-prise-illegale-dinterets-13994/', GF + 'prise-illegale-d-interets-le-parquet-fait-appel-de-la-relaxe-du-rn-david-rachline', PS + 'politique/david-rachline-maire-rn-de-frejus-devant-la-justice-pour-prise-illegale-dinteret',
+    'https://fr.timesofisrael.com/le-depute-lfi-sebastien-delogu-condamne-pour-recel-et-publication-de-documents-prives/amp/', CJ + 'affaire-des-sondages-de-lelysee-claude-gueant-condamne-a-un-an-de-prison-avec-sursis-en-appel-12809/', 'https://latele.ch/articles/claude-gueant-condamne-en-appel-a-un-an-de-prison-avec-sursis',
+    'https://www.europe1.fr/politique/fonds-marianne-le-parquet-national-financier-ouvre-une-information-judiciaire-4181397', 'https://www.senat.fr/rap/r22-829-1/r22-829-1-syn.pdf', PS + 'politique/fonds-marianne-tout-savoir-sur-la-commission-denquete-du-senat',
+    'https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2026-05-07/502487', 'https://www.quechoisir.org/actualite-depakine-victoire-emblematique-pour-une-famille-de-victimes-n131134/', 'https://www.lequotidiendumedecin.fr/actu-medicale/medicament/depakine-sanofi-condamne-indemniser-une-victime-lanceuse-dalerte',
+    PS + 'politique/fondation-hamon-rejuge-pour-prise-illegale-d-interets-l-ex-depute-andre-santini', PS + 'politique/corruption-le-senateur-philippe-kaltenbach-condamne-a-un-an-de-prison-ferme-75406', PS + 'non-classe/alliot-marie-mise-en-examen-pour-avoir-aide-une-association-proche-de-son-pere']
 
 
 @essai
-def recherche():
-    return tenter({q: (lambda q=q: [[x[0], x[1], x[2], x[3], x[4][:4]] for x in dg(q, 5)]) for q in ('SRU logement social', 'inventaire SRU', 'aide publique développement', 'Filosofi', 'pollution installations rejets', 'IREP', 'résultats européennes 2024', 'législatives 1958', 'cabinets ministériels', 'eau potable', 'comptes de campagne', 'haut fonctionnaire', 'conventions fiscales', 'Légion d honneur promotions', 'sanctions délais de paiement', 'travail illégal condamnations', 'exportations d armement', 'déclarations domaniales', 'logements ministres', 'marchés publics sans concurrence')})
+def pages():
+    with ThreadPoolExecutor(5) as X: return dict(X.map(lambda h: (h, lu(h)), PAGES))
+
+
+@essai
+def cherche():
+    N = ['Georges Tron', 'Damien Abad', 'El Guerrab', 'Julien-Laferrière', 'Peyrat', 'Alliot-Marie', 'Orpea', 'Ubisoft', 'Santini', 'Kaltenbach', 'Delogu', 'Jean-Marie Le Pen condamné', 'Trévise', 'Cambadélis', 'Wauquiez', 'Bédier', 'Pénicaud', 'Hulot', 'Baupin', 'Dassault Corbeil', 'Tapie', 'Nestlé', 'Rachline', 'Bardella', 'Thomas Portes', 'Levothyrox']
+    f = lambda n: (n, {'ps': liens('https://www.publicsenat.fr/recherche?q=' + Q(n), n.split()[-1][:7]), 'cj': liens('https://www.leclubdesjuristes.com/?s=' + Q(n), n.split()[-1][:7] if n != 'Jean-Marie Le Pen condamné' else 'pen')})
+    with ThreadPoolExecutor(4) as X: return dict(X.map(f, N))
+
+
+@essai
+def sru():
+    r = j('https://www.data.gouv.fr/api/1/datasets/6564969d3579e21795ebd378/')['resources']; u = [x['url'] for x in r if x['format'] == 'csv']; t = texte(telecharger(u[0])); L = t.split('\n')
+    return [[[x['title'], x['format'], x['url']] for x in r], len(L), L[:6], [l for l in L if 'Falaise' in l or ';Nice;' in l or 'FALAISE' in l][:4], L[700:703]]
 
 
 @essai
 def probite():
-    B = 'https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/'
-    f = lambda d: (lambda x: [len(x), x[:3], x[-2:], {k: Counter(str(l.get(k)) for l in x).most_common(14) for k in list(x[0])[:14]}])(j(B + d + '/exports/json'))
-    return tenter({'police': lambda: f('ssmsi-afa-atteintes-a-la-probite0'), 'ressort': lambda: f('afa-atteintes-a-la-probite-dans-les-decisions-de-justice-par-ressort-2021-2025'), 'national': lambda: f('atteintes-a-la-probite-dans-les-decisions-de-justice-donnees-nationales-agregees-2021-2025')})
-
-
-@essai
-def budget():
-    return tenter({q: (lambda q=q: ods(EC, q)) for q in ('plf 2027', 'dépenses fiscales', 'AFA', 'cabinets', 'contrôle fiscal', 'exécution budget', 'crédit impôt recherche', 'participations de l Etat')})
+    f = lambda d: j(EC + d + '/exports/json'); N = f('atteintes-a-la-probite-dans-les-decisions-de-justice-donnees-nationales-agregees-2021-2025'); net = lambda l: {k: v for k, v in l.items() if v is not None and not k.startswith(('periode_', 'statut_', 'latitude', 'longitude', 'type_point', 'source_', 'niveau_'))}
+    V = {}
+    for l in N: V.setdefault(l['vue'], []).append(net(l))
+    P = f('ssmsi-afa-atteintes-a-la-probite0')
+    return {'vues': {k: [len(x), x[:14]] for k, x in V.items()}, 'police': [[l['num_departement_commission'], l['nombre_total_infractions_departement'], l['taux'], l['population_moyenne_reference']] for l in P][:120], 'police2': [net(l) for l in P if l.get('famille_natinf')][:60], 'police3': [net(l) for l in P if l.get('sous_groupe_infraction') or l.get('groupe_infraction') or l.get('corruption')][:12], 'meta': {d: (lambda m: [m.get('title'), re.sub('<[^>]+>', ' ', m.get('description') or '')[:900]])(j(EC + d)['metas']['default']) for d in ('ssmsi-afa-atteintes-a-la-probite0', 'atteintes-a-la-probite-dans-les-decisions-de-justice-donnees-nationales-agregees-2021-2025')}}
 
 
 @essai
 def insee():
-    return tenter({'chomage': lambda: flux('CHOMAGE-TRIM-NATIONAL', 'ensemble'), 'dette': lambda: flux('DETTE-TRIM-APU-2020', 'point de PIB'), 'prix': lambda: flux('IPC-2025', 'annuel.*ensemble des m|ensemble hors tabac.*annuel', 20), 'pauvrete': lambda: flux('ODD-ERADICATION-PAUVRETE', 'taux de pauvret', 20), 'deficit14': lambda: flux('CNA-2014-DETTE-APU', 'point|%|PIB', 30), 'deficit10': lambda: flux('CNA-2010-DETTE-APU', 'point|%|PIB', 30), 'pib': lambda: flux('CNA-2020-PIB', 'produit int', 20)})
+    def flux(f, motif, n=40):
+        b = telecharger('https://bdm.insee.fr/series/sdmx/data/%s?lastNObservations=1' % f, delai=90).decode(); out = []
+        for a, corps in re.findall(r'<Series ([^>]+)>(.*?)</Series>', b, re.S):
+            t = re.search(r'TITLE_FR="([^"]*)"', a); t = html.unescape(t[1]) if t else ''; o = re.search(r'TIME_PERIOD="([^"]+)" OBS_VALUE="([^"]+)"', corps)
+            if re.search(motif, t, re.I): out.append([re.search(r'IDBANK="([^"]+)"', a)[1], t, o and [o[1], o[2]]])
+        return [len(out), out[:n]]
+    return tenter({'chomage': lambda: flux('CHOMAGE-TRIM-NATIONAL', 'taux.*ensemble'), 'dette': lambda: flux('DETTE-TRIM-APU-2020', '.'), 'ipc': lambda: flux('IPC-2025', '^indice des prix.*ensemble des m.nages.*ensemble$|glissement annuel|ensemble hors tabac', 30), 'pauvrete': lambda: flux('ODD-ERADICATION-PAUVRETE', '.', 30), 'def14': lambda: flux('CNA-2014-DETTE-APU', '.', 30), 'pib': lambda: flux('CNA-2020-PIB', 'produit int.rieur brut', 20),
+        'noms': lambda: [x for x in re.findall(r'<str:Dataflow id="([^"]+)".*?<com:Name xml:lang="fr">([^<]+)', telecharger('https://bdm.insee.fr/series/sdmx/dataflow/FR1/all', delai=60).decode(), re.S) if re.search('CNA-2020|SMIC|SALAIRE|PAUVR|PRELEV|DEFICIT|APU', x[0])][:60]})
 
 
 @essai
 def ofgl():
-    B = 'https://data.ofgl.fr/api/explore/v2.1/catalog/datasets'
-    g = lambda d: j(B + '/' + d + '/records?limit=100&group_by=agregat&select=' + Q('agregat,count(*) as n'))['results']
-    return tenter({'cat': lambda: [[d['dataset_id'], d['metas']['default'].get('title'), d['metas']['default'].get('records_count')] for d in j(B + '?limit=100')['results']], 'dep': lambda: g('ofgl-base-departements-consolidee'), 'reg': lambda: g('ofgl-base-regions-consolidee'), 'ans': lambda: j(B + '/ofgl-base-departements-consolidee/records?limit=30&group_by=exer&select=' + Q('exer,count(*) as n'))['results']})
+    B = 'https://data.ofgl.fr/api/explore/v2.1/catalog/datasets/'
+    return tenter({d: (lambda d=d: [j(B + d + '/records?limit=30&order_by=exer&group_by=exer&select=' + Q('exer,count(*) as n'))['results'], j(B + d + '/exports/json?limit=4&where=' + Q('agregat="Encours de dette" and exer=date\'2024\''))]) for d in ('ofgl-base-departements-consolidee', 'ofgl-base-regions-consolidee')})
 
 
 def lancer(g):

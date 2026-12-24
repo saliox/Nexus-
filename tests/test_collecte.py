@@ -603,6 +603,12 @@ class Deuxieme(unittest.TestCase):
         self.assertEqual([x[:4] for x in S['lobbying-sujets.json']['sujets']], [['retraites', 'Retraites', 40, 1]]); X = S['lobbying/retraites.json']
         self.assertEqual((X['cibles'], X['ans'], len(X['der'])), ([['Députés et sénateurs', 40]], [('2025', 40)], 1))  # la même action répétée n'est citée qu'une fois
 
+    def test_mots_des_sujets(self):
+        import relier_lobbying as M, re
+        R = {k: re.compile(m) for k, _, m in M.SUJETS}; ou = lambda t: sorted(k for k in R if R[k].search(commun.norm(t)))
+        self.assertEqual([ou(t) for t in ('Interdire les néonicotinoïdes', 'Retraitement des déchets', 'Déployer la fibre', 'Télésurveillance médicale', 'Essais cliniques', 'Sachets de nicotine', 'Réforme des retraites', 'Encadrement des loyers', 'Investissements étrangers en France', 'Accueil des étrangers en France')],
+                         [['pesticides'], [], [], [], [], ['tabac'], ['retraites'], ['logement'], [], ['immigration']])  # un mot contenu dans un autre ne classe pas l'action
+
     def test_memes_noms(self):
         F = {'a': {'n': 'Bayer SAS'}, 'b': {'n': 'Même nom'}}
         self.assertEqual(construire.memes_noms({'L': [['a', 'BAYER SAS', 3], ('Autre', 'b', 'Même nom'), ['a', 'FNEDT']]}, {'a': 'BAYER SAS', 'b': 'Même nom'}, F), {'L': [['a', 'Bayer SAS', 3], ['Autre', 'b', 'Même nom'], ['a', 'FNEDT']]})

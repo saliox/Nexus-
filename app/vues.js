@@ -30,7 +30,7 @@ export async function carte(o, p) {
     <div class="deux"><div class="hexa"><svg viewBox="-10 -10 1020 1010" role="group" aria-label="Carte de France, nombre d’élus nationaux par département">${D.departements.map(forme).join('')}</svg></div>
     <section class="lieu" id="lieu" aria-live="polite">${choisi ? `<h2 tabindex="-1">${esc(nom[d] || d)}</h2>${liste(choisi)}` : ''}<h2>Choisir dans la liste</h2><form class="filtres" data-filtres><label>Département ou collectivité<select name="d"><option value="">Choisir</option>${D.departements.filter(x => x[5] !== 1).sort((a, b) => a[1].localeCompare(b[1], 'fr')).map(x => `<option value="${x[0]}"${x[0] === d ? ' selected' : ''}>${esc(x[1])} (${x[0]})</option>`).join('')}${D.ailleurs.map(x => `<option value="${esc(x[0])}"${x[0] === d ? ' selected' : ''}>${esc(x[0])}</option>`).join('')}</select></label></form></section></div>
     <p class="src">Sources : ${src}. Les eurodéputés sont élus sur une liste nationale et n’apparaissent pas ici. Paris et la petite couronne sont agrandis en haut à gauche, l’outre-mer en bas à gauche.</p>`);
-  if (choisi && matchMedia('(max-width:60rem)').matches) requestAnimationFrame(() => $('#lieu').scrollIntoView({ block: 'start' }));
+  if (choisi && matchMedia('(max-width:60rem)').matches) requestAnimationFrame(() => $('#lieu')?.scrollIntoView({ block: 'start' }));
 }
 
 /* ---------- synthèse ---------- */

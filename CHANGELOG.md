@@ -6,6 +6,7 @@
 - Lobbying par sujet : trente sujets (retraites, tabac, pesticides, PFAS, fin de vie…) et tous les domaines officiels, avec les organisations, les décideurs contactés et les dernières demandes.
 - Où va l'argent public : 1 000 € de dépense publique répartis en vingt postes simples, avec le détail officiel.
 - La France et ses voisins : treize chiffres d'Eurostat pour les vingt-sept pays de l'Union.
+- Correction : environ 20 000 noms d'organisations restés en majuscules dans les listes (entreprises, laboratoires, cadeaux) reprennent le nom lisible de leur fiche.
 - 22 nouveaux dossiers, soit 146 au total, dont deux relaxes (Dominique Strauss-Kahn, Robert Hue) et une prescription (Richard Ferrand). Nouveaux domaines : numérique, sécurité des bâtiments.
 
 ## 24 décembre 2026, troisième version

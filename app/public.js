@@ -21,7 +21,7 @@ export async function presidentielle(o, p) {
     <p class="src">Candidatures : ${src}, liste arrêtée au ${jour(D.maj)}. Sondages : ${srcS}. <a href="#/sondages">Voir les sondages et leurs questions</a></p>
     <h2 id="a2022">Résultats et comptes de 2022</h2>${cadre(`<table class="empile"><thead><tr><th>Candidat</th><th class="num">Premier tour</th><th class="num">Second tour</th>${D.colonnes.map(c => `<th class="num">${esc(c)}</th>`).join('')}</tr></thead><tbody>${D.resultats2022.map(r => `<tr><td data-l="Candidat"><a href="${va(r[0])}">${esc(r[1])}</a></td><td class="num" data-l="Premier tour">${pct(r[2][1])}</td><td class="num" data-l="Second tour">${r[3] ? pct(r[3][1]) : '–'}</td>${(r[4] || [null, null, null]).map((v, i) => `<td class="num" data-l="${esc(D.colonnes[i])}">${v === null ? '–' : euros(v)}</td>`).join('')}</tr>`).join('')}</tbody></table>`)}
     <p class="src">Résultats : ministère de l’Intérieur, sur data.gouv.fr. Comptes : <a href="${lien(D.source_comptes.url)}" rel="noopener">${esc(D.source_comptes.editeur)}, ${esc(D.source_comptes.titre)}</a>. Le remboursement est plafonné et dépend du seuil de 5 % des voix.</p>`);
-  if (p.get('a') === '2022') $('#a2022').scrollIntoView();
+  if (p.get('a') === '2022') $('#a2022')?.scrollIntoView();
   if (a || b) {
     const F = (await Promise.all([a, b].filter(Boolean).map(fiche))).filter(Boolean); if (!encore()) return;
     const n = (f, k, s = 0) => (f.r || []).filter(r => r[0] === k && r[1] === s).length, an = f => { const M = f.mandats || []; return M.length ? `${M.length}, depuis ${M.map(m => m[2]).filter(Boolean).sort()[0]?.slice(0, 4) || 'une date inconnue'}` : 'Aucun dans les registres suivis'; };

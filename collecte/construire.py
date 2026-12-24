@@ -724,7 +724,7 @@ def dates(F, rel, V, P27, force, refs=()):
     for p in force['parties']:
         for d in p.get('decisions', []): E.append([d['d'], 'force', f"{d['nom']} : {d['issue'].lower()}", d['t'], '#/force?p=cedh'])
     for n in refs or ():
-        E.append([n['date'], 'referendum', 'Référendum : ' + (n.get('nom') or 'objet à venir'), f"{'Oui' if n['oui'] > 50 else 'Non'} à {str(max(n['oui'], 100 - n['oui']).__round__(1)).replace('.', ',')} %. Abstention : {str(round(n['abst'], 1)).replace('.', ',')} %", '#/referendums?d=' + n['date']])
+        E.append([n['date'], 'referendum', 'Référendum : ' + (n.get('nom') or 'objet à venir'), f"{'Oui' if n['oui'] > 50 else 'Non'} à {max(n['oui'], 100 - n['oui']):.1f} %. Abstention : {n['abst']:.1f} %".replace('.0 %', ' %').replace('.', ',').replace('%, Ab', '%. Ab'), '#/referendums?d=' + n['date']])
     if P27:
         for d, t in P27['calendrier']['dates']: E.append([d, 'election', 'Présidentielle 2027', t, '#/presidentielle'])
     ecrire(SORTIE / 'dates.json', sorted(E, key=lambda e: (e[0], e[1], e[2]), reverse=True))

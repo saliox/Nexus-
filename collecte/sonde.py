@@ -21,27 +21,18 @@ def tete(u, n=9000, delai=200):
 
 
 @essai
-def constit():
-    """Natures des décisions du fonds CONSTIT, et contenu des décisions sur les référendums nationaux et d'initiative partagée."""
-    import tarfile
-    from html import unescape
-    B = 'https://echanges.dila.gouv.fr/OPENDATA/CONSTIT/'; L = sorted(set(re.findall(r'href="([^"]+\.tar\.gz)"', texte(telecharger(B))))); N, D = Counter(), []
-    champ = lambda x, c: unescape((re.search(rf'<{c}>([^<]*)', x) or ['', ''])[1]).strip()
-    for a in L:
-        with tarfile.open(fileobj=io.BytesIO(telecharger(B + a, delai=400))) as t:
-            for m in t:
-                if not m.isfile() or not m.name.endswith('.xml'): continue
-                x = t.extractfile(m).read().decode('utf-8', 'replace'); n = champ(x, 'NATURE'); N[n] += 1
-                if n in ('REF', 'RIP') or re.search('r[ée]f[ée]rendum|consultation|pleine souverainet', champ(x, 'TITRE'), re.I): D.append([champ(x, 'NUMERO'), n, champ(x, 'DATE_DEC'), champ(x, 'TITRE'), champ(x, 'SOLUTION'), champ(x, 'URL_CC'), propre(unescape(re.sub(r'<[^>]+>', ' ', x[x.find('<CONTENU'):])))[-1500:]])
-    return [N.most_common(), sorted(D, key=lambda d: d[2])]
-
-
-@essai
-def datagouv():
-    out = {}
-    for q in ('référendum', 'référendum 2005', 'référendum 1992', 'référendums résultats CDSP', 'consultation Nouvelle-Calédonie résultats', 'consultation Notre-Dame-des-Landes résultats', 'consultation collectivité unique résultats', 'référendum local'):
-        try: out[q] = [[x['title'], (x.get('organization') or {}).get('name'), x['page'] if 'page' in x else x['id'], x.get('license'), [[r['title'][:90], r.get('format'), r.get('filesize'), r['url']] for r in x.get('resources', [])[:12]]] for x in j('https://www.data.gouv.fr/api/1/datasets/?page_size=12&q=' + Q(q))['data']]
-        except Exception as e: out[q] = str(e)
+def anciens():
+    """Fichiers .xls de référendums passés (données closes) et annexes d'un livre de Sciences Po : lus une fois, ici, avec des outils installés seulement pour cet essai."""
+    import subprocess; subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'xlrd', 'pypdf', '--break-system-packages'], check=True)
+    import xlrd, pypdf; out = {}
+    for slug in ('referendum-de-1992-571465', 'referendum-de-1992-571467', 'referendum-de-2000-571469', 'referendum-de-2000-571471', 'referendum-de-2005-571473', 'referendum-de-2005-571475', 'referendum-du-7-avril-2013-alsace-resultats-572264', 'resultats-de-la-consultation-des-electeurs-de-la-nouvelle-caledonie-du-4-novembre-2018'):
+        try:
+            d = j(f'https://www.data.gouv.fr/api/1/datasets/{slug}/'); u = d['resources'][0]['url']; w = xlrd.open_workbook(file_contents=telecharger(u))
+            out[slug] = [u, d.get('license'), [[f.name, f.nrows, f.ncols, [f.row_values(k) for k in range(min(f.nrows, 130 if f.nrows < 200 else 8))]] for f in w.sheets()]]
+        except Exception as e: out[slug] = repr(e)
+    for u in ('http://www.pressesdesciencespo.fr/resources/titles/27246100996600/extras/Referendum_Annexes237.pdf', 'https://www.pressesdesciencespo.fr/resources/titles/27246100996600/extras/Referendum_Annexes237.pdf'):
+        try: out['scpo'] = [p.extract_text() for p in pypdf.PdfReader(io.BytesIO(telecharger(u))).pages]; break
+        except Exception as e: out['scpo'] = repr(e)
     return out
 
 

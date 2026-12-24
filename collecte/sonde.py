@@ -1,61 +1,41 @@
-"""Sonde : regarde la structure réelle des sources avant d'écrire un collecteur. Lancée à la main, ne publie rien."""
-import io, json, re, tarfile, time, urllib.parse, zipfile
+"""Sonde : regarde une source avant d'écrire ou de modifier un collecteur. Ne publie rien."""
+import json, sys, tempfile, time, zipfile
 from collections import Counter
 from urllib.request import Request, urlopen
+sys.path.insert(0, 'collecte')
+import amendements_senat as A
 from commun import UA, telecharger, texte
 S = {}
 
 
 def essai(nom):
-    def d(f):
+    def f(g):
         t = time.time()
-        try: S[nom] = f()
-        except Exception as x: S[nom] = f'ÉCHEC {type(x).__name__} {x}'
-        S[nom + ' (s)'] = round(time.time() - t)
-    return d
-
-
-def gouv(q, n=6):
-    d = json.loads(texte(telecharger('https://www.data.gouv.fr/api/1/datasets/?page_size=%d&q=%s' % (n, q))))
-    return [[x['title'][:110], x['id'], (x.get('organization') or {}).get('name'), x['last_modified'][:10], [[r['title'][:60], r['format'], r.get('filesize'), r['url'][-110:]] for r in x['resources'][:7]]] for x in d['data']]
-
-
-@essai('ameli')
-def _():
-    out = {}
-    for u in ('https://data.senat.fr/data/ameli/ameli.zip', 'https://data.senat.fr/data/dosleg/dosleg.zip'):
-        try: r = urlopen(Request(u, headers=UA, method='HEAD'), timeout=40); out[u] = [r.status, r.headers.get('Content-Length'), r.headers.get('Last-Modified')]
-        except Exception as x: out[u] = str(x)
-    import tempfile
-    t0 = time.time(); f = tempfile.TemporaryFile(); f.write(telecharger('https://data.senat.fr/data/ameli/ameli.zip', essais=3)); f.seek(0); z = zipfile.ZipFile(f); out['duree'] = round(time.time() - t0)
-    out['fichiers'] = [[i.filename, i.file_size] for i in z.infolist()]; T, cour, vus = {}, None, 0
-    with z.open(z.infolist()[0]) as g:
-        for l in io.TextIOWrapper(g, 'utf-8', 'replace'):
-            if l.startswith('COPY '): cour = l.strip()[:900]; T[cour] = [0, []]; continue
-            if l.startswith('\\.'): cour = None; continue
-            if cour:
-                T[cour][0] += 1
-                if len(T[cour][1]) < 2 or (' amd ' in cour or '.amd ' in cour) and T[cour][0] % 60000 == 0: T[cour][1].append(l[:900])
-    out['tables'] = [[k, *v] for k, v in T.items()]; out['total'] = round(time.time() - t0); return out
+        try: S[nom] = g()
+        except Exception as e: S[nom] = f'{type(e).__name__} {e}'
+        print(nom, round(time.time() - t), 's', file=sys.stderr); open('sonde.json', 'w').write(json.dumps(S, ensure_ascii=False, indent=1)); return g
+    return f
 
 
 @essai('mckinsey')
 def _():
-    out = {}
-    for q in ({'q': 'mckinsey'}, {'q': 'mckinsey company'}, {'q': 'mckinsey & company inc france'}, {'q': 'mckinsey', 'activite_principale': '70.22Z'}, {'q': 'mckinsey', 'departement': '75'}, {'q': 'mckinsey', 'categorie_entreprise': 'ETI'}, {'q': 'mckinsey', 'categorie_entreprise': 'PME'}):
-        try: d = json.loads(texte(telecharger('https://recherche-entreprises.api.gouv.fr/search?' + urllib.parse.urlencode({**q, 'per_page': 25})))); out[str(q)] = [d.get('total_results')] + [[x['siren'], x['nom_complet'], x.get('activite_principale'), x.get('tranche_effectif_salarie'), x.get('etat_administratif'), (x.get('siege') or {}).get('libelle_commune'), x.get('nature_juridique'), x.get('categorie_entreprise')] for x in d['results']]
-        except Exception as x: out[str(q)] = str(x)
-        time.sleep(.3)
-    return out
+    d = json.loads(texte(telecharger('https://recherche-entreprises.api.gouv.fr/search?q=344738976')))
+    return [[x['siren'], x['nom_complet'], x.get('activite_principale'), x.get('tranche_effectif_salarie'), x.get('etat_administratif'), (x.get('siege') or {}).get('libelle_commune')] for x in d['results']]
 
 
-@essai('amf')
+@essai('ameli')
 def _():
-    out = []
-    for u in ('https://www.amf-france.org/fr/sanctions-transactions/decisions-de-la-commission-des-sanctions', 'https://www.amf-france.org/robots.txt', 'https://www.amf-france.org/fr'):
-        try: r = urlopen(Request(u, headers=UA), timeout=40); out.append([u, r.status, len(r.read())])
-        except Exception as x: out.append([u, str(x)])
-    out.append(gouv('AMF+sanctions', 5)); return out
+    with tempfile.TemporaryFile() as f:
+        f.write(telecharger(A.URL, delai=400)); f.seek(0); z = zipfile.ZipFile(f)
+        with z.open(next(i for i in z.infolist() if i.filename.endswith('.sql'))) as g: X = A.lire(g)
+    L = X['origines']; sorts = Counter(l[6] for l in L); groupes = Counter(l[3] for l in L); liens = {}
+    for l in L[::max(1, len(L) // 14)]:
+        if not l[7]: liens[l[0]] = 'pas d’adresse'; continue
+        u = 'https://www.senat.fr/amendements/' + l[7][2:]
+        try: r = urlopen(Request(u, headers=UA), timeout=30); t = r.read().decode('utf-8', 'replace'); liens[u] = [r.status, len(t), l[8][:60] in t, l[2] , l[6]]
+        except Exception as e: liens[u] = str(e)
+        time.sleep(1)
+    return {'n': X['n'], 'elus': len(X['deputes']), 'origines': len(L), 'sans adresse': sum(not l[7] for l in L), 'sorts': sorts.most_common(), 'groupes': groupes.most_common(), 'liens': liens, 'exemples': L[::max(1, len(L) // 60)], 'identiques': X['identiques'][:3], 'nid': len(X['identiques']), 'dossiers': list(X['dossiers'].items())[:8], 'bouts': Counter(b for l in L for b in l[9]).most_common(150)}
 
 
 print(json.dumps(S, ensure_ascii=False, indent=1))

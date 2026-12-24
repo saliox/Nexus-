@@ -1,5 +1,5 @@
 {
- "verifie_le": "2026-12-23",
+ "verifie_le": "2026-12-24",
  "relu": false,
  "accord_editeur": "2026-12-23",
  "formations": [
@@ -10,18 +10,20 @@
  "date": "2019-01-16",
  "accroche": "Deux ans de prison, dont un avec sursis, pour des primes prises sur l’argent des enquêtes.",
  "procedure": "Condamnation définitive",
- "preuve": "Source unique, lue en entier",
  "resume": [
   {
    "t": "La Cour de cassation a rejeté le pourvoi de Claude Guéant le 16 janvier 2019. Sa condamnation est définitive.",
    "s": [
-    1
+    1,
+    2,
+    3
    ]
   },
   {
    "t": "La peine est de deux ans de prison, dont un avec sursis, 75 000 euros d’amende et cinq ans d’interdiction de fonction publique.",
    "s": [
-    1
+    1,
+    2
    ]
   }
  ],
@@ -37,6 +39,12 @@
    "s": [
     1
    ]
+  },
+  {
+   "t": "Il a fini de payer sa dette au Trésor public en décembre 2021, trois jours après son incarcération.",
+   "s": [
+    4
+   ]
   }
  ],
  "chronologie": [
@@ -44,14 +52,31 @@
    "d": "2017-01-23",
    "t": "Condamnation par la cour d’appel de Paris.",
    "s": [
-    1
+    1,
+    2
    ]
   },
   {
    "d": "2019-01-16",
    "t": "La Cour de cassation rejette le pourvoi.",
    "s": [
-    1
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "d": "2021-12-13",
+   "t": "Il est incarcéré pour cette condamnation.",
+   "s": [
+    4
+   ]
+  },
+  {
+   "d": "2021-12-16",
+   "t": "Il paie le reste de sa dette au Trésor public.",
+   "s": [
+    4
    ]
   }
  ],
@@ -76,6 +101,7 @@
  ],
  "limites": [
   "Un haut responsable de la police et des collaborateurs ont aussi été jugés. Ils ne sont pas nommés ici.",
+  "Nexus ne suit pas la fin de l’exécution de la peine.",
   "D’autres procédures ont visé Claude Guéant. Elles ne sont pas traitées dans ce dossier.",
   "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
  ],
@@ -89,6 +115,37 @@
    "primaire": false,
    "lecture": "lu en entier",
    "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 2,
+   "titre": "La condamnation de Claude Guéant validée par la Cour de cassation",
+   "editeur": "Europe 1",
+   "url": "https://www.europe1.fr/node/200307",
+   "date": "2019-01-16",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 3,
+   "titre": "Question écrite n° 32055, qui cite l’arrêt n° 17-81.529 du 16 janvier 2019",
+   "editeur": "Assemblée nationale",
+   "url": "https://www.assemblee-nationale.fr/dyn/15/questions/QANR5L15QE32055.pdf",
+   "date": "2020",
+   "primaire": true,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 4,
+   "titre": "Claude Guéant a payé l’intégralité de sa dette au Trésor public",
+   "editeur": "Europe 1",
+   "url": "https://www.europe1.fr/node/126771",
+   "date": "2021-12",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-24"
   }
- ]
+ ],
+ "preuve": "Recoupé par des sources indépendantes"
 }

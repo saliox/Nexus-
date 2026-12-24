@@ -87,27 +87,30 @@ def lecteur(F, nommer):
 
 
 def amendements(F, alias, rec, nommer, ecrire):
-    C = annexe(rec, 'amendements')
+    C, H = dict(annexe(rec, 'amendements')), annexe(rec, 'amendements_senat').get('X')
+    if H: C['S'] = H  # « S » pour le Sénat, sinon le numéro de la législature
     if not C: return
     lire, P, O, ids, D, G, nb, titres, comptes = lecteur(F, nommer), defaultdict(list), defaultdict(list), {}, defaultdict(lambda: [0, 0, 0]), defaultdict(lambda: [0, 0, 0]), 0, [], {}
+    elu = lambda leg, a: (lambda i: alias.get(i, i))(('senat-' if leg == 'S' else 'an-') + a)
+    groupe = lambda leg, g: g if leg == 'S' else F.get('an-' + (g or ''), {}).get('n')
     rang, brut, connus = {}, [], {x[0] for x in json.loads(TABLE.read_text(encoding='utf-8'))['organisations']}
     for k, X in sorted(C.items(), reverse=True):
         leg = k[:2]; comptes[leg] = [X['n'], len(X['origines'])]
         for a, v in X['deputes'].items():
-            id = alias.get('an-' + a, 'an-' + a)
+            id = elu(leg, a)
             if id in F: D[id] = [x + y for x, y in zip(D[id], v)]
-        for uid, quand, qui, grp, doss, art, sort, code, organe, num, phrase, bouts in X['origines']:
-            id = alias.get('an-' + qui, 'an-' + qui)
+        for uid, quand, qui, grp, doss, art, sort, *u, phrase, bouts in X['origines']:
+            id = elu(leg, qui)
             if id not in F or not (T := lire(bouts)): continue
-            brut.append((leg, uid, quand, id, grp, doss, art, sort, code, organe, num, phrase, T, X['dossiers']))
-    inconnus = Counter(n for b in brut for n, i in b[12].items() if n not in connus and not i); nom_de = reunir(inconnus)
+            brut.append((quand, id, groupe(leg, grp) or 'Groupe non indiqué', doss, art, sort, u[0] if leg == 'S' else lien_amendement(uid, *u), phrase, T, X['dossiers']))
+    inconnus = Counter(n for b in brut for n, i in b[8].items() if n not in connus and not i); nom_de = reunir(inconnus)
     if brut:
-        for leg, uid, quand, id, grp, doss, art, sort, code, organe, num, phrase, T, dossiers in brut:
+        for quand, id, g, doss, art, sort, u, phrase, T, dossiers in brut:
             T = {nom_de.get(n, n) if not i else n: i for n, i in T.items()}
-            nb += 1; g = F.get('an-' + (grp or ''), {}).get('n') or 'Groupe non indiqué'
+            nb += 1
             t = dossiers.get(doss) or 'Texte non précisé'
             if t not in rang: rang[t] = len(titres); titres.append(t)
-            l = [quand, id, g, rang[t], art, 'Résultat non publié' if sort in MUETS else sort, lien_amendement(uid, code, organe, num), phrase, sorted(T, key=norm)]
+            l = [quand, id, g, rang[t], art, 'Résultat non publié' if sort in MUETS else sort, u, phrase, sorted(T, key=norm)]
             P[id].append(l); G[g][0] += 1; G[g][1] += sort == 'Adopté'
             for n, i in T.items(): O[n].append(l); ids[n] = i
     if not nb: return
@@ -127,11 +130,11 @@ def amendements(F, alias, rec, nommer, ecrire):
     ranger({id: [[l[0], titres[l[3]], *l[4:]] for l in sorted(L, key=lambda l: (l[0], l[6] or ''), reverse=True)] for id, L in P.items()}, 'amendements', ecrire)
     I = []
     for k, X in sorted(C.items(), reverse=True):
-        for h, n, gr, (uid, doss, art, code, organe, num, quand), sorts, elus in X['identiques']:
-            E = [i for a in elus if (i := alias.get('an-' + a, 'an-' + a)) in F]
-            I.append([X['dossiers'].get(doss) or 'Texte non précisé', art, quand, lien_amendement(uid, code, organe, num), n, [[F.get('an-' + g, {}).get('n') or 'Autre groupe', c] for g, c in gr if g], [s for s in Counter({k: sum(n for x, n in sorts if ('Résultat non publié' if x in MUETS else x) == k) for k in {'Résultat non publié' if x in MUETS else x for x, _ in sorts}}).most_common()], sorted(([i, F[i]['n']] for i in E), key=lambda x: norm(x[1])), k[:2]])
+        for h, n, gr, tete, sorts, elus in X['identiques']:
+            (doss, art, u, quand) = tete if k == 'S' else (*tete[1:3], lien_amendement(tete[0], *tete[3:6]), tete[6]); E = [i for a in elus if (i := elu(k[:2], a)) in F]
+            I.append([X['dossiers'].get(doss) or 'Texte non précisé', art, quand, u, n, [[groupe(k[:2], g) or 'Autre groupe', c] for g, c in gr if g], [s for s in Counter({k: sum(n for x, n in sorts if ('Résultat non publié' if x in MUETS else x) == k) for k in {'Résultat non publié' if x in MUETS else x for x, _ in sorts}}).most_common()], sorted(([i, F[i]['n']] for i in E), key=lambda x: norm(x[1])), k[:2]])
     ecrire('amendements-identiques.json', sorted(I, key=lambda x: (-len(x[5]), -x[4], x[2]))[:300])
-    print('amendements :', comptes, '; origine reconnue', nb, 'pour', len(P), 'députés et', len(orgs), 'organisations, dont', sum(1 for x in orgs if x[1]), 'du répertoire'); print('  ', [(x[0], x[2]) for x in orgs[:25]]); print('   sans fiche :', [(x[0], x[2]) for x in orgs if not x[1]][:60])
+    print('amendements :', comptes, '; origine reconnue', nb, 'pour', len(P), 'élus et', len(orgs), 'organisations, dont', sum(1 for x in orgs if x[1]), 'du répertoire'); print('  ', [(x[0], x[2]) for x in orgs[:25]]); print('   sans fiche :', [(x[0], x[2]) for x in orgs if not x[1]][:60])
 
 
 # ---------- Conseil constitutionnel ----------

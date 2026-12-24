@@ -43,6 +43,7 @@ Avant chaque envoi qui touche `app/`, `pages/` ou `index.html` : `node tests/coq
 ## Textes et argent public (décembre 2026)
 
 - `amendements.py` lit l'archive complète (390 Mo compressés, écrite sur disque) et garde trois choses : le nombre par député, les phrases qui nomment une origine, les textes identiques déposés par au moins trois groupes. La 16e législature, terminée, n'est lue qu'une fois. Adresse d'un amendement : `/dyn/{législature}/amendements/{texte}/{organe}/{numéro sans I- ni II-}`.
+- `amendements_senat.py` lit la base Ameli du Sénat (270 Mo compressés, 1,2 Go de SQL) ligne par ligne, sans base de données : même règle que pour l'Assemblée, premier signataire seulement, relecture une fois par semaine. Adresse : `senat.fr/amendements/{commissions/}{session}/{texte}/Amdt_{numéro}.html`.
 - `relier_textes.py` reconnaît les organisations : table `redaction/origines.json` d'abord, puis noms exacts et uniques du répertoire, sur ce que la table n'a pas déjà reconnu. Une fédération locale porte souvent le nom de la nationale.
 - `constit.py` : fonds complet une fois, puis les ajouts. `presse.py`, `associations.py`, `conseil.py` : jeux annuels ou liste tenue à la main.
 - `locaux/noms/{deux lettres}.json` : index de recherche des élus locaux, chargé seulement si la recherche principale donne peu de résultats.

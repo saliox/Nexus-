@@ -6,7 +6,7 @@ from commun import Recolte, norm, propre, sans_contact, telecharger, texte
 
 JEU = 'https://www.data.gouv.fr/api/1/datasets/avis-et-conseils-de-la-cada/'
 SOURCE = {'titre': 'Avis et conseils de la CADA', 'editeur': 'Commission d’accès aux documents administratifs', 'licence': 'Licence Ouverte', 'url': 'https://www.data.gouv.fr/datasets/avis-et-conseils-de-la-cada', 'frequence': 'plusieurs fois par an'}
-VERSION, GARDES = 1, 25
+VERSION, GARDES = 1, 15
 SUITE = re.compile(r'(?:demande (?:tendant à la )?(?:de |d’|d\')(?:communication|copie|consultation|publication|mise en ligne|transmission)[^.:]{0,60}?|demande de [^.:]{0,80}?)(?:, [^,:]{0,160},)? ?((?:de |du |des |d’|d\'|par |sur |relatif|copie|les |la |le |l\').*)', re.S)
 
 
@@ -20,7 +20,8 @@ def objet(t):
     m = SUITE.search(d[max(0, k - 5):]) if k > 0 else None; o = propre(m[1] if m else d[k:] if k > 0 else d)
     o = re.sub(r'^.{0,160}?documents? suivants?[^:]{0,220}: ?', '', o); o = re.sub(r'^1 ?[)°.] ?', '', o); o = re.sub(r'\bX+(?: X+)*\b', '…', sans_contact(o))
     o = re.sub(r"^(?:de |du |des |d'|d’)?(?:la |l'|l’)?(?:copie|communication) (?=(?:de|du|des|d)\b)", '', o); o = o[:1].upper() + o[1:]
-    if PERSO.search(d): return ''
+    if 'série de demandes' in d[:1200]: return 'Demande groupée, envoyée à plusieurs administrations à la fois.'
+    if PERSO.search(d) or re.match(r'Demande (?:d.avis|dont|cit|vis)', o): return ''
     o = re.sub(r"^Par [^,]{3,90}, (?=d)", '', o); o = re.sub(r"^S['’]agissant (?=d)", '', o)
     for a, b in ((r"^De l['’] ?", 'L’'), (r'^De la ', 'La '), (r'^Du ', 'Le '), (r"^D['’](?=une? )", ''), (r'^De (?=[a-zé]+s )', 'Des ')): o = re.sub(a, b, o, flags=re.I)
     o = o[:1].upper() + o[1:]

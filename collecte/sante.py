@@ -6,18 +6,23 @@ from datetime import date
 from commun import Recolte, frais, norm, propre, telecharger, titre_nom
 from finances import decoder
 
-B = 'https://www.transparence.sante.gouv.fr/api/explore/v2.1/catalog/datasets/declarations/exports/json?'
+B = 'https://www.transparence.sante.gouv.fr/api/explore/v2.1/catalog/datasets/declarations/records?'
 SOURCE = {'titre': 'Base Transparence Santé', 'editeur': 'Ministère de la Santé', 'licence': 'CC BY-NC-SA 4.0', 'url': 'https://www.transparence.sante.gouv.fr/', 'frequence': 'deux fois par an'}
-VERSION, JOURS = 1, 10
+VERSION, JOURS, PLAFOND = 1, 10, 20000
 CATS = {'PRE': 'Presse et médias', 'AUS': 'Associations de patients', 'FON': 'Fondations, sociétés savantes, organismes de conseil', 'APS': 'Associations de soignants', 'PMO': 'Organismes de formation', 'ETA': 'Hôpitaux et établissements de santé',
         'PRS': 'Soignants', 'ETU': 'Étudiants', 'INF': 'Influenceurs', 'LOG': 'Éditeurs de logiciels', 'ADU': 'Associations d’étudiants', 'SAN': 'Groupements sanitaires'}
+LIENS = ('remuneration', 'avantage', 'convention')
 ORGAS = ('PRE', 'AUS', 'FON', 'APS', 'PMO')
 ENTRE = 'date>="2017-01-01" and date<="' + date.today().isoformat() + '"'
 
 
-def lire(group, where=''):
-    q = {'select': 'count(*) as n,sum(montant) as m,max(montant) as x', 'group_by': group, 'where': ENTRE + (f' and {where}' if where else ''), 'order_by': 'm desc', 'limit': -1}
-    return decoder(telecharger(B + urllib.parse.urlencode(q), delai=200))
+def lire(group, where='', ans=()):
+    """L'interface rend 20 000 groupes au plus : au-delà, la même question est posée année par année."""
+    q = {'select': 'count(*) as n,sum(montant) as m,max(montant) as x', 'group_by': group, 'where': ENTRE + (f' and {where}' if where else '') + (f' and year(date)={ans[0]}' if ans else ''), 'order_by': 'm desc', 'limit': PLAFOND}
+    L = decoder(telecharger(B + urllib.parse.urlencode(q), delai=200))['results']
+    if len(L) < PLAFOND: return L
+    if ans: raise ValueError(f'Trop de groupes en {ans[0]} : {group}')
+    return [x for a in range(2017, date.today().year + 1) for x in lire(group, where, (a,))]
 
 
 def cumul(t, x):
@@ -30,17 +35,17 @@ def collecter(cache=None):
     if not frais(cache, VERSION, JOURS):
         T, E, O, P = defaultdict(vide), {}, {}, defaultdict(lambda: defaultdict(vide))
         for x in lire('beneficiaire_categorie_code,lien_interet'): cumul(T[x['beneficiaire_categorie_code']], x)
-        for lien in ('remuneration', 'avantage', 'convention'):
+        for lien in LIENS:
             for x in lire('numero_siren,raison_sociale,beneficiaire_categorie_code,lien_interet', f'lien_interet="{lien}"'):
                 s = x['numero_siren'] if re.fullmatch(r'\d{9}', x['numero_siren'] or '') else None; k = s or 'n:' + norm(x['raison_sociale'])
                 e = E.setdefault(k, {'n': titre_nom(x['raison_sociale'] or ''), 's': s, 'c': defaultdict(vide)}); cumul(e['c'][x['beneficiaire_categorie_code']], x)
         for c in ORGAS:
-            for x in lire('identite,beneficiaire_identifiant,lien_interet', f'beneficiaire_categorie_code="{c}" and prenom is null'):
+            for x in (y for lien in LIENS for y in lire('identite,beneficiaire_identifiant,lien_interet', f'beneficiaire_categorie_code="{c}" and prenom is null and lien_interet="{lien}"')):
                 i = re.sub(r'\D', '', x['beneficiaire_identifiant'] or ''); s = i if len(i) == 9 and i != '000000000' else None; nom = propre(x['identite'])
                 if not nom: continue
                 o = O.setdefault((c, norm(nom)), {'n': titre_nom(nom), 's': defaultdict(int), 't': vide()}); cumul(o['t'], x)
                 if s: o['s'][s] += x['n']
-            for x in lire('identite,numero_siren,raison_sociale,lien_interet', f'beneficiaire_categorie_code="{c}" and prenom is null'):
+            for x in (y for lien in LIENS for y in lire('identite,numero_siren,raison_sociale,lien_interet', f'beneficiaire_categorie_code="{c}" and prenom is null and lien_interet="{lien}"')):
                 if x['identite']: cumul(P[c, norm(x['identite'])][x['numero_siren'] or 'n:' + norm(x['raison_sociale'])], x)
         # deux écritures du même nom : réunies quand elles portent le même numéro SIREN
         G = {}

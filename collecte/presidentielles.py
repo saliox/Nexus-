@@ -30,7 +30,7 @@ def scpo(t):
 def interieur(t):
     """Fichiers du ministère : un bloc de colonnes par candidat, répété sans être nommé."""
     L = [l for l in csv.reader(io.StringIO(t), delimiter=';') if any(l)]; T = [propre(x) for x in L[0]]; ix = lambda c: T.index(c); d = next(k for k, c in enumerate(T) if norm(c) == 'code du departement'); i = [ix(c) for c in ('Inscrits', 'Votants', 'Exprimés')]
-    b = next(k for k, c in enumerate(T) if c.startswith('N°Pan')); bloc = T[b:]; pas = next((j for j, c in enumerate(bloc) if j and c.startswith('N°Pan')), len(bloc)); no, pr, vo = (bloc.index(c) for c in ('Nom', 'Prénom', 'Voix')); C, D, noms = [], defaultdict(dict), {}
+    b = next(k for k, c in enumerate(T) if c.startswith('N°Pan') or c == 'Sexe'); bloc = T[b:]; pas = next((j for j, c in enumerate(bloc) if j and c == bloc[0]), len(bloc)); no, pr, vo = (bloc.index(c) for c in ('Nom', 'Prénom', 'Voix')); C, D, noms = [], defaultdict(dict), {}
     for l in L[1:]:
         c = code(l[d]); noms[c] = propre(l[d + 1]); t3 = D[c].setdefault('t', [0, 0, 0])
         for j, a in enumerate(i): t3[j] += ent(l[a])

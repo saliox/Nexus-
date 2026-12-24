@@ -7,7 +7,7 @@ from commun import Recolte, frais, telecharger
 
 B = 'https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/ratios_inpi_bce'
 SOURCE = {'titre': 'Ratios financiers tirés des comptes déposés (INPI)', 'editeur': 'Ministère de l’Économie', 'licence': 'Licence Ouverte 2.0', 'url': 'https://data.economie.gouv.fr/explore/dataset/ratios_inpi_bce/', 'frequence': 'plusieurs fois par an'}
-VERSION, JOURS, LOT, DEPUIS = 1, 20, 150, 2016
+VERSION, JOURS, LOT, DEPUIS, MINI = 1, 20, 150, 2016, 4000
 RANG = {'K': 0, 'C': 1, 'S': 2}  # comptes du groupe, comptes complets, comptes simplifiés
 
 
@@ -41,7 +41,7 @@ def collecter(cache, recoltes):
             q = {'select': 'siren,date_cloture_exercice,chiffre_d_affaires,resultat_net,type_bilan,confidentiality', 'where': f'siren in ({",".join(chr(34) + s + chr(34) for s in S[k:k + LOT])})'}
             L += decoder(telecharger(f'{B}/exports/json?' + urllib.parse.urlencode(q), delai=90))
         A, ecarts = ranger(L)
-        if len(A) < 2000: raise ValueError(f'{len(A)} entreprises avec des comptes')
+        if len(A) < MINI: raise ValueError(f'{len(A)} entreprises avec des comptes')
         cache = {'version': VERSION, 'le': date.today().isoformat(), 'lus': S, 'A': A, 'ecarts': ecarts}
     r.annexes['cache'] = cache; r.notes.append(f"{len(cache['A'])} entreprises avec des comptes publiés, sur {len(cache['lus'])} cherchées ; {cache['ecarts']} années écartées, erreur d'unité probable")
     return r

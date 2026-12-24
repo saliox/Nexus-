@@ -50,23 +50,9 @@ def e_pres():
 
 
 @essai
-def e_cada():
-    n, t, a = essayer('cada', None); c = a['cache']; import random; random.seed(8); L = [x for v in c['A'].values() for x in v[2]]; return [n, t, sum(not x[3] for x in L), len(L), [x[3] for x in random.sample([x for x in L if x[3]], 60)]]
-
-
-@essai
 def e_sante():
     n, t, a = essayer('sante', None); c = a['cache']; S = lambda k: sorted((b for b in c['B'] if b[0] == k), key=lambda b: -b[4])
     return [n, t, {k: [len(S(k)), [b[:7] + [b[7][:1]] for b in S(k)[:12]]] for k in ('PRE', 'AUS', 'FON')}, len(json.dumps(c))]
-
-
-@essai
-def entetes():
-    out = {}
-    for id in ('5901a718c751df3f49b29ff8', '62581fdf02e05e365ea227a1', '626a86215fb310e32b48b137', '5914141088ee386741d8d6f1'):
-        for f in j(f'https://www.data.gouv.fr/api/1/datasets/{id}/')['resources']:
-            if re.search(r'dpt.*txt$|BVot.*txt$', f['url']): L = texte(telecharger(f['url'])).splitlines(); out[f['url'][-60:]] = [len(L), L[0][:700], L[1][:400]]
-    return out
 
 
 @essai
@@ -77,17 +63,13 @@ def e_enq():
 @essai
 def e_fin():
     import json as J, urllib.request; b = urlopen(Request('https://saliox.github.io/Nexus-/donnees/index-organisations.json', headers=UA), timeout=60).read(); S = sorted(set(re.findall(r'siren-(\d{9})', b.decode())))[:3000]
-    n, t, a = essayer('finances', None, {'x': {'fiches': {'siren-' + s: 1 for s in S} | {'siren-652014051': 1, 'siren-300349636': 1, 'siren-552032534': 1}}}); c = a['cache']
+    import finances; finances.MINI = 500; n, t, a = essayer('finances', None, {'x': {'fiches': {'siren-' + s: 1 for s in S} | {'siren-652014051': 1, 'siren-300349636': 1, 'siren-552032534': 1}}}); c = a['cache']
     return [len(S), n, t, [c['A'].get(k) for k in ('652014051', '300349636', '552032534')], list(c['A'].items())[:3]]
 
 
 @essai
-def municipales():
-    out = {}
-    for id in ('69c17fed9f18c7781fd11a14', '69b82a7de5d58cc06ad35ce0'):
-        for f in j(f'https://www.data.gouv.fr/api/1/datasets/{id}/')['resources']:
-            if re.search(r'municipales-2026-resultats-communes', f['url']): L = texte(telecharger(f['url'])).splitlines(); out[f['url']] = [len(L), L[0][:1500], L[1][:700], L[-1][:500]]
-    return out
+def senat_brut():
+    t = re.sub(r'(?s)<(script|style).*?</\\1>', '', texte(telecharger('https://www.senat.fr/travaux-parlementaires/structures-temporaires/commissions-denquete/liste-des-commissions-denquete.html'))); k = [m.start() for m in re.finditer("d.enqu", t)]; return [len(k), t[k[60] - 200:k[60] + 900], t[k[-12] - 200:k[-12] + 900]]
 
 
 def lancer(g):

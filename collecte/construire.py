@@ -825,6 +825,9 @@ def principal():
     for f in F.values():
         if f['t'] == 'decision' and f.get('date') and not f.get('genre'):
             a = stats['sanctions_annee'].setdefault(f['date'][:4], [0, 0]); a[0] += 1; a[1] += f['total']
+    stats['lois_annee'] = {}  # votes publics sur un texte entier : [votes, adoptés, moins de 100 votants, séance de nuit (connue depuis juin 2022)]
+    for v in (v for l in LL for v in l[4]):
+        a = stats['lois_annee'].setdefault(v[1][:4], [0, 0, 0, 0]); a[0] += 1; a[1] += v[2]; a[2] += sum(v[3:6]) < 100; a[3] += v[7] & 1
     sources = sum(len(d['dossier']['sources']) for d in F.values() if d['t'] == 'dossier')
     force = json.loads((RACINE / 'redaction' / 'usage-force.json').read_text(encoding='utf-8'))
     ecrire(SORTIE / 'usage-force.json', force); ecrire(SORTIE / 'fuites.json', json.loads((RACINE / 'redaction' / 'fuites.json').read_text(encoding='utf-8')))

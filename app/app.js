@@ -297,6 +297,10 @@ function vueDossier(f) {
 }
 
 /* ---------- chiffres ---------- */
+async function votesParAn(S) {
+  const V = Object.entries(S.lois_annee || {}).sort(), part = (a, b) => `${Math.round(a / b * 100)}\u00a0%`; if (!V.length) return '';
+  return `<h2>Votes publics sur des textes entiers, à l’Assemblée</h2><p>Un texte peut être voté plusieurs fois. Beaucoup de lois sont votées à main levée et ne sont pas comptées ici. « Peu de votants » : moins de 100 députés sur 577. L’horaire des séances est connu depuis juin 2022.</p><div class="cadre" tabindex="0" role="region" aria-label="Tableau"><table><thead><tr><th>Année</th><th class="num">Votes</th><th class="num">Adoptés</th><th class="num">Peu de votants</th><th class="num">La nuit</th></tr></thead><tbody>${V.map(([a, v]) => `<tr><td>${a}</td><td class="num">${nb(v[0])}</td><td class="num">${part(v[1], v[0])}</td><td class="num">${part(v[2], v[0])}</td><td class="num">${a > '2022' ? part(v[3], v[0]) : 'Inconnu'}</td></tr>`).join('')}</tbody></table></div><p class="src">Source : ${await releve(['votes', 'agenda'])}. <a href="#/votes?cal=nuit">Votes de nuit</a></p>`;
+}
 async function chiffres() {
   poser('<h1 tabindex="-1">Chiffres</h1><p class="squelette">Chargement…</p>'); const k = tour;
   const S = (await lire('etat.json')).stats;
@@ -311,7 +315,7 @@ async function chiffres() {
     <p class="src">Source : ${sl}</p><h2>Dépenses de lobbying les plus élevées</h2><p class="note">Dernier exercice déclaré. Le registre publie des fourchettes, pas des montants exacts. Les exercices sans aucune action déclarée sont écartés, car ils contiennent des erreurs de saisie. À fourchette égale, l’ordre suit le nombre d’actions.</p><div class="cadre" tabindex="0" role="region" aria-label="Tableau"><table class="empile"><thead><tr><th>Organisation</th><th>Fourchette</th><th class="num">Exercice</th></tr></thead><tbody>${S.depenses.slice(0, 40).map(d => `<tr><td data-l="Organisation"><a href="#/fiche/${encodeURIComponent(d[0])}">${esc(d[1])}</a></td><td data-l="Fourchette">${esc(d[2])}</td><td class="num" data-l="Exercice">${d[4]}</td></tr>`).join('')}</tbody></table></div>
     <p class="src">Source : ${sl}</p><h2>Sanctions de l’Autorité de la concurrence</h2><p>L’année ${maxC[0]} totalise ${euros(maxC[1][1])}, avant recours éventuels.</p>${barres(C.map(([a, v]) => [a, v[1]]), euros)}
     <div class="cadre" tabindex="0" role="region" aria-label="Tableau"><table><thead><tr><th>Année</th><th class="num">Décisions</th><th class="num">Montant</th></tr></thead><tbody>${C.map(([a, v]) => `<tr><td>${a}</td><td class="num">${v[0]}</td><td class="num">${euros(v[1])}</td></tr>`).join('')}</tbody></table></div>
-    <p class="src">Source : ${sc}</p><h2>Élus en fonction par groupe</h2><div class="cadre" tabindex="0" role="region" aria-label="Tableau"><table><thead><tr><th>Groupe</th><th class="num">Élus</th></tr></thead><tbody>${Object.entries(S.elus).sort((a, b) => b[1] - a[1]).map(([g, n]) => `<tr><td><a href="#/acteurs?t=personne&a=1&g=${encodeURIComponent(g)}">${esc(g)}</a></td><td class="num">${n}</td></tr>`).join('')}</tbody></table></div><p class="src">Source : ${se}</p>`);
+    <p class="src">Source : ${sc}</p>${await votesParAn(S)}<h2>Élus en fonction par groupe</h2><div class="cadre" tabindex="0" role="region" aria-label="Tableau"><table><thead><tr><th>Groupe</th><th class="num">Élus</th></tr></thead><tbody>${Object.entries(S.elus).sort((a, b) => b[1] - a[1]).map(([g, n]) => `<tr><td><a href="#/acteurs?t=personne&a=1&g=${encodeURIComponent(g)}">${esc(g)}</a></td><td class="num">${n}</td></tr>`).join('')}</tbody></table></div><p class="src">Source : ${se}</p>`);
   const ind = await (await import('./public.js')).indicateurs(outils); if (k === tour && ind) page.insertAdjacentHTML('beforeend', ind);
 }
 

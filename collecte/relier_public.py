@@ -26,7 +26,7 @@ def entreprises(F, R, rec, ecrire):
 
 
 # enseignes et marques de distributeur : rattachées à la main à la société qui les exploite
-ENSEIGNES = {'auchan': 'siren-410409460', 'carrefour': 'siren-652014051', 'casino': 'siren-554501171', 'leader price': 'siren-554501171', 'franprix': 'siren-554501171', 'monoprix': 'siren-552018020', 'lidl': 'siren-343262622', 'picard': 'siren-784939688', 'cora': 'siren-786920306', 'biocoop': 'siren-382891752', 'decathlon': 'siren-500569405',
+ENSEIGNES = {'auchan': 'siren-410409460', 'carrefour': 'siren-652014051', 'casino': 'siren-554501171', 'monoprix': 'siren-552018020', 'lidl': 'siren-343262622', 'picard': 'siren-784939688', 'cora': 'siren-786920306', 'biocoop': 'siren-382891752', 'decathlon': 'siren-500569405',
              'netto': 'siren-722064102', 'marque repere': 'siren-642007991', 'eco plus': 'siren-642007991', 'bio village': 'siren-642007991', 'action': 'siren-753308238'}
 
 

@@ -37,36 +37,28 @@ def ligne_csv(b, sep=',', n=3):
 
 
 @essai
-def sirens():
-    import relier_public
+def ecarts():
+    import presidentielles as P
     out = {}
-    for m, i in relier_public.ENSEIGNES.items():
-        def un():
-            r = json.loads(telecharger('https://recherche-entreprises.api.gouv.fr/search?q=' + i[6:], essais=3, delai=40))['results']; x = r and r[0]
-            return x and [x['nom_complet'], x['activite_principale'], x['siege'].get('liste_enseignes'), x['nombre_etablissements_ouverts']]
-        out[f'{m} {i}'] = tenter({m: un})[m]; time.sleep(.3)
-    out['cherche'] = {q: tenter({q: lambda: [[x['siren'], x['nom_complet'], x['nombre_etablissements_ouverts']] for x in json.loads(telecharger('https://recherche-entreprises.api.gouv.fr/search?q=' + q, essais=3, delai=40))['results'][:6]]})[q] for q in ('action%20france', 'leader%20price', 'franprix', 'intermarche', 'galec%20leclerc')}
+    for f in json.loads(texte(telecharger(P.SCPO)))['resources']:
+        m = re.search(r'presi(\d{4})t(\d)_circ\.csv$', f['url'])
+        if not m: continue
+        L = list(csv.reader(io.StringIO(texte(telecharger(f['url']))))); T = [propre(x) for x in L[0]]; k = T.index('Blancs et nuls') + 1 if 'Blancs et nuls' in T else T.index('Exprimés') + 1; e = T.index('Exprimés'); X = []
+        for l in L[1:]:
+            if len(l) < len(T) or not l[0].strip(): continue
+            v = [P.ent(x) for x in l[k:len(T)]]
+            if abs(sum(v) - P.ent(l[e])) > 50: X.append([l, sum(v) - P.ent(l[e])])
+        if X: out[m[0]] = [T, len(X), sorted(X, key=lambda x: -abs(x[1]))[:8], sum(x[1] for x in X)]
     return out
 
 
 @essai
-def articles():
-    """Relit les pages citées dans les dossiers en préparation : titre, date, premier texte."""
-    U = """https://www.cada.fr/particulier/quand-et-comment-saisir-la-cada
-https://www.cada.fr/administration/la-cada
-https://www.service-public.gouv.fr/particuliers/vosdroits/F2467
-https://entreprendre.service-public.gouv.fr/vosdroits/F35103
-https://www.assemblee-nationale.fr/dyn/synthese/fonctionnement-assemblee-nationale/les-fonctions-de-l-assemblee-nationale/les-commissions-d-enquete-et-les-missions-d-information
-https://www.assemblee-nationale.fr/dyn/synthese/fonctionnement-assemblee-nationale/le-controle-de-l-action-du-gouvernement/les-commissions-d-enquete-et-les-missions-d-information-creees-par-la-conference-des-presidents
-https://www2.assemblee-nationale.fr/decouvrir-l-assemblee/role-et-pouvoirs-de-l-assemblee-nationale/les-fonctions-de-l-assemblee-nationale/les-fonctions-de-controle-et-l-information-des-deputes/les-commissions-d-enquete
-https://www.senat.fr/connaitre-le-senat/role-et-fonctionnement/les-commissions-denquete.html
-https://www.vie-publique.fr/fiches/19505-quest-ce-quune-commission-denquete-parlementaire""".split()
-    def un(u):
-        t = texte(telecharger(u, essais=1, delai=40)); d = re.search(r'"datePublished"\s*:\s*"([^"]{10,25})|article:published_time" content="([^"]{10,25})', t); ti = re.search(r'(?s)<title[^>]*>(.*?)</title>', t)
-        P = [propre(__import__('html').unescape(re.sub('<[^>]+>', ' ', x))) for x in re.findall(r'(?s)<p[^>]*>(.*?)</p>', re.sub(r'(?s)<(script|style|nav|footer|header|aside).*?</\\1>', '', t))]; P = [x for x in P if len(x) > 70]
-        return [d and (d[1] or d[2]), ti and propre(ti[1])[:120], ' ¶ '.join(x for x in P if not re.search(r'Newsletter|Menu|font-|S.abonner', x[:400]) or len(x) > 1500)[:4200]]
-    with ThreadPoolExecutor(6) as x: L = list(x.map(lambda u: tenter({u: lambda: un(u)}), U))
-    return {k: v for d in L for k, v in d.items()}
+def muni():
+    import municipales as M
+    out = {}
+    for t, id in M.JEUX.items():
+        u = M.adresse(id, M.MOTIF); b = telecharger(u); x = texte(b); L = x.split('\n'); out[str(t)] = [u, len(b), b[:60].hex(), len(L), L[0][:900], [l[:500] for l in L[1:4]], [r['url'] for r in json.loads(texte(telecharger(f'https://www.data.gouv.fr/api/1/datasets/{id}/')))['resources']]]
+    return out
 
 
 def lancer(g):

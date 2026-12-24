@@ -119,6 +119,12 @@ def trouver(A, F, nom, quand, test=lambda f: True):
     return c[0] if len(c) == 1 else None
 
 
+# ministres dont la fiche d'élu porte un nom un peu différent. Identité confirmée par Wikidata : identifiant du Parlement européen ou de l'Assemblée, et fonction de ministre à la même date
+# (Q3573659, Q1096420, Q3559456, Q3175531, Q296386, Q223949, Q366016, Q436173, Q153425, Q728645) ou même nom complet (Q3372638, Q112079050)
+MINISTRES = {'min-yves-galland': 'pe-1084', 'min-claude-allegre': 'pe-1171', 'min-vincent-ansquer': 'pe-937', 'min-jean-de-lipkowski': 'pe-786', 'min-michel-debre': 'pe-888', 'min-maurice-druon': 'pe-874', 'min-philippe-douste-blazy': 'pe-1028',
+             'min-roselyne-bachelot-narquin': 'an-PA332', 'min-jacques-delors': 'pe-885', 'min-bernard-tapie': 'pe-2127', 'min-paulette-guinchard-kunstler': 'an-PA1587', 'min-sabrina-agresti-roubache': 'an-PA793278'}
+
+
 def gouvernements(F, R, rec):
     g, an = rec.get('gouvernement'), rec.get('assemblee')
     if not g: return
@@ -129,6 +135,9 @@ def gouvernements(F, R, rec):
         if not id:  # ministre jamais élu : l'Assemblée a sa fiche, sans date de naissance. Même nom ET une fonction ministérielle à la même période.
             M = [i for i in A.get(norm(nom_c), []) if not F[i].get('naiss') and any(m[0] == 'MINISTERE' and m[4] and deb and m[4] <= (fin or AUJ) and (m[5] or AUJ) >= deb for m in F[i].get('ministres', []))]
             id = M[0] if len(M) == 1 else None
+        if not id and (autre := MINISTRES.get('min-' + slug(nom_c))) in F:
+            id = autre
+            if F[id]['n'] != nom_c: F[id]['al'] = sorted({*F[id].get('al', []), F[id]['n']} - {nom_c}); F[id]['n'] = nom_c
         if id:
             confirme = any(m[0] == 'MINISTERE' and m[4] and deb and abs((date.fromisoformat(m[4]) - date.fromisoformat(deb)).days) < 45 for m in F[id].get('ministres', []))
             if not confirme and not F[id].get('ministres'): F[id]['rappro'] = 1
@@ -744,7 +753,7 @@ def principal():
     relier_elus.interets(F, R, rec, dico, poser); relier_elus.locaux(F, rec, dico, poser); relier_elus.reserve(F, annuaire(F), trouver, alias, rec, dico, poser); relier_elus.presences(F, alias, rec)
     nommer = lambda n: lisible.lisible(n, dico)
     relier_textes.constitution(F, annuaire(F), rec, V, lois, poser); relier_programmes.libertes(F, V, {c[0]: [c[1], c[3], c[4]] for c in (attente.get('constitution.json') or {}).get('lois', [])}, poser); relier_textes.presse(F, rec, nommer, poser); relier_textes.associations(F, rec, nommer, poser); relier_textes.conseil(F, rec, nommer, poser); relier_textes.exception(rec, poser); relier_textes.amendements(F, alias, rec, nommer, poser)
-    relier_registres.elections(F, rec, poser); relier_registres.initiatives(F, alias, rec, poser, part); relier_registres.deports(F, alias, rec, poser); relier_registres.ademe(F, rec, nommer, poser); relier_registres.bruxelles(F, rec, poser); relier_registres.petitions(rec, poser)
+    relier_registres.elections(F, rec, poser); relier_registres.initiatives(F, alias, rec, poser, part); relier_registres.deports(F, alias, rec, poser); relier_registres.ademe(F, rec, nommer, poser); relier_registres.bruxelles(F, rec, poser, nommer); relier_registres.petitions(rec, poser)
     R = consolider([r for r in R if r[0] in F and r[2] in F])
     for x in json.loads((RACINE / 'redaction' / 'fuites.json').read_text(encoding='utf-8'))['lignes']:
         for i, role in x['acteurs']:

@@ -7,7 +7,7 @@
 - Lobbying à Bruxelles : organisations françaises du registre européen, réunions avec la Commission, commissaires français.
 - Aides de l'ADEME depuis 2021. Pétitions de l'Assemblée nationale.
 - Surveillance et libertés : treize lois depuis 2015, ce qu'elles permettent, ce que le Conseil constitutionnel a retiré, et le vote de chaque groupe.
-- Audit : huit fiches en double réunies, dates de mandat des ministres redevenus députés, noms anglais. Page Médias de 7,4 Mo à moins de 0,3 Mo, accueil environ une seconde plus rapide sur téléphone lent, fiches de groupe qui ne sautent plus.
+- Audit : vingt fiches en double réunies, dates de mandat des ministres redevenus députés, noms anglais. Page Médias de 7,4 Mo à moins de 0,3 Mo, accueil environ une seconde plus rapide sur téléphone lent, fiches de groupe qui ne sautent plus.
 - Mise à jour automatique : onze créneaux par jour au lieu d'un seul, car GitHub n'avait encore lancé aucune exécution planifiée.
 - Correction : la position de chaque groupe à l'Assemblée est calculée d'après ses votes. Le fichier officiel se trompait dans environ 3 500 cas depuis 2024.
 - Programmes et votes : douze sujets, quatre programmes de 2024 avec la page, et le vote de chaque groupe ou de chaque député.

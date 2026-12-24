@@ -1,6 +1,7 @@
 """Rattache aux fiches : résultats électoraux, propositions et rapports, déports, pétitions, aides de l'ADEME, lobbying à Bruxelles, médias de chaque propriétaire."""
 import re
 from collections import defaultdict
+from urllib.parse import urlsplit
 
 from commun import norm
 from relier import annexe
@@ -14,7 +15,7 @@ SERVICES = {'Secretariat-General': 'Secrétariat général', 'Energy': 'Énergie
             'Structural Reform Support': 'Appui aux réformes', 'Neighbourhood and Enlargement Negotiations': 'Voisinage et élargissement', 'Civil Protection and Humanitarian Aid Operations': 'Protection civile et aide humanitaire'}
 TITRE = re.compile(r'^Cabinet of (?:the )?(?:Executive Vice-President|First Vice-President|Vice-President|High Representative(?: and |/)?(?:Vice-President)?|Commissioner|President) (.+)$')
 service = lambda s: f'Cabinet de {m[1]}' if (m := TITRE.match(s or '')) else SERVICES.get(s, s) or 'Service non précisé'
-nu = lambda s: re.sub(' +', ' ', FORMES.sub('', norm(s))).strip()
+nu = lambda s: re.sub(' +', ' ', FORMES.sub('', re.sub(r'\bs a( s| r l)?\b', 'sa', norm(s)))).strip()  # « S.A. », « S.A.S. » et « S.A.R.L. » compris
 dep_nu = lambda s: ' '.join(sorted(set(norm(s).split()) - {'la', 'et'}))  # « La Réunion » et « Réunion », « Saint-Martin/Saint-Barthélemy » et l'inverse
 pct = lambda a, b: round(a / b * 100, 1) if b else None
 
@@ -83,24 +84,38 @@ def ademe(F, rec, nommer, ecrire):
     if not X: return
     L = []
     for s, (n, total, D) in X['A'].items():
-        if (id := 'siren-' + s) in F: F[id]['ade'] = [n, total, D]; L.append([id, nommer(F[id]['n']), total, n, D[0][2], D[0][1], F[id].get('nact') or 0])
+        if (id := 'siren-' + s) in F: F[id]['ade'] = [n, total, D]; L.append([id, nommer(F[id]['n']), total, n, (D[0][2] or '').strip(' .') or None, D[0][1], F[id].get('nact') or 0])
     ecrire('ademe.json', {'n': X['n'], 'total': X['total'], 'ans': X['ans'], 'fiches': len(L), 'L': sorted(L, key=lambda x: (-x[2], x[1]))[:400]}); print(f"aides de l'ADEME : {len(L)} organisations sur {len(X['A'])}")
 
 
-def bruxelles(F, rec, ecrire):
-    """Le registre européen n'a pas de numéro SIREN. Rapprochement seulement si le nom ET la ville sont identiques, et si une seule fiche correspond."""
+def site(u):
+    """Nom de domaine, sans « www ». Une page hébergée chez un tiers ne prouve rien."""
+    d = re.sub(r'^(www\d?|fr|en)\.', '', (urlsplit(u if '//' in u else '//' + u).hostname or '').lower()) if u else ''
+    return '' if re.search(r'(^|\.)(linkedin|facebook|twitter|x|instagram|youtube|google|wixsite|wordpress|blogspot|github|medium)\.', d) else d
+
+
+def meme_site(F, L, nom, sigle):
+    mots = lambda s: {m for m in nu(s or '').split() if len(m) > 2 and m not in ('des', 'les', 'pour', 'aux', 'sur', 'federation', 'union', 'syndicat', 'national', 'nationale', 'francais', 'francaise', 'groupement', 'entreprises')}
+    c = [i for i in L if (mots(nom) | mots(sigle)) & set().union(*(mots(x) for x in [F[i]['n'], *F[i].get('al', [])]))]
+    memes = [i for i in c if nu(F[i]['n']) in (nu(nom), nu(sigle or ''))]
+    return (memes if len(memes) == 1 else c)[0] if len(memes) == 1 or len(c) == 1 and len(L) == 1 else None
+
+
+def bruxelles(F, rec, ecrire, nommer=lambda n: n):
+    """Le registre européen n'a pas de numéro SIREN. Il faut deux faits concordants et une seule fiche possible : même nom et même ville, ou même site internet officiel et un mot du nom en commun."""
     A = rec.get('bruxelles', {}).get('annexes') or {}
     if not A.get('organisations'): return
-    N = defaultdict(list)
+    N, W = defaultdict(list), defaultdict(list)
     for id, f in F.items():
+        if f['t'] in ('representant', 'organisation') and (d := site(next((l[1] for l in f.get('liens', []) if l[0] == 'Site officiel'), None))): W[d].append(id)
         if f['t'] in ('representant', 'organisation') and f.get('ville') and len(nu(f['n'])) > 2: N[nu(f['n'])].append(id)
     ville = lambda s: re.sub(r' (cedex|la defense|\d+).*$', '', norm(s))
     L = []
     for i, o in A['organisations'].items():
-        nom, sigle, cat, v, depuis, cout, an, etp, badges = o
-        c = {x for n in (nom, sigle) if n for x in N.get(nu(n), []) if ville(F[x]['ville']) == ville(v or '')}; id = c.pop() if len(c) == 1 else None; M = [[d, service(q), t] for d, q, t in A['reunions'].get(i, [])]
+        nom, sigle, cat, v, depuis, cout, an, etp, badges, web = [*o, None][:10]
+        c = {x for n in (nom, sigle) if n for x in N.get(nu(n), []) if ville(F[x]['ville']) == ville(v or '')}; id = c.pop() if len(c) == 1 else None; id = id or meme_site(F, W.get(site(web), []), nom, sigle); M = [[d, service(q), t] for d, q, t in A['reunions'].get(i, [])]
         if id: F[id]['bru'] = [i, cat, depuis, cout, an, etp, badges, len(M), M[:8]]
-        L.append([i, nom, cat, v, cout, an, etp, len(M), id, M[0] if M else None])
+        L.append([i, F[id]['n'] if id else nommer(nom), cat, nommer(v or '') or None, cout, an, etp, len(M), id, M[0] if M else None])
     par_nom = {norm(f['n']): id for id, f in F.items() if f['t'] == 'personne'}; com = {}
     for nom, plein in (('Breton', 'thierry breton'), ('Séjourné', 'stephane sejourne')):
         if (id := par_nom.get(plein)) and (T := A['commissaires'].get(nom)): F[id]['com'] = [sum(x[1] for x in T), len(T), T[:20]]; com[id] = [F[id]['n'], sum(x[1] for x in T)]

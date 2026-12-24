@@ -36,7 +36,7 @@ def organisation(e):
     f = e.find('financialData/closedYear'); c = None
     if f is not None:
         a, b, x = (nombre(txt(f, p)) for p in ('costs/range/min', 'costs/range/max', 'costs/cost')); c = [round(a), round(b) if b else None] if a is not None else [round(x), round(x)] if x is not None else None
-    return [txt(e, 'name/originalName'), txt(e, 'acronym'), txt(e, 'registrationCategory'), txt(e, 'headOffice/city'), (txt(e, 'registrationDate') or '')[:10], c, (txt(f, 'endDate') or '')[:4] if f is not None else None, nombre(txt(e, 'members/membersFTE', 'members/membersFte')), nombre(txt(e, 'EPAccreditedNumber', 'members/EPAccreditedNumber'))]
+    return [txt(e, 'name/originalName'), txt(e, 'acronym'), txt(e, 'registrationCategory'), txt(e, 'headOffice/city'), (txt(e, 'registrationDate') or '')[:10], c, (txt(f, 'endDate') or '')[:4] if f is not None else None, nombre(txt(e, 'members/membersFTE', 'members/membersFte')), nombre(txt(e, 'EPAccreditedNumber', 'members/EPAccreditedNumber')), txt(e, 'webSiteURL')]
 
 
 def collecter():

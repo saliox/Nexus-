@@ -396,6 +396,9 @@ class Deuxieme(unittest.TestCase):
         F = {'a': {'t': 'representant', 'n': 'Fictive SA', 'ville': 'PARIS'}, 'b': {'t': 'representant', 'n': 'Jumelle', 'ville': 'LYON'}, 'c': {'t': 'organisation', 'n': 'Jumelle SAS', 'ville': 'Lyon'}}
         relier_registres.bruxelles(F, {'bruxelles': {'annexes': {'organisations': {'1': org('Fictive', 'Paris Cedex 08'), '2': org('Fictive', 'Nantes'), '3': org('Jumelle', 'Lyon')}, 'reunions': {}, 'commissaires': {}, 'totaux': [3, 0]}}}, lambda n, o: None)
         self.assertEqual(F['a']['bru'][0], '1'); self.assertNotIn('bru', F['b']); self.assertNotIn('bru', F['c'])  # même nom dans une autre ville, ou deux fiches possibles : rien n'est relié
+        G = {'g': {'t': 'representant', 'n': 'Totalfictif SE', 'ville': 'PARIS LA DEFENSE', 'liens': [['Site officiel', 'https://www.totalfictif.com/fr']]}, 'h': {'t': 'representant', 'n': 'Autre', 'liens': [['Site officiel', 'https://autre.fr']]}}
+        rec = {'bruxelles': {'annexes': {'organisations': {'9': [*org('Totalfictif', 'Courbevoie'), 'https://totalfictif.com'], '8': [*org('Sans rapport', 'Lille'), 'http://autre.fr']}, 'reunions': {}, 'commissaires': {}, 'totaux': [2, 0]}}}
+        relier_registres.bruxelles(G, rec, lambda n, o: None); self.assertEqual(G['g']['bru'][0], '9'); self.assertNotIn('bru', G['h'])  # même site mais aucun mot commun : non relié
 
     def test_resultats_electoraux(self):
         import relier_registres

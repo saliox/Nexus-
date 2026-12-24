@@ -1,0 +1,156 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "Présidence d’Emmanuel Macron"
+ ],
+ "titre": "Violences du 1er mai 2018 : Alexandre Benalla définitivement condamné",
+ "domaine": "Vie politique",
+ "date": "2024-06-26",
+ "accroche": "Trois ans de prison, dont un ferme sous bracelet.",
+ "procedure": "Condamnation définitive",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "Alexandre Benalla, chargé de mission à l’Élysée au moment des faits, est définitivement condamné depuis le 26 juin 2024.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Il avait frappé des manifestants à Paris le 1er mai 2018, avec un casque de police, alors qu’il était simple observateur.",
+   "s": [
+    1,
+    3
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "La peine : trois ans de prison dont un ferme, 500 € d’amende, dix ans d’interdiction de porter une arme et cinq ans d’interdiction de fonction publique.",
+   "s": [
+    3
+   ]
+  },
+  {
+   "t": "Il a aussi été condamné pour avoir utilisé des passeports diplomatiques après son licenciement, fabriqué un faux document et porté une arme sans droit.",
+   "s": [
+    1,
+    4
+   ]
+  },
+  {
+   "t": "Pour la Cour de cassation, son intervention n’avait aucune nécessité : des policiers en nombre suffisant étaient présents.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "t": "Une commission d’enquête du Sénat avait critiqué en 2019 les pouvoirs excessifs laissés à ce collaborateur.",
+   "s": [
+    4
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2018-05-01",
+   "t": "Violences place de la Contrescarpe, à Paris.",
+   "s": [
+    1,
+    3
+   ]
+  },
+  {
+   "d": "2021-11-05",
+   "t": "Condamnation en première instance.",
+   "s": [
+    3,
+    4
+   ]
+  },
+  {
+   "d": "2023-09-29",
+   "t": "Même peine en appel.",
+   "s": [
+    1,
+    3
+   ]
+  },
+  {
+   "d": "2024-06-26",
+   "t": "La Cour de cassation rejette son recours.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-alexandre-benalla",
+   "nom": "Alexandre Benalla",
+   "role": "Chargé de mission à l’Élysée. Coupable de violences et de quatre autres délits.",
+   "etape": "condamnation définitive",
+   "type": "personne",
+   "montant": 500
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Alexandre Benalla",
+   "t": "Dit avoir voulu, par réflexe citoyen, arrêter des agresseurs de policiers.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Un second homme, condamné dans la même affaire, n’est pas nommé.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Violences du 1er mai 2018 : Alexandre Benalla définitivement condamné",
+   "editeur": "Europe 1 (AFP)",
+   "url": "https://www.europe1.fr/node/14736",
+   "date": "2024-06-26",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 2,
+   "titre": "Affaire Benalla : confirmation des condamnations pénales",
+   "editeur": "Le Monde du droit",
+   "url": "https://www.lemondedudroit.fr/judiciaire/326-droit-penal/93634-affaire-benalla-confirmation-des-condamnations-penales-pour-les-violences-du-1er-mai-2018.html",
+   "date": "2024-06-26",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 3,
+   "titre": "Alexandre Benalla condamné en appel à trois ans de prison",
+   "editeur": "Public Sénat",
+   "url": "https://www.publicsenat.fr/actualites/institutions/alexandre-benalla-condamne-en-appel-3-ans-de-prison-dont-1-an-ferme",
+   "date": "2023-09-29",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 4,
+   "titre": "L’ancien chargé de mission de l’Élysée condamné",
+   "editeur": "Public Sénat",
+   "url": "https://www.publicsenat.fr/actualites/politique/affaire-benalla-l-ancien-charge-de-mission-de-l-elysee-condamne-a-trois-ans-de",
+   "date": "2021-11-05",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

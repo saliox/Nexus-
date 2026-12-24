@@ -1,0 +1,108 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "titre": "Airbags Takata : Stellantis va indemniser les conducteurs immobilisés",
+ "domaine": "Consommation",
+ "date": "2026-12-15",
+ "accroche": "Accord validé par un juge. Demandes possibles à partir du 27 janvier 2027.",
+ "procedure": "Accord homologué par un juge",
+ "preuve": "Source primaire consultée",
+ "resume": [
+  {
+   "t": "Le tribunal de Paris a validé un accord entre Stellantis et l’association Que Choisir Ensemble sur les voitures immobilisées à cause d’airbags dangereux.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Les propriétaires et locataires concernés pourront demander une indemnisation en ligne du 27 janvier au 25 juillet 2027.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Des dizaines de millions de voitures de plusieurs marques ont été équipées d’airbags Takata défectueux dans le monde.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "L’indemnité dépendra surtout du modèle et de l’âge du véhicule.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "C’est le premier accord de ce type depuis la réforme de l’action de groupe en 2025.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2025-07",
+   "t": "Que Choisir lance une action de groupe.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-11-18",
+   "t": "Le juge valide l’accord.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-12-15",
+   "t": "L’accord est rendu public.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2027-01-27",
+   "t": "Ouverture prévue du site d’indemnisation.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "siren-879786085",
+   "nom": "Stellantis",
+   "role": "Constructeur. S’engage à indemniser les conducteurs concernés.",
+   "etape": "accord homologué par un juge",
+   "type": "organisation"
+  },
+  {
+   "id": "siren-377750203",
+   "nom": "UFC-Que Choisir",
+   "role": "Association à l’origine de l’action de groupe, devenue Que Choisir Ensemble.",
+   "etape": "partie plaignante",
+   "type": "organisation"
+  }
+ ],
+ "reponses": [],
+ "limites": [
+  "L’accord ne vaut pas reconnaissance d’une faute dans le communiqué du tribunal.",
+  "Il porte sur l’immobilisation des voitures, pas sur d’éventuels blessés.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Communiqué Que Choisir c. Stellantis",
+   "editeur": "Tribunal judiciaire de Paris",
+   "url": "https://www.tribunal-de-paris.justice.fr/sites/default/files/2026-12/Communiqu%C3%A9%20Que%20Choisir%20c.%20Stellantis.pdf",
+   "date": "2026-12-15",
+   "primaire": true,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

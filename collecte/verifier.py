@@ -24,7 +24,7 @@ for p in sorted((D / 'fiches').glob('*.json')):
 exige(n == len(ids), f'{n} fiches pour {len(ids)} lignes d’index')
 exige(not orphelines, f'{orphelines} relations orphelines')
 etapes = {'enquête', 'information judiciaire', 'témoin assisté', 'mise en examen', 'renvoi devant un tribunal', 'condamnation non définitive', 'condamnation définitive', 'relaxe', 'non-lieu', 'classement sans suite', 'prescription',
-          'convention judiciaire d’intérêt public', 'sanction administrative', 'sanction administrative contestée', 'sanction administrative définitive', 'sanction annulée', 'irrégularité constatée', 'suite inconnue', 'aucune procédure', 'partie plaignante', 'autorité'}
+          'convention judiciaire d’intérêt public', 'sanction administrative', 'sanction administrative contestée', 'sanction administrative définitive', 'sanction annulée', 'irrégularité constatée', 'suite inconnue', 'aucune procédure', 'partie plaignante', 'autorité', 'responsabilité retenue, recours possible', 'accord homologué par un juge'}
 for p in sorted((D / 'fiches').glob('*.json')):
     for id, f in json.loads(p.read_text(encoding='utf-8')).items():
         # chaque information vient d'un registre nommé ou d'un lien : une fiche sans relation ni lien ni source est refusée

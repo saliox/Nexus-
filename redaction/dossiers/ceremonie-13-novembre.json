@@ -1,0 +1,81 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "titre": "Cérémonie du 13-Novembre : perquisition à la mairie de Paris",
+ "domaine": "Marchés et aides publics",
+ "date": "2026-03-31",
+ "accroche": "Enquête sur le choix de la direction artistique.",
+ "procedure": "Enquête préliminaire en cours",
+ "preuve": "Source primaire consultée",
+ "resume": [
+  {
+   "t": "Le 31 mars 2026, la mairie de Paris a été perquisitionnée dans une enquête sur la cérémonie des dix ans des attentats du 13 novembre 2015.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Le parquet national financier vérifie comment la direction artistique a été attribuée.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "L’enquête porte notamment sur du favoritisme et une prise illégale d’intérêts.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Elle part d’un signalement de la police judiciaire.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2026-02-06",
+   "t": "Ouverture de l’enquête.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-03-31",
+   "t": "Perquisitions.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "siren-217500016",
+   "nom": "Commune de Paris",
+   "role": "Organisatrice de la cérémonie. L’attribution d’un contrat est vérifiée.",
+   "etape": "enquête",
+   "type": "organisation"
+  }
+ ],
+ "reponses": [],
+ "limites": [
+  "Le communiqué ne cite aucune personne.",
+  "La réponse de la ville et la suite de l’enquête n’ont pas été vérifiées.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Communiqué du 31 mars 2026",
+   "editeur": "Parquet national financier",
+   "url": "https://www.tribunal-de-paris.justice.fr/sites/default/files/2026-03/260331_CP%20Perquisitions%20c%C3%A9r%C3%A9monie%20de%20comm%C3%A9moration%20des%2010%20ans%20des%20attentats%20du%2013-11-2015.pdf",
+   "date": "2026-03-31",
+   "primaire": true,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

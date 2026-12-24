@@ -1,0 +1,115 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "titre": "Eau à Mayotte : l’ancien président du syndicat condamné pour favoritisme",
+ "domaine": "Marchés et aides publics",
+ "date": "2026-04-16",
+ "accroche": "Des marchés publics truqués pendant une crise de l’eau.",
+ "procedure": "Condamnations en première instance",
+ "preuve": "Source primaire consultée",
+ "resume": [
+  {
+   "t": "Le 16 avril 2026, le tribunal de Paris a condamné l’ancien président du syndicat des eaux de Mayotte à quatre ans de prison, dont deux avec sursis.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Il a jugé qu’un système de favoritisme avait été organisé dans ce syndicat, chargé de l’eau potable de toute l’île.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Les marchés étaient découpés en petits morceaux pour éviter la mise en concurrence et favoriser certaines entreprises.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Dix-sept personnes et quatorze sociétés étaient poursuivies. Treize avaient déjà plaidé coupable.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "L’ancien président est inéligible pendant dix ans. La partie ferme de sa peine est exécutoire tout de suite.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Les sociétés condamnées doivent payer de 10 000 € à 100 000 € et sont exclues des marchés publics, avec ou sans sursis.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "L’affaire vient de signalements de la chambre régionale des comptes.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2014",
+   "t": "Début des faits jugés, jusqu’en 2020.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-01-19",
+   "t": "Ouverture du procès.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-04-16",
+   "t": "Jugement.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "siren-200093466",
+   "nom": "Les Eaux de Mayotte",
+   "role": "Nouveau nom du syndicat, victime des faits. Demande réparation.",
+   "etape": "partie plaignante",
+   "type": "organisation"
+  },
+  {
+   "id": "nom-anticor",
+   "nom": "Anticor",
+   "role": "Association partie au procès.",
+   "etape": "partie plaignante",
+   "type": "personne"
+  }
+ ],
+ "reponses": [],
+ "limites": [
+  "Le communiqué du tribunal ne nomme pas les condamnés : le dossier ne les nomme pas non plus.",
+  "Quelques prévenus ont été relaxés d’une partie des faits, une personne d’un fait de favoritisme et d’un détournement.",
+  "Les recours éventuels et la position de la défense n’ont pas été retrouvés.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Communiqué sur l’affaire dite « SIEAM »",
+   "editeur": "Tribunal judiciaire de Paris",
+   "url": "https://www.tribunal-de-paris.justice.fr/sites/default/files/2026-04/CP2026.04.16%2032eme%20chambre.pdf",
+   "date": "2026-04-16",
+   "primaire": true,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

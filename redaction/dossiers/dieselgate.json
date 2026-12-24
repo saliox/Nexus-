@@ -1,0 +1,152 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "titre": "Moteurs diesel : Renault, Volkswagen et Fiat Chrysler renvoyés devant le tribunal",
+ "domaine": "Environnement",
+ "date": "2026-07-27",
+ "accroche": "Tromperie aggravée reprochée. Aucun procès n’a encore eu lieu.",
+ "procedure": "Renvois devant le tribunal correctionnel",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "Renault a été renvoyé devant le tribunal correctionnel de Paris en juillet 2026 pour tromperie aggravée. Volkswagen l’avait été en janvier, Fiat Chrysler l’a été ensuite.",
+   "s": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "t": "La justice les soupçonne d’avoir équipé des voitures diesel d’un dispositif qui respecte les normes pendant les tests, mais les dépasse sur la route.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "La tromperie serait aggravée : les oxydes d’azote émis peuvent favoriser des maladies respiratoires.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Le parquet avait demandé le procès de Renault en juin 2025.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Une audience du 1er avril 2027 doit fixer la date du procès de Renault.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2026-01-30",
+   "t": "Volkswagen est renvoyé devant le tribunal.",
+   "s": [
+    3
+   ]
+  },
+  {
+   "d": "2026-07-27",
+   "t": "Le renvoi de Renault est connu.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-09",
+   "t": "Fiat Chrysler est renvoyé à son tour.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2027-04-01",
+   "t": "Audience prévue pour fixer la date du procès de Renault.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "siren-780129987",
+   "nom": "Renault SAS",
+   "role": "Poursuivi pour tromperie aggravée. Conteste.",
+   "etape": "renvoi devant un tribunal",
+   "type": "organisation"
+  },
+  {
+   "id": "nom-volkswagen-ag",
+   "nom": "Volkswagen AG",
+   "role": "Poursuivi pour tromperie aggravée. Conteste la procédure.",
+   "etape": "renvoi devant un tribunal",
+   "type": "personne"
+  },
+  {
+   "id": "nom-fiat-chrysler",
+   "nom": "Fiat Chrysler (FCA)",
+   "role": "Poursuivi pour tromperie aggravée.",
+   "etape": "renvoi devant un tribunal",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Renault",
+   "t": "Affirme que ses véhicules ont toujours été homologués selon les lois françaises et européennes.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "de": "Volkswagen",
+   "t": "Juge la procédure française inadmissible, car le groupe a déjà été condamné en Allemagne.",
+   "s": [
+    3
+   ]
+  }
+ ],
+ "limites": [
+  "Le cas de Peugeot et de Citroën n’était pas tranché en septembre 2026. La suite n’a pas été vérifiée.",
+  "La réponse de Fiat Chrysler n’a pas été retrouvée.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Dieselgate : Renault renvoyé devant le tribunal correctionnel de Paris",
+   "editeur": "Le Club des juristes",
+   "url": "https://www.leclubdesjuristes.com/en-bref/dieselgate-renault-renvoye-devant-le-tribunal-correctionnel-de-paris-17159/",
+   "date": "2026-07-28",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 2,
+   "titre": "Dieselgate : ex-FCA renvoyé en correctionnelle en France",
+   "editeur": "Le Journal de l’Automobile",
+   "url": "https://journalauto.com/constructeurs/dieselgate-ex-fca-renvoye-en-correctionnelle-en-france/",
+   "date": "2026-09-09",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 3,
+   "titre": "Dieselgate : Volkswagen conteste la procédure pénale française",
+   "editeur": "Le Journal de l’Automobile",
+   "url": "https://journalauto.com/constructeurs/dieselgate-volkswagen-conteste-la-procedure-penale-francaise/",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

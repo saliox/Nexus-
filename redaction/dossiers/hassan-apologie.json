@@ -1,0 +1,149 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "La France insoumise"
+ ],
+ "titre": "Rima Hassan condamnée pour un message sur un attentat de 1972",
+ "domaine": "Vie politique",
+ "date": "2026-11-30",
+ "accroche": "Six mois de prison avec sursis, sans inéligibilité.",
+ "procedure": "Condamnation en première instance",
+ "preuve": "Source primaire consultée",
+ "resume": [
+  {
+   "t": "Le 30 novembre 2026, le tribunal de Paris a condamné l’eurodéputée Rima Hassan à six mois de prison avec sursis pour apologie du terrorisme.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Il n’a pas prononcé d’inéligibilité : elle garde son mandat. Sa garde à vue a été annulée.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Le 26 mars 2026, elle avait relayé sur X un texte sur un auteur de l’attentat de l’aéroport de Lod, qui a fait 26 morts en 1972, avec une citation de cet homme. Le message a été supprimé.",
+   "s": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "t": "Pour le tribunal, la publication présentait l’attentat en des termes édulcorés et sous un jour favorable.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Il a jugé qu’une inéligibilité serait disproportionnée : une seule publication, aucun antécédent judiciaire.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Le parquet demandait dix mois avec sursis et deux ans d’inéligibilité.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "t": "Elle doit verser 1 000 € à chacune des neuf associations parties au procès.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2026-03-26",
+   "t": "Publication du message.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-10-19",
+   "t": "Ouverture du procès.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2026-11-30",
+   "t": "Condamnation.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "pe-256912",
+   "nom": "Rima Hassan",
+   "role": "Eurodéputée. Coupable d’apologie du terrorisme en ligne.",
+   "etape": "condamnation non définitive",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Son avocat",
+   "t": "Juge la culpabilité « extrêmement contestable » et dénonce un objectif politique. Il disait envisager un appel.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "de": "Rima Hassan",
+   "t": "A dénoncé au procès un acharnement politique.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "limites": [
+  "Le dépôt d’un appel n’a pas été vérifié.",
+  "Une autre procédure, sur deux publications de 2025, est signalée par la presse. Elle n’est pas traitée ici.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Communiqué sur le jugement du 30 novembre 2026",
+   "editeur": "Tribunal judiciaire de Paris",
+   "url": "https://www.tribunal-de-paris.justice.fr/sites/default/files/2026-11/CP%202026.11.30%2010%C3%A8me%20chambre.pdf",
+   "date": "2026-11-30",
+   "primaire": true,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 2,
+   "titre": "Rima Hassan condamnée à six mois de prison avec sursis, sans inéligibilité",
+   "editeur": "Économie Matin",
+   "url": "https://www.economiematin.fr/?p=245289",
+   "date": "2026-11-30",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 3,
+   "titre": "Rima Hassan condamnée pour apologie du terrorisme",
+   "editeur": "Paris Match Belgique (Belga)",
+   "url": "https://www.parismatch.be/actualites/monde/2026/11/30/rima-hassan-condamnee-a-six-mois-de-prison-avec-sursis-pour-apologie-du-terrorisme-FY4L4BJI5RFE5J6U6VTQVYV6YI/",
+   "date": "2026-11-30",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

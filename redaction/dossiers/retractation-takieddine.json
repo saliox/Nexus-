@@ -1,0 +1,104 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "UMP et Les Républicains"
+ ],
+ "titre": "Témoin de l’affaire libyenne : Nicolas Sarkozy renvoyé devant le tribunal",
+ "domaine": "Vie politique",
+ "date": "2026-11-24",
+ "accroche": "Onze personnes renvoyées. Procès prévu fin 2027.",
+ "procedure": "Renvoi devant le tribunal correctionnel",
+ "preuve": "Source primaire consultée",
+ "resume": [
+  {
+   "t": "Le 24 novembre 2026, deux juges ont renvoyé Nicolas Sarkozy et dix autres personnes devant le tribunal correctionnel de Paris.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Ils sont soupçonnés d’avoir participé, de près ou de loin, à une opération pour qu’un témoin revienne sur ses accusations dans l’affaire du financement libyen.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Le témoin, l’intermédiaire Ziad Takieddine, est mort pendant l’enquête. Les poursuites contre lui sont éteintes.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Nicolas Sarkozy est poursuivi pour recel de subornation et pour association de malfaiteurs en vue d’escroqueries en bande organisée.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Il est placé sous contrôle judiciaire.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2026-11-24",
+   "t": "Ordonnance de renvoi.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "d": "2027",
+   "t": "Procès attendu en fin d’année.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "pe-4339",
+   "nom": "Nicolas Sarkozy",
+   "role": "Ancien président. Recel de subornation et association de malfaiteurs reprochés.",
+   "etape": "renvoi devant un tribunal",
+   "type": "personne"
+  }
+ ],
+ "reponses": [],
+ "limites": [
+  "Les dix autres personnes renvoyées ne sont pas nommées : elles n’exercent pas de mandat public.",
+  "La réponse de Nicolas Sarkozy à cette décision n’a pas été retrouvée.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Communiqué sur l’ordonnance du 24 novembre 2026",
+   "editeur": "Parquet national financier",
+   "url": "https://www.tribunal-de-paris.justice.fr/sites/default/files/2026-11/COMMUNIQUE%20DE%20PRESSE-CP%20ORTC%20r%C3%A9tractation%20Ziad%20TAKIEDDINE.pdf",
+   "date": "2026-11-24",
+   "primaire": true,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 2,
+   "titre": "Affaire de la fausse rétractation : renvois en procès en 2027",
+   "editeur": "Le Club des juristes",
+   "url": "https://www.leclubdesjuristes.com/en-bref/affaire-de-la-fausse-retractation-de-ziad-takieddine-nicolas-sarkozy-carla-bruni-et-mimi-marchand-renvoyes-en-proces-en-2027-18663/",
+   "date": "2026-11-25",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

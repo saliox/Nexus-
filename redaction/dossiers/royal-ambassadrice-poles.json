@@ -1,0 +1,97 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "Parti socialiste"
+ ],
+ "titre": "Ambassadrice des pôles : l’enquête sur Ségolène Royal classée",
+ "domaine": "Vie politique",
+ "date": "2021-06-28",
+ "accroche": "Aucune infraction, selon le parquet financier.",
+ "procedure": "Classement sans suite",
+ "preuve": "Source primaire consultée",
+ "resume": [
+  {
+   "t": "Le 28 juin 2021, le parquet national financier a classé sans suite l’enquête sur les moyens publics utilisés par Ségolène Royal.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Aucune infraction n’a été démontrée.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "L’enquête portait sur ses fonctions d’ambassadrice des pôles et de ministre de l’Environnement.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Elle avait été ouverte en novembre 2019, après une enquête journalistique de Radio France.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2019-11",
+   "t": "Ouverture de l’enquête.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "d": "2021-06-28",
+   "t": "Classement sans suite.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA2650",
+   "nom": "Ségolène Royal",
+   "role": "Ambassadrice des pôles et ancienne ministre. Enquête terminée sans poursuites.",
+   "etape": "classement sans suite",
+   "type": "personne"
+  }
+ ],
+ "reponses": [],
+ "limites": [
+  "Sa réaction n’a pas été retrouvée.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Communiqué du 28 juin 2021",
+   "editeur": "Parquet national financier",
+   "url": "https://www.tribunal-de-paris.justice.fr/sites/default/files/2021-07/2021_06_28%20-%20CP%20S%C3%A9gol%C3%A8ne%20ROYAL%20ambassadrice%20des%20p%C3%B4les.pdf",
+   "date": "2021-06-28",
+   "primaire": true,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 2,
+   "titre": "Communiqué du 15 janvier 2020",
+   "editeur": "Parquet national financier",
+   "url": "https://www.tribunal-de-paris.justice.fr/sites/default/files/2021-07/CP%20PNF%2015%20janvier%202020.pdf",
+   "date": "2020-01-15",
+   "primaire": true,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

@@ -1,0 +1,107 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "UMP et Les Républicains"
+ ],
+ "titre": "Alain Marsaud condamné pour un emploi fictif de collaborateur",
+ "domaine": "Corruption et probité",
+ "date": "2018-12-18",
+ "accroche": "Un an de prison avec sursis et 300 000 € d’amende.",
+ "procedure": "Condamnation après un plaider-coupable",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "L’ancien député Alain Marsaud a été condamné le 18 décembre 2018 pour avoir payé une proche comme collaboratrice parlementaire sans travail réel.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Il a reconnu les faits.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "La peine : un an de prison avec sursis, 300 000 € d’amende et trois ans d’inéligibilité.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Les 204 777 € détournés ont été confisqués, pour être presque entièrement rendus à l’Assemblée nationale.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "L’enquête est partie d’un signalement de Tracfin, le service de renseignement financier.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2005-09",
+   "t": "Première période d’emploi, jusqu’en août 2007.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2012-07",
+   "t": "Seconde période, jusqu’en août 2014.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2018-12-18",
+   "t": "Condamnation.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA2089",
+   "nom": "Alain Marsaud",
+   "role": "Député à l’époque des faits. A plaidé coupable de détournement de fonds publics.",
+   "etape": "condamnation définitive",
+   "type": "personne",
+   "montant": 300000
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Alain Marsaud",
+   "t": "A reconnu les faits à l’audience et n’a pas fait de commentaire à la presse.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Une seule source a été lue. Aucun recours n’a été signalé.",
+  "La personne employée n’est pas nommée.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "L’ex-député Alain Marsaud condamné pour l’emploi fictif de sa fille",
+   "editeur": "Public Sénat (AFP)",
+   "url": "https://www.publicsenat.fr/article/politique/l-ex-depute-alain-marsaud-condamne-pour-l-emploi-fictif-de-sa-fille-136447",
+   "date": "2018-12-18",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

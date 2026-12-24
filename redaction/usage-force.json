@@ -1,5 +1,5 @@
 {
- "verifie_le": "2026-12-23",
+ "verifie_le": "2026-12-24",
  "relu": false,
  "cadre": [
   {
@@ -642,6 +642,17 @@
       19
      ]
     }
+   ],
+   "decisions": [
+    {
+     "d": "2026-03-17",
+     "nom": "Restaurant parisien évacué pendant les « gilets jaunes »",
+     "issue": "Neuf policiers condamnés en première instance",
+     "t": "Le 1er décembre 2018, des manifestants pacifiques réfugiés dans un restaurant ont été frappés. Le tribunal a écarté la légitime défense et l’ordre reçu. Peines de 6 à 24 mois de prison avec sursis, sans interdiction de porter une arme. Un appel éventuel n’a pas été vérifié.",
+     "s": [
+      33
+     ]
+    }
    ]
   },
   {
@@ -1156,6 +1167,16 @@
    "nature": "officiel",
    "lecture": null,
    "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 33,
+   "titre": "Communiqué sur le jugement du 17 mars 2026",
+   "editeur": "Tribunal judiciaire de Paris",
+   "url": "https://www.tribunal-de-paris.justice.fr/sites/default/files/2026-04/CP2026.03.17%2010%C3%A8me%20chambre.pdf",
+   "date": "2026-03-17",
+   "nature": "justice",
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
   }
  ]
 }

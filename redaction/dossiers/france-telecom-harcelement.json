@@ -1,0 +1,117 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "titre": "France Télécom : une politique d’entreprise jugée comme du harcèlement moral",
+ "domaine": "Travail",
+ "date": "2025-01-21",
+ "accroche": "Deux anciens dirigeants condamnés définitivement.",
+ "procedure": "Condamnations définitives",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "Le 21 janvier 2025, la Cour de cassation a confirmé la culpabilité de Didier Lombard, ancien patron de France Télécom, et de Louis-Pierre Wenès, son ancien numéro deux.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Elle reconnaît pour la première fois un « harcèlement moral institutionnel » : une politique d’entreprise peut être un délit, sans viser une personne précise.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "L’entreprise voulait réduire ses effectifs de 22 000 personnes, sur environ 120 000.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "La plainte d’un syndicat a décrit une gestion qui déstabilisait le personnel. Des salariés se sont donné la mort, d’autres ont été arrêtés.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "La société elle-même a été condamnée. Elle s’appelle Orange depuis le 1er juillet 2013.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "À l’époque des faits, le harcèlement moral était puni d’un an de prison et de 15 000 € d’amende.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2013-07-01",
+   "t": "France Télécom devient Orange.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2025-01-21",
+   "t": "La Cour de cassation met fin à l’affaire.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-didier-lombard",
+   "nom": "Didier Lombard",
+   "role": "Ancien président-directeur général. Coupable de harcèlement moral.",
+   "etape": "condamnation définitive",
+   "type": "personne"
+  },
+  {
+   "id": "nom-louis-pierre-wenes",
+   "nom": "Louis-Pierre Wenès",
+   "role": "Ancien numéro deux. Coupable de harcèlement moral.",
+   "etape": "condamnation définitive",
+   "type": "personne"
+  },
+  {
+   "id": "siren-380129866",
+   "nom": "Orange",
+   "role": "Société France Télécom à l’époque des faits. Condamnée elle aussi.",
+   "etape": "condamnation définitive",
+   "type": "organisation"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Les deux dirigeants",
+   "t": "Ont soutenu devant la Cour de cassation que la loi ne visait que des relations entre personnes, et qu’ils ne pouvaient pas prévoir cette interprétation.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Une seule source a été lue. Le détail des peines n’est pas repris, faute de lecture de l’arrêt.",
+  "Le lien direct entre un décès et cette politique n’a pas été jugé : les poursuites portaient sur le harcèlement.",
+  "Le 3114, numéro national de prévention du suicide, répond gratuitement à toute heure.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Affaire France Télécom : le harcèlement moral institutionnel, une réalité pénalement sanctionnée",
+   "editeur": "Le Club des juristes",
+   "url": "https://www.leclubdesjuristes.com/societe/affaire-france-telecom-le-harcelement-moral-institutionnel-une-realite-penalement-sanctionnee-9122/",
+   "date": "2025-02-06",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

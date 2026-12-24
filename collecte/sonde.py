@@ -24,22 +24,40 @@ def tenter(d):
     return out
 
 
-PDFS = ['https://www.tribunal-de-paris.justice.fr/sites/default/files/2026-12/Communiqu%C3%A9%20Que%20Choisir%20c.%20Stellantis.pdf', 'https://www.tribunal-de-paris.justice.fr/sites/default/files/2026-11/CP%202026.11.30%2010%C3%A8me%20chambre.pdf', 'https://www.tribunal-de-paris.justice.fr/sites/default/files/2026-04/CP2026.04.01%2017%C3%A8me%20chambre_0_0.pdf', 'https://www.tribunal-de-paris.justice.fr/sites/default/files/2026-04/CP%202026.03.12%20-%2034%C3%A8me%20chambre.pdf', 'https://www.tribunal-de-paris.justice.fr/sites/default/files/2026-04/CP2026.03.09.17%C3%A8me%20chambre.pdf', 'https://www.tribunal-de-paris.justice.fr/sites/default/files/2026-04/CP%202026.01.29%20-%2032%C3%A8me%20chambre_0.pdf', 'https://www.tribunal-de-paris.justice.fr/sites/default/files/2026-04/CP%202025.12.19%20-%20R%C3%A9f%C3%A9r%C3%A9s%20Affaires%20Kick%20et%20Shein.pdf', 'https://www.tribunal-de-paris.justice.fr/sites/default/files/2026-07/260709_CP%20CJIP%20SHAD.pdf', 'https://www.tribunal-de-paris.justice.fr/sites/default/files/2024-01/240124CPANNONAY.pdf', 'https://www.tribunal-de-paris.justice.fr/sites/default/files/2023-06/230630_CP Lecornu.pdf', 'https://www.tribunal-de-paris.justice.fr/sites/default/files/2023-05/230526_CP DOLPHINapublier.pdf', 'https://www.tribunal-de-paris.justice.fr/sites/default/files/2022-10/221003_CP%20mise%20en%20examen%20Alexis%20Kohler.pdf', 'https://www.tribunal-de-paris.justice.fr/sites/default/files/2022-04/CP%20Wendel%2020%20avril%202022%20.pdf', 'https://www.tribunal-de-paris.justice.fr/sites/default/files/2022-01/CP%2021%20janvier%202022%20d%C3%A9lib%C3%A9r%C3%A9%20Sondages%20de%20l%27Elys%C3%A9e.pdf', 'https://www.tribunal-de-paris.justice.fr/sites/default/files/2021-07/2021_07_01%20-%20CP%20du%20PNF%20Fleur%20Pellerin.pdf', 'https://www.tribunal-de-paris.justice.fr/sites/default/files/2021-07/2021_06_28%20-%20CP%20S%C3%A9gol%C3%A8ne%20ROYAL%20ambassadrice%20des%20p%C3%B4les.pdf', 'https://www.tribunal-de-paris.justice.fr/sites/default/files/2021-07/CP%2024%20juin%202021%20NATIXIS.pdf', 'https://www.tribunal-de-paris.justice.fr/sites/default/files/2021-07/RECTIF%20Communiqu%C3%A9%20de%20presse%20-%20CJIP%20Bollor%C3%A9%20PDF%20BIS.pdf', 'https://www.tribunal-de-paris.justice.fr/sites/default/files/2021-07/communiqu%C3%A9%20de%20presse%20IAAF.pdf', 'https://www.tribunal-de-paris.justice.fr/sites/default/files/2021-07/CP%20PNF%2015%20janvier%202020.pdf', 'https://www.tribunal-de-paris.justice.fr/sites/default/files/2021-07/2019_08_22%20-%20Class%20enqu%C3%AAte%20pr%C3%A9lim%20A.%20Kohler.pdf', 'https://www.cours-appel.justice.fr/sites/default/files/2026-11/communiqu%C3%A9%20de%20presse%20-%20affaire%20du%20financement%20libyen%20CA%20Paris.pdf', 'https://www.cours-appel.justice.fr/sites/default/files/2026-05/20260521%20CP%20Rio%20Paris.pdf', 'https://www.cours-appel.justice.fr/sites/default/files/2026-05/20260521%20Rio%20Paris%20Fautes%20retenues.pdf', 'https://www.cours-appel.justice.fr/sites/default/files/2026-03/CP_chambre%204_10_%20Etat_Shein.pdf', 'https://www.cours-appel.justice.fr/sites/default/files/2024-06/communiqu%C3%A9%20de%20presse%20arr%C3%AAts%205-12_devoir_de_vigilance.pdf', 'https://www.cours-appel.justice.fr/sites/default/files/2024-04/Communiqu%C3%A9%20de%20presse%20r%C3%A9quisitoire%20affaire%20Chlordecone.pdf', 'https://www.cours-appel.justice.fr/sites/default/files/2023-11/communiqu%C3%A9%20de%20presse%20arr%C3%AAt_5-7%20ORPEA%20du%209_11_23_0.pdf', 'https://www.cours-appel.justice.fr/sites/default/files/2023-11/communiqu%C3%A9%20de%20presse%20arr%C3%AAt_CA_Paris_5-4_Uber_Pop.pdf', 'https://www.cours-appel.justice.fr/sites/default/files/2024-01/2024-01-17_CP_chaufferie_de_la_defense.pdf']
-HTMLS = ['https://journalauto.com/constructeurs/dieselgate-ex-fca-renvoye-en-correctionnelle-en-france/', 'https://journalauto.com/constructeurs/dieselgate-volkswagen-conteste-la-procedure-penale-francaise/', 'https://www.hatvp.fr/presse/', 'https://www.publicsenat.fr/actualites/politique/scandale-orpea-l-etat-a-les-moyens-d-engager-un-veritable-bras-de-fer-218001']
+@essai
+def m_ue():
+    import argent_ue as M
+    x = M.annee(M.lignes(telecharger(M.B + 'download/2024_FTS_dataset_en.xlsx', delai=180))); S = sorted(x['S'].items(), key=lambda y: -y[1][2]); from collections import Counter as K
+    dispo = {}
+    for an in (2018, 2019, 2020, 2021, 2022, 2023):
+        try: r = urlopen(Request(M.B + f'download/{an}_FTS_dataset_en.xlsx', headers={'User-Agent': UA}, method='HEAD'), timeout=30); dispo[an] = [r.status, r.headers.get('Content-Length')]
+        except Exception as e: dispo[an] = repr(e)[:80]
+    return [x['tot'], x['sans'], x['n'], x['P'], x['publie'], len(S), K(v[1] for _, v in S).most_common(12), S[:12], S[500:503], dispo]
 
 
 @essai
-def textes2():
-    import subprocess, html
-    def un(h):
-        f = f'/tmp/c{abs(hash(h))}.pdf'
-        try:
-            b = telecharger(h, essais=1, delai=60)
-            if b[:4] == b'%PDF': open(f, 'wb').write(b); return h, re.sub(r'\s+', ' ', subprocess.run(['pdftotext', f, '-'], capture_output=True, text=True).stdout)[:9000]
-            if b[:2] == b'\x1f\x8b': b = gzip.decompress(b)
-            t = re.sub(r'(?s)<(script|style|nav|footer|aside)\b.*?</\1>', ' ', texte(b)); return h, ' | '.join(x for x in (propre(html.unescape(re.sub('<[^>]+>', ' ', x))) for x in re.findall(r'(?s)<(?:p|h1|h2|li)\b[^>]*>(.*?)</(?:p|h1|h2|li)>', t)) if len(x) > 55)[:7000]
-        except Exception as e: return h, repr(e)[:100]
-    with ThreadPoolExecutor(5) as X: return dict(X.map(un, PDFS + HTMLS))
+def m_climat():
+    import climat as M
+    c = M.collecter().annexes['cache']; A = c['A']; T = sorted(A.items(), key=lambda y: -(y[1][3][0][1] or 0)); from collections import Counter as K
+    return [c['n'], len(A), K(v[1] for v in A.values()).most_common(8), [[s, v[0][:40], v[1], v[3][:3]] for s, v in T[:45]], A.get('542051180'), A.get('552120784')]
+
+
+@essai
+def m_oper():
+    import operateurs as M
+    c = M.collecter().annexes['cache']; O = c['O']; return [len(O), c['emplois'], list(O.items())[:4], sorted(((k, v[1]) for k, v in O.items() if v[1]), key=lambda y: -y[1][1])[:12], sorted(((k, y) for k, v in O.items() for y in v[2]), key=lambda y: -(y[1][3] or 0))[:25], sum(1 for v in O.values() if v[1] and v[2])]
+
+
+@essai
+def m_cc():
+    import ccomptes as M; from collections import Counter as K
+    M.PREMIER = 12; c = M.collecter().annexes['cache']; L = list(c['L'].values()); return [len(L), c['fond'], L[:6], K(x[1] for x in L).most_common(25), K(x[4] for x in L).most_common(20)]
+
+
+@essai
+def m_com():
+    import communes as M
+    c = M.collecter().annexes['cache']['A']; return [{a: [len(D), sorted(D)[:3], sorted(D)[-8:], sum(map(len, D.values()))] for a, D in c.items()}, c['2025']['14']['14258'], c['2024']['14']['14258'], list(c['2025'].get('971', {}).items())[:2], list(c['2025'].get('2A', {}).items())[:1], c['2025'].get('75')]
 
 
 def lancer(g):

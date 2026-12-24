@@ -1,0 +1,106 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "Divers gauche"
+ ],
+ "titre": "Ary Chalus condamné pour des frais de mandat et des emplois fictifs",
+ "domaine": "Corruption et probité",
+ "date": "2026-09-30",
+ "accroche": "Deux ans de prison avec sursis et 100 000 € d’amende.",
+ "procedure": "Condamnation en première instance",
+ "preuve": "Source primaire consultée",
+ "resume": [
+  {
+   "t": "Le 30 septembre 2026, le tribunal de Paris a condamné Ary Chalus, ancien député-maire de Baie-Mahault, pour détournement de fonds publics.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "La peine : deux ans de prison avec sursis, 100 000 € d’amende et cinq ans d’inéligibilité, sans effet immédiat.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Le tribunal retient 181 089 € détournés : dépenses personnelles, remboursements indus de la commune et deux emplois fictifs de collaboratrices.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Il a tenu compte de remboursements déjà faits pour ne pas appliquer tout de suite l’inéligibilité.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Il l’a relaxé pour un voyage payé 6 580 € par l’Assemblée nationale, faute de preuve suffisante.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Le signalement venait de la Haute Autorité pour la transparence de la vie publique.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2012",
+   "t": "Début des faits, jusqu’en 2017.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-09-30",
+   "t": "Condamnation.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA610615",
+   "nom": "Ary Chalus",
+   "role": "Député de 2012 à 2017 et maire de Baie-Mahault. Coupable de détournement de fonds publics, relaxé sur un point.",
+   "etape": "condamnation non définitive",
+   "type": "personne",
+   "montant": 100000
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Sa défense",
+   "t": "A plaidé la prescription. Le tribunal a rejeté cet argument.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Un appel éventuel n’a pas été vérifié.",
+  "Les deux collaboratrices, des proches, ne sont pas nommées.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Communiqué sur le jugement du 30 septembre 2026",
+   "editeur": "Tribunal judiciaire de Paris",
+   "url": "https://www.tribunal-de-paris.justice.fr/sites/default/files/2026-10/CP2026.09.30%2032eme%20chambre.pdf",
+   "date": "2026-09-30",
+   "primaire": true,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

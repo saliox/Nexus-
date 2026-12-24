@@ -1,0 +1,190 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "titre": "Chlordécone aux Antilles : un non-lieu pénal, une loi de reconnaissance",
+ "domaine": "Environnement",
+ "date": "2026-06-22",
+ "accroche": "Vingt ans de procédure. L’État reconnu en partie responsable par une loi.",
+ "procedure": "Non-lieu confirmé, pourvoi annoncé",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "Le 22 juin 2026, la cour d’appel de Paris a confirmé qu’il n’y aurait pas de procès pénal sur le chlordécone.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Dix jours plus tôt, une loi a reconnu la responsabilité de l’État et prévu d’indemniser les victimes.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Ce pesticide a été utilisé dans les bananeraies de Guadeloupe et de Martinique de 1972 à 1993, malgré des alertes.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Il a été interdit en 1990 dans l’Hexagone, puis autorisé par dérogation aux Antilles jusqu’en 1993.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "t": "Plus de 90 % des adultes y sont contaminés, selon l’Agence de sécurité sanitaire.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Pour les juges, les faits sont prescrits et le lien avec chaque maladie ne peut pas être prouvé. En 2023, ils avaient quand même parlé d’un « scandale sanitaire ».",
+   "s": [
+    1,
+    2,
+    4
+   ]
+  },
+  {
+   "t": "En mars 2025, la justice administrative a condamné l’État à indemniser onze personnes. L’État a formé un pourvoi.",
+   "s": [
+    3,
+    5
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2006",
+   "t": "Premières plaintes.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2008",
+   "t": "Ouverture d’une information judiciaire.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2023-01",
+   "t": "Non-lieu des juges d’instruction.",
+   "s": [
+    2,
+    4
+   ]
+  },
+  {
+   "d": "2025-03-11",
+   "t": "La cour administrative d’appel de Paris condamne l’État.",
+   "s": [
+    5
+   ]
+  },
+  {
+   "d": "2026-06-12",
+   "t": "Promulgation de la loi de reconnaissance.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "d": "2026-06-22",
+   "t": "Non-lieu confirmé en appel.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-etat",
+   "nom": "État",
+   "role": "Reconnu fautif par la justice administrative. Pourvoi en cours en octobre 2026.",
+   "etape": "responsabilité retenue, recours possible",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Le gouvernement",
+   "t": "Assure que son pourvoi ne remet en cause ni sa responsabilité ni l’indemnisation, mais certaines formulations de l’arrêt.",
+   "s": [
+    3
+   ]
+  },
+  {
+   "de": "Les avocats des plaignants",
+   "t": "Ont annoncé un pourvoi en cassation contre le non-lieu.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "limites": [
+  "Aucune personne ni entreprise n’a été renvoyée devant un tribunal.",
+  "Le résultat des deux pourvois n’est pas connu.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Affaire du chlordécone : la cour d’appel de Paris confirme le non-lieu",
+   "editeur": "Le Club des juristes",
+   "url": "https://www.leclubdesjuristes.com/en-bref/affaire-du-chlordecone-la-cour-dappel-de-paris-confirme-le-non-lieu-16523/",
+   "date": "2026-06-23",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 2,
+   "titre": "Confirmation du non-lieu par la cour d’appel de Paris",
+   "editeur": "Seban avocats",
+   "url": "https://www.seban-associes.avocat.fr/nouvelle-decision-dans-laffaire-du-chlordecone-confirmation-du-non-lieu-par-la-cour-dappel-de-paris/",
+   "date": "2026-07-03",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 3,
+   "titre": "L’État s’explique sur le pourvoi en cassation",
+   "editeur": "RCI",
+   "url": "https://rci.fm/node/5584003",
+   "date": "2026-10-06",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 4,
+   "titre": "Non-lieu dans l’enquête sur le chlordécone",
+   "editeur": "Public Sénat",
+   "url": "https://www.publicsenat.fr/actualites/societe/non-lieu-dans-l-enquete-sur-le-chlordecone-cela-va-faire-monter-la-defiance-envers",
+   "date": "2023-01-06",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 5,
+   "titre": "Question écrite n° 6852 et réponse du ministre",
+   "editeur": "Assemblée nationale",
+   "url": "https://www.assemblee-nationale.fr/dyn/17/questions/QANR5L17QE6852.pdf",
+   "primaire": true,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

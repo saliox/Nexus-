@@ -1,0 +1,179 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "titre": "Lafarge en Syrie : le cimentier condamné pour financement du terrorisme",
+ "domaine": "Sanctions internationales",
+ "date": "2026-04-13",
+ "accroche": "5,6 millions d’euros versés à trois groupes armés. Appels en cours.",
+ "procedure": "Condamnation en première instance, appels en cours",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "Le 13 avril 2026, le tribunal de Paris a déclaré Lafarge SA et huit autres prévenus coupables de financement d’une entreprise terroriste.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "L’ancien patron, Bruno Lafont, a été condamné à six ans de prison. Il a fait appel et a été remis en liberté le 26 mai, sous contrôle judiciaire.",
+   "s": [
+    1,
+    2,
+    4
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Le tribunal retient que 5 593 897 euros ont été versés à trois groupes armés, dont l’État islamique, pour que la cimenterie de Jalabiya continue à tourner.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "L’argent payait des laissez-passer, des intermédiaires, des droits de passage et des fournisseurs contrôlés par ces groupes.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "L’amende de la société est de 1,125 million d’euros. S’y ajoute une amende douanière de 4,57 millions, partagée avec quatre anciens responsables.",
+   "s": [
+    4
+   ]
+  },
+  {
+   "t": "L’enquête continue sur une autre accusation, plus grave : la complicité de crime contre l’humanité.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Le groupe avait déjà plaidé coupable aux États-Unis en 2022.",
+   "s": [
+    4
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2014-09-19",
+   "t": "L’État islamique prend l’usine.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2016-11-15",
+   "t": "Des associations et onze anciens salariés portent plainte.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-04-13",
+   "t": "Le tribunal condamne la société et huit personnes.",
+   "s": [
+    1,
+    3
+   ]
+  },
+  {
+   "d": "2026-05-26",
+   "t": "La cour d’appel remet deux anciens dirigeants en liberté, dans l’attente du procès en appel.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-lafarge-sa",
+   "nom": "Lafarge SA",
+   "role": "Société mère à l’époque des faits. Amende maximale.",
+   "etape": "condamnation non définitive",
+   "type": "personne",
+   "montant": 1125000
+  },
+  {
+   "id": "nom-bruno-lafont",
+   "nom": "Bruno Lafont",
+   "role": "Président-directeur général à l’époque des faits. Six ans de prison et 225 000 € d’amende. Il a fait appel.",
+   "etape": "condamnation non définitive",
+   "type": "personne",
+   "montant": 225000
+  },
+  {
+   "id": "siren-443232897",
+   "nom": "Association Sherpa",
+   "role": "Association à l’origine de la plainte de 2016.",
+   "etape": "partie plaignante",
+   "type": "organisation"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "La défense",
+   "t": "A plaidé un racket par les groupes armés et le rôle des services français. Le tribunal a écarté ces deux arguments.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "de": "L’avocate de Bruno Lafont",
+   "t": "A annoncé l’appel dès le jugement.",
+   "s": [
+    4
+   ]
+  }
+ ],
+ "limites": [
+  "Les sept autres personnes condamnées ne sont pas nommées ici.",
+  "Lafarge SA appartient depuis 2015 au groupe suisse Holcim. L’appel éventuel de la société n’a pas été vérifié.",
+  "La date du procès en appel n’a pas été retrouvée.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Communiqué sur le jugement du 13 avril 2026",
+   "editeur": "Tribunal judiciaire de Paris",
+   "url": "https://www.tribunal-de-paris.justice.fr/sites/default/files/2026-04/CP2026.04.13%2016e%20chb.pdf",
+   "date": "2026-04-13",
+   "primaire": true,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 2,
+   "titre": "Demandes de mise en liberté dans le dossier Lafarge",
+   "editeur": "Cour d’appel de Paris",
+   "url": "https://www.cours-appel.justice.fr/sites/default/files/2026-05/CP%202026-05-26%20LAFARGE.pdf",
+   "date": "2026-05-26",
+   "primaire": true,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 3,
+   "titre": "Pourquoi Lafarge a été condamnée pour financement du terrorisme",
+   "editeur": "Le Club des juristes",
+   "url": "https://www.leclubdesjuristes.com/societe/pourquoi-lafarge-a-ete-condamne-pour-financement-du-terrorisme-15429/",
+   "date": "2026-04-14",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 4,
+   "titre": "Lafarge reconnu coupable de financement du terrorisme en Syrie",
+   "editeur": "Batiweb",
+   "url": "https://www.batiweb.com/actualites/justice/lafarge-reconnu-coupable-de-financement-du-terrorisme-en-syrie-48588",
+   "date": "2026-04-13",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

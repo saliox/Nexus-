@@ -1,0 +1,100 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "Parti socialiste",
+  "La République en marche et Renaissance"
+ ],
+ "titre": "Besançon : Jean-Louis Fousseret condamné en appel, relaxé sur un point",
+ "domaine": "Corruption et probité",
+ "date": "2026-07-09",
+ "accroche": "Amende avec sursis pour prise illégale d’intérêts.",
+ "procedure": "Condamnation en appel",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "Le 9 juillet 2026, l’ancien maire de Besançon Jean-Louis Fousseret a été condamné en appel à 10 000 € d’amende avec sursis et deux ans d’inéligibilité, pour prise illégale d’intérêts.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Il est relaxé de l’accusation de détournement de fonds publics.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "En 2019, il avait licencié une collaboratrice qui allait se présenter aux élections municipales. Elle a perçu 82 750 € d’indemnités.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Pour la chambre régionale des comptes, elle aurait dû démissionner, sans indemnités.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Cette collaboratrice a été relaxée, en première instance puis en appel.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2024",
+   "t": "La chambre régionale des comptes publie son rapport.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-07-09",
+   "t": "Arrêt de la cour d’appel.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-jean-louis-fousseret",
+   "nom": "Jean-Louis Fousseret",
+   "role": "Maire de Besançon de 2001 à 2020, socialiste puis macroniste. Coupable de prise illégale d’intérêts, relaxé du reste.",
+   "etape": "condamnation non définitive",
+   "type": "personne",
+   "montant": 10000
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Son avocat",
+   "t": "Souligne l’absence de préjudice et d’enrichissement personnel. Il réfléchissait à un pourvoi.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Une seule source a été lue. Un éventuel pourvoi n’a pas été vérifié.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Amende avec sursis pour l’ex-maire de Besançon Jean-Louis Fousseret",
+   "editeur": "Blue News (Keystone-ATS)",
+   "url": "https://www.bluewin.ch/fr/infos/monde/amende-avec-sursis-pour-l-ex-maire-de-besan-on-jean-louis-fousseret-li.3522816",
+   "date": "2026-07-09",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

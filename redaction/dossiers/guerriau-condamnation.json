@@ -1,0 +1,109 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "titre": "Joël Guerriau condamné pour avoir drogué une femme à son insu",
+ "domaine": "Vie politique",
+ "date": "2026-01-27",
+ "accroche": "Quatre ans de prison, dont dix-huit mois ferme.",
+ "procedure": "Condamnation en première instance",
+ "preuve": "Source primaire consultée",
+ "resume": [
+  {
+   "t": "Le 27 janvier 2026, le tribunal de Paris a condamné Joël Guerriau, sénateur au moment des faits, à quatre ans de prison dont trente mois avec sursis.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Il a été jugé coupable d’avoir fait absorber de la MDMA à une femme, à son insu, pour commettre un viol ou une agression sexuelle.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Les faits datent du 14 novembre 2023, à son domicile.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Le tribunal a écarté la thèse d’un geste involontaire. Il s’appuie sur les déclarations de la plaignante, sur les circonstances et sur des recherches faites sur Internet.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Il est aussi condamné pour détention de stupéfiants et inéligible pendant cinq ans.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "L’exécution provisoire de la peine n’a pas été ordonnée.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2023-11-14",
+   "t": "Faits, au domicile du sénateur.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2025-06-24",
+   "t": "Renvoi devant le tribunal.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-01-27",
+   "t": "Condamnation.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "senat-11064N",
+   "nom": "Joël Guerriau",
+   "role": "Sénateur au moment des faits. Quatre ans de prison, dont trente mois avec sursis.",
+   "etape": "condamnation non définitive",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Joël Guerriau",
+   "t": "A plaidé un geste d’inadvertance. Le tribunal n’a pas retenu cette version.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Un appel éventuel n’a pas été vérifié : la condamnation est présentée comme non définitive par prudence.",
+  "La plaignante n’est pas nommée.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Communiqué sur le jugement du 27 janvier 2026",
+   "editeur": "Tribunal judiciaire de Paris",
+   "url": "https://www.tribunal-de-paris.justice.fr/sites/default/files/2026-04/CP2026.01.27%2010eme%20chambre.pdf",
+   "date": "2026-01-27",
+   "primaire": true,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

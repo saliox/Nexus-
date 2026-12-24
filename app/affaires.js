@@ -15,6 +15,7 @@ const SENS = { // ce que chaque étape veut dire, en une phrase
   'convention judiciaire d’intérêt public': 'Une amende payée pour éteindre les poursuites. Ce n’est pas une condamnation.',
   'sanction administrative contestée': 'Prononcée par une autorité, un recours est en cours.', 'sanction administrative définitive': 'Prononcée par une autorité, sans recours restant.',
   'sanction annulée': 'Un juge a annulé la sanction.', 'aucune procédure': 'Aucune procédure judiciaire connue.', 'suite inconnue': 'Nexus n’a pas retrouvé la suite de la procédure.',
+  'responsabilité retenue, recours possible': 'Un juge civil ou administratif a retenu une responsabilité. Ce n’est pas une condamnation pénale.', 'accord homologué par un juge': 'Un juge a validé un accord entre les parties. Ce n’est pas une condamnation.',
   'partie plaignante': 'A porté plainte ou demande réparation.', 'autorité': 'A enquêté ou rendu la décision.'
 };
 const NEUTRES = new Set(['autorité', 'partie plaignante']), maj = s => s[0].toUpperCase() + s.slice(1);

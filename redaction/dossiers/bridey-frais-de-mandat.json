@@ -1,0 +1,120 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "Parti socialiste",
+  "La République en marche et Renaissance"
+ ],
+ "titre": "Frais de mandat : Jean-Jacques Bridey condamné",
+ "domaine": "Corruption et probité",
+ "date": "2026-06-04",
+ "accroche": "Deux ans de prison avec sursis et 75 000 € d’amende.",
+ "procedure": "Condamnation en première instance",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "Le 4 juin 2026, le tribunal de Paris a condamné l’ancien député Jean-Jacques Bridey à deux ans de prison avec sursis pour détournement de fonds publics et concussion.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Il avait payé des dépenses personnelles avec l’argent prévu pour son mandat.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Les dépenses sans lien avec le mandat atteignent environ 145 000 €, qu’il doit rembourser à l’Assemblée nationale.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Il a aussi touché des indemnités d’élu au-delà du plafond légal.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Il doit payer 75 000 € d’amende et il est inéligible pendant cinq ans, avec effet immédiat.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Le signalement venait de la Haute Autorité pour la transparence de la vie publique.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2019-09",
+   "t": "Ouverture de l’enquête.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2026-04-02",
+   "t": "Procès.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2026-06-04",
+   "t": "Condamnation.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA672",
+   "nom": "Jean-Jacques Bridey",
+   "role": "Député de 2012 à 2022, élu socialiste puis La République en marche.",
+   "etape": "condamnation non définitive",
+   "type": "personne",
+   "montant": 75000
+  }
+ ],
+ "reponses": [],
+ "limites": [
+  "Sa réponse et un éventuel appel n’ont pas été retrouvés.",
+  "Le communiqué du tribunal n’a pas été retrouvé : le dossier s’appuie sur deux articles.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Quand des frais de mandat financent spa et vin",
+   "editeur": "Parlons politique",
+   "url": "https://www.parlons-politique.fr/actualite-nationale/quand-des-frais-de-mandat-financent-spa-et-vin-la-confiance-publique-vacille-et-lineligibilite-devient-un-signal-fort_20379/",
+   "date": "2026-06-04",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 2,
+   "titre": "Deux ans de prison avec sursis pour l’ex-député Jean-Jacques Bridey",
+   "editeur": "Bénin Web TV",
+   "url": "https://beninwebtv.bj/deux-ans-de-prison-avec-sursis-pour-lex-depute-lrem-jean-jacques-bridey-pour-detournement-de-fonds-publics/",
+   "date": "2026-06-04",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

@@ -1,0 +1,121 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "titre": "Yves Rocher jugé responsable après des licenciements de syndiqués en Turquie",
+ "domaine": "Travail",
+ "date": "2026-03-12",
+ "accroche": "Neuf anciens salariés indemnisés grâce à la loi sur la vigilance.",
+ "procedure": "Jugement civil, recours possible",
+ "preuve": "Source primaire consultée",
+ "resume": [
+  {
+   "t": "Le 12 mars 2026, le tribunal de Paris a jugé la société mère d’Yves Rocher en partie responsable du préjudice d’anciens salariés d’une filiale turque.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Ils avaient été licenciés en 2018 après l’arrivée d’un syndicat dans l’usine.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Une loi de 2017 oblige les grandes entreprises à prévenir les atteintes graves aux droits dans leurs filiales.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Pour le tribunal, les plans de 2017 et 2018 n’analysaient pas les risques dans les filiales.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Les neuf anciens salariés reçoivent 8 000 € au total, le syndicat turc 40 000 €.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Les demandes de 72 autres salariés sont rejetées : ils avaient déjà accepté un accord en 2019.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2018",
+   "t": "Vague de licenciements dans l’usine turque.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2019",
+   "t": "Accord avec la majorité des salariés licenciés.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2024",
+   "t": "Le groupe vend ses filiales turques.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-03-12",
+   "t": "Jugement.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "siren-876580077",
+   "nom": "Laboratoires de Biologie Végétale Yves Rocher",
+   "role": "Société mère du groupe Rocher.",
+   "etape": "responsabilité retenue, recours possible",
+   "type": "organisation"
+  },
+  {
+   "id": "siren-443232897",
+   "nom": "Association Sherpa",
+   "role": "L’une des associations à l’origine de l’action.",
+   "etape": "partie plaignante",
+   "type": "organisation"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "La société",
+   "t": "Soutenait que la loi turque s’appliquait et avoir réagi dès juin 2018 par un plan d’action.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Un éventuel appel n’a pas été vérifié.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Communiqué sur le jugement du 12 mars 2026",
+   "editeur": "Tribunal judiciaire de Paris",
+   "url": "https://www.tribunal-de-paris.justice.fr/sites/default/files/2026-04/CP%202026.03.12%20-%2034%C3%A8me%20chambre.pdf",
+   "date": "2026-03-12",
+   "primaire": true,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

@@ -1,0 +1,97 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "Parti socialiste"
+ ],
+ "titre": "Voyages et frais de représentation : deux enquêtes classées pour Anne Hidalgo",
+ "domaine": "Vie politique",
+ "date": "2026-11-19",
+ "accroche": "Absence d’infraction, selon le parquet financier.",
+ "procedure": "Classement sans suite",
+ "preuve": "Source primaire consultée",
+ "resume": [
+  {
+   "t": "Le 19 novembre 2026, le parquet national financier a classé sans suite deux enquêtes visant Anne Hidalgo, ancienne maire de Paris, pour absence d’infraction.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Elles portaient sur un voyage en Polynésie et en Nouvelle-Calédonie en 2023, et sur des frais de déplacement et de représentation.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Selon le parquet, ces voyages étaient conformes aux intérêts et aux compétences de la ville.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Pour celui de 2023, elle avait bien séparé le déplacement officiel du séjour privé qui a suivi.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Les frais de représentation des élus parisiens étaient systématiquement contrôlés par la ville. Aucun détournement n’a été trouvé.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2024-01-11",
+   "t": "Ouverture de la première enquête.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2025-10",
+   "t": "Ouverture de la seconde.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-11-19",
+   "t": "Classement des deux enquêtes.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "cand-anne-hidalgo",
+   "nom": "Anne Hidalgo",
+   "role": "Maire de Paris au moment des faits. Enquêtes terminées sans poursuites.",
+   "etape": "classement sans suite",
+   "type": "personne"
+  }
+ ],
+ "reponses": [],
+ "limites": [
+  "La réaction d’Anne Hidalgo n’a pas été retrouvée.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Communiqué sur les frais de représentation à Paris",
+   "editeur": "Parquet national financier",
+   "url": "https://www.tribunal-de-paris.justice.fr/sites/default/files/2026-11/261123_CP%20Frais%20de%20repr%C3%A9sentation%20Paris.pdf",
+   "date": "2026-11-23",
+   "primaire": true,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

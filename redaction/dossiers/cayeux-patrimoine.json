@@ -1,0 +1,162 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "Gouvernements d’Emmanuel Macron"
+ ],
+ "titre": "Caroline Cayeux condamnée pour fraude fiscale et déclaration mensongère",
+ "domaine": "Fiscalité",
+ "date": "2026-04-01",
+ "accroche": "Dix mois de prison avec sursis et 100 000 € d’amende.",
+ "procedure": "Condamnation après un plaider-coupable",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "Caroline Cayeux, ministre de juillet à novembre 2022, a été condamnée le 1er avril 2026 pour fraude fiscale et pour avoir menti sur sa déclaration de patrimoine.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "La peine : dix mois de prison avec sursis, 100 000 € d’amende et deux ans d’inéligibilité.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Selon le parquet, elle avait minoré son patrimoine d’environ 11,7 millions d’euros.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "La condamnation porte aussi sur l’impôt sur la fortune immobilière, de 2019 à 2022.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "t": "La Haute Autorité pour la transparence de la vie publique avait signalé les faits à la justice en novembre 2022.",
+   "s": [
+    1,
+    3
+   ]
+  },
+  {
+   "t": "Elle l’avait déjà alertée en 2021, quand Caroline Cayeux était maire de Beauvais.",
+   "s": [
+    3
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2022-11-28",
+   "t": "Démission du gouvernement.",
+   "s": [
+    3
+   ]
+  },
+  {
+   "d": "2022-11-29",
+   "t": "La Haute Autorité saisit la justice.",
+   "s": [
+    3
+   ]
+  },
+  {
+   "d": "2022-12-05",
+   "t": "Ouverture d’une enquête.",
+   "s": [
+    4
+   ]
+  },
+  {
+   "d": "2026-04-01",
+   "t": "Condamnation après un plaider-coupable.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA429862",
+   "nom": "Caroline Cayeux",
+   "role": "Ministre déléguée en 2022. A plaidé coupable de fraude fiscale et de déclaration mensongère.",
+   "etape": "condamnation définitive",
+   "type": "personne",
+   "montant": 100000
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Son avocate",
+   "t": "Dit qu’elle prend acte de la décision et souhaite tourner la page, tout en jugeant les méthodes d’évaluation discutables.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "de": "Caroline Cayeux",
+   "t": "Disait en 2022 avoir corrigé sa déclaration en tenant compte des observations de la Haute Autorité.",
+   "s": [
+    3,
+    4
+   ]
+  }
+ ],
+ "limites": [
+  "Le jugement n’a pas été lu. Aucun recours n’a été signalé.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "L’ex-ministre Caroline Cayeux condamnée pour fraude fiscale",
+   "editeur": "La Gazette France (AFP)",
+   "url": "https://www.lagazettefrance.fr/article/l-ex-ministre-caroline-cayeux-condamnee-pour-fraude-fiscale",
+   "date": "2026-05-11",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 2,
+   "titre": "Fraude fiscale et sous-évaluation du patrimoine : une ancienne ministre condamnée",
+   "editeur": "Econostrum",
+   "url": "https://econostrum.info/?p=135756",
+   "date": "2026-05-11",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 3,
+   "titre": "Patrimoine de Caroline Cayeux : la Haute Autorité saisit le procureur",
+   "editeur": "Public Sénat",
+   "url": "https://www.publicsenat.fr/article/politique/patrimoine-de-caroline-cayeux-la-haute-autorite-saisit-le-procureur-de-la",
+   "date": "2022-11-29",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 4,
+   "titre": "L’ex-ministre Cayeux visée par une enquête",
+   "editeur": "MoneyVox (AFP)",
+   "url": "https://www.moneyvox.fr/actu/92071/patrimoine-ex-ministre-cayeux-visee-par-une-enquete",
+   "date": "2023-03-08",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

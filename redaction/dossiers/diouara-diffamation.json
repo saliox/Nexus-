@@ -1,0 +1,106 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "La France insoumise"
+ ],
+ "titre": "La Courneuve : Aly Diouara condamné pour diffamation",
+ "domaine": "Vie politique",
+ "date": "2026-03-09",
+ "accroche": "500 € d’amende avec sursis. Relaxe sur une partie des faits.",
+ "procedure": "Condamnation en première instance",
+ "preuve": "Source primaire consultée",
+ "resume": [
+  {
+   "t": "Le 9 mars 2026, le tribunal de Paris a condamné le député Aly Diouara à 500 € d’amende avec sursis pour diffamation envers un adversaire aux élections municipales.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Il est relaxé pour les propos visant le président du département, en raison d’une erreur de qualification juridique.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Dans un communiqué du 23 février 2026, il accusait l’entourage de son adversaire d’avoir donné de l’argent et des colis alimentaires pour obtenir des votes.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Pour l’argent, le tribunal estime qu’il avait assez d’éléments pour en parler, dont un témoin direct.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Pour les colis alimentaires, il n’avait que des témoignages indirects ou anonymes.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2026-02-23",
+   "t": "Publication du communiqué.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-02-26",
+   "t": "Audience.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-03-09",
+   "t": "Condamnation.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA842155",
+   "nom": "Aly Diouara",
+   "role": "Député et tête de liste à La Courneuve. Coupable de diffamation, relaxé sur une partie.",
+   "etape": "condamnation non définitive",
+   "type": "personne",
+   "montant": 500
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Aly Diouara",
+   "t": "A maintenu ses accusations à l’audience et présenté un témoin.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Un appel éventuel n’a pas été vérifié.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Communiqué sur le jugement du 9 mars 2026",
+   "editeur": "Tribunal judiciaire de Paris",
+   "url": "https://www.tribunal-de-paris.justice.fr/sites/default/files/2026-04/CP2026.03.09.17%C3%A8me%20chambre.pdf",
+   "date": "2026-03-09",
+   "primaire": true,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

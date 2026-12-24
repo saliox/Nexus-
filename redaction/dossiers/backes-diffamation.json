@@ -1,0 +1,89 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "titre": "Nouvelle-Calédonie : Sonia Backès relaxée dans un procès en diffamation",
+ "domaine": "Vie politique",
+ "date": "2026-03-09",
+ "accroche": "Poursuivie pour l’expression « chef des terroristes ».",
+ "procedure": "Relaxe",
+ "preuve": "Source primaire consultée",
+ "resume": [
+  {
+   "t": "Le 9 mars 2026, le tribunal de Paris a relaxé Sonia Backès, présidente de la province Sud de Nouvelle-Calédonie.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Le dirigeant indépendantiste Christian Tein la poursuivait pour l’avoir appelé « chef des terroristes » à la radio.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Pour le tribunal, ces mots étaient virulents et outrageants, mais exprimaient une opinion politique et non un fait précis.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Il souligne que la justice ne reproche aucun acte de terrorisme à Christian Tein, qui pouvait être heurté par ces mots.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2024-09-03",
+   "t": "Propos tenus à l’antenne de RTL.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-03-09",
+   "t": "Relaxe.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA801872",
+   "nom": "Sonia Backès",
+   "role": "Présidente de la province Sud. Relaxée.",
+   "etape": "relaxe",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Christian Tein",
+   "t": "Estimait que ces mots l’accusaient d’être à la tête d’un groupe terroriste.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Un appel éventuel n’a pas été vérifié.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Communiqué sur le jugement concernant Sonia Backès",
+   "editeur": "Tribunal judiciaire de Paris",
+   "url": "https://www.tribunal-de-paris.justice.fr/sites/default/files/2026-04/CP2026.04.01%2017%C3%A8me%20chambre_0_0.pdf",
+   "date": "2026-04-01",
+   "primaire": true,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

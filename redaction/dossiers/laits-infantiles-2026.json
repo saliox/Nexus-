@@ -1,0 +1,117 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "titre": "Laits infantiles : cinq enquêtes ouvertes sur une toxine",
+ "domaine": "Consommation",
+ "date": "2026-02-13",
+ "accroche": "Produits de Nestlé, Lactalis, Danone, Babybio et La Marque en moins.",
+ "procedure": "Enquêtes préliminaires en cours",
+ "preuve": "Source primaire consultée",
+ "resume": [
+  {
+   "t": "Le 30 janvier 2026, le parquet de Paris a ouvert plusieurs enquêtes sur des laits infantiles contaminés par une toxine, la céréulide.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Cinq d’entre elles portent sur des laits distribués par Nestlé, Lactalis, Danone, Babybio et La Marque en moins.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Les enquêtes portent notamment sur une tromperie dangereuse pour la santé et sur un défaut de retrait ou de rappel.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "L’association Foodwatch et huit personnes ont porté plainte. Les familles ont constaté des vomissements.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "D’autres enquêtes, à Angers, Bordeaux et Blois, cherchent si des troubles graves ou des décès de nourrissons ont un lien avec ces laits. Ce lien n’est pas établi.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2026-01-30",
+   "t": "Ouverture des enquêtes à Paris.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-02-13",
+   "t": "Le parquet publie un communiqué.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "siren-542014428",
+   "nom": "Nestlé France",
+   "role": "Distributeur d’un lait visé par une enquête.",
+   "etape": "enquête",
+   "type": "organisation"
+  },
+  {
+   "id": "siren-331142554",
+   "nom": "Groupe Lactalis",
+   "role": "Distributeur d’un lait visé par une enquête.",
+   "etape": "enquête",
+   "type": "organisation"
+  },
+  {
+   "id": "siren-552032534",
+   "nom": "Danone",
+   "role": "Distributeur d’un lait visé par une enquête.",
+   "etape": "enquête",
+   "type": "organisation"
+  },
+  {
+   "id": "nom-babybio",
+   "nom": "Babybio",
+   "role": "Distributeur d’un lait visé par une enquête.",
+   "etape": "enquête",
+   "type": "personne"
+  },
+  {
+   "id": "nom-la-marque-en-moins",
+   "nom": "La Marque en moins",
+   "role": "Distributeur d’un lait visé par une enquête.",
+   "etape": "enquête",
+   "type": "personne"
+  }
+ ],
+ "reponses": [],
+ "limites": [
+  "Le communiqué cite des noms de groupes ou de marques, sans préciser la société exacte.",
+  "La réponse des entreprises n’a pas été cherchée dans la presse.",
+  "Aucune information postérieure à février 2026 n’a été vérifiée.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Communiqué de la procureure de Paris sur les laits infantiles",
+   "editeur": "Parquet de Paris",
+   "url": "https://www.tribunal-de-paris.justice.fr/sites/default/files/2026-02/2026-02-13%20-%20CP%20%20laits%20infantiles.pdf",
+   "date": "2026-02-13",
+   "primaire": true,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

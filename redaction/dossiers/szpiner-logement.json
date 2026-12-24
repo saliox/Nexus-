@@ -1,0 +1,106 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "UMP et Les Républicains"
+ ],
+ "titre": "Logement social à Paris : le sénateur Francis Szpiner mis en examen",
+ "domaine": "Corruption et probité",
+ "date": "2026-07-09",
+ "accroche": "Soupçon de corruption quand il était maire du 16e arrondissement.",
+ "procedure": "Mise en examen",
+ "preuve": "Source primaire consultée",
+ "resume": [
+  {
+   "t": "Le sénateur Francis Szpiner a été mis en examen le 9 juillet 2026 pour corruption passive.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Il est soupçonné d’avoir fait attribuer un logement social en échange de relations sexuelles, en 2023, quand il était maire du 16e arrondissement de Paris.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "La personne concernée est mise en examen pour corruption active.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Le bureau du Sénat a levé son immunité le 28 mai 2026 pour permettre une garde à vue.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "L’infraction est punie de dix ans de prison et d’un million d’euros d’amende au maximum.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2024-10-18",
+   "t": "Ouverture d’une enquête préliminaire.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2025-04-07",
+   "t": "Ouverture d’une information judiciaire.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-05-28",
+   "t": "Le Sénat lève son immunité.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-07-09",
+   "t": "Mise en examen.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "senat-21095P",
+   "nom": "Francis Szpiner",
+   "role": "Maire du 16e arrondissement au moment des faits. Corruption passive reprochée.",
+   "etape": "mise en examen",
+   "type": "personne"
+  }
+ ],
+ "reponses": [],
+ "limites": [
+  "Sa réponse n’a pas été retrouvée. La mise en examen n’est pas une condamnation.",
+  "La femme mise en examen n’est pas nommée.",
+  "Aucune information postérieure à juillet 2026 n’a été vérifiée.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Communiqué sur la mise en examen du 9 juillet 2026",
+   "editeur": "Parquet de Paris",
+   "url": "https://www.tribunal-de-paris.justice.fr/sites/default/files/2026-07/2026-07-16%20-%20CP%20mise%20en%20examen%20SZPINER.pdf",
+   "date": "2026-07-10",
+   "primaire": true,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

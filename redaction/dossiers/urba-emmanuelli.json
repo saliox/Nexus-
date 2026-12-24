@@ -1,0 +1,147 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "Parti socialiste"
+ ],
+ "titre": "Affaire Urba : le financement caché du Parti socialiste",
+ "domaine": "Financement politique",
+ "date": "1997-12",
+ "accroche": "L’ancien trésorier Henri Emmanuelli condamné définitivement.",
+ "procedure": "Condamnation définitive",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "En décembre 1997, la Cour de cassation a confirmé la condamnation d’Henri Emmanuelli, ancien trésorier du Parti socialiste, dans l’affaire Urba.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Des entreprises payaient un bureau d’études lié au parti pour obtenir des marchés publics dans des mairies socialistes.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "La peine : dix-huit mois de prison avec sursis, 30 000 francs d’amende et deux ans de privation de droits civiques.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Selon le tribunal, il n’avait pas eu l’argent en main, mais avait participé en connaissance de cause.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "La loi de janvier 1990 avait amnistié les financements politiques illégaux, mais pas le trafic d’influence.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Un système comparable, Gifco, existait pour le Parti communiste.",
+   "s": [
+    3
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "1989-04",
+   "t": "La police saisit les comptes d’Urba.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "1992-07",
+   "t": "Mise en cause d’Henri Emmanuelli.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "1995-05",
+   "t": "Condamnation en première instance.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "1996-03-13",
+   "t": "La cour d’appel de Rennes alourdit la peine.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "1997-12",
+   "t": "Condamnation définitive. Il quitte ses mandats.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA1252",
+   "nom": "Henri Emmanuelli",
+   "role": "Trésorier du Parti socialiste. Coupable de recel de trafic d’influence.",
+   "etape": "condamnation définitive",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Henri Emmanuelli",
+   "t": "Affirmait ignorer le détail des activités d’Urba et désignait le patron de la société comme responsable.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Les autres personnes jugées dans les différents volets ne sont pas traitées ici.",
+  "Public Sénat parle de complicité de trafic d’influence, l’Assemblée nationale de recel. Le dossier suit l’Assemblée.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Biographie d’Henri Emmanuelli, base Sycomore",
+   "editeur": "Assemblée nationale",
+   "url": "https://www2.assemblee-nationale.fr/sycomore/fiche/2824?legislature=58",
+   "primaire": true,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 2,
+   "titre": "Henri Emmanuelli, la gauche au cœur",
+   "editeur": "Public Sénat (AFP)",
+   "url": "https://www.publicsenat.fr/actualites/politique/henri-emmanuelli-la-gauche-au-coeur-57581",
+   "date": "2017-03-21",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 3,
+   "titre": "La corruption, Journal de l’année 1993",
+   "editeur": "Larousse",
+   "url": "https://www.larousse.fr/archives/journaux_annee/1993/79/la_corruption",
+   "date": "1993",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

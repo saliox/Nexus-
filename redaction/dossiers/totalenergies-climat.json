@@ -1,0 +1,156 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "titre": "TotalEnergies : deux jugements sur sa communication et son plan climat",
+ "domaine": "Environnement",
+ "date": "2026-06-25",
+ "accroche": "Publicité jugée trompeuse. Plan de vigilance à compléter.",
+ "procedure": "Jugements civils, recours possibles",
+ "preuve": "Source primaire consultée",
+ "resume": [
+  {
+   "t": "En octobre 2025, le tribunal de Paris a jugé trompeuses des phrases de TotalEnergies sur la neutralité carbone.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "En juin 2026, il lui a ordonné de compter aussi les émissions des clients qui brûlent son pétrole et son gaz dans son plan de vigilance.",
+   "s": [
+    3
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Le premier jugement reproche au groupe de ne pas avoir dit qu’il continuait à augmenter sa production de pétrole et de gaz.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "TotalEnergies et sa filiale d’électricité et de gaz doivent verser 8 000 € à chacune des trois associations. Leurs autres demandes ont été rejetées.",
+   "s": [
+    1,
+    2,
+    4
+   ]
+  },
+  {
+   "t": "Le second jugement donne six mois au groupe pour compléter son plan. Il précise que l’entreprise n’est pas responsable, à elle seule, du changement climatique.",
+   "s": [
+    3
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2022",
+   "t": "Trois associations saisissent le tribunal sur la publicité.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2025-10-23",
+   "t": "Jugement sur la publicité.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-06-25",
+   "t": "Jugement sur le plan de vigilance.",
+   "s": [
+    3
+   ]
+  },
+  {
+   "d": "2027-01-21",
+   "t": "Date prévue pour contrôler le nouveau plan.",
+   "s": [
+    3
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "siren-542051180",
+   "nom": "TotalEnergies SE",
+   "role": "Pratiques commerciales trompeuses, puis plan de vigilance incomplet.",
+   "etape": "responsabilité retenue, recours possible",
+   "type": "organisation"
+  },
+  {
+   "id": "siren-442395448",
+   "nom": "TotalEnergies Électricité et Gaz France",
+   "role": "Filiale. Pratiques commerciales trompeuses.",
+   "etape": "responsabilité retenue, recours possible",
+   "type": "organisation"
+  },
+  {
+   "id": "siren-443232897",
+   "nom": "Association Sherpa",
+   "role": "L’une des associations à l’origine de l’action sur le plan de vigilance.",
+   "etape": "partie plaignante",
+   "type": "organisation"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "TotalEnergies",
+   "t": "Relève que l’essentiel des demandes des associations a été rejeté en 2025.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "limites": [
+  "Un éventuel appel contre ces deux jugements n’a pas été vérifié.",
+  "La réponse du groupe au jugement de 2026 n’a pas été retrouvée.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Communiqué sur le jugement du 23 octobre 2025",
+   "editeur": "Tribunal judiciaire de Paris",
+   "url": "https://www.tribunal-de-paris.justice.fr/sites/default/files/2025-10/Communiqu%C3%A9%20Greenpeace%20Amis%20de%20la%20Terre%20et%20Notre%20Affaire%20%C3%A0%20Tous%20c.%20Totalenergies%2023102025.pdf",
+   "date": "2025-10-23",
+   "primaire": true,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 2,
+   "titre": "TotalEnergies partiellement condamnée",
+   "editeur": "Public Sénat",
+   "url": "https://www.publicsenat.fr/actualites/environnement/proces-de-totalenergies-la-multinationale-partiellement-condamnee-pour-greenwashing",
+   "date": "2025-10-23",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 3,
+   "titre": "Communiqué sur le jugement du 25 juin 2026",
+   "editeur": "Tribunal judiciaire de Paris",
+   "url": "https://www.tribunal-de-paris.justice.fr/sites/default/files/2026-06/CP%2025.06.2026%2034%C3%A8me%20chambre.pdf",
+   "date": "2026-06-25",
+   "primaire": true,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 4,
+   "titre": "Dispositif de la décision du 23 octobre 2025",
+   "editeur": "TotalEnergies",
+   "url": "https://www.totalenergies.fr/fileadmin/Digital/Documents-contractuels/Dispositif.pdf",
+   "date": "2025-10-23",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

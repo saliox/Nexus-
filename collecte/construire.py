@@ -525,7 +525,8 @@ def votes_europe(F, alias, rec):
     """Un fichier commun et un ruban par élu. Un parti est reconnu par son sigle officiel, table publiée ici."""
     C = (rec.get('europe_votes') or {'annexes': {}})['annexes'].get('cache') or {}
     if not C.get('votes'): return 0
-    T = C.get('titres', {}); ecrire(SORTIE / 'votes' / 'europe.json', {'votes': [[v[0], v[1], T.get(v[3]) or v[2], v[3], v[4], v[5], v[6], v[7], v[8], 0 if T.get(v[3]) else 1] for v in C['votes']], 'partis': C['partis'], 'noms': C['noms']})
+    T = C.get('titres', {}); ecrire(SORTIE / 'votes' / 'europe.json', {'votes': [[v[0], v[1], T.get(v[3]) or v[2], v[3], v[4], v[5], v[6], v[7], v[8], 0 if T.get(v[3]) else 1] for v in C['votes']], 'noms': C['noms']})
+    for g, X in C['partis'].items(): ecrire(SORTIE / 'votes' / 'europe' / 'partis' / f'{g}.json', X)  # un fichier par parti : une fiche n'ouvre que le sien
     n = 0
     for m, ruban in C['elus'].items():
         if (id := alias.get(m, m)) in F: F[id]['veu'] = 1; n += 1; ecrire(SORTIE / 'votes' / 'europe' / f'{id}.json', ruban)

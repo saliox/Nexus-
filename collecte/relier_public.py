@@ -113,7 +113,7 @@ def enquetes(F, alias, rec, ecrire):
         N = [n for n in (re.sub(r'^(?:MM?\.|Mmes?) ', '', n).strip() for n in re.split(r', | et ', x or '')) if ' ' in n]; ids = [{i for i, a, b in S.get(norm(n), []) if d and a <= d <= b} for n in N]
         return [[next(iter(i)) if len(i) == 1 else None, n] for n, i in zip(N, ids)]
     for d, t, u, rap in C['senat']: L.append(['s', d or '', t, u, None, rapporteurs(rap, d)])
-    net = lambda t: (lambda x: x[:1].upper() + x[1:])(re.sub(r"^(?:Commission d.enqu[êe]te (?:parlementaire )?)?(?:(?:relatives? (?:à|aux|au)|relative|sur|portant sur|visant [àa]|concernant|charg[ée]e d.examiner|charg[ée]e de) )?", '', t, flags=re.I).strip(' :-"«»'))
+    net = lambda t: (lambda x: x[:1].upper() + x[1:])(re.sub(r"^(?:(?:Commission )?d.enqu[êe]te (?:parlementaire )?)?(?:(?:relatives? (?:à|aux|au)|relative|sur|portant sur|visant [àa]|concernant|charg[ée]e d.examiner|charg[ée]e de) )?", '', t, flags=re.I).strip(' :-"«»'))
     for x in L: x[2] = net(x[2])
     ecrire('enquetes.json', sorted(L, key=lambda x: x[1], reverse=True)); print("commissions d'enquête :", Counter(x[0] for x in L), sum(1 for x in L if x[4]), 'avec une fiche')
 

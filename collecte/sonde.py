@@ -24,58 +24,35 @@ def tenter(d):
     return out
 
 
-PAGES = '''lafarge-cp|https://www.tribunal-de-paris.justice.fr/sites/default/files/2026-04/CP2026.04.13%2016e%20chb.pdf
-lafarge-cdj|https://www.leclubdesjuristes.com/societe/pourquoi-lafarge-a-ete-condamne-pour-financement-du-terrorisme-15429/
-lafarge-ji|https://www.justiceinfo.net/fr/157837-verdict-implacable-cimentier-lafarge.html
-lafarge-bat|https://www.batiweb.com/actualites/justice/lafarge-reconnu-coupable-de-financement-du-terrorisme-en-syrie-48588
-ft-cdj|https://www.leclubdesjuristes.com/societe/affaire-france-telecom-le-harcelement-moral-institutionnel-une-realite-penalement-sanctionnee-9122/
-ft-bercy|https://www.economie.gouv.fr/node/3232917
-ft-cass|https://www.courdecassation.fr/toutes-les-actualites/2025/01/21/harcelement-moral-institutionnel
-rio-ca|https://www.cours-appel.justice.fr/sites/default/files/2026-05/20260521%20Rio%20Paris%20Notions%20cl%C3%A9s.pdf
-rio-airbus|https://www.airbus.com/en/newsroom/press-releases/2026-05-af447-flight-airbus-to-lodge-appeal-with-the-court-of-cassation-following-paris-court-of-appeal
-rio-em|https://www.economiematin.fr/vol-rio-paris-airbus-air
-diesel-cdj|https://www.leclubdesjuristes.com/en-bref/dieselgate-renault-renvoye-devant-le-tribunal-correctionnel-de-paris-17159/
-diesel-fca|https://journalauto.com/constructeurs/dieselgate-ex-fca-renvoye-en-correctionnelle-en-france/
-diesel-vw|https://journalauto.com/constructeurs/dieselgate-volkswagen-conteste-la-procedure-penale-francaise/
-lactalis-lfa|https://www.lafranceagricole.fr/lactalis/article/837448/lactalis-mis-en-examen-apres-le-scandale-du-lait-contamine
-lactalis-e1|https://www.europe1.fr/node/54322
-lactalis-qdm|https://www.lequotidiendumedecin.fr/archives/affaire-lactalis-lenquete-transmise-un-juge-dinstruction
-lactalis-eurofins|https://www.reussir.fr/lesmarches/salmonelles-craon-lactalis-assigne-eurofins
-chlor-cdj|https://www.leclubdesjuristes.com/en-bref/affaire-du-chlordecone-la-cour-dappel-de-paris-confirme-le-non-lieu-16523/
-chlor-seban|https://www.seban-associes.avocat.fr/nouvelle-decision-dans-laffaire-du-chlordecone-confirmation-du-non-lieu-par-la-cour-dappel-de-paris/
-chlor-rep|https://reporterre.net/Scandale-du-chlordecone-Nous-faisons-face-a-un-Etat-tricheur-empoisonneur-et-criminel
-chlor-rci|https://rci.fm/node/5584003
-chlor-ps|https://www.publicsenat.fr/actualites/societe/non-lieu-dans-l-enquete-sur-le-chlordecone-cela-va-faire-monter-la-defiance-envers
-bollore-cdj|https://www.leclubdesjuristes.com/justice/affaire-bollore-au-togo-le-proces-pour-corruption-dagent-public-etranger-arrive-a-bon-port-18572/
-bollore-occrp|https://www.occrp.org/en/news/french-prosecutors-seek-four-year-suspended-sentence-for-vincent-bollore-in-bribery-trial
-bollore-dh|https://www.dhnet.be/dernieres-depeches/2026/12/07/rattrape-par-ses-affaires-africaines-vincent-bollore-juge-pour-corruption-W5UREZNQMJFO5KD3ZGQMVVGTCM/
-bollore-dh2|https://www.dhnet.be/dernieres-depeches/2026/12/14/juge-pour-corruption-bollore-defend-le-recrutement-dun-frere-du-president-togolais-4LR25K3YOJGK7MB5VYIJOVNPZQ/
-rn-dh|https://www.dhnet.be/dernieres-depeches/2026/12/04/enquete-sur-les-campagnes-du-rn-deux-anciens-proches-de-marine-le-pen-mis-en-examen-F2HPOZXGQ5FFTAVDV5FK2TZUVY/
-rn-sud|https://www.sudradio.fr/societe/enquete-sur-les-campagnes-electorales-du-rn-loustau-poursuivi-chatillon-aussi-presente-a-la-justice
-rn-ps|https://www.publicsenat.fr/actualites/politique/perquisitions-au-rn-que-dit-la-loi-sur-les-prets-de-personnes-privees-aux-partis-politiques
-rn-pj|https://lepetitjournal.com/fil-afp/le-rn-perquisitionne-dans-une-enquete-sur-le-financement-de-ses-campagnes-electorales-418194
-rn-fuites|https://www.sudradio.fr/societe/le-rn-au-coeur-dune-nouvelle-enquete-autour-de-fuites-impliquant-un-prefet
-cayeux-gz|https://www.lagazettefrance.fr/article/l-ex-ministre-caroline-cayeux-condamnee-pour-fraude-fiscale
-cayeux-eco|https://econostrum.info/?p=135756
-cayeux-ps|https://www.publicsenat.fr/article/politique/patrimoine-de-caroline-cayeux-la-haute-autorite-saisit-le-procureur-de-la
-cayeux-mv|https://www.moneyvox.fr/actu/92071/patrimoine-ex-ministre-cayeux-visee-par-une-enquete
-cayeux-pol|https://www.politis.fr/articles/2026/05/lex-ministre-caroline-cayeux-epinglee-pour-fraude-fiscale/
-benguigui|https://www.publicsenat.fr/actualites/politique/declaration-de-patrimoine-yamina-benguigui-definitivement-condamnee-80064
-lagarde-e1|https://www.europe1.fr/node/73896
-marsaud|https://www.publicsenat.fr/article/politique/l-ex-depute-alain-marsaud-condamne-pour-l-emploi-fictif-de-sa-fille-136447
-balkany-cdj|https://www.leclubdesjuristes.com/en-bref/patrick-balkany-condamne-a-de-la-prison-ferme-pour-detournement-de-fonds-publics-16071/
-balkany-blick|https://www.blick.ch/fr/monde/france/france-prison-ferme-pour-balkany-sans-mandat-de-depot-id21984731.html
-amiante-qdm|https://www.lequotidiendumedecin.fr/sante-societe/democratie-sanitaire/amiante-non-lieu-definitif-dans-le-dossier-eternit
-amiante-gz|https://www.lagazettefrance.fr/article/amiante-sur-le-campus-parisien-de-jussieu-la-cour-de-cassation-valide-definitivement-le-non-lieu
-amiante-an|https://www.assemblee-nationale.fr/dyn/17/questions/QANR5L17QE926.pdf
-amiante-cp|https://journals.openedition.org/champpenal/12794
-buitoni-lt|https://www.letemps.ch/economie/nestle-france-annonce-sa-mise-en-examen-dans-l-enquete-sur-le-scandale-des-pizzas-buitoni
-buitoni-abc|https://www.abcbourse.com/marches/scandale-des-pizzas-contaminees-nestle-france-mis-en-examen_636265
-buitoni-fsn|https://www.foodsafetynews.com/2024/07/nestle-france-faces-charges-in-buitoni-case/
-benalla-ps|https://www.publicsenat.fr/actualites/institutions/alexandre-benalla-condamne-en-appel-3-ans-de-prison-dont-1-an-ferme
-benalla-mdd|https://www.lemondedudroit.fr/judiciaire/326-droit-penal/93634-affaire-benalla-confirmation-des-condamnations-penales-pour-les-violences-du-1er-mai-2018.html
-benalla-ps2|https://www.publicsenat.fr/actualites/politique/affaire-benalla-l-ancien-charge-de-mission-de-l-elysee-condamne-a-trois-ans-de
-benalla-e1|https://www.europe1.fr/node/14736'''
+PAGES = '''guerriau|https://www.tribunal-de-paris.justice.fr/sites/default/files/2026-04/CP2026.01.27%2010eme%20chambre.pdf
+syndicat|https://www.tribunal-de-paris.justice.fr/sites/default/files/2026-04/CP2026.04.16%2032eme%20chambre.pdf
+asselineau|https://www.sudradio.fr/societe/agression-et-harcelement-sexuels-francois-asselineau-renvoye-en-proces
+takieddine|https://www.leclubdesjuristes.com/en-bref/affaire-de-la-fausse-retractation-de-ziad-takieddine-nicolas-sarkozy-carla-bruni-et-mimi-marchand-renvoyes-en-proces-en-2027-18663/
+hassan-cdj|https://www.leclubdesjuristes.com/en-bref/rima-hassan-condamnee-a-six-mois-de-prison-avec-sursis-pour-apologie-du-terrorisme-18751/
+hassan-em|https://www.economiematin.fr/?p=245289
+hassan-pm|https://www.parismatch.be/actualites/monde/2026/11/30/rima-hassan-condamnee-a-six-mois-de-prison-avec-sursis-pour-apologie-du-terrorisme-FY4L4BJI5RFE5J6U6VTQVYV6YI/
+hassan-lnt|https://lanouvelletribune.info/2026/11/malgre-sa-condamnation-rima-hassan-echappe-a-lineligibilite-requise-par-le-parquet
+bridey-pp|https://www.parlons-politique.fr/actualite-nationale/quand-des-frais-de-mandat-financent-spa-et-vin-la-confiance-publique-vacille-et-lineligibilite-devient-un-signal-fort_20379/
+bridey-bw|https://beninwebtv.bj/deux-ans-de-prison-avec-sursis-pour-lex-depute-lrem-jean-jacques-bridey-pour-detournement-de-fonds-publics/
+menard|https://www.maire-info.com/imprimer2.php?param=31348
+fousseret|https://www.bluewin.ch/fr/infos/monde/amende-avec-sursis-pour-l-ex-maire-de-besan-on-jean-louis-fousseret-li.3522816
+fousseret-tj|https://www.cours-appel.justice.fr/sites/default/files/2025-12/TJ_Besancon_51125.pdf
+laabid|https://www.publicsenat.fr/actualites/non-classe/condamne-a-une-peine-d-ineligibilite-mustapha-laabid-fait-appel-et-reste-depute
+urba-ps|https://www.publicsenat.fr/actualites/politique/l-ancien-president-de-l-assemblee-nationale-henri-emmanuelli-est-mort-57583
+urba-ps2|https://www.publicsenat.fr/actualites/politique/henri-emmanuelli-la-gauche-au-coeur-57581
+urba-lar|https://www.larousse.fr/archives/journaux_annee/1993/79/la_corruption
+urba-lar96|https://www.larousse.fr/archives/journaux_annee/1996/132/reprise_reprises
+urba-lar95|https://www.larousse.fr/archives/journaux_annee/1995/83/corruption_l_annee_de_tous_les_scandales
+urba-an|https://www2.assemblee-nationale.fr/sycomore/fiche/2824?legislature=58
+urba-it|https://www.irishtimes.com/news/emmanuelli-appeals-verdict-1.35515
+total-cp|https://www.tribunal-de-paris.justice.fr/sites/default/files/2025-10/Communiqu%C3%A9%20Greenpeace%20Amis%20de%20la%20Terre%20et%20Notre%20Affaire%20%C3%A0%20Tous%20c.%20Totalenergies%2023102025.pdf
+total-ps|https://www.publicsenat.fr/actualites/environnement/proces-de-totalenergies-la-multinationale-partiellement-condamnee-pour-greenwashing
+total-disp|https://www.totalenergies.fr/fileadmin/Digital/Documents-contractuels/Dispositif.pdf
+diouara|https://www.actu-juridique.fr/penal/flash-le-depute-lfi-aly-diouara-condamne-pour-avoir-diffame-son-rival-socialiste/
+orpea-koh|https://kohenavocats.fr/?p=2116039
+orpea-bs|https://www.boursorama.com/actualite-economique/actualites/deux-anciens-dirigeants-d-orpea-places-en-detention-provisoire-9825f1bab9f23ce0e2cd8f34f368f035
+ft-mdd|https://www.lemondedudroit.fr/droit-a-entreprises/social/285-relations-individuelles/96738-harcelement-moral-institutionnel.html
+bareges|https://www.actu-juridique.fr/penal/montauban-du-detournement-de-fonds-publics-au-detournement-du-debat-penal/'''
 
 
 @essai
@@ -92,6 +69,20 @@ def lectures():
             return k, d + [x for x in T if len(x) > 55][:45]
         except Exception as e: return k, repr(e)[:200]
     with ThreadPoolExecutor(6) as X: return dict(X.map(un, PAGES.splitlines()))
+
+
+@essai
+def eco4():
+    out = {}
+    def ods(u):
+        b = telecharger(u, essais=2, delai=90); return b
+    b = ods('https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/plf2023_voies_et_moyens_t2_liste_des_depenses_fiscales/attachments/plf2023_voies_et_moyens_t2_liste_des_depenses_fiscales_xlsx')
+    from campagnes import lignes_xlsx as lire_xlsx
+    try: L = list(lire_xlsx(b)); out['niches'] = [len(L), L[:8], L[200:203]]
+    except Exception as e: out['niches'] = repr(e)
+    for q in ('europeennes', 'legislatives', 'regionales', 'departementales'):
+        r = json.loads(telecharger('https://www.data.gouv.fr/api/1/datasets/?page_size=30&organization=534fff91a3a7292c64a77f53&q=' + q, essais=2, delai=40)); out[q] = [[d['title'][:120], d['id'], len(d['resources'])] for d in r['data']]
+    return out
 
 
 def lancer(g):

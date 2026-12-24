@@ -114,6 +114,11 @@ def maintenant():
     return datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%MZ')
 
 
+def frais(cache, version, jours):
+    """Vrai si la copie gardée est de la bonne version et assez récente pour ne pas relire la source."""
+    return bool(cache) and cache.get('version') == version and (date.today() - date.fromisoformat(cache['le'])).days < jours
+
+
 class Recolte:
     """Ce que rend un collecteur : fiches, relations, et compte rendu."""
 

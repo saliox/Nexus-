@@ -36,38 +36,59 @@ def ligne_csv(b, sep=',', n=3):
     t = texte(b); L = list(csv.reader(io.StringIO(t), delimiter=sep)); return [len(L), L[:n]]
 
 
-@essai
-def interieur():
-    """Tous les jeux électoraux du ministère de l'Intérieur."""
-    out = []
-    for n in range(1, 12):
-        d = j(f'https://www.data.gouv.fr/api/1/datasets/?organization=534fff91a3a7292c64a77f02&page_size=100&page={n}') if n else {}
-        out += [[x['id'], x['title'][:110], [[r['id'], r['url'][-90:], r.get('filesize')] for r in x['resources']][:12]] for x in d['data'] if re.search('résident|unicipal|uropé', x['title'])]
-        if not d.get('next_page'): break
-    return [n, out]
+def essayer(nom, *args):
+    import importlib; t = time.time(); m = importlib.import_module(nom); r = m.collecter(*args); return r.notes, round(time.time() - t), r.annexes
 
 
 @essai
-def organisme():
-    d = j('https://www.data.gouv.fr/api/1/datasets/6682d0c255dcda5df20b1d90/'); o = d['organization']; out = [o['id'], o['name']]
-    for t in ('présidentielle', 'municipales 2026', 'européennes 2024'):
-        x = j(f"https://www.data.gouv.fr/api/1/datasets/?organization={o['id']}&page_size=40&q={Q(t)}"); out.append([[y['id'], y['title'][:110], [[r['url'][-100:], r.get('filesize')] for r in y['resources']][:12]] for y in x['data']])
-    return out
+def e_pres():
+    n, t, a = essayer('presidentielles', None); out = {}
+    for an, T in sorted(a['cache']['X'].items()):
+        for k, (C, D, noms) in sorted(T.items()):
+            tot = [sum(v[j] for v in D.values()) for j in range(3 + len(C))]; out[f'{an}-{k}'] = [len(D), tot[:3], [[c, tot[3 + j], round(tot[3 + j] / tot[2] * 100, 2)] for j, c in enumerate(C)]]
+    return [n, t, out, {c: noms[c] for c in noms}]
 
 
 @essai
-def cada_objets():
-    d = j('https://www.data.gouv.fr/api/1/datasets/avis-et-conseils-de-la-cada/'); r = next(r for r in d['resources'] if 'consolid' in r['title']); csv.field_size_limit(10**8); L = list(csv.DictReader(io.StringIO(texte(telecharger(r['url'])))))
-    import random; random.seed(3); E = random.sample(L, 14)
-    return {'licence': d.get('license'), 'types': Counter(x['Type'] for x in L).most_common(5), 'ans': sorted(Counter(x['Séance'][-4:] for x in L).items()), 'objet_vide': sum(not x['Objet'].strip() for x in L), 'admins': len(Counter(x['Administration'] for x in L)), 'admins3': sum(v > 2 for v in Counter(x['Administration'] for x in L).values()), 'top': Counter(x['Administration'] for x in L).most_common(30), 'sens': Counter(y.split('/')[0].strip() for x in L for y in x['Sens et motivation'].split(', ')).most_common(15), 'theme': Counter(x['Thème et sous thème'].split('/')[0].strip() for x in L).most_common(20), 'ex': [[x['Numéro de dossier'], x['Administration'], x['Séance'], x['Objet'][:300], x['Avis'][:700]] for x in E]}
+def e_cada():
+    n, t, a = essayer('cada', None); c = a['cache']; import random; random.seed(5); K = random.sample(list(c['A']), 25); G = sorted(c['A'].items(), key=lambda x: -sum(x[1][1].values()))
+    return [n, t, c['ans'], c['themes'], [[k, v[0], v[1], v[2][:2]] for k, v in G[:12]], [[c['A'][k][0], c['A'][k][2][:1]] for k in K], len(json.dumps(c)), sum(sum(v[1].values()) > 2 for v in c['A'].values())]
 
 
 @essai
-def page_cada():
-    out = []
-    for u in ('https://cada.data.gouv.fr/20230722/', 'https://cada.data.gouv.fr/202307220/', 'https://www.cada.fr/202307220', 'https://www.cada.fr/20230722'):
-        try: out.append([u, propre(re.sub('<[^>]+>', ' ', texte(telecharger(u, essais=1, delai=30))))[:200]])
-        except Exception as e: out.append([u, repr(e)])
+def e_sante():
+    n, t, a = essayer('sante', None); c = a['cache']; S = lambda k: sorted((b for b in c['B'] if b[0] == k), key=lambda b: -b[4])
+    return [n, t, c['T'], {k: [len(S(k)), [b[:7] + [b[7][:2]] for b in S(k)[:10]]] for k in ('PRE', 'AUS', 'FON', 'APS', 'PMO')}, sorted(((e[0], e[1], sum(v[1] for v in e[2].values()), sum(v[2] for v in e[2].values())) for e in c['E'].values()), key=lambda e: -e[2])[:15]]
+
+
+@essai
+def e_ega():
+    n, t, a = essayer('egapro', None); return [n, t, list(a['cache']['A'].items())[:4], a['cache']['A'].get('652014051')]
+
+
+@essai
+def e_rappels():
+    n, t, a = essayer('rappels'); c = a['rappels']; return [n, t, c['ans'], c['cats'], c['risques'], [[k, v[0], len(v[1]), v[1][:1]] for k, v in sorted(c['M'].items(), key=lambda x: -len(x[1][1]))[:12]]]
+
+
+@essai
+def e_enq():
+    n, t, a = essayer('enquetes', None); c = a['cache']; return [n, t, {k: v[:3] for k, v in c['an'].items()}, c['senat'][:4], c['senat'][-4:], sum(x[0] is None for x in c['senat'])]
+
+
+@essai
+def e_fin():
+    import json as J, urllib.request; b = urlopen(Request('https://saliox.github.io/Nexus-/donnees/index-organisations.json', headers=UA), timeout=60).read(); S = sorted(set(re.findall(r'siren-(\\d{9})', b.decode())))[:3000]
+    n, t, a = essayer('finances', None, {'x': {'fiches': {'siren-' + s: 1 for s in S} | {'siren-652014051': 1, 'siren-300349636': 1, 'siren-552032534': 1}}}); c = a['cache']
+    return [len(S), n, t, [c['A'].get(k) for k in ('652014051', '300349636', '552032534')], list(c['A'].items())[:3]]
+
+
+@essai
+def municipales():
+    out = {}
+    for id in ('69c17fed9f18c7781fd11a14', '69b82a7de5d58cc06ad35ce0'):
+        for f in j(f'https://www.data.gouv.fr/api/1/datasets/{id}/')['resources']:
+            if re.search(r'municipales-2026-resultats-communes', f['url']): L = texte(telecharger(f['url'])).splitlines(); out[f['url']] = [len(L), L[0][:1500], L[1][:700], L[4000][:900]]
     return out
 
 

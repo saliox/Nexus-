@@ -820,6 +820,7 @@ def principal():
     ecrire(SORTIE / 'autorites.json', {'cnil': (rec.get('cnil') or {'annexes': {}})['annexes'].get('cnil'), 'decisions': sorted(([id, f['n'], f.get('genre') or 'adlc', f.get('date'), f.get('total') or 0, f.get('recours', 0), [[r[2], r[3]] for r in rel[id] if r[0] in ('sanction', 'convention')], f['liens']] for id, f in F.items() if f['t'] == 'decision'), key=lambda x: (x[3] or '', x[0]), reverse=True)})
     ecrire(SORTIE / 'sondages.json', tab_sondages)
     possedes = relier_registres.medias_possedes(F, R); ecrire(SORTIE / 'proprietaires.json', [[id, f['n'], f['s'], f.get('milliardaire', 0), possedes[id]] for id, f in sorted(F.items(), key=lambda x: x[1]['n']) if f['t'] == 'proprietaire'])
+    ecrire(SORTIE / 'capital.json', {id: P for id in sorted(rel) if (P := [[r[2], r[3], r[7]] for r in sorted(rel[id], key=lambda r: (r[5] or '', r[3]), reverse=True) if r[0] == 'propriete' and r[1]])})  # propriétaires directs, pour ne pas charger toute la chaîne
     if rec.get('partis'): ecrire(SORTIE / 'comptes-libelles.json', rec['partis']['annexes']['libelles'])
     pv = defaultdict(dict)
     for id, x in par_elu.items(): pv[part(id)][id] = x

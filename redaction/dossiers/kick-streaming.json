@@ -1,0 +1,119 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "titre": "Kick : une enquête après la mort d’un vidéaste filmé en direct",
+ "domaine": "Numérique",
+ "date": "2026-01-27",
+ "accroche": "Des humiliations diffusées contre de l’argent. Les dirigeants ne sont pas venus s’expliquer.",
+ "procedure": "Information judiciaire en cours",
+ "preuve": "Source primaire consultée",
+ "resume": [
+  {
+   "t": "Le 27 janvier 2026, le parquet de Paris a confié à un juge une enquête sur la plateforme de vidéo Kick et ses dirigeants.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "t": "Un vidéaste est mort le 18 août 2025 pendant une diffusion en direct. Des violences et des humiliations étaient montrées sur sa chaîne depuis des mois.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Le public était encouragé à payer pour en voir davantage.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Le parquet soupçonne la société d’avoir financé directement cette chaîne.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "t": "Convoqués, les dirigeants ne se sont pas présentés. Le parquet demande des mandats d’arrêt.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "t": "En décembre 2025, un tribunal a refusé de bloquer toute la plateforme, mais a interdit cette chaîne.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2025-08-18",
+   "t": "Mort du vidéaste.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2025-08-25",
+   "t": "Ouverture de l’enquête.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2025-12-19",
+   "t": "Le tribunal refuse le blocage complet.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-01-27",
+   "t": "Un juge est saisi.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-kick",
+   "nom": "Kick Streaming",
+   "role": "Société de la plateforme. Rien n’est encore jugé au pénal.",
+   "etape": "information judiciaire",
+   "type": "organisation"
+  }
+ ],
+ "reponses": [],
+ "limites": [
+  "La réponse de Kick n’a pas été retrouvée.",
+  "La suite depuis janvier 2026 n’a pas été vérifiée.",
+  "La victime n’est pas nommée.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Affaires Kick et Shein, 19 décembre 2025",
+   "editeur": "Tribunal judiciaire de Paris",
+   "url": "https://www.tribunal-de-paris.justice.fr/sites/default/files/2026-04/CP%202025.12.19%20-%20R%C3%A9f%C3%A9r%C3%A9s%20Affaires%20Kick%20et%20Shein.pdf",
+   "date": "2025-12-19",
+   "primaire": true,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 2,
+   "titre": "Ouverture d’une information judiciaire sur Kick",
+   "editeur": "Parquet de Paris",
+   "url": "https://www.tribunal-de-paris.justice.fr/sites/default/files/2026-01/20260127Kick.pdf",
+   "date": "2026-01-27",
+   "primaire": true,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

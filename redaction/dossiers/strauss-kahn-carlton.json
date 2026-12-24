@@ -1,0 +1,104 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "Parti socialiste"
+ ],
+ "titre": "Affaire du Carlton : Dominique Strauss-Kahn relaxé",
+ "domaine": "Vie politique",
+ "date": "2015-06-12",
+ "accroche": "Le tribunal parle d’un comportement de client. Le parquet demandait aussi la relaxe.",
+ "procedure": "Relaxe",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "Le 12 juin 2015, le tribunal de Lille a relaxé Dominique Strauss-Kahn, ancien ministre et ancien directeur du FMI, de l’accusation de proxénétisme aggravé.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Pour le tribunal, il s’était comporté en client, ce que la loi ne punissait pas.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Le parquet avait lui-même demandé sa relaxe.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Sur quatorze personnes jugées, une seule a été condamnée pour proxénétisme.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Trois autres ont été condamnées pour des questions d’argent.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2015-02",
+   "t": "Procès.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2015-06-12",
+   "t": "Jugement.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA2769",
+   "nom": "Dominique Strauss-Kahn",
+   "role": "Ancien ministre de l’Économie et ancien député socialiste.",
+   "etape": "relaxe",
+   "type": "personne"
+  }
+ ],
+ "reponses": [],
+ "limites": [
+  "Aucun appel du parquet contre cette relaxe n’a été recherché.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Carlton : DSK relaxé, comme presque tous les prévenus",
+   "editeur": "France 3 Hauts-de-France",
+   "url": "https://france3-regions.franceinfo.fr/hauts-de-france/2015/06/12/carlton-dsk-le-jugement-pour-les-13-prevenus-745601.html",
+   "date": "2015-06-12",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 2,
+   "titre": "DSK relaxé dans l’affaire dite du Carlton",
+   "editeur": "France 24",
+   "url": "https://www.france24.com/fr/20150612-affaire-proces-carlton-lille-dsk-relaxe-accusation-proxenetisme-aggrave",
+   "date": "2015-06-12",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

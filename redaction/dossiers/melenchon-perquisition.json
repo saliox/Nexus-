@@ -1,0 +1,143 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "La France insoumise"
+ ],
+ "titre": "Perquisition à La France insoumise : Jean-Luc Mélenchon condamné, Alexis Corbière relaxé",
+ "domaine": "Vie politique",
+ "date": "2019-12-09",
+ "accroche": "Trois mois de prison avec sursis pour rébellion. Il n’a pas fait appel.",
+ "procedure": "Condamnation, sans appel de sa part",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "Le 9 décembre 2019, le tribunal de Bobigny a condamné Jean-Luc Mélenchon à trois mois de prison avec sursis et 8 000 € d’amende, pour rébellion et provocation.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Le 16 octobre 2018, il avait bousculé un magistrat et un policier pendant une perquisition au siège de son mouvement.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Le député Alexis Corbière a été relaxé.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Le député Bastien Lachaud, l’eurodéputé Manuel Bompard et deux autres personnes ont eu des amendes de 2 000 à 7 000 €.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "La perquisition venait de deux enquêtes : une sur les comptes de la campagne de 2017, une autre sur des assistants d’eurodéputés.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2018-10-16",
+   "t": "Perquisition.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2019-09",
+   "t": "Procès.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2019-12-09",
+   "t": "Jugement.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA2150",
+   "nom": "Jean-Luc Mélenchon",
+   "role": "Chef de La France insoumise. Coupable de rébellion, de provocation et d’intimidation.",
+   "etape": "condamnation définitive",
+   "type": "personne",
+   "montant": 8000
+  },
+  {
+   "id": "an-PA721210",
+   "nom": "Alexis Corbière",
+   "role": "Député. Relaxé.",
+   "etape": "relaxe",
+   "type": "personne"
+  },
+  {
+   "id": "an-PA720846",
+   "nom": "Bastien Lachaud",
+   "role": "Député. Condamné à une amende.",
+   "etape": "suite inconnue",
+   "type": "personne"
+  },
+  {
+   "id": "an-PA793444",
+   "nom": "Manuel Bompard",
+   "role": "Eurodéputé à l’époque. Condamné à une amende.",
+   "etape": "suite inconnue",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Jean-Luc Mélenchon",
+   "t": "Parle d’un jugement politique. Dit avoir seulement voulu assister à la perquisition. A annoncé ne pas faire appel.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Aucun appel n’a été retrouvé, mais le document qui rend la condamnation définitive n’a pas été consulté.",
+  "La suite pour les autres personnes condamnées n’a pas été vérifiée.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Mélenchon condamné à trois mois avec sursis pour la perquisition houleuse",
+   "editeur": "Public Sénat (AFP)",
+   "url": "https://www.publicsenat.fr/actualites/politique/melenchon-condamne-a-trois-mois-avec-sursis-pour-la-perquisition-houleuse-a-lfi",
+   "date": "2019-12-09",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 2,
+   "titre": "Perquisition à LFI : Jean-Luc Mélenchon condamné",
+   "editeur": "Public Sénat (AFP)",
+   "url": "https://www.publicsenat.fr/actualites/politique/perquisition-a-lfi-jean-luc-melenchon-condamne-a-trois-mois-de-prison-avec-sursis",
+   "date": "2019-12-09",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

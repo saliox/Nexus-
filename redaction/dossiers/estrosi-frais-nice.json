@@ -1,0 +1,132 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "Horizons"
+ ],
+ "titre": "Nice : une enquête sur les notes de frais de Christian Estrosi",
+ "domaine": "Corruption et probité",
+ "date": "2026-09-16",
+ "accroche": "312 000 € sans justificatif, selon la nouvelle mairie. Il n’est pas mis en examen.",
+ "procedure": "Enquête préliminaire en cours",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "Le parquet de Nice a ouvert fin août 2026 une enquête pour détournement de fonds publics sur les frais de représentation de l’ancien maire Christian Estrosi.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "La nouvelle mairie dit n’avoir trouvé aucun justificatif pour 312 000 € dépensés entre 2016 et 2025.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "L’enquête suit un signalement de son successeur et rival, Éric Ciotti, et une plainte de l’association Transparence citoyenne.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Christian Estrosi avait rendu environ 69 000 € qu’il n’avait pas dépensés.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "t": "Il est témoin assisté dans l’enquête sur la sécurité de la promenade des Anglais, le soir de l’attentat du 14 juillet 2016.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Il a aussi été placé en garde à vue en 2025, dans une enquête sur l’organisation d’événements à Nice et du Grand Prix de France. Aucune mise en examen n’est signalée.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2026-03",
+   "t": "Éric Ciotti devient maire de Nice.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-08",
+   "t": "Ouverture de l’enquête.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-09-16",
+   "t": "Le parquet confirme l’enquête.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA1263",
+   "nom": "Christian Estrosi",
+   "role": "Ancien maire de Nice. Présumé innocent.",
+   "etape": "enquête",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Christian Estrosi",
+   "t": "Avait assuré qu’il s’agissait de repas de travail pour la ville.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "de": "Son avocat",
+   "t": "Dit n’avoir reçu aucune information officielle, et dénonce un acharnement d’Éric Ciotti.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "limites": [
+  "Une enquête ne dit pas que les faits sont établis.",
+  "La suite depuis septembre 2026 n’a pas été vérifiée.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Éric Ciotti dénonce Christian Estrosi pour des notes de frais",
+   "editeur": "L’essentiel (AFP)",
+   "url": "https://www.lessentiel.lu/fr/story/nice-ciotti-balance-estrosi-a-la-justice-pour-ses-notes-de-frais-103634624",
+   "date": "2026-09-16",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 2,
+   "titre": "Nice : enquête ouverte pour détournement de fonds publics",
+   "editeur": "Planet",
+   "url": "https://www.planet.fr/nice-enquete-ouverte-pour-detournement-de-fonds-publics-la-guerre-ciotti-estrosi-continue.2999270.817022.html",
+   "date": "2026-09-17",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

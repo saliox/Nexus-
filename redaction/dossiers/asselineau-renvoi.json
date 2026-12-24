@@ -1,0 +1,131 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "UPR"
+ ],
+ "titre": "François Asselineau sera jugé pour harcèlement et agression sexuels",
+ "domaine": "Vie politique",
+ "date": "2026-04-07",
+ "accroche": "Un non-lieu en 2024, annulé en appel. Il nie.",
+ "procedure": "Renvoi devant le tribunal correctionnel",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "Le 7 avril 2026, la cour d’appel de Paris a décidé que François Asselineau, président de l’UPR, sera jugé pour harcèlement sexuel, agression sexuelle et tentative d’agression sexuelle.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Deux juges avaient pourtant arrêté les poursuites en décembre 2024. Le parquet avait fait appel.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Deux anciens salariés du parti avaient porté plainte en mai et juin 2020.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Il a été mis en examen en février 2021. Les deux plaignants ont maintenu leur version face à lui.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Il est candidat déclaré à la présidentielle de 2027.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2020-05",
+   "t": "Première plainte.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "d": "2021-02",
+   "t": "Mise en examen.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "d": "2024-12-06",
+   "t": "Non-lieu.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2026-04-07",
+   "t": "La cour d’appel annule le non-lieu et ordonne un procès.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "cand-francois-asselineau",
+   "nom": "François Asselineau",
+   "role": "Président de l’UPR. Présumé innocent : il n’a pas été jugé.",
+   "etape": "renvoi devant un tribunal",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "François Asselineau",
+   "t": "Conteste les accusations et parle de calomnies. Ses proches dénoncent une tentative de prise de contrôle du parti.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Les dates du procès n’étaient pas fixées en mai 2026.",
+  "Les plaignants ne sont pas nommés.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Agression et harcèlement sexuels : François Asselineau renvoyé en procès",
+   "editeur": "France 24 (AFP)",
+   "url": "https://www.france24.com/fr/info-en-continu/20260519-agression-et-harc%C3%A8lement-sexuels-fran%C3%A7ois-asselineau-renvoy%C3%A9-en-proc%C3%A8s",
+   "date": "2026-05-19",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 2,
+   "titre": "François Asselineau finalement renvoyé devant le tribunal correctionnel",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/politique/francois-asselineau/info-franceinfo-francois-asselineau-finalement-renvoye-devant-le-tribunal-correctionnel-notamment-pour-harcelement-sexuel-et-agressions-sexuelles-sur-deux-collaborateurs_8002061.html",
+   "date": "2026-05-13",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

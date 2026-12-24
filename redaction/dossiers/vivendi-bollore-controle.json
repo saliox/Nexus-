@@ -1,0 +1,114 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "titre": "Vivendi : la justice juge que Vincent Bolloré ne contrôle pas le groupe",
+ "domaine": "Banque et finance",
+ "date": "2026-07-08",
+ "accroche": "Décision inverse de celle de 2025, après un passage en cassation.",
+ "procedure": "Arrêt de cour d’appel, recours possible",
+ "preuve": "Source primaire consultée",
+ "resume": [
+  {
+   "t": "Le 8 juillet 2026, la cour d’appel de Paris a jugé que ni Vincent Bolloré ni la société Bolloré ne contrôlent Vivendi au sens de la loi.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "t": "En avril 2025, la même cour avait dit le contraire. La Cour de cassation avait annulé cette décision.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "L’enjeu : un actionnaire qui contrôle une société peut devoir racheter les parts des petits actionnaires quand elle est découpée.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Un fonds d’investissement réclamait ce rachat après la scission de Vivendi, en décembre 2024.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Pour la cour, seul compte le nombre de votes exercés en assemblée, pas l’influence d’une personne.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2024-11-13",
+   "t": "L’Autorité des marchés financiers écarte le contrôle.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2025-04-22",
+   "t": "La cour d’appel reconnaît un contrôle de fait.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-07-08",
+   "t": "La cour d’appel, à nouveau saisie, dit le contraire.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "siren-343134763",
+   "nom": "Vivendi",
+   "role": "Groupe dont le contrôle était discuté.",
+   "etape": "aucune procédure",
+   "type": "organisation"
+  },
+  {
+   "id": "nom-bollore-se",
+   "nom": "Bolloré SE",
+   "role": "Actionnaire. Jugé ne pas contrôler Vivendi.",
+   "etape": "aucune procédure",
+   "type": "organisation"
+  }
+ ],
+ "reponses": [],
+ "limites": [
+  "Un nouveau pourvoi éventuel n’a pas été vérifié.",
+  "C’est une question de droit des sociétés, sans accusation pénale.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "La cour d’appel retient un contrôle de fait de Bolloré sur Vivendi",
+   "editeur": "Cour d’appel de Paris",
+   "url": "https://www.cours-appel.justice.fr/sites/default/files/2025-04/CP_Cour%20d%27appel%20de%20Paris_5_7_AMF_Vivendi_SE.pdf",
+   "date": "2025-04-22",
+   "primaire": true,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 2,
+   "titre": "Affaire Vivendi – Bolloré, 8 juillet 2026",
+   "editeur": "Cour d’appel de Paris",
+   "url": "https://www.cours-appel.justice.fr/sites/default/files/2026-07/2-20260708%20CP%20Vivendi.pdf",
+   "date": "2026-07-08",
+   "primaire": true,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

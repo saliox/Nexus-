@@ -1,0 +1,131 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "La France insoumise"
+ ],
+ "titre": "Documents volés publiés sur Instagram : Sébastien Delogu condamné en première instance",
+ "domaine": "Vie politique",
+ "date": "2026-12-11",
+ "accroche": "Deux ans de prison avec sursis et un an d’inéligibilité. Appel annoncé.",
+ "procedure": "Condamnation en première instance, appel annoncé",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "Le 11 décembre 2026, le tribunal de Marseille a condamné le député Sébastien Delogu à deux ans de prison avec sursis et un an d’inéligibilité.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "En septembre 2024, il avait publié sur Instagram des courriels volés dans le bureau d’un chef d’entreprise, pendant une grève.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Le tribunal estime que cette publication a mis le chef d’entreprise en danger.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "L’inéligibilité ne s’applique pas tout de suite : le député garde son mandat pendant l’appel.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Le parquet demandait cinq ans d’inéligibilité, applicables immédiatement.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2024-09-19",
+   "t": "Un dossier disparaît du bureau du dirigeant.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "d": "2024-09-24",
+   "t": "Publication sur Instagram.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "d": "2026-10-21",
+   "t": "Procès.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2026-12-11",
+   "t": "Jugement.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA793464",
+   "nom": "Sébastien Delogu",
+   "role": "Député LFI. Coupable de recel et de divulgation d’informations privées.",
+   "etape": "condamnation non définitive",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Sébastien Delogu",
+   "t": "S’est excusé à l’audience : dit avoir été mal conseillé et avoir agi dans l’urgence. Son avocat annonce un appel.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "limites": [
+  "La date du procès en appel n’est pas connue.",
+  "Le chef d’entreprise, victime dans cette affaire, n’est pas nommé ici.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Sébastien Delogu condamné : deux ans de prison avec sursis",
+   "editeur": "France Mag",
+   "url": "https://www.francemag.fr/article/4401/sebastien-delogu-condamne-deux-ans-de-prison-avec-sursis-et-un-an-d-ineligibilite-pour-le-depute-lfi",
+   "date": "2026-12-11",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 2,
+   "titre": "Sébastien Delogu condamné à deux ans de prison avec sursis",
+   "editeur": "Entrevue",
+   "url": "https://entrevue.fr/politique/sebastien-delogu-condamne-a-deux-ans-de-prison-avec-sursis-et-un-an/",
+   "date": "2026-12-11",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

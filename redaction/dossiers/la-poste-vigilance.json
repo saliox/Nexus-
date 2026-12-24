@@ -1,0 +1,94 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "titre": "La Poste doit mieux surveiller les risques chez ses sous-traitants",
+ "domaine": "Travail",
+ "date": "2025-06-17",
+ "accroche": "Premier arrêt sur le fond de la loi sur le devoir de vigilance.",
+ "procedure": "Arrêt de cour d’appel, recours possible",
+ "preuve": "Source primaire consultée",
+ "resume": [
+  {
+   "t": "Le 17 juin 2025, la cour d’appel de Paris a ordonné à La Poste de compléter son plan de vigilance.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Une loi de 2017 oblige les grandes entreprises à prévenir les atteintes graves aux droits et à la santé, aussi chez leurs sous-traitants.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Un syndicat avait saisi la justice. Le tribunal lui avait donné raison en décembre 2023.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Pour la cour, la liste des risques de La Poste était trop générale.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Les alertes des salariés devaient être organisées avec les syndicats, pas seulement annoncées.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2017-03-27",
+   "t": "Loi sur le devoir de vigilance.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2023-12-05",
+   "t": "Le tribunal ordonne de compléter le plan.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2025-06-17",
+   "t": "La cour d’appel confirme.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "siren-356000000",
+   "nom": "La Poste",
+   "role": "Doit compléter son plan de vigilance.",
+   "etape": "responsabilité retenue, recours possible",
+   "type": "organisation"
+  }
+ ],
+ "reponses": [],
+ "limites": [
+  "C’est une décision civile, sans amende.",
+  "La réponse de La Poste et un pourvoi éventuel n’ont pas été recherchés.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Premier arrêt au fond sur le devoir de vigilance, dossier La Poste",
+   "editeur": "Cour d’appel de Paris",
+   "url": "https://www.cours-appel.justice.fr/sites/default/files/2025-06/CP_Cour%20d%27appel%20de%20Paris_arret_5_12_17%20juin%202025.pdf",
+   "date": "2025-06-18",
+   "primaire": true,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

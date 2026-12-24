@@ -1,0 +1,120 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "UMP et Les Républicains"
+ ],
+ "titre": "Georges Tron, ancien ministre, condamné définitivement pour viol",
+ "domaine": "Vie politique",
+ "date": "2021-12-08",
+ "accroche": "Acquitté au premier procès, condamné en appel à cinq ans de prison.",
+ "procedure": "Condamnation définitive",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "Le 8 décembre 2021, la Cour de cassation a rendu définitive la condamnation de Georges Tron, ancien secrétaire d’État et maire de Draveil, pour viol et agressions sexuelles sur une employée de la mairie.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Il est condamné à cinq ans de prison, dont deux avec sursis, et à six ans d’inéligibilité.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Les faits datent de novembre 2009 et de janvier 2010.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Pour la cour, il a exercé une contrainte morale liée à sa position de maire.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Il a été acquitté pour les accusations d’une seconde femme.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Son ancienne adjointe à la culture a été condamnée à deux ans de prison avec sursis.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2011",
+   "t": "Il quitte le gouvernement.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2018",
+   "t": "Acquittement au premier procès.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2021-02",
+   "t": "Condamnation en appel.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2021-12-08",
+   "t": "La Cour de cassation rejette son pourvoi.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA2843",
+   "nom": "Georges Tron",
+   "role": "Ancien secrétaire d’État, ancien maire et ancien député. Condamné.",
+   "etape": "condamnation définitive",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Georges Tron",
+   "t": "Se dit innocent et très déçu de la décision.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Une seule source a été lue en entier.",
+  "Il a annoncé un recours devant la Cour européenne des droits de l’homme : la suite n’a pas été vérifiée.",
+  "Les victimes ne sont pas nommées.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Son pourvoi rejeté, Georges Tron définitivement condamné",
+   "editeur": "France 24 (AFP)",
+   "url": "https://www.france24.com/fr/info-en-continu/20211208-son-pourvoi-rejet%C3%A9-georges-tron-d%C3%A9finitivement-condamn%C3%A9-pour-viol-et-agressions-sexuelles",
+   "date": "2021-12-08",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

@@ -1,0 +1,97 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "Parti communiste"
+ ],
+ "titre": "Financement du Parti communiste : Robert Hue relaxé",
+ "domaine": "Financement politique",
+ "date": "2001-11-14",
+ "accroche": "Soupçonné d’avoir profité de l’argent de la Compagnie générale des eaux.",
+ "procedure": "Relaxe en première instance",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "Le 14 novembre 2001, le tribunal de Paris a relaxé Robert Hue, dirigeant du Parti communiste.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Il était soupçonné d’avoir profité d’un financement caché de son parti par la Compagnie générale des eaux, entre 1990 et 1994.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "L’argent serait passé par le bureau d’études Gifco.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Des représentants de Gifco et de la Compagnie générale des eaux ont été condamnés à de la prison avec sursis.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Un premier procès s’était arrêté en octobre 2000 : la présidente du tribunal avait été écartée pour partialité.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "1990",
+   "t": "Début de la période visée.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2000-10",
+   "t": "Premier procès interrompu.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2001-11-14",
+   "t": "Relaxe.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "senat-04078Q",
+   "nom": "Robert Hue",
+   "role": "Ancien secrétaire national du Parti communiste, ancien sénateur.",
+   "etape": "relaxe",
+   "type": "personne"
+  }
+ ],
+ "reponses": [],
+ "limites": [
+  "Une seule source a été lue.",
+  "Aucun appel n’a été recherché.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Relaxe de Robert Hue dans l’affaire du financement du PCF",
+   "editeur": "Encyclopædia Universalis",
+   "url": "https://www.universalis.fr/evenement/14-novembre-2001-relaxe-de-robert-hue-dans-l-affaire-du-financement-du-p-c-f/",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

@@ -4,14 +4,14 @@ from collections import Counter, defaultdict
 from datetime import date
 from pathlib import Path
 
-import agenda, amendements, amf, arcom, art49, assemblee, associations, cadeaux, campagnes, carte, cjip, cnil, concurrence, conseil, constit, declarations, elus_locaux, entreprises, europe, europe_votes, exception, gouvernement, influence, interets, lisible, lobbying, marches, medias, mises_au_point, parole, parrainages, particuliers, partis, presidentielle, presse, questions, recours, relier, relier_elus, relier_textes, reserve, senat, senat_votes, sondages, verifications, votes
+import agenda, amendements, amendements_senat, amf, arcom, art49, assemblee, associations, cadeaux, campagnes, carte, cjip, cnil, concurrence, conseil, constit, declarations, elus_locaux, entreprises, europe, europe_votes, exception, gouvernement, influence, interets, lisible, lobbying, marches, medias, mises_au_point, parole, parrainages, particuliers, partis, presidentielle, presse, questions, recours, relier, relier_elus, relier_programmes, relier_textes, reserve, senat, senat_votes, sondages, verifications, votes
 from commun import iso, maintenant, norm, propre, slug, titre_nom
 
 RACINE = Path(__file__).resolve().parents[1]
 SORTIE, CACHE = RACINE / 'donnees', RACINE / '.cache-collecte'
 SOURCES = {'assemblee': assemblee, 'senat': senat, 'gouvernement': gouvernement, 'europe': europe, 'lobbying': lobbying, 'concurrence': concurrence, 'parrainages': parrainages, 'declarations': declarations,
-           'medias': medias, 'sondages': sondages, 'partis': partis, 'votes': votes, 'presidentielle': presidentielle, 'verifications': verifications, 'entreprises': entreprises, 'conseil': conseil, 'marches': marches, 'carte': carte, 'campagnes': campagnes, 'cjip': cjip, 'amf': amf, 'cnil': cnil, 'parole': parole, 'europe_votes': europe_votes, 'senat_votes': senat_votes, 'art49': art49, 'cadeaux': cadeaux, 'arcom': arcom, 'agenda': agenda, 'influence': influence, 'mises_au_point': mises_au_point, 'recours': recours, 'interets': interets, 'elus_locaux': elus_locaux, 'reserve': reserve, 'questions': questions, 'amendements': amendements, 'constit': constit, 'presse': presse, 'associations': associations, 'exception': exception, 'particuliers': particuliers}
-AVEC_CACHE, AVEC_RECOLTES = {'europe', 'sondages', 'votes', 'verifications', 'campagnes', 'cjip', 'amf', 'europe_votes', 'senat_votes', 'arcom', 'agenda', 'mises_au_point', 'reserve', 'questions', 'amendements', 'constit', 'associations'}, {'entreprises', 'marches', 'recours', 'particuliers'}  # ceux-là partent d'acteurs ou de décisions déjà récoltés
+           'medias': medias, 'sondages': sondages, 'partis': partis, 'votes': votes, 'presidentielle': presidentielle, 'verifications': verifications, 'entreprises': entreprises, 'conseil': conseil, 'marches': marches, 'carte': carte, 'campagnes': campagnes, 'cjip': cjip, 'amf': amf, 'cnil': cnil, 'parole': parole, 'europe_votes': europe_votes, 'senat_votes': senat_votes, 'art49': art49, 'cadeaux': cadeaux, 'arcom': arcom, 'agenda': agenda, 'influence': influence, 'mises_au_point': mises_au_point, 'recours': recours, 'interets': interets, 'elus_locaux': elus_locaux, 'reserve': reserve, 'questions': questions, 'amendements': amendements, 'amendements_senat': amendements_senat, 'constit': constit, 'presse': presse, 'associations': associations, 'exception': exception, 'particuliers': particuliers}
+AVEC_CACHE, AVEC_RECOLTES = {'europe', 'sondages', 'votes', 'verifications', 'campagnes', 'cjip', 'amf', 'europe_votes', 'senat_votes', 'arcom', 'agenda', 'mises_au_point', 'reserve', 'questions', 'amendements', 'amendements_senat', 'constit', 'associations'}, {'entreprises', 'marches', 'recours', 'particuliers'}  # ceux-là partent d'acteurs ou de décisions déjà récoltés
 TYPES = ['personne', 'representant', 'organisation', 'parti', 'institution', 'decision', 'dossier', 'proprietaire', 'media', 'sondage']
 AUJ = date.today().isoformat()
 PARTS = 256
@@ -31,7 +31,7 @@ def part(id):
 
 
 # secondes accordées à une source : un site qui ne répond pas ne doit pas bloquer les autres
-LIMITES = {'amendements': 1200, 'constit': 700, 'associations': 600, 'agenda': 500, 'questions': 1200, 'reserve': 500, 'interets': 500, 'particuliers': 900, 'entreprises': 2400, 'europe_votes': 1200, 'senat_votes': 1500, 'recours': 700, 'arcom': 500, 'lobbying': 500, 'sondages': 700, 'europe': 700, 'campagnes': 500, 'cjip': 500, 'amf': 500}
+LIMITES = {'amendements': 1200, 'amendements_senat': 1200, 'constit': 700, 'associations': 600, 'agenda': 500, 'questions': 1200, 'reserve': 500, 'interets': 500, 'particuliers': 900, 'entreprises': 2400, 'europe_votes': 1200, 'senat_votes': 1500, 'recours': 700, 'arcom': 500, 'lobbying': 500, 'sondages': 700, 'europe': 700, 'campagnes': 500, 'cjip': 500, 'amf': 500}
 class Depassement(BaseException): pass  # hors de Exception : aucun « except » de collecteur ne doit l'avaler
 def sonner(*_): raise Depassement('la source a mis trop de temps à répondre')
 
@@ -310,13 +310,14 @@ def resumer(F, R):
         elif M:
             deb, fin = min((m[2] for m in M if m[2]), default=None), max((m[3] for m in M if m[3]), default=None)
             noms = list(dict.fromkeys(m[0] for m in M))
-            s = ', '.join(noms[:2]) + (f' ({duree(deb, fin)})' if deb else '')
+            s = noms[0] + (f' et {noms[1][:1].lower()}{noms[1][1:]}' if len(noms) > 1 else '') + (f' ({duree(deb, fin)})' if deb else '')
         elif f.get('cand'): s = ('Candidature déclarée' if f['cand'][0] == 'declaree' else 'Candidature évoquée') + ' à la présidentielle de 2027'
         elif f.get('pres'): s = 'Proposé au parrainage présidentiel en ' + ' et '.join(str(p[0]) for p in sorted(f['pres']))
         else: s = f.get('s') or 'Personnalité politique'  # qualité écrite dans un dossier
         # un ancien élu national qui dirige une ville, un département ou une région : sa fonction actuelle vient d'abord
         if not f.get('actif') and not f.get('deces') and (l := min((x for x in f.get('loc', []) if re.match('Maire$|Présidente? du conseil (?:départemental|régional)', x[0])), key=lambda x: x[0] == 'Maire', default=None)):
             s = f"{l[0].split(',')[0]} ({l[1]}), {'ancienne ' if re.match('Députée|Sénatrice', s) else 'ancien ' if re.match('Premier ministre|Député|Sénateur|Membre du', s) else ''}{s[:1].lower() + s[1:]}"
+        elif not f.get('actif') and not f.get('deces') and (m := re.match('(Députée|Sénatrice)|Député|Sénateur', s)): s = ('Ancienne ' if m[1] else 'Ancien ') + s[:1].lower() + s[1:]
         f['s'] = (lambda x: x[:1].upper() + x[1:])(lisible.ministre(s))
         if groupe and en_cours: f['fac'] = groupe['n']
         if f.get('prof'): f['prof'] = re.sub(r'^\(\d+\)\s*-\s*', '', f['prof'])
@@ -764,7 +765,7 @@ def principal():
     _, feuilles = voisinage(F, rel, poids)
     for id, f in F.items():  # peu de relations : on joint aussi celles des voisins, pour montrer la chaîne entière
         if f['t'] in ('proprietaire', 'media', 'dossier') and len(rel[id]) < 13: f['v2'] = {r[2]: L for r in rel[id] if (L := [x for x in feuilles(r[2], 7) if x[0] != id])}
-    groupes_des_partis(F, V); votes_europe(F, alias, rec)
+    groupes_des_partis(F, V); relier_programmes.programmes(F, V, lambda c, x: ecrire(SORTIE / c, x)); votes_europe(F, alias, rec)
     parts, gros = defaultdict(dict), 0
     for id, f in F.items():
         L = sorted(rel[id], key=lambda r: (r[0], r[5] or '', r[3]), reverse=True)
@@ -825,6 +826,9 @@ def principal():
     for f in F.values():
         if f['t'] == 'decision' and f.get('date') and not f.get('genre'):
             a = stats['sanctions_annee'].setdefault(f['date'][:4], [0, 0]); a[0] += 1; a[1] += f['total']
+    stats['lois_annee'] = {}  # votes publics sur un texte entier : [votes, adoptés, moins de 100 votants, séance de nuit (connue depuis juin 2022)]
+    for v in (v for l in LL for v in l[4]):
+        a = stats['lois_annee'].setdefault(v[1][:4], [0, 0, 0, 0]); a[0] += 1; a[1] += v[2]; a[2] += sum(v[3:6]) < 100; a[3] += v[7] & 1
     sources = sum(len(d['dossier']['sources']) for d in F.values() if d['t'] == 'dossier')
     force = json.loads((RACINE / 'redaction' / 'usage-force.json').read_text(encoding='utf-8'))
     ecrire(SORTIE / 'usage-force.json', force); ecrire(SORTIE / 'fuites.json', json.loads((RACINE / 'redaction' / 'fuites.json').read_text(encoding='utf-8')))

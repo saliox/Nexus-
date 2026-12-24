@@ -1,4 +1,4 @@
-# État au 23 décembre 2026
+# État au 24 décembre 2026
 
 ## En ligne
 
@@ -6,7 +6,7 @@
 - Cinq vues : réseau, affaires, dates, carte des élus, synthèse. La fiche s'ouvre par-dessus le réseau.
 - Collecte quotidienne : Assemblée nationale (2002 à aujourd'hui), Sénat et gouvernements (1959), Parlement européen (1979), HATVP lobbying et déclarations d'intérêts, Autorité de la concurrence (2009), parrainages 2017 et 2022, propriétaires de médias (édition de décembre 2024), sondages électoraux depuis 2016, votes nominatifs à l'Assemblée depuis 2012, comptes des partis (CNCCFP), candidatures 2027 (Hémicycle), résultats 2022, affirmations vérifiées (franceinfo).
 - Pages : votes des lois par groupe et par député, présidentielle 2027 et comparateur, violences policières et usage de la force, affirmations vérifiées, dossiers, sondages, médias, chiffres, chemins.
-- Tests : 42 sur la collecte, environ 70 par moteur sur le site, accessibilité automatique (axe), stabilité du chargement.
+- Tests : 49 sur la collecte, environ 70 par moteur sur le site, accessibilité automatique (axe), stabilité du chargement.
 
 - Fonctions de direction d'entreprise (418) et marchés publics par entreprise (3 637 entreprises), sans total en euros.
 - Contrôle mensuel (`controle.yml`) : liens morts, dossiers à revérifier, sources silencieuses, un ticket par problème.
@@ -23,13 +23,15 @@
 - Élus locaux : 34 845 maires, 4 049 conseillers départementaux, 1 749 conseillers régionaux, 1 224 responsables d'intercommunalité.
 - Réserve parlementaire de 2013 à 2017, bénéficiaire par bénéficiaire. Questions des députés depuis 2022 (43 455) et textes identiques. Présence en commission depuis 2022.
 
-- Amendements de l'Assemblée (17e et 16e législatures) : origine déclarée par le député, textes identiques. Table des organisations : `redaction/origines.json`.
+- Programmes et votes : douze sujets, quatre programmes de 2024, vote de chaque groupe et de chaque député (`redaction/programmes.json`).
+- Amendements de l'Assemblée (17e et 16e législatures) et du Sénat (depuis juin 2022) : origine déclarée par le député, textes identiques. Table des organisations : `redaction/origines.json`.
 - Conseil constitutionnel (fonds CONSTIT), aides à la presse, subventions de l'État aux associations, cabinets de conseil.
 
 ## En cours
 
 - Affaires visant des responsables politiques : 22 dossiers publiés avec l'accord du propriétaire. Le 23 décembre 2026, il a aussi donné un accord général pour les suivantes, « du moment que c'est sourcé et vérifié ». Chaque nouvelle affaire lui est signalée. L'accord au cas par cas reste nécessaire pour un policier ou un gendarme.
-- Déclarations et votes mis côte à côte : à rédiger, même nombre de sujets pour chaque parti.
+- Programmes et votes : ajouter les programmes de 2027 quand ils seront publiés, avec les mêmes sujets pour tous.
+- AMF : le site répond « 503 » depuis le 23 décembre. La dernière version valide reste en ligne.
 
 ## Prochaines actions
 

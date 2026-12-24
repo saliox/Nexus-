@@ -8,6 +8,32 @@ SOURCE = {'titre': 'Scrutins publics', 'editeur': 'Assemblée nationale', 'licen
 CODES = {'pour': 'p', 'pours': 'p', 'contre': 'c', 'contres': 'c', 'abstention': 'a', 'abstentions': 'a', 'nonvotant': 'n', 'nonvotants': 'n'}
 
 
+def majorite(p, c, a):
+    """La position la plus votée du groupe. Rien en cas d'égalité ou si personne n'a voté."""
+    n, k = max((p, 'p'), (c, 'c'), (a, 'a'))
+    return k if n and [p, c, a].count(n) == 1 else '.'
+
+
+def recompter(X):
+    """L'Assemblée publie une « position majoritaire » parfois contraire à son propre décompte (119 pour, 2 abstentions, notés « abstention »).
+    Nexus la recalcule à partir des votes, puis marque en majuscule le vote d'un élu qui diffère de la majorité de son groupe."""
+    M, faux = [], 0
+    for G in X['groupes']:
+        m = {}
+        for g in G:
+            k = majorite(*g[2:5]); faux += sum(g[2:5]) > 0 and k != g[1]; g[1] = m[g[0]] = k
+        M.append(m)
+    for id, r in X['votes'].items():
+        H, out, h = X['appart'].get(id, []), [], -1
+        for i, c in enumerate(r):
+            while h + 1 < len(H) and H[h + 1][0] <= i: h += 1
+            c = c.lower()
+            if c in 'pca' and h >= 0: m = M[i].get(H[h][1], '.'); c = c.upper() if m != '.' and m != c else c
+            out.append(c)
+        X['votes'][id] = ''.join(out)
+    return faux
+
+
 def depouiller(octets):
     z = zipfile.ZipFile(io.BytesIO(octets))
     S = []
@@ -32,11 +58,11 @@ def depouiller(octets):
                 for q in liste((x or {}).get('votant')) if c and isinstance(x, dict) else []:
                     N[c] += 1
                     if (h := A.setdefault('an-' + q['acteurRef'], [])) == [] or h[-1][1] != org: h.append([i, org])
-                    # majuscule : le vote diffère de la position majoritaire du groupe
-                    V.setdefault('an-' + q['acteurRef'], {})[i] = c.upper() if maj and c != 'n' and c != maj else c
+                    V.setdefault('an-' + q['acteurRef'], {})[i] = c
             D[i].append([org, maj or '.', N['p'], N['c'], N['a'], N['n']])
     ruban = lambda d: ''.join(d.get(i, '.') for i in range(len(L)))
-    return {'scrutins': L, 'votes': {k: ruban(v) for k, v in V.items()}, 'groupes': D, 'appart': A, 'seances': Q}
+    X = {'scrutins': L, 'votes': {k: ruban(v) for k, v in V.items()}, 'groupes': D, 'appart': A, 'seances': Q}
+    X['corriges'] = recompter(X); return X
 
 
 def collecter(anciens=None):
@@ -44,6 +70,7 @@ def collecter(anciens=None):
     R = dict(anciens or {})
     for leg, u in LEGISLATURES.items():
         if leg != '17' and 'groupes' in R.get(leg, {}) and ('seances' in R[leg] or leg != '16'):
+            if 'corriges' not in R[leg]: R[leg]['corriges'] = recompter(R[leg])
             continue  # législature close, déjà lue avec le détail par groupe
         try:
             R[leg] = depouiller(telecharger(u))
@@ -51,8 +78,11 @@ def collecter(anciens=None):
             r.notes.append(f'{leg}e législature indisponible : {type(e).__name__}')
             if leg == '17' and leg not in R:
                 raise
+    for X in R.values():
+        if 'groupes' in X and 'corriges' not in X: X['corriges'] = recompter(X)
     if len(R['17']['scrutins']) < 5000:
         raise ValueError('Volume anormal')
     r.annexes['cache'] = R
     r.notes.append('Scrutins : ' + ', '.join(f"{k}e législature {len(v['scrutins'])}" for k, v in sorted(R.items(), reverse=True)) + '.')
+    r.notes.append('Position majoritaire publiée contraire au décompte, recalculée : ' + ', '.join(f"{v.get('corriges', 0)} en {k}e" for k, v in sorted(R.items(), reverse=True)) + '.')
     return r

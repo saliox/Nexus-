@@ -412,6 +412,11 @@ class Deuxieme(unittest.TestCase):
         for m in ('Mon épouse y travaille', 'Je suis en arrêt maladie'): self.assertEqual(d(mot=m)[4:6], [None, 1])
         self.assertEqual(d(objet='Entreprise de mon mari')[5], 1); self.assertNotIn('mari', d(objet='Entreprise de mon mari')[1] or '')
 
+    def test_nom_anglais(self):
+        import lisible
+        D = {'american': 'américain', 'commerce': 'commerce', 'defense': 'défense'}
+        self.assertEqual(lisible.lisible('AMERICAN CHAMBER OF COMMERCE IN FRANCE', D), 'American Chamber of Commerce in France'); self.assertEqual(lisible.lisible('AGENCE DE DEFENSE', D), 'Agence de Défense')
+
     def test_medias_possedes(self):
         import relier_registres
         F = {'p': {'t': 'proprietaire', 'n': 'P'}, 's': {'t': 'organisation', 'n': 'S'}, 'm': {'t': 'media', 'n': 'M'}, 'n': {'t': 'media', 'n': 'N'}}

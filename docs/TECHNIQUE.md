@@ -50,3 +50,12 @@ Avant chaque envoi qui touche `app/`, `pages/` ou `index.html` : `node tests/coq
 - `constit.py` : fonds complet une fois, puis les ajouts. `presse.py`, `associations.py`, `conseil.py` : jeux annuels ou liste tenue à la main.
 - `locaux/noms/{deux lettres}.json` : index de recherche des élus locaux, chargé seulement si la recherche principale donne peu de résultats.
 - `sonde.py` sert à regarder une source avant d'écrire son collecteur. Elle ne publie rien.
+
+## Élections, travail législatif, Bruxelles (24 décembre 2026)
+
+- `elections.py` : fichiers du ministère de l'Intérieur sur data.gouv.fr, lus une fois (cache). `initiatives.py` : dossiers législatifs de l'Assemblée, une archive par législature ; une législature close n'est lue qu'une fois. `petitions.py`, `ademe.py` : fichiers CSV entiers, chaque jour. Déports : dans l'archive de `assemblee.py`.
+- `bruxelles.py` : registre européen (121 Mo de XML) et trois fichiers de réunions, lus au fil de l'eau avec `iterparse`. Le registre contient des caractères interdits en XML, remplacés par une espace avant lecture.
+- `relier_registres.py` rattache tout aux fiches. Clés d'une fiche : `sco` (résultat), `ini` (compteurs, détail dans `initiatives/xx.json`), `dep`, `ade`, `bru`, `com`. Fichiers : `legislatives.json`, `petitions.json`, `deports.json`, `ademe.json`, `bruxelles.json`. Affichage : `app/registres.js`.
+- `proprietaires.json` contient maintenant la liste des médias de chaque propriétaire : la page Médias n'ouvre plus des centaines de fiches.
+- `theme.js` précharge les fichiers de l'accueil. Mesure sur téléphone simulé lent : affichage principal passé d'environ 2,5 s à 1,6 s. Un test refuse une page de plus de 520 Ko compressés.
+- `donnees.yml` : le job `veille` arrête l'exécution si le relevé du jour existe déjà. Onze créneaux par jour, car GitHub ne garantit pas une exécution planifiée.

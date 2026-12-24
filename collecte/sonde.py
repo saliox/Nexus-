@@ -21,56 +21,62 @@ def tete(u, n=9000, delai=200):
 
 
 @essai
-def legislatives():
-    out = {}
-    for x in j('https://www.data.gouv.fr/api/1/datasets/?page_size=12&organization=534fff91a3a7292c64a77f53&q=' + Q('elections legislatives resultats definitifs'))['data']:
-        out[x['title']] = [x['id'], [[r['title'][:70], r.get('format'), r.get('filesize'), r['url']] for r in x['resources']]]
-        for r in x['resources']:
-            if '2024' in x['title'] and 'circonscription' in r['title'].lower() and r.get('format') == 'csv':
-                b = telecharger(r['url']); out['TETE ' + r['title'] + x['title'][-20:]] = b[:200].hex()[:20] + ' ' + texte(b)[:3500]
-    return out
-
-
-@essai
-def ademe():
-    b = telecharger("https://data.ademe.fr/data-fair/api/v1/datasets/les-aides-financieres-de-l'ademe/convert"); return [len(b), texte(b)[:3000], texte(b)[-1200:]]
+def elections():
+    import elections as E
+    X = E.collecter().annexes['cache']; S = X['S']
+    return {'cles': {a: {t: [len(D), list(D)[:3], D[list(D)[0]]] for t, D in x.items()} for a, x in X['X'].items()}, 'sen': [len(S), S['Ain'] if 'Ain' in S else list(S.items())[:2]], 'nuances': {a: sorted({c[0] for D in x.values() for v in D.values() for c in v[3]}) for a, x in X['X'].items()}, 'dep': sorted({k.split('|')[0] for k in X['X']['2024']['1']})[:120]}
 
 
 @essai
 def petitions():
-    b = telecharger('https://data-pipeline-open.s3.sbg.io.cloud.ovh.net/an_petitions/petitions.csv'); t = texte(b); L = list(csv.DictReader(io.StringIO(t), delimiter=';' if t[:400].count(';') > t[:400].count(',') else ','))
-    n = [k for k in L[0] if re.search('sign|vot|nombre', k, re.I)]; return {'n': len(L), 'col': list(L[0]), 'nums': n, 'ex': [{k: (v or '')[:300] for k, v in x.items()} for x in sorted(L, key=lambda x: -int(re.sub(r'\D', '', x.get(n[0]) or '0') or 0))[:12]] if n else L[:3]}
+    import petitions as E
+    r = E.collecter(); X = r.annexes['petitions']; return [r.notes, X['statuts'], X['paliers'], X['signatures'], len(X['L']), X['L'][:45], [p for p in X['L'] if p[5]][:6]]
 
 
 @essai
-def registre_ue():
-    b = telecharger('https://transparency-register.europa.eu/odplastorganisationxml_en', delai=300); t = b.decode('utf-8', 'replace'); i = t.find('<interestRepresentative'); k = t.lower().find('totalenergies'); return [len(b), t[:600], t[i:i + 6000], t[k - 1500:k + 6500], t.count('FRANCE'), t.count('>FR<')]
+def ademe():
+    import ademe as E
+    r = E.collecter(); X = r.annexes['ademe']; return [r.notes, X['total'], X['ans'], sorted(([v[1], k, v[0], v[2][:1]] for k, v in X['A'].items()), reverse=True)[:25]]
 
 
 @essai
-def reunions_ue():
-    out = {}
-    for n in ('meetingscommissionrepresentatives2429', 'meetingsdirectorgenerals', 'meetingscommissionrepresentatives1924'):
-        try: b = telecharger('https://ec.europa.eu/transparency-initiative/meetings/data/meetings/dataxml?name=' + n); t = b.decode('utf-8', 'replace'); out[n] = [len(b), t[:3500]]
-        except Exception as e: out[n] = str(e)
+def structure_ue():
+    import bruxelles as E
+    from collections import defaultdict
+    C, ex, n = Counter(), {}, 0
+    def marche(e, p):
+        for x in e:
+            q = p + '/' + x.tag; C[q] += 1
+            if q not in ex and x.text and x.text.strip(): ex[q] = x.text.strip()[:60]
+            marche(x, q)
+    for e in E.elements(telecharger(E.REGISTRE), 'interestRepresentative'):
+        if (E.txt(e, 'headOffice/country') or '') == 'FRANCE': n += 1; marche(e, '')
+    return [n, [[k, v, ex.get(k)] for k, v in C.most_common(130)]]
+
+
+@essai
+def bruxelles():
+    import bruxelles as E
+    r = E.collecter(); A = r.annexes; O = A['organisations']; return [r.notes, [[len(L), O[i], L[:2]] for i, L in sorted(A['reunions'].items(), key=lambda x: -len(x[1]))[:30]], {c: L[:25] for c, L in A['commissaires'].items()}, [o for o in O.values() if 'EDF' in (o[0] or '')][:5]]
+
+
+@essai
+def initiatives():
+    import initiatives as E
+    r = E.collecter(); X = r.annexes['cache']; k = '17-v1'; D = X[k]['D']; out = [r.notes, sorted(([len(v[0]), v[1], len(v[2]), a] for a, v in D.items()), reverse=True)[:8], D.get('PA722190'), sum(sum(p[3] for p in v[0]) for v in D.values())]
+    for d in [v[0][0][2] for v in D.values() if v[0]][:3] + [v[2][0][2] for v in D.values() if v[2]][:3]:
+        u = f'https://www.assemblee-nationale.fr/dyn/17/dossiers/{d}'
+        try:
+            with urlopen(Request(u, headers=UA), timeout=40) as x: out.append([u, x.status, x.url])
+        except Exception as e: out.append([u, str(e)])
+        time.sleep(1)
     return out
 
 
 @essai
-def senatoriales():
-    out = {}
-    for r in j('https://www.data.gouv.fr/api/1/datasets/6ab9abea8ebfc5bc472f3924/')['resources']: out[r['title']] = texte(telecharger(r['url']))[:1500]
-    return out
-
-
-@essai
-def egapro():
-    out = {}
-    for u in ('https://egapro.travail.gouv.fr/index-egalite-fh.csv', 'https://egapro.travail.gouv.fr/index-egalite-fh.xlsx', 'https://index-egapro.travail.gouv.fr/index-egalite-fh.xlsx', 'https://egapro.travail.gouv.fr/api/public/referents_egalite_professionnelle.json'):
-        try: b = telecharger(u, essais=1); out[u] = [len(b), b[:2].hex(), texte(b[:1500]) if b[:2] != b'PK' else 'xlsx']
-        except Exception as e: out[u] = str(e)
-    out['jeux'] = [[x['title'], (x.get('organization') or {}).get('name'), [[r['title'][:60], r.get('format'), r['url']] for r in x['resources'][:4]]] for x in j('https://www.data.gouv.fr/api/1/datasets/?page_size=8&q=' + Q('index égalité femmes hommes entreprises 50 salariés'))['data']]
-    return out
+def deports():
+    import assemblee as E
+    r = E.collecter(); F = r.fiches; return [r.annexes['deports'], F['an-PA720242']['mandats'], sum(1 for f in F.values() if f['t'] == 'personne')]
 
 
 def lancer(g):

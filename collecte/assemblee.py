@@ -1,6 +1,6 @@
 """Assemblée nationale : députés depuis 1997, groupes, rattachements, commissions, groupes d'études et d'amitié."""
-import io, json, re, zipfile
-from commun import Recolte, iso, liste, nul, propre, slug, telecharger
+import html, io, json, re, zipfile
+from commun import Recolte, iso, liste, norm, nul, propre, slug, telecharger
 
 URL = ('https://data.assemblee-nationale.fr/static/openData/repository/17/amo/tous_acteurs_mandats_organes_xi_legislature/'
        'AMO30_tous_acteurs_tous_mandats_tous_organes_historique.json.zip')
@@ -17,16 +17,28 @@ def organe_id(o):
     return f"an-{genre}-{slug(o['libelle'])}" if reunir else f"an-{o['uid']}"
 
 
+PROCHE = re.compile(r"\b(conjointe?|compagn(e|on)|epou(x|se)|mari|femme|famil\w+|frere|soeur|pere|mere|fils|fille|enfants?|proches?|parents?|parente|cousine?|beau \w+|belle \w+|concubine?|pacs\w*)\b")
+
+
+def deport(d):
+    """Un député s'écarte lui-même d'un débat. L'explication n'est pas reprise si elle parle d'un proche : ces données familiales n'ont pas leur place ici."""
+    x = propre(re.sub(r'<[^>]+>', ' ', html.unescape(d.get('explication') or ''))) or None; prive = bool(x and PROCHE.search(norm(x))); c = d.get('cible') or {}
+    return [(d.get('datePublication') or '')[:10], propre(c.get('referenceTextuelle')) or (c.get('type') or {}).get('libelle'), (d.get('portee') or {}).get('libelle'), (d.get('instance') or {}).get('libelle'), None if prive else x and x[:400], int(prive), str(d.get('legislature') or '')]
+
+
 def collecter(octets=None):
     r = Recolte()
     z = zipfile.ZipFile(io.BytesIO(octets or telecharger(URL)))
-    organes, acteurs = {}, []
+    organes, acteurs, deports = {}, [], {}
     for n in z.namelist():
         if '/organe/' in n:
             o = json.loads(z.read(n))['organe']
             organes[o['uid']] = o
         elif '/acteur/' in n:
             acteurs.append(json.loads(z.read(n))['acteur'])
+        elif '/deport/' in n:
+            d = json.loads(z.read(n))['deport']
+            if d.get('datePublication'): deports.setdefault('an-' + d['refActeur'], []).append(deport(d))
     for a in acteurs:
         mandats = liste((a.get('mandats') or {}).get('mandat'))
         ident, naissance = a['etatCivil']['ident'], a['etatCivil'].get('infoNaissance') or {}
@@ -36,6 +48,8 @@ def collecter(octets=None):
             deb, fin = iso(m.get('dateDebut')), iso(m.get('dateFin'))
             if m['typeOrgane'] == 'ASSEMBLEE':
                 lieu = (m.get('election') or {}).get('lieu') or {}
+                prise = iso((m.get('mandature') or {}).get('datePriseFonction'))
+                if deb and prise and prise > deb and nul((m.get('mandature') or {}).get('mandatRemplaceRef')): deb = prise  # retour après un passage au gouvernement : la source garde la date de l'élection
                 circo, dep = nul(lieu.get('numCirco')), nul(lieu.get('departement'))
                 sieges.append(['Député' if ident.get('civ') == 'M.' else 'Députée', ', '.join(filter(None, [dep, f"{circo}e circonscription".replace('1e c', '1re c', 1) if circo == '1' else f'{circo}e circonscription' if circo else None])),
                                deb, fin, nul((m.get('mandature') or {}).get('causeFin')), nul(m.get('legislature'))])
@@ -69,6 +83,7 @@ def collecter(octets=None):
                         fin=iso((o.get('viMoDe') or {}).get('dateFin')) if not reunir else None)
                 q = re.sub(r" (du|de la|de l'|des|de)$", '', nul((m.get('infosQualite') or {}).get('libQualite')) or '')
                 r.relation(pid, genre, oid, iso(m.get('dateDebut')), iso(m.get('dateFin')), q if q not in ('', 'Membre', 'Député non-inscrit', 'Députée non-inscrite') else None)
+    r.annexes['deports'] = {k: sorted(v, reverse=True) for k, v in sorted(deports.items())}
     r.annexes['gouvernements'] = [[propre(o.get('libelleAbrege')), iso(o['viMoDe'].get('dateDebut')), iso(o['viMoDe'].get('dateFin'))] for o in organes.values() if o['codeType'] == 'GOUVERNEMENT']
     if len(r.fiches) < MINIMUM and octets is None:
         raise ValueError(f'Volume anormal : {len(r.fiches)} fiches')

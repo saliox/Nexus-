@@ -1,0 +1,149 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "RPR",
+  "UMP et Les Républicains"
+ ],
+ "titre": "Emplois fictifs de la Ville de Paris : Jacques Chirac condamné",
+ "domaine": "Corruption et probité",
+ "date": "2011-12-15",
+ "accroche": "Deux ans de prison avec sursis pour un ancien président.",
+ "procedure": "Condamnation définitive, sans appel",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "Jacques Chirac a été condamné le 15 décembre 2011 à deux ans de prison avec sursis, pour des emplois payés par la mairie de Paris quand il était maire.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "C’est le premier ancien président de la République jugé et condamné en correctionnelle. Il n’a pas fait appel.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Il a été reconnu coupable de détournement de fonds publics, d’abus de confiance et de prise illégale d’intérêts.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Le premier volet portait sur 21 emplois de complaisance entre 1992 et 1995, le second sur sept emplois confiés à des permanents du RPR.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Le parquet avait demandé la relaxe de tous les prévenus.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Dans le volet du RPR, Alain Juppé avait été condamné en 2004 en appel à quatorze mois de prison avec sursis et un an d’inéligibilité.",
+   "s": [
+    1,
+    3
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2004-12",
+   "t": "Alain Juppé est condamné en appel dans le volet du RPR.",
+   "s": [
+    3
+   ]
+  },
+  {
+   "d": "2007",
+   "t": "Fin de l’immunité de Jacques Chirac, qui quitte l’Élysée.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2011-09-05",
+   "t": "Ouverture du procès, en l’absence de Jacques Chirac.",
+   "s": [
+    1,
+    3
+   ]
+  },
+  {
+   "d": "2011-12-15",
+   "t": "Condamnation de Jacques Chirac.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "pe-916",
+   "nom": "Jacques Chirac",
+   "role": "Maire de Paris de 1977 à 1995. Deux ans de prison avec sursis.",
+   "etape": "condamnation définitive",
+   "type": "personne"
+  },
+  {
+   "id": "an-PA1750",
+   "nom": "Alain Juppé",
+   "role": "Adjoint au maire et dirigeant du RPR. Quatorze mois de prison avec sursis en 2004.",
+   "etape": "condamnation définitive",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "L’avocat de Jacques Chirac",
+   "t": "a demandé au tribunal de reconnaître la grandeur de l’action politique et ses petitesses.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Jacques Chirac, malade, n’a pas assisté à son procès.",
+  "Le texte du jugement n’a pas été lu.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Le procès Chirac, un procès finalement exceptionnel",
+   "editeur": "Slate",
+   "url": "https://www.slate.fr/story/47563/chirac-proces-exceptionnel",
+   "date": "2011-12-15",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 2,
+   "titre": "Jacques Chirac condamné, la fin d’une république gaullienne",
+   "editeur": "Slate",
+   "url": "https://www.slate.fr/story/47577/chirac-condamne-fin-republique-gaullienne",
+   "date": "2011-12-16",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 3,
+   "titre": "Procès de l’affaire des emplois fictifs de la Ville de Paris",
+   "editeur": "Encyclopædia Universalis",
+   "url": "https://www.universalis.fr/evenement/2-20-septembre-2011-proces-de-l-affaire-des-emplois-fictifs-de-la-ville-de-paris/",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

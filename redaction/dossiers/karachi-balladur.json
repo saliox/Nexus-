@@ -1,0 +1,150 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "RPR",
+  "MoDem et UDF"
+ ],
+ "titre": "Affaire de Karachi : Édouard Balladur relaxé, François Léotard condamné",
+ "domaine": "Financement politique",
+ "date": "2021-06-04",
+ "accroche": "La campagne présidentielle de 1995 au centre de deux procès.",
+ "procedure": "Volet ministériel définitif, volet non ministériel jugé en appel",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "La Cour de justice de la République a relaxé Édouard Balladur le 4 mars 2021. Elle a condamné son ministre de la Défense, François Léotard.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "La justice cherchait à savoir si des commissions sur des ventes d’armes avaient alimenté la campagne présidentielle de 1995.",
+   "s": [
+    2,
+    3
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Les contrats portaient sur des frégates vendues à l’Arabie saoudite et des sous-marins vendus au Pakistan.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "t": "François Léotard a été condamné à deux ans de prison avec sursis et 100 000 € d’amende pour complicité d’abus de biens sociaux.",
+   "s": [
+    1,
+    3
+   ]
+  },
+  {
+   "t": "Six hommes ont été jugés à part. En janvier 2025, la cour d’appel de Paris a relaxé l’ancien directeur de campagne d’Édouard Balladur et condamné les cinq autres.",
+   "s": [
+    3
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2020-06-15",
+   "t": "Le tribunal correctionnel condamne six hommes dans le volet non ministériel.",
+   "s": [
+    1,
+    3
+   ]
+  },
+  {
+   "d": "2021-03-04",
+   "t": "Relaxe d’Édouard Balladur, condamnation de François Léotard.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2021-06-04",
+   "t": "Le pourvoi de François Léotard est rejeté.",
+   "s": [
+    4
+   ]
+  },
+  {
+   "d": "2025-01-21",
+   "t": "En appel : une relaxe, cinq condamnations dans le volet non ministériel.",
+   "s": [
+    3
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA347",
+   "nom": "Édouard Balladur",
+   "role": "Premier ministre et candidat en 1995. Relaxé.",
+   "etape": "relaxe",
+   "type": "personne"
+  },
+  {
+   "id": "min-francois-leotard",
+   "nom": "François Léotard",
+   "role": "Ministre de la Défense. Deux ans de prison avec sursis.",
+   "etape": "condamnation définitive",
+   "type": "personne",
+   "montant": 100000
+  }
+ ],
+ "reponses": [],
+ "limites": [
+  "Les déclarations des deux anciens ministres après l’arrêt n’ont pas été retrouvées.",
+  "Les suites de l’arrêt de janvier 2025 n’ont pas été retrouvées.",
+  "L’attentat de Karachi de 2002 fait l’objet d’une autre enquête.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Volet financier de Karachi : Édouard Balladur relaxé, François Léotard condamné",
+   "editeur": "Actu-Juridique",
+   "url": "https://www.actu-juridique.fr/droit-penal/volet-financier-de-karachi-edouard-balladur-relaxe-francois-leotard-condamne/",
+   "date": "2021-03-04",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 2,
+   "titre": "Cour de justice de la République : dix ministres mis en cause dans le passé",
+   "editeur": "Le Club des juristes",
+   "url": "https://www.leclubdesjuristes.com/justice/cour-de-justice-de-la-republique-dix-ministres-mis-en-cause-dans-le-passe-1430/",
+   "date": "2023-11-07",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 3,
+   "titre": "L’ex-directeur de campagne d’Édouard Balladur relaxé en appel",
+   "editeur": "Le Club des juristes",
+   "url": "https://www.leclubdesjuristes.com/en-bref/affaire-karachi-lex-directeur-de-campagne-dedouard-balladur-relaxe-en-appel-8891/",
+   "date": "2025-01-21",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 4,
+   "titre": "Affaire Karachi : condamnation définitive de l’ancien ministre de la Défense",
+   "editeur": "Dalloz actualité",
+   "url": "https://www.dalloz-actualite.fr/flash/affaire-karachi-condamnation-definitive-de-l-ancien-ministre-de-defense",
+   "date": "2021-06",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-24"
+  }
+ ],
+ "collection": "cjr"
+}

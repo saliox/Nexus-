@@ -1,0 +1,79 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "Parti socialiste"
+ ],
+ "titre": "Ségolène Royal relaxée dans un procès en diffamation",
+ "domaine": "Vie politique",
+ "date": "2000",
+ "accroche": "Relaxée en 2000 par la Cour de justice de la République.",
+ "procedure": "Relaxe en 2000",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "Ségolène Royal a été relaxée en 2000. Des enseignants la poursuivaient pour diffamation.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Elle était alors ministre chargée de l’Enseignement scolaire. Des enseignants lui reprochaient de les avoir accusés de complicité dans des bizutages.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2000",
+   "t": "La Cour de justice de la République prononce la relaxe.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA2650",
+   "nom": "Ségolène Royal",
+   "role": "Poursuivie pour diffamation quand elle était ministre. Relaxée.",
+   "etape": "relaxe",
+   "type": "personne"
+  }
+ ],
+ "reponses": [],
+ "limites": [
+  "La date exacte et le texte de la décision n’ont pas été retrouvés.",
+  "La position de Ségolène Royal pendant le procès n’a pas été retrouvée.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Cour de justice de la République : une institution contestée",
+   "editeur": "Vie publique, Premier ministre",
+   "url": "https://www.vie-publique.fr/eclairage/19542-la-cour-de-justice-de-la-republique-une-institution-contestee",
+   "date": "2025-07-08",
+   "primaire": true,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 2,
+   "titre": "Cour de justice de la République : dix ministres mis en cause dans le passé",
+   "editeur": "Le Club des juristes",
+   "url": "https://www.leclubdesjuristes.com/justice/cour-de-justice-de-la-republique-dix-ministres-mis-en-cause-dans-le-passe-1430/",
+   "date": "2023-11-07",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-24"
+  }
+ ],
+ "collection": "cjr"
+}

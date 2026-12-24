@@ -2,6 +2,14 @@
 
 ## 24 décembre 2026
 
+- Présidentielle : le vote a été avancé d'une semaine le 23 décembre 2026. Premier tour le 11 avril 2027, second tour le 25 avril. Calendrier, frise, synthèse et blocage des sondages corrigés. Les dates déduites portent la mention « à confirmer ».
+- 21 nouveaux dossiers, soit 63 au total. Page des ministres jugés par la Cour de justice de la République. Filtres par parti, par issue et par nom.
+- Correction : la page Chiffres disait à tort qu'il n'y avait aucun dossier sur Les Républicains, le Parti communiste et la majorité présidentielle, à cause de deux noms écrits différemment.
+- Comptes des entreprises qui font du lobbying, note d'égalité femmes-hommes, argent des laboratoires, rappels de produits.
+- Documents refusés par les administrations (avis de la CADA), rapports des commissions d'enquête, présidentielles depuis 1965 par département, municipales de 2026 par commune.
+- Comptes : une année isolée quatre fois plus grande ou plus petite que ses voisines est écartée (443 cas, dus à un zéro de trop ou de moins dans la source).
+- Fiche d'un parti ou d'un eurodéputé plus légère d'environ 100 Ko.
+- Menu rangé en familles plus courtes. La recherche propose aussi les rubriques du site.
 - Référendums : les dix votes nationaux depuis 1958 avec leurs suites, la carte par département de 1992, 2000 et 2005, les votes de 1793 à 1946, les consultations d'un territoire depuis 1998 et les demandes de référendum d'initiative partagée. Rappel sur la fiche des présidents et des Premiers ministres, et dans la frise.
 - Résultats des législatives de 2022 et 2024 et des sénatoriales de 2026 sur la fiche des élus, avec une page par circonscription.
 - Propositions de loi, cosignatures et rapports de chaque député depuis 2022. Déports des députés.

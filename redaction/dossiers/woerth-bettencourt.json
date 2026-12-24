@@ -1,0 +1,128 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "UMP et Les Républicains"
+ ],
+ "titre": "Affaire Bettencourt : Éric Woerth relaxé",
+ "domaine": "Financement politique",
+ "date": "2015-05-28",
+ "accroche": "Relaxé deux fois, non-lieu dans une autre affaire.",
+ "procedure": "Relaxe du 28 mai 2015",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "Le tribunal de Bordeaux a relaxé Éric Woerth le 28 mai 2015, pour trafic d’influence et pour recel. Le parquet avait lui-même demandé la relaxe.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Dans l’affaire de l’hippodrome de Compiègne, il a obtenu un non-lieu de la Cour de justice de la République.",
+   "s": [
+    2,
+    3
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "La justice le soupçonnait d’avoir échangé une Légion d’honneur contre l’embauche d’une proche, et d’avoir reçu de l’argent liquide pour la campagne de Nicolas Sarkozy en 2007.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Le tribunal a parlé d’une forte suspicion de remise d’argent, mais a jugé que la preuve n’était pas faite.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "t": "Dans la même affaire, le confident de Liliane Bettencourt a été condamné pour abus de faiblesse.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2010",
+   "t": "Révélations sur la vente de l’hippodrome de Compiègne.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2015-05-28",
+   "t": "Double relaxe à Bordeaux.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2018-05-29",
+   "t": "Mis en examen dans l’enquête sur les soupçons de financement libyen, une autre affaire.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA2960",
+   "nom": "Éric Woerth",
+   "role": "Ancien ministre et trésorier de la campagne de 2007. Relaxé.",
+   "etape": "relaxe",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Éric Woerth",
+   "t": "a parlé de cinq ans d’accusations malveillantes et mensongères, et d’une instruction menée à charge.",
+   "s": [
+    2,
+    3
+   ]
+  }
+ ],
+ "limites": [
+  "L’affaire du financement libyen a son propre dossier sur Nexus.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Affaire Bettencourt : prison ferme pour François-Marie Banier, le ministre Woerth relaxé",
+   "editeur": "Le Temps avec AFP",
+   "url": "https://www.letemps.ch/monde/affaire-bettencourt-prison-ferme-francoismarie-banier-ministre-woerth-relaxe",
+   "date": "2015-05-28",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 2,
+   "titre": "Woerth, parlementaire respecté, déjà relaxé et à nouveau mis en examen",
+   "editeur": "Public Sénat avec AFP",
+   "url": "https://www.publicsenat.fr/actualites/politique/woerth-parlementaire-respecte-deja-trois-fois-relaxe-et-a-nouveau-mis-en-examen",
+   "date": "2018-05-29",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 3,
+   "titre": "Éric Woerth : « j’ai eu le sentiment d’une instruction à charge »",
+   "editeur": "Europe 1",
+   "url": "https://www.europe1.fr/node/362401",
+   "date": "2015-05-29",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

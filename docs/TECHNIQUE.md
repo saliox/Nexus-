@@ -61,3 +61,6 @@ Avant chaque envoi qui touche `app/`, `pages/` ou `index.html` : `node tests/coq
 - `proprietaires.json` contient maintenant la liste des médias de chaque propriétaire : la page Médias n'ouvre plus des centaines de fiches.
 - `theme.js` précharge les fichiers de l'accueil. Mesure sur téléphone simulé lent : affichage principal passé d'environ 2,5 s à 1,6 s. Un test refuse une page de plus de 520 Ko compressés.
 - `donnees.yml` : le job `veille` arrête l'exécution si le relevé du jour existe déjà. Onze créneaux par jour, car GitHub ne garantit pas une exécution planifiée.
+- Nouvelles sources du 24 décembre : chaque collecteur garde son propre cache ; `commun.frais` évite de relire une source avant l'échéance. `relier_public.py` réunit entreprises, rappels, laboratoires, CADA, commissions d'enquête, présidentielles et municipales. La table `ENSEIGNES` est faite à la main et contrôlée avec l'API Recherche d'entreprises : ne pas y mettre une filiale au nom du groupe.
+- Le blocage des sondages (`sondages.SILENCES`) doit suivre `calendrier.tours` de `redaction/presidentielle.json` : un test le vérifie.
+- `dossiers.json` porte les formations (`f`), les étapes (`e`), les noms (`q`) et la collection (`c`) pour les filtres de la page.

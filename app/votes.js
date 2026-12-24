@@ -25,7 +25,7 @@ const CHAMBRES = {
   async ue(o, f) {
     const E = await o.lire('votes/europe.json'), T = [], fait = (v, c, plus) => T.push({ titre: v[2], en: v[9], date: v[1], ok: v[4], c, off: `https://howtheyvote.eu/votes/${v[0]}`, ...plus });
     if (f.veu) { const r = await o.lire(`votes/europe/${f.id}.json`); E.votes.forEach((v, i) => { const c = r[i]; if (c && c !== '.') fait(v, c); }); }
-    else for (const g of f.gpe) for (const [i, n] of Object.entries(E.partis[g] || {})) fait(E.votes[i], majorite(n), { n });
+    else for (const P of await Promise.all(f.gpe.map(g => o.lire(`votes/europe/partis/${g}.json`).catch(() => ({}))))) for (const [i, n] of Object.entries(P)) fait(E.votes[i], majorite(n), { n });
     return T;
   },
   async senat(o, f) {

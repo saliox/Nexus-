@@ -1,14 +1,16 @@
 {
- "verifie_le": "2026-12-23",
+ "verifie_le": "2026-12-24",
  "calendrier": {
-  "source": {"titre": "Présidentielle : comment voter ?", "editeur": "Gouvernement", "url": "https://www.info.gouv.fr/grand-dossier/chacun-pour-tous/election-presidentielle-2027-comment-participer-au-vote"},
+  "source": {"titre": "Quelles sont les dates des prochaines élections ?", "editeur": "Service Public", "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1939"},
+  "changement": {"t": "Le 23 décembre 2026, l’Élysée a avancé le vote d’une semaine, pour que le second tour ne tombe pas au lendemain du 1er mai. Les dates marquées « à confirmer » sont calculées par Nexus : l’ancien calendrier officiel, avancé de sept jours comme le vote.", "titre": "Présidentielle 2027 : modification des dates du premier et du second tour", "editeur": "Le Club des juristes", "url": "https://www.leclubdesjuristes.com/en-bref/presidentielle-2027-modification-des-dates-du-1er-et-2nd-tour-19229/"},
+  "liste": "2027-03-19", "tours": ["2027-04-11", "2027-04-25"],
   "dates": [
-   ["2027-02", "Décret qui convoque les électeurs, au plus tard au début du mois. Les parrainages s’ouvrent le lendemain."],
-   ["2027-03-12", "Dernier jour pour s’inscrire sur les listes électorales. Fin des parrainages à 18 heures."],
-   ["2027-03-26", "Date limite de publication de la liste officielle des candidats."],
-   ["2027-04-05", "Début de la campagne officielle."],
-   ["2027-04-18", "Premier tour. Le 17 avril dans sept territoires d’outre-mer."],
-   ["2027-05-02", "Second tour. Le 1er mai dans ces mêmes territoires."]
+   ["2027-01-31", "Date limite pour convoquer les électeurs, dix semaines avant le premier tour."],
+   ["2027-03-05", "À confirmer : dernier jour pour s’inscrire sur les listes électorales et fin des parrainages."],
+   ["2027-03-19", "À confirmer : date limite de publication de la liste officielle des candidats."],
+   ["2027-03-29", "À confirmer : début de la campagne officielle."],
+   ["2027-04-11", "Premier tour. Le 10 avril dans plusieurs territoires d’outre-mer."],
+   ["2027-04-25", "Second tour. Le 24 avril dans ces mêmes territoires."]
   ]
  },
  "comptes": {

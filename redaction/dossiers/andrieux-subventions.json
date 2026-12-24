@@ -1,0 +1,104 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "Parti socialiste"
+ ],
+ "titre": "Sylvie Andrieux condamnée pour détournement de fonds publics",
+ "domaine": "Corruption et probité",
+ "date": "2016-11",
+ "accroche": "Environ 700 000 € de subventions à des associations fictives.",
+ "procedure": "Condamnation définitive",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "La condamnation de la députée Sylvie Andrieux est devenue définitive début novembre 2016. Elle a dû quitter l’Assemblée.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Elle avait fait verser des subventions de la région Provence-Alpes-Côte d’Azur à des associations fictives des quartiers nord de Marseille.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Environ 700 000 € ont été distribués entre 2005 et 2008. En échange, les dirigeants des associations devaient l’aider à se faire élire.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "La peine définitive : quatre ans de prison dont trois avec sursis, 100 000 € d’amende et cinq ans d’inéligibilité.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2013-05-22",
+   "t": "Première instance : trois ans de prison dont deux avec sursis, 100 000 € d’amende.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2016-11",
+   "t": "La condamnation devient définitive.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2016-12-09",
+   "t": "Sa démission de l’Assemblée est publiée au Journal officiel.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA271",
+   "nom": "Sylvie Andrieux",
+   "role": "Députée et ancienne conseillère régionale. Quatre ans de prison, dont trois avec sursis.",
+   "etape": "condamnation définitive",
+   "type": "personne",
+   "montant": 100000
+  }
+ ],
+ "reponses": [],
+ "limites": [
+  "La réaction de Sylvie Andrieux n’a pas été retrouvée.",
+  "Les dates de l’arrêt d’appel et du rejet du pourvoi n’ont pas été lues à la source.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Le PS marseillais tente de tourner la page Andrieux avant les législatives",
+   "editeur": "Public Sénat avec AFP",
+   "url": "https://www.publicsenat.fr/article/politique/dans-la-douleur-le-ps-marseillais-tente-de-tourner-la-page-andrieux-avant-les",
+   "date": "2016-12-09",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 2,
+   "titre": "Marseille : Sylvie Andrieux condamnée à un an de prison ferme",
+   "editeur": "Méditerranée",
+   "url": "https://www.mediaterranee.com/2232013-marseille-sylvie-andrieux-condamnee-un-de-prison-ferme.html",
+   "date": "2013-05-22",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

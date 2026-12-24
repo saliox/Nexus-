@@ -18,7 +18,7 @@
 - Enquêtes et fuites de documents : `redaction/fuites.json`, six fiches.
 - Autorités : concurrence avec les recours, AMF, CNIL, conventions judiciaires. Comptes de campagne par élu.
 - Sondages : commanditaire, noms ajoutés ou retirés entre deux vagues, mises au point officielles.
-- 42 dossiers rédigés. Les affaires sont en haut de la fiche de chaque personne, parti ou entreprise, avec l'étape exacte et la réponse.
+- 63 dossiers rédigés, dont tous les ministres jugés par la Cour de justice de la République (`collection: cjr`). Les affaires sont en haut de la fiche de chaque personne, parti ou entreprise, avec l'étape exacte et la réponse.
 - Contenu des déclarations d'intérêts (892 élus et ministres reconnus), actions déclarées dans 36 grandes sociétés.
 - Élus locaux : 34 845 maires, 4 049 conseillers départementaux, 1 749 conseillers régionaux, 1 224 responsables d'intercommunalité.
 - Réserve parlementaire de 2013 à 2017, bénéficiaire par bénéficiaire. Questions des députés depuis 2022 (43 455) et textes identiques. Présence en commission depuis 2022.
@@ -30,18 +30,22 @@
 - Conseil constitutionnel (fonds CONSTIT), aides à la presse, subventions de l'État aux associations, cabinets de conseil.
 - Résultats des législatives 2022 et 2024, sénatoriales 2026. Propositions de loi, rapports et déports des députés. Pétitions. Aides de l'ADEME. Lobbying à Bruxelles et réunions de la Commission.
 
+- Comptes et égalité (`finances.py`, `egapro.py`), Transparence Santé (`sante.py`), rappels de produits (`rappels.py`), CADA (`cada.py`), commissions d'enquête (`enquetes.py`), présidentielles depuis 1965 (`presidentielles.py`), municipales 2026 (`municipales.py`), reliés par `relier_public.py`.
+
 ## En cours
 
-- Affaires visant des responsables politiques : 22 dossiers publiés avec l'accord du propriétaire. Le 23 décembre 2026, il a aussi donné un accord général pour les suivantes, « du moment que c'est sourcé et vérifié ». Chaque nouvelle affaire lui est signalée. L'accord au cas par cas reste nécessaire pour un policier ou un gendarme.
+- Affaires visant des responsables politiques : 43 dossiers publiés avec l'accord du propriétaire. Le 23 décembre 2026, il a aussi donné un accord général pour les suivantes, « du moment que c'est sourcé et vérifié ». Chaque nouvelle affaire lui est signalée. L'accord au cas par cas reste nécessaire pour un policier ou un gendarme.
 - Programmes et votes : ajouter les programmes de 2027 quand ils seront publiés, avec les mêmes sujets pour tous.
 - Mise à jour planifiée : aucune exécution « schedule » de GitHub constatée au 24 décembre, 10 h 33 UTC, alors que les workflows sont actifs. Onze créneaux par jour depuis ce matin. À vérifier le 25 (`gh run list --event schedule`). Si rien ne part, chercher un autre déclencheur. En attendant, chaque envoi de code relance la collecte.
 - AMF : le site répond « 503 » depuis le 23 décembre. La dernière version valide reste en ligne.
 
 ## Prochaines actions
 
-1. Revérifier le dossier MoDem début janvier (délai de pourvoi) et le dossier FN-RN après le 4 mars 2027. Vérifier le caractère définitif de la condamnation de Jérôme Cahuzac, les pourvois d'Olivier Dussopt et de Gaël Perdriau, la décision du juge pour Alexis Kohler, l'état de l'enquête sur Fabien Roussel, le jugement de Rachida Dati (21 janvier 2027), la suite de l'information judiciaire sur Édouard Philippe.
-2. Présidentielle : passer à la liste officielle le 26 mars 2027, programmes, soutiens.
-3. Surveillance et libertés : résumer les décisions 2015-713 et 2023-850, et finir la lecture de la 2025-885.
+1. Revérifier le dossier MoDem début janvier (délai de pourvoi) et le dossier FN-RN après le 4 mars 2027. Vérifier le caractère définitif de la condamnation de Jérôme Cahuzac, les pourvois d'Olivier Dussopt et de Gaël Perdriau, la décision du juge pour Alexis Kohler, l'état de l'enquête sur Fabien Roussel, l'issue des appels d'Alain Griset, l'appel de Sophia Chikirou, la décision sur un procès des comptes de campagne 2017 de LFI, les enquêtes sur McKinsey, le jugement de Rachida Dati (21 janvier 2027), la suite de l'information judiciaire sur Édouard Philippe.
+2. Présidentielle : passer à la liste officielle le 19 mars 2027 (à confirmer : le vote a été avancé d'une semaine le 23 décembre 2026), programmes, soutiens.
+3. Présidentielle : remplacer les dates « à confirmer » de `redaction/presidentielle.json` par celles du décret de convocation, attendu avant le 31 janvier 2027.
+4. Jean-Paul Delevoye : retrouver une source sur l'issue de l'enquête ouverte après la saisine de la HATVP (décembre 2019) avant d'écrire un dossier.
+5. Surveillance et libertés : résumer les décisions 2015-713 et 2023-850, et finir la lecture de la 2025-885.
 4. Avis de la HATVP sur les passages du public au privé : la recherche du site refuse la lecture automatique (403).
 5. DGCCRF : le site refuse la lecture automatique (403). Demander un accès ou un jeu de données ouvert.
 6. Épingler les actions GitHub par empreinte : lecture des dépôts `actions/*` refusée depuis l'espace de travail.

@@ -121,9 +121,49 @@ NSP = 3 %'''
         self.assertEqual([q[1] for q in a['questions']], [['Nathalie Arthaud', 'Jean-Luc Mélenchon', 'Marine Le Pen'], ['Jean-Luc Mélenchon', 'Bruno Retailleau', 'Marine Le Pen']])
         self.assertTrue(all(q[2] for q in a['questions'])); self.assertEqual([a['n'], a['terrain'], a['sans_avis'], a['pour']], [1534, '24 au 26 novembre 2026', 1, 'Le Journal'])
 
+    def test_presidentielles_anciennes(self):
+        import presidentielles as P
+        T = 'Code département,département,circonscription,Inscrits,Votants,Exprimés,Blancs et nuls,POMPIDOU (UDR),POHER (CD)\n'
+        C, D, noms = P.scpo(T + '27,EURE,1,300000,240000,235422,4578,223111,213111\n27,EURE,3,53161,42767,42246,521,1623,1079\n14,CALVADOS,1,100,80,70,10,40,30\n', '1969', '1')
+        self.assertEqual(C, ['POMPIDOU', 'POHER']); self.assertEqual(D['27'][3:], [22311, 213111]); self.assertEqual(D['14'], [100, 80, 70, 40, 30])  # chiffre en trop corrigé, ligne tronquée écartée
+        with self.assertRaises(ValueError): P.scpo(T + '14,CALVADOS,1,100000,80000,70000,10000,400000,30000\n', '1974', '1')
+
+    def test_municipales(self):
+        import municipales
+        T = '"Code département";"Libellé département";"Code commune";"Libellé commune";"Inscrits";"Votants";"Exprimés";"Nuance liste 1";"Nom candidat 1";"Prénom candidat 1";"Libellé abrégé de liste 1";"Voix 1";"Nuance liste 2";"Nom candidat 2";"Prénom candidat 2";"Libellé abrégé de liste 2";"Voix 2";a;b;c\n'
+        R = municipales.lire(T + '"14";"Calvados";"14258";"Falaise";6000;3500;3400;"LDVD";;;"FALAISE ENSEMBLE";1400;"LDVG";"DUPONT";"Anne";"FALAISE AUTREMENT";2000;;;\n')
+        self.assertEqual(R['14258'][2:5], [6000, 3500, 3400]); self.assertEqual([c[1:] for c in R['14258'][5]], [['FALAISE AUTREMENT', 'LDVG', 2000], ['FALAISE ENSEMBLE', 'LDVD', 1400]]); self.assertEqual(R['14258'][5][1][0].strip(), '')
+
+    def test_serveur_muet(self):
+        import commun
+        from unittest.mock import patch
+        commun.MUETS.clear()
+        with patch.object(commun, 'urlopen', side_effect=OSError('injoignable')) as u, patch.object(commun.time, 'sleep'):
+            for _ in range(3):
+                with self.assertRaises(OSError): commun.telecharger('https://muet.example/x')
+        self.assertEqual(u.call_count, 7); commun.MUETS.clear()  # deux fois trois essais, puis un seul
+
+    def test_enquetes_senat(self):
+        import enquetes
+        S = enquetes.senat("""<li><h2><a href="/x/commissions-denquete/marges.html">Marges de la grande distribution : consultez le rapport</a></h2><p>Contrôle</p><time datetime="x">7 juil. 2026</time></li><li><a href="/agenda.html">Agenda</a></li>
+            <li>• <a href="/commission/enquete/dopage/index.html">Commission d'enquête sur l'efficacité de la lutte contre le dopage - Rapport de Jean-Jacques LOZACH (17 juillet 2013)</a></li>
+            <li>• <a href="/commission/enquete/Farinesanimales/Index.html">Commission d'enquête sur les conditions d’utilisation des farines animales</a> - <a href="/rap/r00.html">Rapport de Gérard DERIOT</a> ( 15 mai 2001)</li>
+            <li>• <a href="/commission/enquete/cir.html">Commission d'enquête sur la réalité du détournement du crédit d'impôt recherche - La commission d'enquête n'a pas adopté le projet de rapport.</a></li>""")
+        self.assertEqual([x[0] for x in S], ['2026-07-07', '2013-07-17', '2001-05-15', None]); self.assertEqual([x[3] for x in S], [None, 'Jean-Jacques Lozach', 'Gérard Deriot', None])
+        self.assertEqual(S[0][1], 'Marges de la grande distribution'); self.assertTrue(S[2][1].endswith('farines animales')); self.assertTrue(S[3][1].endswith('impôt recherche'))
+
+    def test_comptes_aberrants(self):
+        import relier_public
+        f = lambda *v: relier_public.sans_erreur([[2020 + i, x * 1_000_000 if x else None, None, 'K'] for i, x in enumerate(v)])
+        self.assertEqual([l[0] for l in f(15000, 18000, 118000, 22000, 22500)[0]], [2020, 2021, 2023, 2024])  # un chiffre en trop
+        self.assertEqual(f(29, 29, 1240, 1277)[1], 0)  # un changement qui dure est gardé
+        self.assertEqual(f(4856, None, None, 628220)[0][0][0], 2020); self.assertEqual(f(707000)[1], 1); self.assertEqual(f(12, 472)[1], 2)
+
     def test_silence(self):
         from datetime import datetime
-        self.assertTrue(sondages.silence(datetime(2027, 4, 17, 9))); self.assertTrue(sondages.silence(datetime(2027, 4, 18, 19, 59))); self.assertFalse(sondages.silence(datetime(2027, 4, 18, 20, 1))); self.assertFalse(sondages.silence(datetime(2027, 4, 16, 23)))
+        self.assertTrue(sondages.silence(datetime(2027, 4, 10, 9))); self.assertTrue(sondages.silence(datetime(2027, 4, 11, 19, 59))); self.assertFalse(sondages.silence(datetime(2027, 4, 11, 20, 1))); self.assertFalse(sondages.silence(datetime(2027, 4, 9, 23)))
+        # le silence suit le calendrier affiché : les dates ont déjà changé une fois
+        tours = json.loads((Path(__file__).parent.parent / 'redaction' / 'presidentielle.json').read_text(encoding='utf-8'))['calendrier']['tours']; self.assertEqual([b[:10] for _, b in sondages.SILENCES], tours)
 
 
 class Deuxieme(unittest.TestCase):

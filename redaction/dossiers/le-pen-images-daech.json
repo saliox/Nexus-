@@ -1,0 +1,106 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "Rassemblement national"
+ ],
+ "titre": "Images de Daech : Marine Le Pen et Gilbert Collard relaxés",
+ "domaine": "Vie politique",
+ "date": "2021-05-04",
+ "accroche": "Le tribunal retient la liberté d’expression.",
+ "procedure": "Relaxe du 4 mai 2021",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "Marine Le Pen et Gilbert Collard ont été relaxés le 4 mai 2021. Ils étaient poursuivis pour avoir diffusé en 2015 des photos d’exactions du groupe État islamique.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Le tribunal de Nanterre reconnaît à ces publications une vocation informative et une démarche de protestation politique.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Le parquet avait demandé 5 000 € d’amende contre chacun.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2015-12",
+   "t": "Publication des images, quelques semaines après les attentats du 13 novembre.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2021-05-04",
+   "t": "Relaxe.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA720614",
+   "nom": "Marine Le Pen",
+   "role": "Présidente du Rassemblement national à l’époque. Relaxée.",
+   "etape": "relaxe",
+   "type": "personne"
+  },
+  {
+   "id": "an-PA606212",
+   "nom": "Gilbert Collard",
+   "role": "Député à l’époque des faits. Relaxé.",
+   "etape": "relaxe",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Marine Le Pen",
+   "t": "disait répondre à un journaliste qu’elle accusait d’avoir comparé le Front national à Daech.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "limites": [
+  "Un éventuel appel du parquet n’a pas été retrouvé.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Marine Le Pen et Gilbert Collard ont été relaxés",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/politique/front-national/photos-de-l-ei-publiees-par-marine-le-pen/",
+   "date": "2021-05-04",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 2,
+   "titre": "Marine Le Pen relaxée dans l’affaire des images de Daech",
+   "editeur": "Le Courrier de l’Atlas",
+   "url": "https://www.lecourrierdelatlas.com/marine-le-pen-relaxee-dans-l-affaire-des-images-de-daech/",
+   "date": "2021-05-05",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

@@ -1,0 +1,167 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "La France insoumise"
+ ],
+ "titre": "Comptes de campagne 2017 de Jean-Luc Mélenchon : quatre mises en examen",
+ "domaine": "Financement politique",
+ "date": "2026-06-01",
+ "accroche": "Enquête terminée. La justice doit dire s’il y aura un procès.",
+ "procedure": "Information judiciaire terminée, décision sur un procès attendue",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "L’enquête sur les comptes de campagne de 2017 s’est terminée début mai 2026, avec quatre mises en examen. Celles de Sophia Chikirou et de Bastien Lachaud en font partie.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Selon La France insoumise, Jean-Luc Mélenchon et son directeur de campagne n’ont été ni entendus par les juges ni mis en examen.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "La justice soupçonne Mediascop, la société de Sophia Chikirou, d’avoir surfacturé des prestations de campagne remboursées par l’État.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Une autre partie concerne l’association L’Ère du peuple, soupçonnée de prêt illicite de main-d’œuvre. Bastien Lachaud en était le trésorier.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Un rapport d’enquête de 2022 relève une rentabilité de 22 % pour Mediascop en 2017, contre 12 % en 2012. Les experts jugeaient la comparaison difficile.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2018-04",
+   "t": "Ouverture de l’enquête, après un signalement de la commission des comptes de campagne.",
+   "s": [
+    1,
+    3
+   ]
+  },
+  {
+   "d": "2018-10",
+   "t": "Perquisitions au siège du parti et chez son dirigeant.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2021-09",
+   "t": "Mise en examen de Bastien Lachaud.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2024-09-24",
+   "t": "Mise en examen de Sophia Chikirou.",
+   "s": [
+    1,
+    4
+   ]
+  },
+  {
+   "d": "2026-05",
+   "t": "Fin des investigations.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA791812",
+   "nom": "Sophia Chikirou",
+   "role": "Dirigeante de Mediascop. Mise en examen pour escroquerie aggravée, abus de biens sociaux et recel d’abus de confiance.",
+   "etape": "mise en examen",
+   "type": "personne"
+  },
+  {
+   "id": "an-PA720846",
+   "nom": "Bastien Lachaud",
+   "role": "Trésorier de L’Ère du peuple. Mis en examen, notamment pour prêt illicite de main-d’œuvre, faux et escroquerie.",
+   "etape": "mise en examen",
+   "type": "personne"
+  },
+  {
+   "id": "an-PA2150",
+   "nom": "Jean-Luc Mélenchon",
+   "role": "Candidat en 2017. Pas mis en examen.",
+   "etape": "aucune procédure",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "La France insoumise",
+   "t": "nie toute surfacturation, s’appuie sur une contre-expertise et demande la fin de l’affaire.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "limites": [
+  "Une personne mise en examen est présumée innocente.",
+  "Les réquisitions du parquet n’étaient pas connues dans les sources lues.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Comptes de campagne 2017 de LFI : fin des investigations à Paris",
+   "editeur": "La Gazette France avec AFP",
+   "url": "https://www.lagazettefrance.fr/article/comptes-de-campagne-2017-de-lfi-fin-des-investigations-a-paris",
+   "date": "2026-06-01",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 2,
+   "titre": "L’enquête à Paris s’achève sur quatre mises en examen",
+   "editeur": "Europe 1",
+   "url": "https://www.europe1.fr/node/941060",
+   "date": "2026-06-02",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 3,
+   "titre": "Quatre mises en examen dans l’affaire des comptes de campagne de LFI de 2017",
+   "editeur": "Le Club des juristes",
+   "url": "https://www.leclubdesjuristes.com/en-bref/quatre-mises-en-examen-dans-laffaire-des-comptes-de-campagnes-de-lfi-de-2017-16141/",
+   "date": "2026-06-02",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 4,
+   "titre": "Sophia Chikirou devant un juge d’instruction",
+   "editeur": "Le Club des juristes",
+   "url": "https://www.leclubdesjuristes.com/en-bref/sophia-chikirou-devant-un-juge-dinstruction-dans-laffaire-des-comptes-de-campagne-lfi-de-2017-7014/",
+   "date": "2024-09",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

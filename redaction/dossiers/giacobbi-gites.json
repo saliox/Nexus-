@@ -1,0 +1,101 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "Divers gauche"
+ ],
+ "titre": "Paul Giacobbi condamné dans l’affaire des gîtes ruraux corses",
+ "domaine": "Corruption et probité",
+ "date": "2019-04-17",
+ "accroche": "480 000 € de subventions détournées.",
+ "procedure": "Condamnation définitive",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "L’ancien député Paul Giacobbi a été définitivement condamné le 17 avril 2019 pour détournement de fonds publics, au préjudice du département de Haute-Corse qu’il présidait.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "480 000 € de subventions étaient censés aider des propriétaires de gîtes ruraux.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "La peine : trois ans de prison avec sursis, cinq ans d’inéligibilité et 25 000 € d’amende.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "En 2017, il a aussi été mis en examen dans un autre dossier, sur des emplois présumés fictifs au conseil exécutif de Corse.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2017-01",
+   "t": "Condamnation en première instance.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2018-05-09",
+   "t": "La cour d’appel de Bastia le condamne à trois ans de prison avec sursis.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2019-04-17",
+   "t": "La Cour de cassation rejette son pourvoi.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA267407",
+   "nom": "Paul Giacobbi",
+   "role": "Ancien président du département de Haute-Corse. Trois ans de prison avec sursis.",
+   "etape": "condamnation définitive",
+   "type": "personne",
+   "montant": 25000
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Paul Giacobbi",
+   "t": "a toujours contesté les accusations et parlé d’un assassinat politique.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Ce dossier repose sur une seule source, une dépêche de l’AFP publiée par Public Sénat.",
+  "L’issue du second dossier n’a pas été retrouvée.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Giacobbi définitivement condamné pour détournement de fonds publics",
+   "editeur": "Public Sénat avec AFP",
+   "url": "https://www.publicsenat.fr/actualites/politique/giacobbi-defintivement-condamne-pour-detournement-de-fonds-publics-140322",
+   "date": "2019-04-17",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

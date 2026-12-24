@@ -1,0 +1,175 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "Parti socialiste"
+ ],
+ "titre": "Sang contaminé : trois ministres jugés, deux relaxés",
+ "domaine": "Santé",
+ "date": "1999-03-09",
+ "accroche": "Laurent Fabius et Georgina Dufoix relaxés. Edmond Hervé condamné, sans peine.",
+ "procedure": "Jugé le 9 mars 1999",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "La Cour de justice de la République a relaxé Laurent Fabius et Georgina Dufoix le 9 mars 1999. Elle a déclaré Edmond Hervé coupable, puis l’a dispensé de peine.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "C’est la première affaire jugée par cette cour, créée en 1993 pour juger les ministres.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Dans les années 1980, des hémophiles et des personnes transfusées ont été contaminés par le virus du sida.",
+   "s": [
+    4
+   ]
+  },
+  {
+   "t": "Edmond Hervé a été reconnu coupable d’atteinte involontaire à la vie d’une personne et à l’intégrité physique d’une autre.",
+   "s": [
+    3
+   ]
+  },
+  {
+   "t": "La cour a justifié la dispense de peine par le fait que l’ancien ministre n’avait pas bénéficié de la présomption d’innocence pendant l’instruction.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "t": "Un second volet visait une trentaine de médecins, d’industriels, de conseillers et de fonctionnaires. La cour d’appel de Paris leur a accordé un non-lieu en 2002.",
+   "s": [
+    4
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "1994",
+   "t": "Les trois anciens ministres sont mis en examen pour complicité d’empoisonnement.",
+   "s": [
+    5
+   ]
+  },
+  {
+   "d": "1999-02-09",
+   "t": "Ouverture du procès, pour homicide involontaire.",
+   "s": [
+    5
+   ]
+  },
+  {
+   "d": "1999-03-09",
+   "t": "Deux relaxes, une condamnation sans peine.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2002-07-04",
+   "t": "Non-lieu en appel pour les trente personnes du second volet.",
+   "s": [
+    4
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA1268",
+   "nom": "Laurent Fabius",
+   "role": "Premier ministre à l’époque des faits. Relaxé.",
+   "etape": "relaxe",
+   "type": "personne"
+  },
+  {
+   "id": "min-georgina-dufoix",
+   "nom": "Georgina Dufoix",
+   "role": "Ministre des Affaires sociales à l’époque des faits. Relaxée.",
+   "etape": "relaxe",
+   "type": "personne"
+  },
+  {
+   "id": "senat-08027V",
+   "nom": "Edmond Hervé",
+   "role": "Secrétaire d’État à la Santé à l’époque des faits. Coupable d’un manquement à la sécurité ou à la prudence, dispensé de peine.",
+   "etape": "condamnation définitive",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "L’Association française des transfusés",
+   "t": "a dénoncé un procès « truqué » à la sortie de l’audience.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "limites": [
+  "La réaction des trois anciens ministres au jugement n’a pas été retrouvée.",
+  "Aucun recours contre la condamnation n’a été retrouvé.",
+  "Le procès des médecins du Centre national de transfusion sanguine, jugé à part, n’est pas traité ici.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Cour de justice de la République : une institution contestée",
+   "editeur": "Vie publique, Premier ministre",
+   "url": "https://www.vie-publique.fr/eclairage/19542-la-cour-de-justice-de-la-republique-une-institution-contestee",
+   "date": "2025-07-08",
+   "primaire": true,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 2,
+   "titre": "Le procès du sang contaminé s’achève sur un « jugement de Salomon »",
+   "editeur": "Le Temps",
+   "url": "https://www.letemps.ch/monde/proces-sang-contamine-sacheve-un-jugement-salomon",
+   "date": "1999-03-10",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 3,
+   "titre": "Cour de justice de la République : dix ministres mis en cause dans le passé",
+   "editeur": "Le Club des juristes",
+   "url": "https://www.leclubdesjuristes.com/justice/cour-de-justice-de-la-republique-dix-ministres-mis-en-cause-dans-le-passe-1430/",
+   "date": "2023-11-07",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 4,
+   "titre": "Rideau sur l’affaire du sang contaminé",
+   "editeur": "La Libre Belgique",
+   "url": "https://www.lalibre.be/international/2002/07/04/rideau-sur-laffaire-du-sang-contamine-XZUUCHQYKJHSLBG6LN2T2UUPXQ/",
+   "date": "2002-07-04",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 5,
+   "titre": "Ouverture du procès de l’affaire du sang contaminé",
+   "editeur": "Encyclopædia Universalis",
+   "url": "https://www.universalis.fr/evenement/9-24-fevrier-1999-ouverture-du-proces-de-l-affaire-du-sang-contamine/",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-24"
+  }
+ ],
+ "collection": "cjr"
+}

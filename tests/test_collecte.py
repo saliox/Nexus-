@@ -134,6 +134,12 @@ class Deuxieme(unittest.TestCase):
             'ventilationVotes': {'organe': {'groupes': {'groupe': [g('PO1', 'pour', pours=[{'acteurRef': 'PA1'}, {'acteurRef': 'PA2'}], contres={'acteurRef': 'PA3'})]}}}}}))
         v = votes.depouiller(b.getvalue()); self.assertEqual(v['scrutins'][0][:7], [1, '2025-01-02', 'essai', 1, 2, 1, 0]); self.assertEqual(v['votes'], {'an-PA1': 'p', 'an-PA2': 'p', 'an-PA3': 'C'})
 
+    def test_position_du_groupe_recalculee(self):
+        # l'Assemblée note parfois « abstention » un groupe qui a voté pour : le décompte fait foi
+        X = {'groupes': [[['an-G', 'a', 2, 0, 1, 0]], [['an-G', 'p', 0, 0, 0, 3]], [['an-G', 'p', 1, 1, 0, 0]]], 'votes': {'an-A': 'Pnp', 'an-B': 'Pnc', 'an-C': 'an.'}, 'appart': {i: [[0, 'an-G']] for i in ('an-A', 'an-B', 'an-C')}}
+        self.assertEqual(votes.recompter(X), 2); self.assertEqual([g[0][1] for g in X['groupes']], ['p', '.', '.']); self.assertEqual(X['votes'], {'an-A': 'pnp', 'an-B': 'pnc', 'an-C': 'An.'})
+        self.assertEqual(votes.recompter(X), 0)
+
     def test_medias(self):
         T = {'personnes': 'Nom\trangChallenges2024\tmilliardaireForbes2024\nA B\t3\tx\n', 'medias': 'Nom\tType\tPeriodicite\tEchelle\tPrix\tDisparu\nJournal\tPresse\t\t\t\t\n', 'organisations': 'nom\tcommentaire\nHolding\t\n',
              'personne-media': 'id\torigine\tqualificatif\tvaleur\tcible\n', 'personne-organisation': 'id\torigine\tqualificatif\tvaleur\tcible\tcommentaire\n1\tA B\tégal à\t100.00%\tHolding\t\n', 'organisation-organisation': 'id\torigine\tqualificatif\tvaleur\tcible\tcommentaire\n', 'organisation-media': 'id\torigine\tqualificatif\tvaleur\tcible\n1\tHolding\tégal à\t27.50%\tJournal\n2\tInconnue\tégal à\t1%\tJournal\n'}

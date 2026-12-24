@@ -1,10 +1,7 @@
 """Sonde : regarde une source avant d'écrire ou de modifier un collecteur. Ne publie rien."""
-import json, sys, tempfile, time, zipfile
-from collections import Counter
-from urllib.request import Request, urlopen
+import io, json, re, subprocess, sys, tempfile, time, zipfile
 sys.path.insert(0, 'collecte')
-import amendements_senat as A
-from commun import UA, telecharger, texte
+from commun import liste, norm, propre, telecharger, texte
 S = {}
 
 
@@ -17,25 +14,30 @@ def essai(nom):
     return f
 
 
-@essai('mckinsey')
-def _():
-    d = json.loads(texte(telecharger('https://recherche-entreprises.api.gouv.fr/search?q=344738976')))
-    return [[x['siren'], x['nom_complet'], x.get('activite_principale'), x.get('tranche_effectif_salarie'), x.get('etat_administratif'), (x.get('siege') or {}).get('libelle_commune')] for x in d['results']]
+MOTS = r"retraite|fortune|mineurs|minorité|droit du sol|nationalité|pesticide|néonic|glyphosate|écophyto|normes|PFAS|polluants|drogue|narcotrafic|stupéfiant|rétention|expuls|OQTF|irrégulier|fin de vie|mourir|déserts médicaux|installation des médecins|internat|médecins|audiovisuel|nucléaire|éolien|renouvelable"
+for nom, u in {'rn': 'https://www.lagazettedescommunes.com/wp-content/uploads/2024/07/programme-rn-legislatives2024.pdf', 'nfp': 'https://lafranceinsoumise.fr/wp-content/uploads/2024/06/PROGRAMME-FRONT-POPULAIRE.pdf', 'ens': 'https://doc.ensemble-2024.fr/programme-legislatives-24.pdf', 'lr': 'https://www.micheletabarot.fr/images/Legislatives2024/240724PLU_VPresse.pdf'}.items():
+    @essai(nom)
+    def _(u=u):
+        with tempfile.NamedTemporaryFile(suffix='.pdf') as f:
+            f.write(telecharger(u)); f.flush(); P = subprocess.run(['pdftotext', '-layout', f.name, '-'], capture_output=True, text=True).stdout.split('\f')
+        out = []
+        for i, p in enumerate(P, 1):
+            t = re.sub(r'\s+', ' ', p); fin = 0
+            for m in re.finditer(MOTS, t, re.I):
+                if m.start() < fin: continue
+                fin = m.end() + 150; out.append([i, t[max(0, m.start() - 110):fin]])
+        return {'pages': len(P), 'debut': re.sub(r'\s+', ' ', P[0])[:300], 'extraits': out}
 
 
-@essai('ameli')
+@essai('auteurs')
 def _():
-    with tempfile.TemporaryFile() as f:
-        f.write(telecharger(A.URL, delai=400)); f.seek(0); z = zipfile.ZipFile(f)
-        with z.open(next(i for i in z.infolist() if i.filename.endswith('.sql'))) as g: X = A.lire(g)
-    L = X['origines']; sorts = Counter(l[6] for l in L); groupes = Counter(l[3] for l in L); liens = {}
-    for l in L[::max(1, len(L) // 14)]:
-        if not l[7]: liens[l[0]] = 'pas d’adresse'; continue
-        u = 'https://www.senat.fr/amendements/' + l[7][2:]
-        try: r = urlopen(Request(u, headers=UA), timeout=30); t = r.read().decode('utf-8', 'replace'); liens[u] = [r.status, len(t), l[8][:60] in t, l[2] , l[6]]
-        except Exception as e: liens[u] = str(e)
-        time.sleep(1)
-    return {'n': X['n'], 'elus': len(X['deputes']), 'origines': len(L), 'sans adresse': sum(not l[7] for l in L), 'sorts': sorts.most_common(), 'groupes': groupes.most_common(), 'liens': liens, 'exemples': L[::max(1, len(L) // 60)], 'identiques': X['identiques'][:3], 'nid': len(X['identiques']), 'dossiers': list(X['dossiers'].items())[:8], 'bouts': Counter(b for l in L for b in l[9]).most_common(150)}
+    z = zipfile.ZipFile(io.BytesIO(telecharger('https://data.assemblee-nationale.fr/static/openData/repository/17/loi/dossiers_legislatifs/Dossiers_Legislatifs.json.zip'))); out = []
+    M = re.compile(r"ultra riches|mineurs delinquants|nationalite francaise a mayotte|metier d agriculteur|perfluoroalkylees|piege du narcotrafic|retention administrative|aide a mourir|deserts medicaux|financement de l audiovisuel public|climat pour les annees 2025|economique de l energie|systeme de retraite plus juste|dite reforme des retraites|abroger la loi n 2023 270")
+    for n in z.namelist():
+        if 'dossierParlementaire' not in n or not n.endswith('.json'): continue
+        d = json.loads(z.read(n)).get('dossierParlementaire') or {}; t = d.get('titreDossier') or {}
+        if M.search(norm(propre(t.get('titre')))): out.append([d.get('uid'), propre(t.get('titre'))[:200], t.get('titreChemin'), t.get('senatChemin'), json.dumps(d.get('initiateur'), ensure_ascii=False)[:500]])
+    return out
 
 
 print(json.dumps(S, ensure_ascii=False, indent=1))

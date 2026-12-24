@@ -29,6 +29,12 @@ for p in sorted((D / 'fiches').glob('*.json')):
     for id, f in json.loads(p.read_text(encoding='utf-8')).items():
         # chaque information vient d'un registre nommé ou d'un lien : une fiche sans relation ni lien ni source est refusée
         exige(f.get('liens') or f.get('r') or f.get('gros') or f.get('comptes') or f.get('dossier') or f.get('mandats') or f.get('pres') or f.get('marches'), f'Fiche sans aucune source : {id}')
+# lois sur les libertés : chaque phrase a une source lue
+x = json.loads((R / 'redaction' / 'libertes.json').read_text(encoding='utf-8'))
+for s in x['sources'].values(): exige(s['url'].startswith('https://') and s.get('consulte_le'), 'libertes.json : source incomplète')
+for l in x['lois']:
+    exige(l['permet'], f"libertes.json : {l['id']} sans contenu")
+    for a in l['permet'] + l['retire']: exige(a['s'] and set(a['s']) <= set(x['sources']), f"libertes.json : phrase sans source : {a['t'][:60]}")
 # registres : pas de coordonnées dans les textes recopiés, et des résultats électoraux cohérents
 for nom in ('deports', 'petitions', 'bruxelles', 'ademe', 'legislatives'):
     if not (D / f'{nom}.json').exists(): continue

@@ -25,6 +25,7 @@
 
 - Programmes et votes : douze sujets, quatre programmes de 2024, vote de chaque groupe et de chaque député (`redaction/programmes.json`).
 - Amendements de l'Assemblée (17e et 16e législatures) et du Sénat (depuis juin 2022) : origine déclarée par le député, textes identiques. Table des organisations : `redaction/origines.json`.
+- Surveillance et libertés : treize lois expliquées (`redaction/libertes.json`).
 - Conseil constitutionnel (fonds CONSTIT), aides à la presse, subventions de l'État aux associations, cabinets de conseil.
 - Résultats des législatives 2022 et 2024, sénatoriales 2026. Propositions de loi, rapports et déports des députés. Pétitions. Aides de l'ADEME. Lobbying à Bruxelles et réunions de la Commission.
 
@@ -38,7 +39,7 @@
 
 1. Revérifier le dossier MoDem début janvier (délai de pourvoi) et le dossier FN-RN après le 4 mars 2027. Vérifier le caractère définitif de la condamnation de Jérôme Cahuzac, les pourvois d'Olivier Dussopt et de Gaël Perdriau, la décision du juge pour Alexis Kohler, l'état de l'enquête sur Fabien Roussel, le jugement de Rachida Dati (21 janvier 2027), la suite de l'information judiciaire sur Édouard Philippe.
 2. Présidentielle : passer à la liste officielle le 26 mars 2027, programmes, soutiens.
-3. Lois sur la surveillance et les libertés : expliquer chaque texte après lecture. Aujourd'hui, un filtre par thème les réunit.
+3. Surveillance et libertés : vérifier la promulgation de la loi sur la légitime défense (janvier 2027). Résumer les décisions 2015-713 et 2023-850, et finir la lecture de la 2025-885.
 4. Avis de la HATVP sur les passages du public au privé : la recherche du site refuse la lecture automatique (403).
 5. DGCCRF : le site refuse la lecture automatique (403). Demander un accès ou un jeu de données ouvert.
 6. Épingler les actions GitHub par empreinte : lecture des dépôts `actions/*` refusée depuis l'espace de travail.

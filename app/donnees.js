@@ -23,9 +23,9 @@ export const activites = async id => (await lire(`activites/${part(id)}.json`))[
 let idx, complet;
 const ajouter = L => { for (const l of L) { idx.rang.set(l[0], idx.lignes.length); idx.lignes.push(l); const n = norm(l[2]); idx.plein.push(n); idx.mots.push((l[4] ? n + ' ' + norm(l[4]) : n).split(' ')); } };
 // Les acteurs d'abord. Les organisations seulement citées arrivent ensuite, sans bloquer la première recherche.
-export async function index(tout = false) {
+export async function index(tout = false, suite = true) {
   if (!idx) { const { lignes, facettes, types } = await lire('index.json'); if (!idx) { idx = { lignes: [], facettes, types, rang: new Map(), mots: [], plein: [] }; ajouter(lignes); } }
-  complet ||= lire('index-organisations.json').then(o => { ajouter(o.lignes.map(l => [l[0], 2, l[1], l[2] || 'Citée dans le répertoire des représentants d’intérêts', l[3], l[4], 1, -1])); idx.complet = true; }).catch(() => { complet = null; });
+  if (tout || suite) complet ||= lire('index-organisations.json').then(o => { ajouter(o.lignes.map(l => [l[0], 2, l[1], l[2] || 'Citée dans le répertoire des représentants d’intérêts', l[3], l[4], 1, -1])); idx.complet = true; }).catch(() => { complet = null; });
   if (tout) await complet;
   return idx;
 }

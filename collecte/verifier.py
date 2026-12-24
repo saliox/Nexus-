@@ -119,6 +119,9 @@ if (D / 'communes.json').exists():
     x = json.loads((D / 'communes.json').read_text(encoding='utf-8')); exige(x['n'] > 33000, f"Budgets de communes : {x['n']}")
 if (D / 'votes' / 'accords.json').exists():
     for leg, x in json.loads((D / 'votes' / 'accords.json').read_text(encoding='utf-8')).items(): exige(all(0 <= m[2] <= m[3] <= x['n'] and 0 <= m[4] <= m[5] <= x['ne'] for m in x['M']) and all(g[0] in ids for g in x['g']), f'Accord entre groupes incohérent : {leg}')
+if (D / 'votes' / 'partis.json').exists():
+    x = json.loads((D / 'votes' / 'partis.json').read_text(encoding='utf-8')); exige(len(x['noms']) >= 9 and all(not n[2] or n[2] in ids for n in x['noms']), 'Partis absents de la comparaison')
+    for leg, y in x['L'].items(): exige(len({len(t) for t in y['P'].values()}) == 1 and all(set(t) <= set('pca.-') for t in y['P'].values()), f'Rubans de partis incohérents : {leg}')
 # programmes et votes : mêmes sujets et mêmes champs pour les quatre programmes, une page citée pour chaque mesure, un vrai scrutin pour chaque vote
 J = json.loads((R / 'redaction' / 'programmes.json').read_text(encoding='utf-8')); cles = {p['id'] for p in J['programmes']}
 for p in J['programmes']: exige(p['url'].startswith('https://') and p['groupes'], f"Programme sans adresse ou sans groupe : {p['id']}")

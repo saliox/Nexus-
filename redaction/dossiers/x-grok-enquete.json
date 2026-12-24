@@ -94,9 +94,16 @@
    "type": "personne"
   }
  ],
- "reponses": [],
+ "reponses": [
+  {
+   "de": "Elon Musk",
+   "t": "A qualifié la perquisition de février d’attaque politique.",
+   "s": [
+    3
+   ]
+  }
+ ],
  "limites": [
-  "La réponse de X n’est pas donnée dans ces communiqués et n’a pas été retrouvée.",
   "La suite depuis mai 2026 n’a pas été vérifiée.",
   "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
  ],
@@ -119,6 +126,16 @@
    "date": "2026-05-07",
    "primaire": true,
    "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 3,
+   "titre": "Elon Musk visé en France par une enquête sur l’IA de X",
+   "editeur": "Euronews",
+   "url": "https://fr.euronews.com/next/2026/05/08/france-ouvre-une-enquete-penale-visant-elon-musk-sur-lia-de-x",
+   "date": "2026-05-08",
+   "primaire": false,
+   "lecture": "lu par extrait",
    "consulte_le": "2026-12-24"
   }
  ]

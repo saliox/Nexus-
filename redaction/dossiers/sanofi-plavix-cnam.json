@@ -101,10 +101,17 @@
    "type": "institution"
   }
  ],
- "reponses": [],
+ "reponses": [
+  {
+   "de": "Sanofi",
+   "t": "A pris acte de la décision et s’est réservé le droit d’aller devant la Cour de cassation.",
+   "s": [
+    2
+   ]
+  }
+ ],
  "limites": [
   "Un pourvoi éventuel de Sanofi n’a pas été vérifié.",
-  "La réponse du laboratoire n’a pas été retrouvée.",
   "C’est une décision civile, pas une condamnation pénale.",
   "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
  ],
@@ -117,6 +124,16 @@
    "date": "2025-09-24",
    "primaire": true,
    "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 2,
+   "titre": "Sanofi condamné à verser 150,7 millions d’euros à la Cnam",
+   "editeur": "Reuters, sur Tradingsat",
+   "url": "https://www.tradingsat.com/sanofi-FR0000120578/actualites/sanofi-sanofi-condamne-a-verser-1507-mlns-a-la-cnam-pour-pratiques-anticoncurrentielles-1147057.html",
+   "date": "2025-09-24",
+   "primaire": false,
+   "lecture": "lu par extrait",
    "consulte_le": "2026-12-24"
   }
  ]

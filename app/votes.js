@@ -81,7 +81,7 @@ async function unTexte(o, encore, l, src) {
 export async function scrutin(o, id) {
   o.poser('<p class="squelette">Chargement du scrutin…</p>');
   const encore = o.actuel(), [leg, num] = id.split('-').map(Number), [B, E, src] = await Promise.all([o.lire(`votes/detail/${leg}-${Math.floor(num / 100)}.json`), o.lire(`votes/elus-${leg}.json`), o.releve(['votes'])]); if (!encore()) return;
-  const x = B[num]; if (!x) return o.poser('<h1 tabindex="-1">Scrutin introuvable</h1><p><a href="#/votes">Revenir à la liste des votes</a></p>');
+  const x = B[num]; if (!x) return o.poser('<h1 tabindex="-1">Vote introuvable</h1><p><a href="#/votes">Revenir à la liste des votes</a></p>');
   const [k, s, ruban, G] = x, titre = s[2][0].toUpperCase() + s[2].slice(1), par = new Map(); // groupe de chacun le jour du vote
   E.elus.forEach(([i, nom, A], j) => { const c = ruban[j]; if (c === '.') return; let g = -1; for (const [d, v] of A) if (d <= k) g = v; if (!par.has(g)) par.set(g, []); par.get(g).push([i, nom, c.toLowerCase(), c !== c.toLowerCase()]); });
   const tri = G.map(g => [g, par.get(g[0]) || []]).sort((a, b) => E.groupes[a[0][0]][1].localeCompare(E.groupes[b[0][0]][1], 'fr')), diff = tri.reduce((n, [, L]) => n + L.filter(e => e[3]).length, 0);

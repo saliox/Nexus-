@@ -5,7 +5,7 @@ from difflib import SequenceMatcher
 from datetime import date
 from pathlib import Path
 
-import ademe, agenda, argent_ue, cada, ccomptes, climat, communes, egapro, enquetes, finances, municipales, operateurs, presidentielles as presidentielles_passees, rappels, relier_argent, relier_public, sante, amendements, amendements_senat, amf, arcom, art49, assemblee, associations, bruxelles, cadeaux, campagnes, carte, cjip, cnil, concurrence, conseil, constit, declarations, elections, elus_locaux, entreprises, europe, europe_votes, exception, gouvernement, influence, initiatives, interets, lisible, lobbying, marches, medias, mises_au_point, parole, parrainages, particuliers, partis, petitions, presidentielle, presse, questions, recours, relier, relier_elus, relier_programmes, relier_referendums, relier_registres, relier_textes, reserve, senat, senat_votes, sondages, verifications, votes
+import ademe, agenda, argent_ue, cada, ccomptes, climat, communes, egapro, enquetes, finances, municipales, operateurs, presidentielles as presidentielles_passees, rappels, relier_argent, relier_partis, relier_public, sante, amendements, amendements_senat, amf, arcom, art49, assemblee, associations, bruxelles, cadeaux, campagnes, carte, cjip, cnil, concurrence, conseil, constit, declarations, elections, elus_locaux, entreprises, europe, europe_votes, exception, gouvernement, influence, initiatives, interets, lisible, lobbying, marches, medias, mises_au_point, parole, parrainages, particuliers, partis, petitions, presidentielle, presse, questions, recours, relier, relier_elus, relier_programmes, relier_referendums, relier_registres, relier_textes, reserve, senat, senat_votes, sondages, verifications, votes
 from commun import iso, maintenant, norm, propre, slug, titre_nom
 
 RACINE = Path(__file__).resolve().parents[1]
@@ -765,7 +765,7 @@ def principal():
     refs = relier_referendums.referendums(F, alias, rec, poser)
     relier_registres.elections(F, rec, poser); relier_registres.initiatives(F, alias, rec, poser, part); relier_registres.deports(F, alias, rec, poser); relier_registres.ademe(F, rec, nommer, poser); relier_registres.bruxelles(F, rec, poser, nommer); relier_registres.petitions(rec, poser)
     relier_public.entreprises(F, R, rec, poser); relier_public.rappels(F, rec, poser, part); relier_public.laboratoires(F, rec, nommer, poser); relier_public.refus(F, rec, poser, part); relier_public.enquetes(F, alias, rec, poser); passees = relier_public.presidentielles(F, alias, rec, poser); relier_public.municipales(rec, attente.get)
-    relier_argent.argent_ue(F, rec, nommer, poser); relier_argent.climat(F, rec, nommer, poser); relier_argent.operateurs(F, rec, nommer, poser); relier_argent.rapports_et_communes(F, rec, attente, poser); relier_argent.accords(F, V, lois(V), poser)
+    relier_argent.argent_ue(F, rec, nommer, poser); relier_argent.climat(F, rec, nommer, poser); relier_argent.operateurs(F, rec, nommer, poser); relier_argent.rapports_et_communes(F, rec, attente, poser); relier_argent.accords(F, V, lois(V), poser); relier_partis.partis(F, R, V, poser)
     R = consolider([r for r in R if r[0] in F and r[2] in F])
     for x in json.loads((RACINE / 'redaction' / 'fuites.json').read_text(encoding='utf-8'))['lignes']:
         for i, role in x['acteurs']:

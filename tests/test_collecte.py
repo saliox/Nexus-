@@ -524,4 +524,15 @@ class Deuxieme(unittest.TestCase):
         self.assertEqual([g[1] for g in X['g']], ['Deux', 'Un']); self.assertEqual(X['n'], 2); self.assertEqual(len(X['M']), 1); self.assertEqual(sorted(X['M'][0][2:4]), [1, 2]); self.assertEqual(X['M'][0][4:6], [0, 1])  # la motion de censure n'est pas comptée
 
 
+    def test_partis(self):
+        import relier_partis as M
+        n = 60; S = [[i + 1, '2024-07-01' if i < 30 else '2025-01-01', 'un amendement' if i else 'la motion de censure'] for i in range(n)]
+        F = {'g1': {'n': 'Rassemblement National'}, 'g2': {'n': 'Socialistes et apparentés'}, 'g3': {'n': 'Non inscrit'}}; G = [[['g1', 'p', 9], ['g2', 'c', 9], ['g3', 'p', 2]]] * n
+        x = M.rubans(F, [], {'17': {'scrutins': S, 'groupes': G, 'votes': {}}})['17']; self.assertEqual(set(x['P']), {'rn', 'ps'}); self.assertEqual(x['P']['rn'][:3], '-pp'); self.assertEqual(x['ans'], [['2024', 0], ['2025', 30]])
+        R = [(f'd{i}', 'rattachement', 'an-rattachement-front-national', '2024-09-01', None, '', '') for i in range(6)]; V = {f'd{i}': ('P' if i < 4 else 'c') * n for i in range(6)}; F.pop('g1')
+        x = M.rubans(F, R, {'15': {'scrutins': S, 'groupes': [[g for g in L if g[0] != 'g1'] for L in G], 'votes': V}})['15']; self.assertEqual((x['P']['rn'][:3], x['s']), ('-pp', {'rn': 6}))  # sans groupe : majorité des députés rattachés
+        self.assertNotIn('rn', M.rubans(F, R[:3], {'15': {'scrutins': S, 'groupes': [[g for g in L if g[0] != 'g1'] for L in G], 'votes': V}})['15']['P'])  # trois députés ne suffisent pas
+        self.assertEqual(M.majorite(__import__('collections').Counter({'p': 2, 'c': 2})), '.')
+
+
 if __name__ == '__main__': unittest.main()

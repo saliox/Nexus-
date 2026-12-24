@@ -1,5 +1,9 @@
 # Versions
 
+## 24 décembre 2026, troisième version
+
+- Comparer deux partis depuis 2012 : part des votes identiques année par année et par sujet, textes où l'un vote pour et l'autre contre. Un député se compare aussi à chaque parti.
+
 ## 24 décembre 2026, seconde version
 
 - 42 nouveaux dossiers, soit 105 au total, dont la plupart s'appuient sur les communiqués officiels des tribunaux, des cours d'appel et du parquet national financier. Trois domaines ouverts : travail, environnement, consommation. Six affaires terminées sans condamnation (classements, non-lieux, relaxe) au même niveau que les autres.

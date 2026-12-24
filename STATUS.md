@@ -6,7 +6,7 @@
 - Cinq vues : réseau, affaires, dates, carte des élus, synthèse. La fiche s'ouvre par-dessus le réseau.
 - Collecte quotidienne : Assemblée nationale (2002 à aujourd'hui), Sénat et gouvernements (1959), Parlement européen (1979), HATVP lobbying et déclarations d'intérêts, Autorité de la concurrence (2009), parrainages 2017 et 2022, propriétaires de médias (édition de décembre 2024), sondages électoraux depuis 2016, votes nominatifs à l'Assemblée depuis 2012, comptes des partis (CNCCFP), candidatures 2027 (Hémicycle), résultats 2022, affirmations vérifiées (franceinfo).
 - Pages : votes des lois par groupe et par député, présidentielle 2027 et comparateur, violences policières et usage de la force, affirmations vérifiées, dossiers, sondages, médias, chiffres, chemins.
-- Tests : 49 sur la collecte, environ 70 par moteur sur le site, accessibilité automatique (axe), stabilité du chargement.
+- Tests : 55 sur la collecte, environ 100 par moteur sur le site, accessibilité automatique (axe), stabilité du chargement.
 
 - Fonctions de direction d'entreprise (418) et marchés publics par entreprise (3 637 entreprises), sans total en euros.
 - Contrôle mensuel (`controle.yml`) : liens morts, dossiers à revérifier, sources silencieuses, un ticket par problème.
@@ -33,6 +33,7 @@
 
 - Affaires visant des responsables politiques : 22 dossiers publiés avec l'accord du propriétaire. Le 23 décembre 2026, il a aussi donné un accord général pour les suivantes, « du moment que c'est sourcé et vérifié ». Chaque nouvelle affaire lui est signalée. L'accord au cas par cas reste nécessaire pour un policier ou un gendarme.
 - Programmes et votes : ajouter les programmes de 2027 quand ils seront publiés, avec les mêmes sujets pour tous.
+- Mise à jour planifiée : aucune exécution « schedule » de GitHub constatée au 24 décembre, 10 h 33 UTC, alors que les workflows sont actifs. Onze créneaux par jour depuis ce matin. À vérifier le 25 (`gh run list --event schedule`). Si rien ne part, chercher un autre déclencheur. En attendant, chaque envoi de code relance la collecte.
 - AMF : le site répond « 503 » depuis le 23 décembre. La dernière version valide reste en ligne.
 
 ## Prochaines actions

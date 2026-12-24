@@ -32,9 +32,9 @@
    "consulte_le": "2026-12-24"
   },
   "leg": {
-   "titre": "Présomption de légitime défense",
+   "titre": "Loi du 23 décembre 2026",
    "editeur": "Vie publique",
-   "url": "https://www.vie-publique.fr/loi/303979-presomption-legitime-defense-police-forces-de-lordre-proposition-loi",
+   "url": "https://www.vie-publique.fr/loi/303979-loi-presomption-legitime-defense-police-forces-de-lordre",
    "consulte_le": "2026-12-24"
   },
   "rp": {
@@ -78,9 +78,9 @@
   {
    "id": "legitime-defense",
    "nom": "Présomption de légitime défense",
-   "titre": "Proposition de loi visant à reconnaître une présomption de légitime défense pour les forces de l’ordre",
-   "date": "2026-11-20",
-   "statut": "Adoptée le 20 novembre 2026. Promulgation à venir au 18 décembre 2026.",
+   "titre": "Loi visant à reconnaître une présomption de légitime défense pour les forces de l’ordre, dans l’exercice de leurs fonctions",
+   "date": "2026-12-23",
+   "statut": null,
    "vote": "17-7987",
    "vote_date": "2026-07-07",
    "permet": [
@@ -117,7 +117,12 @@
      ]
     }
    ],
-   "decision": "2026-916"
+   "decision": "2026-916",
+   "decision_lue": [
+    "2026-12-17",
+    "Conformité - réserve",
+    "https://www.conseil-constitutionnel.fr/decision/2026/2026916DC.htm"
+   ]
   },
   {
    "id": "ripost",

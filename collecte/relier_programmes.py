@@ -40,5 +40,5 @@ def libertes(F, V, constit, ecrire):
             _, quand, _, ok, *n = V[leg]['scrutins'][i][:7]
             if l['vote_date'] and quand != l['vote_date']: raise ValueError(f"Scrutin {l['vote']} du {quand}, attendu le {l['vote_date']}")
             v = [l['vote'], quand, ok, n[:3], sorted(([g[0], F[g[0]]['n'], *g[2:5]] for g in (V[leg].get('groupes') or {i: []})[i] if g[0] in F and F[g[0]]['n'] != 'Non inscrit'), key=lambda g: g[1])]
-        lois.append({**{k: l[k] for k in ('id', 'nom', 'titre', 'date', 'statut', 'permet', 'retire')}, 'vote': v, 'cc': constit.get(l['decision'])})
+        lois.append({**{k: l[k] for k in ('id', 'nom', 'titre', 'date', 'statut', 'permet', 'retire')}, 'vote': v, 'cc': constit.get(l['decision']) or l.get('decision_lue')})
     ecrire('libertes.json', {'lu_le': D['lu_le'], 'sources': D['sources'], 'lois': sorted(lois, key=lambda l: l['date'], reverse=True)}); print('lois expliquées :', len(lois), ', sans vote :', sum(not l['vote'] for l in lois), ', sans décision :', [l['id'] for l in lois if not l['cc']])

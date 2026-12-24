@@ -1,6 +1,7 @@
 """Rattache aux fiches : comptes des entreprises, index d'égalité, argent des laboratoires, rappels de produits, refus de documents (CADA), commissions d'enquête, présidentielles depuis 1965, municipales de 2026."""
 import re
 from collections import Counter, defaultdict
+from statistics import median
 
 from commun import norm, slug
 from relier import annexe
@@ -17,7 +18,14 @@ def sans_erreur(L):
     for l in W if len(W) > 2 else []:
         av, ap = [x for x in W if x[0] < l[0]], [x for x in W if x[0] > l[0]]; a, b = (max(av)[1], min(ap)[1]) if av and ap else [x[1] for x in sorted((x for x in W if x is not l), key=lambda x: abs(x[0] - l[0]))[:2]]
         if max(a, b) < 2 * min(a, b) and (l[1] > 4 * max(a, b) or l[1] * 4 < min(a, b)): mal.add(l[0])
-    return [l for l in L if l[0] not in mal], len(mal)
+    L = [list(l[:4]) for l in L if l[0] not in mal]
+    # résultat : au-delà de 35 % du chiffre d'affaires et très loin des autres années, il n'est pas repris et la fiche le dit (faute de saisie ou année exceptionnelle, on ne peut pas trancher)
+    B = {l[0]: abs(l[2]) for l in L if l[2]}
+    for l in L:
+        if not l[2] or not l[1] or abs(l[2]) < .35 * l[1] or abs(l[2]) < 1e8: continue
+        autres = [v for a, v in B.items() if a != l[0]]; k = 3.5 if l[3] == 'K' else 10
+        if (abs(l[2]) > k * median(autres)) if autres else (l[3] == 'K' and abs(l[2]) > l[1]): l[2] = None; l.append(1)
+    return L, len(mal) + sum(len(l) > 4 for l in L)
 
 
 def entreprises(F, R, rec, ecrire):

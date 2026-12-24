@@ -7,7 +7,7 @@
 - Correction : la page Chiffres disait à tort qu'il n'y avait aucun dossier sur Les Républicains, le Parti communiste et la majorité présidentielle, à cause de deux noms écrits différemment.
 - Comptes des entreprises qui font du lobbying, note d'égalité femmes-hommes, argent des laboratoires, rappels de produits.
 - Documents refusés par les administrations (avis de la CADA), rapports des commissions d'enquête, présidentielles depuis 1965 par département, municipales de 2026 par commune.
-- Comptes : une année isolée quatre fois plus grande ou plus petite que ses voisines est écartée (443 cas, dus à un zéro de trop ou de moins dans la source).
+- Comptes : une année isolée quatre fois plus grande ou plus petite que ses voisines est écartée (443 cas, dus à un zéro de trop ou de moins dans la source). Un bénéfice ou une perte très loin des autres années n'est pas repris, et la fiche le dit.
 - Fiche d'un parti ou d'un eurodéputé plus légère d'environ 100 Ko.
 - Second tour de 2022 : chiffres définitifs (58,55 % et 41,45 %) au lieu de ceux du soir du vote (58,54 % et 41,46 %).
 - Menu rangé en familles plus courtes. La recherche propose aussi les rubriques du site.

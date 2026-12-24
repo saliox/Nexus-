@@ -449,7 +449,12 @@ def presidentielle_2027(F, rec, tab):
         autres.append([c[0] if len(c) == 1 else None, noms_c[n], k])
     comptes = red['comptes']['2022']['lignes']
     R = []
+    # second tour : le fichier commun date du soir du vote. Les chiffres définitifs, après contrôle, sont dans le fichier par département.
+    X = (((rec.get('presidentielles') or {}).get('annexes', {}).get('cache') or {}).get('X') or {}).get('2022', {}).get('2'); fin = {}
+    if X:
+        ex = sum(v[2] for v in X[1].values()); fin = {norm(n): [sum(v[3 + j] for v in X[1].values()), round(sum(v[3 + j] for v in X[1].values()) / ex * 100, 2)] for j, n in enumerate(X[0])}
     for nom, t in p['annexes']['resultats']['2022'].items():
+        if 2 in t and norm(nom) in fin: t = {**t, 2: fin[norm(nom)]}
         id = fiche_de(nom); c = next((v for k, v in comptes.items() if norm(k) == norm(nom)), None)
         F[id]['pr22'] = [t.get(1), t.get(2), c]
         F[id].setdefault('liens', [])

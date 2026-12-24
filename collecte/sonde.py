@@ -21,11 +21,28 @@ def tete(u, n=9000, delai=200):
 
 
 @essai
-def ministres():
-    """Anciens ministres qui ont deux fiches : dates de naissance et fonctions ministérielles d'après Wikidata, par identifiant du Parlement européen ou de l'Assemblée."""
-    pe = '1171 1028 874 888 937 1153 429 1084 2127 885 786 573'.split(); an = '793278 1587 332'.split()
-    q = 'SELECT ?p ?l ?pe ?an ?n (GROUP_CONCAT(DISTINCT ?fl; separator=" / ") AS ?f) WHERE { { VALUES ?pe {' + ' '.join(f'"{x}"' for x in pe) + '} ?p wdt:P1186 ?pe } UNION { VALUES ?an {' + ' '.join(f'"{x}"' for x in an) + '} ?p wdt:P4123 ?an } OPTIONAL { ?p wdt:P569 ?n } OPTIONAL { ?p rdfs:label ?l . FILTER(lang(?l)="fr") } OPTIONAL { ?p p:P39 ?m . ?m ps:P39 ?o . ?o rdfs:label ?ol . FILTER(lang(?ol)="fr" && regex(?ol, "inistre|ecrétaire", "i")) OPTIONAL { ?m pq:P580 ?d } BIND(CONCAT(?ol, " ", SUBSTR(STR(?d), 1, 10)) AS ?fl) } } GROUP BY ?p ?l ?pe ?an ?n'
-    d = j('https://query.wikidata.org/sparql?format=json&query=' + Q(q)); return [[b.get(k, {}).get('value', '').split('/entity/')[-1] for k in ('p', 'l', 'pe', 'an', 'n', 'f')] for b in d['results']['bindings']]
+def constit():
+    """Natures des décisions du fonds CONSTIT, et contenu des décisions sur les référendums nationaux et d'initiative partagée."""
+    import tarfile
+    from html import unescape
+    B = 'https://echanges.dila.gouv.fr/OPENDATA/CONSTIT/'; L = sorted(set(re.findall(r'href="([^"]+\.tar\.gz)"', texte(telecharger(B))))); N, D = Counter(), []
+    champ = lambda x, c: unescape((re.search(rf'<{c}>([^<]*)', x) or ['', ''])[1]).strip()
+    for a in L:
+        with tarfile.open(fileobj=io.BytesIO(telecharger(B + a, delai=400))) as t:
+            for m in t:
+                if not m.isfile() or not m.name.endswith('.xml'): continue
+                x = t.extractfile(m).read().decode('utf-8', 'replace'); n = champ(x, 'NATURE'); N[n] += 1
+                if n in ('REF', 'RIP') or re.search('r[ée]f[ée]rendum|consultation|pleine souverainet', champ(x, 'TITRE'), re.I): D.append([champ(x, 'NUMERO'), n, champ(x, 'DATE_DEC'), champ(x, 'TITRE'), champ(x, 'SOLUTION'), champ(x, 'URL_CC'), propre(unescape(re.sub(r'<[^>]+>', ' ', x[x.find('<CONTENU'):])))[-1500:]])
+    return [N.most_common(), sorted(D, key=lambda d: d[2])]
+
+
+@essai
+def datagouv():
+    out = {}
+    for q in ('référendum', 'référendum 2005', 'référendum 1992', 'référendums résultats CDSP', 'consultation Nouvelle-Calédonie résultats', 'consultation Notre-Dame-des-Landes résultats', 'consultation collectivité unique résultats', 'référendum local'):
+        try: out[q] = [[x['title'], (x.get('organization') or {}).get('name'), x['page'] if 'page' in x else x['id'], x.get('license'), [[r['title'][:90], r.get('format'), r.get('filesize'), r['url']] for r in x.get('resources', [])[:12]]] for x in j('https://www.data.gouv.fr/api/1/datasets/?page_size=12&q=' + Q(q))['data']]
+        except Exception as e: out[q] = str(e)
+    return out
 
 
 def lancer(g):

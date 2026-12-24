@@ -1,8 +1,9 @@
 name: Données
 # Télécharge les registres officiels, contrôle et publie. Aucune intervention humaine.
+# GitHub retarde ou saute parfois une tâche planifiée : on essaie toutes les heures le matin, et on s'arrête en quelques secondes si le relevé du jour est déjà en ligne.
 on:
   schedule:
-    - cron: '23 3 * * *'
+    - cron: '23 3-13 * * *'
   push:
     branches: [main, v1]
     paths: ['collecte/**', '!collecte/sonde.py', 'redaction/**', '.github/workflows/donnees.yml']
@@ -13,7 +14,21 @@ permissions:
 concurrency:
   group: donnees-${{ github.ref }}
 jobs:
+  veille:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs: {faire: '${{ steps.jour.outputs.faire }}'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: '${{ github.ref_name }}', sparse-checkout: donnees/etat.json, sparse-checkout-cone-mode: false}
+      - id: jour
+        run: |
+          deja=$(jq -r '.construit[0:10]' donnees/etat.json 2>/dev/null || echo jamais)
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$deja" = "$(date -u +%F)" ]; then faire=non; else faire=oui; fi
+          echo "Dernier relevé : $deja. À faire : $faire"; echo "faire=$faire" >> "$GITHUB_OUTPUT"
   collecte:
+    needs: veille
+    if: needs.veille.outputs.faire == 'oui'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:

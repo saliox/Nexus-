@@ -29,6 +29,13 @@ for p in sorted((D / 'fiches').glob('*.json')):
     for id, f in json.loads(p.read_text(encoding='utf-8')).items():
         # chaque information vient d'un registre nommé ou d'un lien : une fiche sans relation ni lien ni source est refusée
         exige(f.get('liens') or f.get('r') or f.get('gros') or f.get('comptes') or f.get('dossier') or f.get('mandats') or f.get('pres') or f.get('marches'), f'Fiche sans aucune source : {id}')
+# registres : pas de coordonnées dans les textes recopiés, et des résultats électoraux cohérents
+for nom in ('deports', 'petitions', 'bruxelles', 'ademe', 'legislatives'):
+    if not (D / f'{nom}.json').exists(): continue
+    t = (D / f'{nom}.json').read_text(encoding='utf-8')
+    exige(not re.search(r'[\w.+-]+@[\w-]+\.[a-z]{2,}|(?<![\d-])0[1-9](?:[ .]\d\d){4}(?!\d)', t), f'{nom}.json : coordonnées dans un texte recopié')
+    if nom == 'legislatives':
+        for x in json.loads(t): exige(0 < x[7] <= 100 and x[8] >= 0 and 0 < x[9] <= x[7] and 0 < x[10] < 100, f'Résultat électoral incohérent : {x[:4]}')
 for p in sorted((R / 'redaction' / 'dossiers').glob('*.json')):
     d = json.loads(p.read_text(encoding='utf-8')); S = {s['n'] for s in d['sources']}
     for k in ('titre', 'domaine', 'date', 'accroche', 'resume', 'procedure', 'chronologie', 'acteurs', 'sources', 'limites', 'verifie_le'): exige(d.get(k), f'{p.name} : champ {k} manquant')

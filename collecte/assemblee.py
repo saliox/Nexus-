@@ -17,11 +17,11 @@ def organe_id(o):
     return f"an-{genre}-{slug(o['libelle'])}" if reunir else f"an-{o['uid']}"
 
 
-PROCHE = re.compile(r"\b(conjointe?|compagn(e|on)|epou(x|se)|mari|femme|famil\w+|frere|soeur|pere|mere|fils|fille|enfants?|proches?|parents?|parente|cousine?|beau \w+|belle \w+|concubine?|pacs\w*)\b")
+PROCHE = re.compile(r"\b(conjointe?|compagn(e|on)|epou(x|se)|mari|femme|famil\w+|frere|soeur|pere|mere|fils|fille|enfants?|proches?|parents?|parente|cousine?|beau \w+|belle \w+|concubine?|pacs\w*|maladie|malade|handicap\w*|hospitalis\w+|grossesse|maternite|conge\w* (?:de )?longue|sante personnelle|mon etat de sante)\b")
 
 
 def deport(d):
-    """Un député s'écarte lui-même d'un débat. L'explication n'est pas reprise si elle parle d'un proche : ces données familiales n'ont pas leur place ici."""
+    """Un député s'écarte lui-même d'un débat. L'explication n'est pas reprise si elle parle d'un proche ou de santé : ces données n'ont pas leur place ici."""
     x = propre(re.sub(r'<[^>]+>', ' ', html.unescape(d.get('explication') or ''))) or None; prive = bool(x and PROCHE.search(norm(x))); c = d.get('cible') or {}
     objet = propre(c.get('referenceTextuelle'))
     if PROCHE.search(norm(objet)): objet, prive = None, True

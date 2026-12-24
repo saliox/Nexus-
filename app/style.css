@@ -106,7 +106,7 @@ details{border-bottom:1px solid var(--trait);max-width:56rem}summary{display:fle
 .zoom{position:absolute;right:.7rem;top:.7rem;display:grid;gap:.4rem}.zoom button{width:44px;height:44px;border-radius:50%;border:0;box-shadow:var(--ombre);background:var(--verre);font-size:1.25rem;cursor:pointer}
 .panneau{padding:.9rem 0;border-bottom:1px solid var(--trait);max-width:56rem}
 .colonnes{display:grid;gap:0 3rem}
-.squelette{color:var(--encre2);padding:1.5rem 0}
+.squelette{color:var(--encre2);padding:1.5rem 0}[data-tard].squelette{min-height:14rem}[data-chambre].squelette{min-height:90vh}
 .trouve{background:var(--ri);color:var(--encre);border-radius:3px;padding:0 .2rem}
 /* vie publique */
 .series{display:grid;gap:1.6rem 3rem}.serie h3{margin-top:1.1rem}.serie .barres{margin:.5rem 0}

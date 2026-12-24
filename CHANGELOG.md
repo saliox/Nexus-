@@ -7,6 +7,9 @@
 - Qui vote comme qui : part des votes identiques entre deux groupes de l'Assemblée depuis 2012, et comparaison de deux députés.
 - Ma commune : budget, dette et impôts par habitant, comparés aux communes semblables, avec le maire et les rapports de la chambre régionale des comptes.
 - Argent du budget européen versé à des organisations françaises. Agences et opérateurs de l'État : argent versé, dix plus hautes rémunérations, dettes. Rapports de la Cour des comptes et des chambres régionales. Émissions de gaz à effet de serre déclarées.
+- Correction : la synthèse disait que seuls deux propriétaires de médias étaient milliardaires. La source ne remplit cette case que pour les personnes absentes du classement français. La page cite maintenant les deux classements.
+- Correction : un titre de dossier qui annonce une condamnation non définitive le dit toujours (« en première instance », « en appel »). Quatorze titres corrigés, et un contrôle automatique bloque l'oubli.
+- Synthèse plus courte : les affaires y sont comptées par issue au lieu d'être listées une par une.
 - Usage de la force : jugement du 17 mars 2026 sur neuf policiers. Dossier McKinsey complété avec le communiqué officiel.
 
 ## 24 décembre 2026

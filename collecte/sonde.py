@@ -36,29 +36,23 @@ def ligne_csv(b, sep=',', n=3):
     t = texte(b); L = list(csv.reader(io.StringIO(t), delimiter=sep)); return [len(L), L[:n]]
 
 
-@essai
-def ecarts():
-    import presidentielles as P
-    out = {}
-    for f in json.loads(texte(telecharger(P.SCPO)))['resources']:
-        m = re.search(r'presi(\d{4})t(\d)_circ\.csv$', f['url'])
-        if not m: continue
-        L = list(csv.reader(io.StringIO(texte(telecharger(f['url']))))); T = [propre(x) for x in L[0]]; k = T.index('Blancs et nuls') + 1 if 'Blancs et nuls' in T else T.index('Exprimés') + 1; e = T.index('Exprimés'); X = []
-        for l in L[1:]:
-            if len(l) < len(T) or not l[0].strip(): continue
-            v = [P.ent(x) for x in l[k:len(T)]]
-            if abs(sum(v) - P.ent(l[e])) > 50: X.append([l, sum(v) - P.ent(l[e])])
-        if X: out[m[0]] = [T, len(X), sorted(X, key=lambda x: -abs(x[1]))[:8], sum(x[1] for x in X)]
-    return out
+def essayer(nom, *args):
+    import importlib; t = time.time(); m = importlib.import_module(nom); r = m.collecter(*args); return r.notes, round(time.time() - t), r.annexes
 
 
 @essai
-def muni():
-    import municipales as M
-    out = {}
-    for t, id in M.JEUX.items():
-        u = M.adresse(id, M.MOTIF); b = telecharger(u); x = texte(b); L = x.split('\n'); out[str(t)] = [u, len(b), b[:60].hex(), len(L), L[0][:900], [l[:500] for l in L[1:4]], [r['url'] for r in json.loads(texte(telecharger(f'https://www.data.gouv.fr/api/1/datasets/{id}/')))['resources']]]
-    return out
+def e_pres():
+    n, t, a = essayer('presidentielles', None); X = a['cache']['X']; return [n, t, {f'{an}-{k}': round(sum(v[j] for v in D.values() for j in range(3, len(v))) / sum(v[2] for v in D.values()) * 100, 3) for an, T in X.items() for k, (C, D, noms) in T.items()}]
+
+
+@essai
+def e_muni():
+    n, t, a = essayer('municipales', None); X = a['cache']['X']; return [n, t, [X['1'].get(c) for c in ('14258', '61006', '75056')], [X['2'].get(c) for c in ('14258', '61006', '75056')], sum(1 for x in X['2'].values() if not x[5][0][0].strip())]
+
+
+@essai
+def e_enq():
+    n, t, a = essayer('enquetes', None); c = a['cache']; return [n, t, {k: [len(v), v[:2]] for k, v in c['an'].items()}, len(c['senat']), c['senat'][:5], c['senat'][-5:], [x for x in c['senat'] if not x[0]][:6]]
 
 
 def lancer(g):

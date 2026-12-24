@@ -506,6 +506,11 @@ class Deuxieme(unittest.TestCase):
         relier_argent.rapports_et_communes({}, rec, {'locaux.json': {'deps': [['14', 'Calvados'], ['08', 'Ardennes']]}}, S.__setitem__)
         self.assertEqual(S['communes/14.json']['14258'][6], [['2026-01-01', 'Commune de Falaise (Calvados)', 'a']])  # même nom dans un autre département : non rattaché
 
+    def test_operateurs(self):
+        import operateurs
+        l = lambda m, v: {'operateur': 'CNRS', 'mission': m, 'ministere': 'M', 'plf_n_cp_scsp_32': v}
+        self.assertEqual(operateurs.principale([l('Outre-mer', 10), l('Recherche', 3000)]), {'CNRS': ['Recherche', 'M']})  # la mission qui paie le plus, pas la première lue
+
     def test_rapports(self):
         import ccomptes
         t = '<ul><li class="search-result">\n<a href="/fr/publications/essai">\n<h2 class="title"> L&#039;essai (Jura) </h2></a><div class="result-date"><p><span class="title-hover w" > CRC BRETAGNE </span></p><span class="text-thematic"><a href="/publications?f%5B1%5D=thematic%3A17181"><div>Environnement</div></a></span><time class="d" datetime="2026-12-22">22.12</time></div></li></ul>'

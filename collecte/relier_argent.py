@@ -8,6 +8,11 @@ from relier import annexe
 PROG = lambda p: re.sub(r'\s*\(\s*NDICI.*$', '', re.sub(r'^[\dO]+(?:\.\w+)*\s*-\s*', '', p)).strip() or 'Not indicated'
 
 
+def lire_nom(F, id, nom, nommer):
+    n = F[id]['n'] if id in F else nom
+    return nommer(n) if n.isupper() or id not in F else n
+
+
 def argent_ue(F, rec, nommer, ecrire):
     A = annexe(rec, 'argent_ue').get('A') or {}
     if not A: return
@@ -20,8 +25,10 @@ def argent_ue(F, rec, nommer, ecrire):
     for s, (nom, t, ans, G) in S.items():
         id = f'siren-{s}'; tot = sum(v[0] for v in ans.values()); G.sort(key=lambda g: -g[0])
         if id in F: F[id]['fue'] = [sorted(([a, *v] for a, v in ans.items()), reverse=True), G[:5]]; n += 1
-        if tot >= 300_000: L.append([F[id]['n'] if id in F else nommer(nom), id if id in F else 0, 1 if t.startswith('Private') else 0, tot, {a: v[0] for a, v in ans.items()}, G[0][2][:140], G[0][3][:80]])
-    ecrire('argent-ue.json', {'ans': {a: [x['tot'], x['sans'], x['n'], len(x['S'])] for a, x in sorted(A.items())}, 'prog': [[p, dict(c)] for p, c in sorted(P.items(), key=lambda y: -sum(y[1].values()))[:16]], 'L': sorted(L, key=lambda l: -l[3])}); print('argent européen :', len(S), 'organisations,', n, 'fiches,', len(L), 'dans la page')
+        if tot >= 300_000: L.append([lire_nom(F, id, nom, nommer), id if id in F else 0, 1 if t.startswith('Private') else 0, tot, {a: v[0] for a, v in ans.items()}, G[0][2][:140], G[0][3][:80]])
+    # le plan de relance et la réserve Brexit vont à l'État, pas à des organisations : comptés à part, sinon ils écrasent trois années
+    etat = lambda x: sum(v for p, v in x['P'].items() if v > 1e8 and re.search(r'Recovery and Resilience|Brexit Adjustment', p))
+    ecrire('argent-ue.json', {'ans': {a: [x['tot'] - etat(x), max(0, x['sans'] - etat(x)), x['n'], len(x['S']), etat(x)] for a, x in sorted(A.items())}, 'prog': [[p, dict(c)] for p, c in sorted(P.items(), key=lambda y: -sum(y[1].values())) if not re.search(r'Recovery and Resilience|Brexit Adjustment', p)][:16], 'L': sorted(L, key=lambda l: -l[3])}); print('argent européen :', len(S), 'organisations,', n, 'fiches,', len(L), 'dans la page')
 
 
 # activités où des millions de tonnes sont plausibles : ailleurs, une valeur aussi haute et isolée est signalée comme douteuse
@@ -47,7 +54,7 @@ def climat(F, rec, nommer, ecrire):
         if not B: continue
         id = f'siren-{s}'
         if id in F: F[id]['ges'] = B; n += 1
-        L.append([F[id]['n'] if id in F else nommer(nom), id if id in F else 0, t, act, *B[0][:5], len(B)])
+        L.append([lire_nom(F, id, nom, nommer), id if id in F else 0, t, act, *B[0][:5], len(B)])
     if L: ecrire('climat.json', {'n': X['n'], 'ecarts': ecarts, 'L': sorted(L, key=lambda l: norm(l[0]))}); print('émissions :', len(L), 'organisations,', n, 'fiches,', ecarts, 'bilans écartés')
 
 
@@ -82,7 +89,7 @@ def rapports_et_communes(F, rec, fichiers, ecrire):
     for d, C in A[der].items():
         ecrire(f'communes/{d.lower()}.json', {c: [noms[c], x[1], x[2], x[3], x[4], [[a, A[a].get(d, {}).get(c, [0] * 5)[4][-1][0] if A[a].get(d, {}).get(c) else None] for a in ans], rap.get(c, [])[:6]] for c, x in sorted(C.items())})
     for k, L in I.items(): ecrire(f'communes/noms/{k}.json', sorted(L, key=lambda l: (norm(l[0]), l[2])))
-    ecrire('communes.json', {'an': der, 'ans': ans, 'n': len(noms), 'rapports': sum(map(len, rap.values()))}); print('budgets de communes :', len(noms), ';', sum(map(len, rap.values())), 'rapports rattachés à', len(rap), 'communes')
+    ecrire('communes.json', {'an': der, 'ans': ans, 'n': len(noms), 'rapports': sum(map(len, rap.values())), 'deps': {x[0].lower(): x[1] for x in (fichiers.get('locaux.json') or {}).get('deps', [])}}); print('budgets de communes :', len(noms), ';', sum(map(len, rap.values())), 'rapports rattachés à', len(rap), 'communes')
 
 
 # ---------- qui vote comme qui ----------

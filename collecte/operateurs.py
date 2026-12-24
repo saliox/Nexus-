@@ -7,7 +7,7 @@ from commun import Recolte, frais, propre, telecharger
 
 B = 'https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/'
 SOURCE = {'titre': 'Projet de loi de finances pour 2027, annexe sur les opérateurs de l’État', 'editeur': 'Ministère de l’Économie', 'licence': 'Licence Ouverte 2.0', 'url': 'https://data.economie.gouv.fr/explore/?q=plf+2027+operateurs', 'frequence': 'une fois par an'}
-VERSION, JOURS = 1, 20
+VERSION, JOURS = 2, 20
 JEUX = {'rem': 'plf-2027-pap-operateurs-les-10-plus-hautes-remunerations', 'sub': 'plf-2027-pap-operateurs-subventions-lfi-n-1-et-plf-n', 'emp': 'plf-2027-operateurs-emplois-des-operateurs', 'det': 'plf-2027-pap-operateurs-dettes-inscrites-au-bilan'}
 CP = ('cp_scsp_32', 'cp_dot_fonds_propre_72', 'cp_subv_inv_53', 'cp_transferts_t6')
 nombre = lambda v: v if isinstance(v, (int, float)) else 0
@@ -26,12 +26,19 @@ def remunerations(L):
     return R
 
 
+def principale(L):
+    """{opérateur: [mission, ministère]} : la mission qui apporte le plus d'argent. Un opérateur reçoit souvent de petites sommes de plusieurs missions."""
+    T = defaultdict(lambda: defaultdict(float))
+    for l in L: T[propre(l['operateur'])][l.get('mission') or '', l.get('ministere') or ''] += sum(nombre(l.get(f'plf_n_{c}')) + nombre(l.get(f'lfi_n_1_{c}')) for c in CP)
+    return {k: list(max(sorted(x), key=x.get)) for k, x in T.items()}
+
+
 def collecter(cache=None):
     r = Recolte()
     if not frais(cache, VERSION, JOURS):
-        X = {k: lire(j) for k, j in JEUX.items()}; R = remunerations(X['rem']); S, D, M = defaultdict(lambda: [0, 0]), defaultdict(float), {}
+        X = {k: lire(j) for k, j in JEUX.items()}; R = remunerations(X['rem']); S, D, M = defaultdict(lambda: [0, 0]), defaultdict(float), principale(X['sub'])
         for l in X['sub']:
-            k = propre(l['operateur']); S[k][0] += sum(nombre(l.get(f'lfi_n_1_{c}')) for c in CP); S[k][1] += sum(nombre(l.get(f'plf_n_{c}')) for c in CP); M.setdefault(k, [l.get('mission') or '', l.get('ministere') or ''])
+            k = propre(l['operateur']); S[k][0] += sum(nombre(l.get(f'lfi_n_1_{c}')) for c in CP); S[k][1] += sum(nombre(l.get(f'plf_n_{c}')) for c in CP)
         for l in X['rem']: M.setdefault(propre(l['categorie_operateur']), [l.get('mission') or '', l.get('ministere') or ''])
         siren = {}
         for l in X['det']:

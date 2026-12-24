@@ -387,4 +387,43 @@ class Deuxieme(unittest.TestCase):
         self.assertEqual(associations.lire(b)['A'], {'111111111': ['ASSO TEST', 1000, [['101', 900], ['163', 100]], 2]})
 
 
+    def test_registre_europeen(self):
+        import bruxelles, relier_registres
+        x = b'<?xml version="1.0"?><r><interestRepresentative><identificationCode>1-2</identificationCode><goals>a&#1;b&#x1F;c&#xd;</goals><name><originalName>Test\x02 SA</originalName></name></interestRepresentative></r>'
+        self.assertEqual([bruxelles.organisation(e)[0] for e in bruxelles.elements(x, 'interestRepresentative')], ['Test SA'])
+        self.assertEqual(relier_registres.service('Cabinet of Executive Vice-President Zoé Fictive'), 'Cabinet de Zoé Fictive'); self.assertEqual(relier_registres.service('Energy'), 'Énergie'); self.assertEqual(relier_registres.service('Inconnu'), 'Inconnu')
+        org = lambda nom, ville: [nom, None, 'Companies & groups', ville, '2010-01-01', None, None, 1, 0]
+        F = {'a': {'t': 'representant', 'n': 'Fictive SA', 'ville': 'PARIS'}, 'b': {'t': 'representant', 'n': 'Jumelle', 'ville': 'LYON'}, 'c': {'t': 'organisation', 'n': 'Jumelle SAS', 'ville': 'Lyon'}}
+        relier_registres.bruxelles(F, {'bruxelles': {'annexes': {'organisations': {'1': org('Fictive', 'Paris Cedex 08'), '2': org('Fictive', 'Nantes'), '3': org('Jumelle', 'Lyon')}, 'reunions': {}, 'commissaires': {}, 'totaux': [3, 0]}}}, lambda n, o: None)
+        self.assertEqual(F['a']['bru'][0], '1'); self.assertNotIn('bru', F['b']); self.assertNotIn('bru', F['c'])  # même nom dans une autre ville, ou deux fiches possibles : rien n'est relié
+        G = {'g': {'t': 'representant', 'n': 'Totalfictif SE', 'ville': 'PARIS LA DEFENSE', 'liens': [['Site officiel', 'https://www.totalfictif.com/fr']]}, 'h': {'t': 'representant', 'n': 'Autre', 'liens': [['Site officiel', 'https://autre.fr']]}}
+        rec = {'bruxelles': {'annexes': {'organisations': {'9': [*org('Totalfictif', 'Courbevoie'), 'https://totalfictif.com'], '8': [*org('Sans rapport', 'Lille'), 'http://autre.fr']}, 'reunions': {}, 'commissaires': {}, 'totaux': [2, 0]}}}
+        relier_registres.bruxelles(G, rec, lambda n, o: None); self.assertEqual(G['g']['bru'][0], '9'); self.assertNotIn('bru', G['h'])  # même site mais aucun mot commun : non relié
+
+    def test_resultats_electoraux(self):
+        import relier_registres
+        elu = lambda circ, an: {'t': 'personne', 'n': 'Zoé Fictive', 'mandats': [['Députée', f'Vienne, {circ}', f'{an}-07-07', None]]}
+        F = {'x': elu('1re circonscription', 2024), 'y': elu('2e circonscription', 2024), 'z': elu('1re circonscription', 2017)}; sorties = {}
+        D = {'1': {'Vienne|1': [1000, 600, 500, [['DVG', 'Autre', 'Ana', 220], ['DVD', 'FICTIVE', 'Zoé', 200], ['DIV', 'Tiers', 'Léo', 80]]]}, '2': {'Vienne|1': [1000, 700, 640, [['DVD', 'FICTIVE', 'Zoé', 400], ['DVG', 'Autre', 'Ana', 240]]]}}
+        relier_registres.elections(F, {'elections': {'annexes': {'cache': {'X': {'2024': D}, 'S': {}}}}}, sorties.__setitem__)
+        self.assertEqual(F['x']['sco'], [['2024', 'DVD', 2, 400, 62.5, 40.0, 30.0, [['DVG', 'Ana Autre', 240, 37.5]], 40.0, 2, 3]]); self.assertNotIn('sco', F['y']); self.assertNotIn('sco', F['z'])
+        self.assertEqual(sorties['legislatives.json'][0][8], 160)
+
+    def test_deports(self):
+        d = lambda **k: assemblee.deport({'datePublication': '2025-01-02T00:00:00', 'legislature': '17', 'cible': {'referenceTextuelle': k.get('objet', 'Projet de loi test')}, 'explication': k.get('mot')})
+        self.assertEqual(d(mot='<p>J’ai travaillé pour cette entreprise</p>')[4:6], ['J’ai travaillé pour cette entreprise', 0])
+        for m in ('Mon épouse y travaille', 'Je suis en arrêt maladie'): self.assertEqual(d(mot=m)[4:6], [None, 1])
+        self.assertEqual(d(objet='Entreprise de mon mari')[5], 1); self.assertNotIn('mari', d(objet='Entreprise de mon mari')[1] or '')
+
+    def test_nom_anglais(self):
+        import lisible
+        D = {'american': 'américain', 'commerce': 'commerce', 'defense': 'défense'}
+        self.assertEqual(lisible.lisible('AMERICAN CHAMBER OF COMMERCE IN FRANCE', D), 'American Chamber of Commerce in France'); self.assertEqual(lisible.lisible('AGENCE DE DEFENSE', D), 'Agence de Défense')
+
+    def test_medias_possedes(self):
+        import relier_registres
+        F = {'p': {'t': 'proprietaire', 'n': 'P'}, 's': {'t': 'organisation', 'n': 'S'}, 'm': {'t': 'media', 'n': 'M'}, 'n': {'t': 'media', 'n': 'N'}}
+        self.assertEqual(relier_registres.medias_possedes(F, [['p', 'propriete', 's'], ['s', 'propriete', 'm'], ['m', 'propriete', 's'], ['p', 'client', 'n']]), {'p': [['m', 'M']]})
+
+
 if __name__ == '__main__': unittest.main()

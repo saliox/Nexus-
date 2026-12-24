@@ -84,7 +84,7 @@ export function monter(boite, { lire, fiche, ouvrir, montrerFiche, informer }) {
   async function montrer(id) {
     const t = ++tour; boite.classList.add('charge'); let P; try { P = await plante(id); } catch { P = null; } if (t !== tour) return; boite.classList.remove('charge'); if (!P) { informer('Cette fiche n’a pas pu être chargée.'); if (!vues.length && id !== 'racine') await montrer('racine'); return; }
     titrer(P); cadre(); const n = poser(P); n.ne = performance.now(); for (const v of vues) v.fin ??= n.ne; vues.push(n); vers(1, 0, 0, true); survol = null; bulle(null); sale = true;
-    if (id === 'racine' && !noms) lire('eventail-noms.json').then(N => { noms = N; const v = vue(); if (v?.id !== 'racine') return; v.B.forEach(b => b.groupes.forEach((g, j) => { g.items = N[b.id]?.[j]; })); const m = poser(v); v.scene.jeter(); v.C = m.C; v.scene = m.scene; sale = true; }).catch(() => { });
+    if (id === 'racine' && !noms) new Promise(f => (window.requestIdleCallback || setTimeout)(f, { timeout: 1500 })).then(() => lire('eventail-noms.json')).then(N => { noms = N; const v = vue(); if (v?.id !== 'racine') return; v.B.forEach(b => b.groupes.forEach((g, j) => { g.items = N[b.id]?.[j]; })); const m = poser(v); v.scene.jeter(); v.C = m.C; v.scene = m.scene; sale = true; }).catch(() => { });
   }
   function titrer(P) {
     const f = P.f, h = i => '#/?de=' + encodeURIComponent(i), aller = x => !x ? null : x.startsWith('#') || x.startsWith('http') ? x : h(x);

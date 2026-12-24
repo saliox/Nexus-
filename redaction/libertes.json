@@ -1,0 +1,589 @@
+{
+ "lu_le": "2026-12-24",
+ "sources": {
+  "rens": {
+   "titre": "Renseignement français : quel cadre légal ?",
+   "editeur": "Vie publique",
+   "url": "https://www.vie-publique.fr/eclairage/272339-renseignement-francais-quel-cadre-legal",
+   "consulte_le": "2026-12-24"
+  },
+  "ter": {
+   "titre": "Trente-cinq ans de législation antiterroriste",
+   "editeur": "Vie publique",
+   "url": "https://www.vie-publique.fr/eclairage/18530-trente-cinq-ans-de-legislation-antiterroriste",
+   "consulte_le": "2026-12-24"
+  },
+  "l21": {
+   "titre": "Loi du 30 juillet 2021",
+   "editeur": "Vie publique",
+   "url": "https://www.vie-publique.fr/loi/279661-loi-antiterrorisme-et-renseignement-2021",
+   "consulte_le": "2026-12-24"
+  },
+  "sg": {
+   "titre": "Loi du 25 mai 2021",
+   "editeur": "Vie publique",
+   "url": "https://www.vie-publique.fr/loi/277157-loi-pour-une-securite-globale-preservant-les-libertes",
+   "consulte_le": "2026-12-24"
+  },
+  "rip": {
+   "titre": "Loi du 18 août 2026",
+   "editeur": "Vie publique",
+   "url": "https://www.vie-publique.fr/loi/302565-loi-ripost-ordre-public-securite-et-tranquillite-18-aout-2026",
+   "consulte_le": "2026-12-24"
+  },
+  "leg": {
+   "titre": "Loi du 23 décembre 2026",
+   "editeur": "Vie publique",
+   "url": "https://www.vie-publique.fr/loi/303979-loi-presomption-legitime-defense-police-forces-de-lordre",
+   "consulte_le": "2026-12-24"
+  },
+  "rp": {
+   "titre": "Loi du 24 janvier 2022",
+   "editeur": "Vie publique",
+   "url": "https://www.vie-publique.fr/loi/280828-projet-loi-de-responsabilite-penale-et-de-securite-interieure",
+   "consulte_le": "2026-12-24"
+  },
+  "sep": {
+   "titre": "Loi du 24 août 2021",
+   "editeur": "Vie publique",
+   "url": "https://www.vie-publique.fr/loi/277621-loi-separatisme-respect-des-principes-de-la-republique-24-aout-2021",
+   "consulte_le": "2026-12-24"
+  },
+  "mo": {
+   "titre": "Maintien de l’ordre : une doctrine en débat",
+   "editeur": "Vie publique",
+   "url": "https://www.vie-publique.fr/eclairage/279024-maintien-de-lordre-une-doctrine-en-debat",
+   "consulte_le": "2026-12-24"
+  },
+  "d25": {
+   "titre": "Décision n° 2025-885 DC, début seulement",
+   "editeur": "Conseil constitutionnel",
+   "url": "https://www.conseil-constitutionnel.fr/decision/2025/2025885DC.htm",
+   "consulte_le": "2026-12-24"
+  },
+  "d19": {
+   "titre": "Décision n° 2019-780 DC",
+   "editeur": "Conseil constitutionnel",
+   "url": "https://www.conseil-constitutionnel.fr/decision/2019/2019780DC.htm",
+   "consulte_le": "2026-12-24"
+  },
+  "d20": {
+   "titre": "Décision n° 2020-801 DC",
+   "editeur": "Conseil constitutionnel",
+   "url": "https://www.conseil-constitutionnel.fr/decision/2020/2020801DC.htm",
+   "consulte_le": "2026-12-24"
+  }
+ },
+ "lois": [
+  {
+   "id": "legitime-defense",
+   "nom": "Présomption de légitime défense",
+   "titre": "Loi visant à reconnaître une présomption de légitime défense pour les forces de l’ordre, dans l’exercice de leurs fonctions",
+   "date": "2026-12-23",
+   "statut": null,
+   "vote": "17-7987",
+   "vote_date": "2026-07-07",
+   "permet": [
+    {
+     "t": "Un policier ou un gendarme qui tire est présumé avoir respecté la loi, si son tir est « absolument nécessaire et strictement proportionné ».",
+     "s": [
+      "leg"
+     ]
+    },
+    {
+     "t": "Les cinq cas où le tir est permis ne changent pas : vie menacée, lieu ou personne à défendre après sommations, fuite d’une personne dangereuse, refus d’obtempérer dangereux, tuerie en cours.",
+     "s": [
+      "leg"
+     ]
+    },
+    {
+     "t": "Cette présomption peut être renversée à tout moment par une preuve contraire.",
+     "s": [
+      "leg"
+     ]
+    }
+   ],
+   "retire": [
+    {
+     "t": "Le Conseil a validé le texte avec deux limites. La règle ne protège que l’agent qui utilise une arme de service.",
+     "s": [
+      "leg"
+     ]
+    },
+    {
+     "t": "Et la personne qui conteste le tir n’a qu’à apporter des éléments de fait, pas une preuve complète.",
+     "s": [
+      "leg"
+     ]
+    }
+   ],
+   "decision": "2026-916",
+   "decision_lue": [
+    "2026-12-17",
+    "Conformité - réserve",
+    "https://www.conseil-constitutionnel.fr/decision/2026/2026916DC.htm"
+   ]
+  },
+  {
+   "id": "ripost",
+   "nom": "Ordre public et tranquillité, dite « Ripost »",
+   "titre": "Loi visant à offrir des réponses immédiates aux phénomènes troublant l’ordre public, la sécurité et la tranquillité",
+   "date": "2026-08-18",
+   "statut": null,
+   "vote": "17-8433",
+   "vote_date": "2026-07-21",
+   "permet": [
+    {
+     "t": "Le test des caméras analysées par un logiciel, lancé pour les Jeux de 2024, est prolongé jusqu’au 31 décembre 2030. Un décret peut l’étendre à d’autres lieux, dont des gares et des centres commerciaux.",
+     "s": [
+      "rip"
+     ]
+    },
+    {
+     "t": "En cas de risque grave et imminent, un préfet peut autoriser des drones en urgence, pour 72 heures au plus.",
+     "s": [
+      "rip"
+     ]
+    },
+    {
+     "t": "Organiser une rave-party illégale devient un délit : jusqu’à deux ans de prison et 30 000 euros d’amende. Il faut déclarer la fête à partir de 250 personnes, au lieu de 500.",
+     "s": [
+      "rip"
+     ]
+    },
+    {
+     "t": "L’amende pour usage de drogue passe de 200 à 500 euros. Ces amendes peuvent apparaître trois ans au casier judiciaire (bulletin n° 2).",
+     "s": [
+      "rip"
+     ]
+    }
+   ],
+   "retire": [
+    {
+     "t": "Douze articles ont été censurés, dont cinq parce qu’ils n’avaient pas de lien avec le texte de départ.",
+     "s": [
+      "rip"
+     ]
+    },
+    {
+     "t": "Cinq autres sont limités. L’usage des drones doit rester proportionné.",
+     "s": [
+      "rip"
+     ]
+    }
+   ],
+   "decision": "2026-915"
+  },
+  {
+   "id": "narcotrafic",
+   "nom": "Narcotrafic",
+   "titre": "Loi visant à sortir la France du piège du narcotrafic",
+   "date": "2025-06-13",
+   "statut": null,
+   "vote": "17-1473",
+   "vote_date": "2025-04-29",
+   "permet": [
+    {
+     "t": "L’autorisation d’entrer dans un lieu privé pour poser un appareil de surveillance passe à deux mois.",
+     "s": [
+      "d25"
+     ]
+    },
+    {
+     "t": "Les écoutes de communications par satellite, à l’essai, sont prolongées jusqu’à fin 2028.",
+     "s": [
+      "d25"
+     ]
+    },
+    {
+     "t": "L’administration peut fermer un commerce ou un lieu lié au trafic.",
+     "s": [
+      "d25"
+     ]
+    }
+   ],
+   "retire": [
+    {
+     "t": "Les services de renseignement ne peuvent pas utiliser des algorithmes de surveillance des connexions contre la criminalité organisée : les garanties étaient insuffisantes.",
+     "s": [
+      "d25"
+     ]
+    },
+    {
+     "t": "L’analyse des adresses complètes des pages visitées est censurée, car une adresse peut révéler ce que la personne a lu.",
+     "s": [
+      "d25"
+     ]
+    },
+    {
+     "t": "L’accès direct des services de renseignement aux fichiers des impôts est censuré.",
+     "s": [
+      "d25"
+     ]
+    },
+    {
+     "t": "Fermer un lieu de réunion ou de culte n’est permis que si c’est strictement nécessaire.",
+     "s": [
+      "d25"
+     ]
+    }
+   ],
+   "decision": "2025-885"
+  },
+  {
+   "id": "ingerences",
+   "nom": "Ingérences étrangères",
+   "titre": "Loi visant à prévenir les ingérences étrangères en France",
+   "date": "2024-07-25",
+   "statut": null,
+   "vote": "16-4051",
+   "vote_date": null,
+   "permet": [
+    {
+     "t": "Les services de renseignement peuvent tester des algorithmes sur les connexions internet pour repérer une ingérence étrangère ou une cyberattaque.",
+     "s": [
+      "rens"
+     ]
+    }
+   ],
+   "retire": [],
+   "decision": "2024-871"
+  },
+  {
+   "id": "jo-2024",
+   "nom": "Jeux olympiques de 2024",
+   "titre": "Loi relative aux jeux Olympiques et Paralympiques de 2024",
+   "date": "2023-05-19",
+   "statut": null,
+   "vote": "16-1409",
+   "vote_date": "2023-04-11",
+   "permet": [
+    {
+     "t": "Des logiciels peuvent analyser en direct les images des caméras de rue, à l’essai. Ils cherchent des mouvements, des postures ou des objets jugés suspects.",
+     "s": [
+      "mo"
+     ]
+    },
+    {
+     "t": "L’essai s’est arrêté à la date prévue. La loi du 18 août 2026 l’a relancé jusqu’à fin 2030.",
+     "s": [
+      "mo",
+      "rip"
+     ]
+    }
+   ],
+   "retire": [],
+   "decision": "2023-850"
+  },
+  {
+   "id": "drones",
+   "nom": "Drones et irresponsabilité pénale",
+   "titre": "Loi relative à la responsabilité pénale et à la sécurité intérieure",
+   "date": "2022-01-24",
+   "statut": null,
+   "vote": "15-3969",
+   "vote_date": "2021-09-23",
+   "permet": [
+    {
+     "t": "La police, la gendarmerie et les militaires de Sentinelle peuvent filmer avec des drones, si le préfet l’autorise.",
+     "s": [
+      "rp"
+     ]
+    },
+    {
+     "t": "Le son, la reconnaissance faciale et le croisement avec d’autres fichiers sont interdits. Les images sont gardées sept jours, sauf enquête.",
+     "s": [
+      "mo"
+     ]
+    },
+    {
+     "t": "Une personne qui refuse de dire qui elle est peut se faire prendre ses empreintes sans son accord, dans des cas limités et avec l’accord du parquet.",
+     "s": [
+      "rp"
+     ]
+    },
+    {
+     "t": "Une personne qui s’est droguée exprès pour commettre un crime ne peut plus être jugée irresponsable pour cette raison.",
+     "s": [
+      "rp"
+     ]
+    }
+   ],
+   "retire": [
+    {
+     "t": "Les drones sans autorisation pendant quatre heures en cas d’urgence sont censurés.",
+     "s": [
+      "rp"
+     ]
+    },
+    {
+     "t": "Le test de drones par la police municipale est censuré.",
+     "s": [
+      "rp"
+     ]
+    },
+    {
+     "t": "Le préfet doit d’abord vérifier qu’aucun moyen moins intrusif n’existe.",
+     "s": [
+      "rp"
+     ]
+    }
+   ],
+   "decision": "2021-834"
+  },
+  {
+   "id": "separatisme",
+   "nom": "Respect des principes de la République, dite « séparatisme »",
+   "titre": "Loi confortant le respect des principes de la République",
+   "date": "2021-08-24",
+   "statut": null,
+   "vote": "15-3945",
+   "vote_date": "2021-07-23",
+   "permet": [
+    {
+     "t": "Une association qui demande une subvention doit s’engager à respecter les principes de la République. Sinon, elle doit rembourser.",
+     "s": [
+      "sep"
+     ]
+    },
+    {
+     "t": "Le gouvernement peut dissoudre une association pour plus de motifs, y compris à cause des actes de ses membres.",
+     "s": [
+      "sep"
+     ]
+    },
+    {
+     "t": "L’école à la maison doit être autorisée, et plus seulement déclarée.",
+     "s": [
+      "sep"
+     ]
+    },
+    {
+     "t": "Une association qui gère un culte doit déclarer les dons venus de l’étranger au-dessus de 10 000 euros.",
+     "s": [
+      "sep"
+     ]
+    }
+   ],
+   "retire": [
+    {
+     "t": "La suspension d’une association en urgence, avant sa dissolution, est censurée.",
+     "s": [
+      "sep"
+     ]
+    },
+    {
+     "t": "Refuser un titre de séjour pour « rejet des principes de la République » est censuré : la règle était trop imprécise.",
+     "s": [
+      "sep"
+     ]
+    }
+   ],
+   "decision": "2021-823"
+  },
+  {
+   "id": "renseignement-2021",
+   "nom": "Terrorisme et renseignement",
+   "titre": "Loi relative à la prévention d’actes de terrorisme et au renseignement",
+   "date": "2021-07-30",
+   "statut": null,
+   "vote": "15-3917",
+   "vote_date": "2021-07-22",
+   "permet": [
+    {
+     "t": "Quatre mesures antiterroristes à l’essai depuis 2017 deviennent permanentes : périmètres de protection, fermeture de lieux de culte, surveillance individuelle et visites de domiciles.",
+     "s": [
+      "l21"
+     ]
+    },
+    {
+     "t": "L’algorithme qui analyse les connexions internet, à l’essai depuis 2015, devient permanent.",
+     "s": [
+      "l21"
+     ]
+    },
+    {
+     "t": "Les archives classées secret-défense s’ouvrent après 50 ans, avec plus d’exceptions qu’avant.",
+     "s": [
+      "l21"
+     ]
+    }
+   ],
+   "retire": [
+    {
+     "t": "Passer à deux ans la surveillance individuelle des personnes sorties de prison après une condamnation pour terrorisme est censuré.",
+     "s": [
+      "l21"
+     ]
+    }
+   ],
+   "decision": "2021-822"
+  },
+  {
+   "id": "securite-globale",
+   "nom": "Sécurité globale",
+   "titre": "Loi pour une sécurité globale préservant les libertés",
+   "date": "2021-05-25",
+   "statut": null,
+   "vote": "15-3658",
+   "vote_date": "2021-04-15",
+   "permet": [
+    {
+     "t": "La police municipale peut regarder les images des caméras aux abords des commerces.",
+     "s": [
+      "sg"
+     ]
+    },
+    {
+     "t": "Les images des caméras-piétons peuvent être envoyées en direct au poste de commandement quand un agent est en danger.",
+     "s": [
+      "sg"
+     ]
+    }
+   ],
+   "retire": [
+    {
+     "t": "Le délit de « provocation à l’identification » d’un policier, au cœur du débat sur le droit de filmer la police, est censuré : il était mal défini.",
+     "s": [
+      "sg"
+     ]
+    },
+    {
+     "t": "Une partie des règles sur les drones et les caméras embarquées dans les véhicules est censurée, au nom de la vie privée.",
+     "s": [
+      "sg"
+     ]
+    },
+    {
+     "t": "Les pouvoirs d’enquête donnés à l’essai à des polices municipales sont censurés.",
+     "s": [
+      "sg"
+     ]
+    }
+   ],
+   "decision": "2021-817"
+  },
+  {
+   "id": "haine-en-ligne",
+   "nom": "Haine en ligne, dite « Avia »",
+   "titre": "Loi visant à lutter contre les contenus haineux sur internet",
+   "date": "2020-06-24",
+   "statut": null,
+   "vote": "15-2742",
+   "vote_date": "2020-05-13",
+   "permet": [
+    {
+     "t": "Le texte voté obligeait certaines plateformes à retirer en 24 heures les contenus haineux ou sexuels illicites, et les sites à retirer en une heure les contenus terroristes ou pédopornographiques signalés par l’administration.",
+     "s": [
+      "d20"
+     ]
+    }
+   ],
+   "retire": [
+    {
+     "t": "Ces deux obligations sont censurées. Sans juge et avec un délai aussi court, les sites auraient été poussés à supprimer aussi des messages légaux.",
+     "s": [
+      "d20"
+     ]
+    }
+   ],
+   "decision": "2020-801"
+  },
+  {
+   "id": "manifestations",
+   "nom": "Manifestations, dite « anticasseurs »",
+   "titre": "Loi visant à renforcer et garantir le maintien de l’ordre public lors des manifestations",
+   "date": "2019-04-10",
+   "statut": null,
+   "vote": "15-1662",
+   "vote_date": "2019-02-05",
+   "permet": [
+    {
+     "t": "Sur ordre écrit du procureur, la police peut fouiller les sacs et les véhicules sur les lieux d’une manifestation et à ses abords, pour chercher des armes.",
+     "s": [
+      "d19"
+     ]
+    },
+    {
+     "t": "Cacher son visage sans raison valable dans une manifestation où il y a des troubles est puni d’un an de prison et de 15 000 euros d’amende.",
+     "s": [
+      "d19"
+     ]
+    }
+   ],
+   "retire": [
+    {
+     "t": "Le pouvoir donné au préfet d’interdire à une personne de manifester est censuré : les motifs étaient trop larges.",
+     "s": [
+      "d19"
+     ]
+    }
+   ],
+   "decision": "2019-780"
+  },
+  {
+   "id": "silt",
+   "nom": "Sécurité intérieure et terrorisme, dite « Silt »",
+   "titre": "Loi renforçant la sécurité intérieure et la lutte contre le terrorisme",
+   "date": "2017-10-30",
+   "statut": null,
+   "vote": "15-138",
+   "vote_date": "2017-10-03",
+   "permet": [
+    {
+     "t": "Des mesures de l’état d’urgence entrent dans la loi ordinaire, à l’essai : périmètres de protection, fermeture de lieux de culte, surveillance individuelle et visites de domiciles.",
+     "s": [
+      "l21"
+     ]
+    },
+    {
+     "t": "Elles sont devenues permanentes en 2021.",
+     "s": [
+      "l21"
+     ]
+    }
+   ],
+   "retire": [
+    {
+     "t": "En mars 2018, le Conseil a jugé que les contrôles devaient exclure toute discrimination, et limité certaines interdictions à douze mois au total.",
+     "s": [
+      "ter"
+     ]
+    }
+   ],
+   "decision": null
+  },
+  {
+   "id": "renseignement-2015",
+   "nom": "Renseignement",
+   "titre": "Loi relative au renseignement",
+   "date": "2015-07-24",
+   "statut": null,
+   "vote": "14-1109",
+   "vote_date": "2015-05-05",
+   "permet": [
+    {
+     "t": "Les services de renseignement peuvent, avec l’accord du Premier ministre, écouter des téléphones, filmer un lieu privé et copier des données informatiques.",
+     "s": [
+      "rens"
+     ]
+    },
+    {
+     "t": "Une décision à part peut autoriser à entrer dans un domicile pour poser un appareil.",
+     "s": [
+      "rens"
+     ]
+    },
+    {
+     "t": "Une commission indépendante (la CNCTR) donne son avis, et le Conseil d’État contrôle.",
+     "s": [
+      "rens",
+      "ter"
+     ]
+    }
+   ],
+   "retire": [],
+   "decision": "2015-713"
+  }
+ ]
+}

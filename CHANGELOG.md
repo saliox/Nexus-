@@ -2,6 +2,13 @@
 
 ## 24 décembre 2026
 
+- Résultats des législatives de 2022 et 2024 et des sénatoriales de 2026 sur la fiche des élus, avec une page par circonscription.
+- Propositions de loi, cosignatures et rapports de chaque député depuis 2022. Déports des députés.
+- Lobbying à Bruxelles : organisations françaises du registre européen, réunions avec la Commission, commissaires français.
+- Aides de l'ADEME depuis 2021. Pétitions de l'Assemblée nationale.
+- Surveillance et libertés : treize lois depuis 2015, ce qu'elles permettent, ce que le Conseil constitutionnel a retiré, et le vote de chaque groupe.
+- Audit : vingt fiches en double réunies, dates de mandat des ministres redevenus députés, noms anglais. Page Médias de 7,4 Mo à moins de 0,3 Mo, accueil environ une seconde plus rapide sur téléphone lent, fiches de groupe qui ne sautent plus.
+- Mise à jour automatique : onze créneaux par jour au lieu d'un seul, car GitHub n'avait encore lancé aucune exécution planifiée.
 - Correction : la position de chaque groupe à l'Assemblée est calculée d'après ses votes. Le fichier officiel se trompait dans environ 3 500 cas depuis 2024.
 - Programmes et votes : douze sujets, quatre programmes de 2024 avec la page, et le vote de chaque groupe ou de chaque député.
 - Amendements des sénateurs depuis juin 2022, avec les organisations qu'ils citent eux-mêmes.

@@ -28,3 +28,23 @@ export async function programmes(o, p) {
     <p class="note">Les douze sujets sont les mêmes pour tous. Nexus a gardé des votes sur un texte entier, dont le sujet apparaît dans au moins un programme. Les mesures sont résumées avec nos mots : ouvre le programme pour lire la phrase exacte. L’Union des droites pour la République et LIOT n’ont pas de programme commun lu ici, mais leurs votes sont affichés.</p>
     <p class="src">Source des votes : ${src}. Programmes lus le ${jour(D.lu_le)}. <a href="#/methode">Méthode</a></p>`);
 }
+
+// Lois sur la surveillance et les libertés : ce que chacune permet, ce que le Conseil constitutionnel en a retiré, qui l'a votée.
+export async function libertes(o, p) {
+  o.poser('<h1 tabindex="-1">Surveillance et libertés</h1><p class="squelette">Chargement…</p>');
+  const encore = o.actuel(), D = await o.lire('libertes.json'), src = await o.releve(['votes', 'constit']); if (!encore()) return;
+  const S = D.sources, liens = L => L.map(k => `<a class="page" href="${lien(S[k].url)}" rel="noopener">${esc(S[k].editeur)}<span class="cache"> : ${esc(S[k].titre)}</span></a>`).join(', ');
+  // une seule source pour toute la liste : citée une fois dessous, au lieu d'être répétée à chaque ligne
+  const phrases = L => { const une = new Set(L.map(x => x.s.join())).size === 1; return `<ul class="phrases">${L.map(x => `<li>${esc(x.t)}${une ? '' : ` ${liens(x.s)}`}</li>`).join('')}</ul>${une ? `<p class="src">Source : ${liens(L[0].s)}</p>` : ''}`; };
+  const effet = c => /^Non conformité totale/.test(c) ? 'Censurée entièrement' : /^Non conformité/.test(c) ? 'Censurée en partie' : /^Conformité.*réserve/.test(c) ? 'Validée, avec des limites' : /^Conformité/.test(c) ? 'Validée' : 'Le Conseil ne s’est pas prononcé sur le fond';
+  o.poser(`<h1 tabindex="-1">Surveillance et libertés</h1><p class="intro">${D.lois.length} lois sur la surveillance, la police et les libertés depuis 2015 : ce qu’elles permettent, ce que le Conseil constitutionnel a retiré, et qui les a votées.</p>
+    <p class="avert">Ces lois répondent souvent à un attentat, à des violences ou à un trafic. Nexus ne dit pas si elles sont bonnes ou mauvaises. Il résume l’essentiel, pas tout le texte.</p>
+    <nav class="sommaire" aria-label="Les lois"><ul>${D.lois.map(l => `<li><a href="#/libertes?l=${l.id}">${esc(l.nom.split(', dite')[0])}, ${l.date.slice(0, 4)}</a></li>`).join('')}</ul></nav>
+    ${D.lois.map(l => { const v = l.vote, c = l.cc; return `<section class="promesse" id="l-${l.id}"><h2 tabindex="-1">${esc(l.nom)}</h2><p class="etiq">${l.statut ? `${esc(l.titre)}. ${esc(l.statut)}` : `Loi du ${jour(l.date)} ${esc(l.titre.replace(/^Loi /, ''))}.`}</p>
+      <h3>Ce que le texte permet</h3>${phrases(l.permet)}
+      ${l.retire.length || c ? `<h3>Ce que le Conseil constitutionnel en dit</h3>${c ? `<p><b>${effet(c[1])}</b>, le ${jour(c[0])}. <a href="${lien(c[2])}" rel="noopener">Décision officielle</a></p>` : ''}${l.retire.length ? phrases(l.retire) : c && /^(Non|Conformité.*réserve)/.test(c[1]) ? '<p class="note">Nexus n’a pas encore résumé cette décision.</p>' : ''}` : ''}
+      ${v ? `<div class="scrutin"><p><b>Le dernier vote public de l’Assemblée, le ${jour(v[1])}.</b></p><p class="etiq">${v[2] ? 'Adopté' : 'Rejeté'} : ${nb(v[3][0])} pour, ${nb(v[3][1])} contre, ${nb(v[3][2])} abstention${v[3][2] > 1 ? 's' : ''}. <a href="#/vote/${v[0]}">Vote de chaque député</a></p><details class="qui"><summary>Voir le vote de chaque groupe</summary>${camps(v[4])}</details></div>` : ''}</section>`; }).join('')}
+    <p class="note">Un vote public peut avoir lieu avant la version finale du texte. L’adoption finale se fait parfois à main levée : le vote de chacun n’est alors pas publié.</p>
+    <p class="src">Sources des votes et des décisions : ${src}. Pages lues le ${jour(D.lu_le)} : ${Object.values(S).map(s => `<a href="${lien(s.url)}" rel="noopener">${esc(s.titre)}</a>`).join(', ')}.</p>`);
+  const but = p.get('l') && document.getElementById('l-' + p.get('l')); if (but) requestAnimationFrame(() => { but.scrollIntoView(); but.querySelector('h2').focus({ preventScroll: true }); });
+}

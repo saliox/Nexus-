@@ -114,8 +114,8 @@ def bruxelles(F, rec, ecrire, nommer=lambda n: n):
     for i, o in A['organisations'].items():
         nom, sigle, cat, v, depuis, cout, an, etp, badges, web = [*o, None][:10]
         c = {x for n in (nom, sigle) if n for x in N.get(nu(n), []) if ville(F[x]['ville']) == ville(v or '')}; id = c.pop() if len(c) == 1 else None; id = id or meme_site(F, W.get(site(web), []), nom, sigle); M = [[d, service(q), t] for d, q, t in A['reunions'].get(i, [])]
-        if id: F[id]['bru'] = [i, cat, depuis, cout, an, etp, badges, len(M), M[:8]]
-        L.append([i, F[id]['n'] if id else nommer(nom), cat, nommer(v or '') or None, cout, an, etp, len(M), id, M[0] if M else None])
+        if id: F[id]['bru'] = [i, cat, depuis, cout, an, etp, badges, len(M), M[:8], None if nu(nom) == nu(F[id]['n']) else nommer(nom)]
+        L.append([i, nommer(nom), cat, nommer(v or '') or None, cout, an, etp, len(M), id, M[0] if M else None])
     par_nom = {norm(f['n']): id for id, f in F.items() if f['t'] == 'personne'}; com = {}
     for nom, plein in (('Breton', 'thierry breton'), ('Séjourné', 'stephane sejourne')):
         if (id := par_nom.get(plein)) and (T := A['commissaires'].get(nom)): F[id]['com'] = [sum(x[1] for x in T), len(T), T[:20]]; com[id] = [F[id]['n'], sum(x[1] for x in T)]

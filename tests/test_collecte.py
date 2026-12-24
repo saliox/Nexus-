@@ -603,6 +603,10 @@ class Deuxieme(unittest.TestCase):
         self.assertEqual([x[:4] for x in S['lobbying-sujets.json']['sujets']], [['retraites', 'Retraites', 40, 1]]); X = S['lobbying/retraites.json']
         self.assertEqual((X['cibles'], X['ans'], len(X['der'])), ([['Députés et sénateurs', 40]], [('2025', 40)], 1))  # la même action répétée n'est citée qu'une fois
 
+    def test_memes_noms(self):
+        F = {'a': {'n': 'Bayer SAS'}, 'b': {'n': 'Même nom'}}
+        self.assertEqual(construire.memes_noms({'L': [['a', 'BAYER SAS', 3], ('Autre', 'b', 'Même nom'), ['a', 'FNEDT']]}, {'a': 'BAYER SAS', 'b': 'Même nom'}, F), {'L': [['a', 'Bayer SAS', 3], ['Autre', 'b', 'Même nom'], ['a', 'FNEDT']]})
+
     def test_noms_uniques(self):
         import construire, types as T
         texte = (RACINE_COLLECTE / 'construire.py').read_text(encoding='utf-8'); mods = {n.split(' as ')[-1].strip() for l in texte.split('\n') if l.startswith('import ') for n in l[7:].split(',') if '.' not in n}

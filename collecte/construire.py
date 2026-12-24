@@ -737,6 +737,18 @@ def dates(F, rel, V, P27, force, refs=(), passees=()):
     ecrire(SORTIE / 'dates.json', sorted(E, key=lambda e: (e[0], e[1], e[2]), reverse=True))
 
 
+def memes_noms(x, avant, F):
+    """Dans une liste, un nom placé à côté de son identifiant devient celui de la fiche : « BAYER SAS » → « Bayer SAS »."""
+    if isinstance(x, dict): return {k: memes_noms(v, avant, F) for k, v in x.items()}
+    if not isinstance(x, (list, tuple)): return x
+    L = [memes_noms(v, avant, F) for v in x]
+    for i, a in enumerate(L):
+        if isinstance(a, str) and a in avant and avant[a] != F[a]['n']:
+            for j in (i - 1, i + 1):
+                if 0 <= j < len(L) and isinstance(L[j], str) and L[j] == avant[a]: L[j] = F[a]['n']
+    return L
+
+
 def principal():
     rec, etat = recolter()
     essentiels = [s for s in ('assemblee', 'senat', 'lobbying') if s not in rec]
@@ -772,9 +784,11 @@ def principal():
             if i in F: F[i].setdefault('fui', []).append([x['id'], x['titre'], role, x['date'], x['media']])
             else: print('fuite sans fiche :', i)
     relier.art49(F, R, rec, poser); resumer(F, R); voir_aussi(F); relier_elus.questions(F, alias, rec, poser); relier_communes.plus(F, rec, attente, poser)
+    avant = {id: f['n'] for id, f in F.items()}
     print('noms rendus lisibles :', lisible.appliquer(F, dico))
     for id, f in F.items():  # particules : « D'Ornano », « De Chambrun » (fichier historique et Parlement européen)
         if f['t'] == 'personne': f['n'] = re.sub(r"(?<= )D(?=['’][A-ZÉ])", 'd', f['n']); f['n'] = re.sub(r'(?<= )De(?= [A-ZÉ])', 'de', f['n']) if id.startswith('min-') else f['n']
+    for chemin in attente: attente[chemin] = memes_noms(attente[chemin], avant, F)  # les pages déjà préparées reprennent le nom lisible de la fiche
     poids = Counter()
     for r in R: poids[r[0]] += 1; poids[r[2]] += 1
     for id, f in F.items():

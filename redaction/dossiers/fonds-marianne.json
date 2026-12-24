@@ -1,0 +1,134 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "Gouvernements d’Emmanuel Macron"
+ ],
+ "titre": "Fonds Marianne : l’argent contre le séparatisme et une enquête judiciaire",
+ "domaine": "Marchés et aides publics",
+ "date": "2023-07-04",
+ "accroche": "2,5 millions d’euros annoncés. Le Sénat parle d’une sélection bâclée.",
+ "procedure": "Information judiciaire en cours",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "Le 4 mai 2023, le parquet national financier a ouvert une information judiciaire sur l’usage du fonds Marianne, créé en 2021 par la ministre Marlène Schiappa.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "t": "En juillet 2023, le Sénat a critiqué un choix des associations bâclé et opaque, et une ministre qui a outrepassé son rôle.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Le fonds devait financer des associations qui répondent en ligne aux discours séparatistes. 17 ont été retenues.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Les associations ont eu sept semaines de moins que prévu pour répondre.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Sur les 2,5 millions d’euros annoncés, 1,4 million seulement allait à de nouveaux projets.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "L’association la plus aidée, l’USEPPM, a reçu 355 000 €. Selon la presse, elle a alimenté un site et des publications peu suivis.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "t": "Selon le Sénat, la ministre et son cabinet ont appuyé une association et refusé une aide que le comité avait accordée.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2021-04-20",
+   "t": "Annonce du fonds.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2023-05-04",
+   "t": "Ouverture d’une information judiciaire.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2023-07-04",
+   "t": "Rapport du Sénat.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA717163",
+   "nom": "Marlène Schiappa",
+   "role": "Ministre à l’origine du fonds. Aucune mise en examen n’est signalée dans les documents lus.",
+   "etape": "information judiciaire",
+   "type": "personne"
+  },
+  {
+   "id": "nom-useppm",
+   "nom": "USEPPM",
+   "role": "Association la plus aidée par le fonds.",
+   "etape": "information judiciaire",
+   "type": "organisation"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Marlène Schiappa",
+   "t": "Dénonce des calomnies et affirme n’avoir aucun ami parmi les associations retenues.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "limites": [
+  "La suite de l’enquête judiciaire depuis 2023 n’a pas été retrouvée.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "L’essentiel sur le rapport consacré au fonds Marianne",
+   "editeur": "Sénat",
+   "url": "https://www.senat.fr/rap/r22-829-1/r22-829-1-syn.pdf",
+   "date": "2023-07-04",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 2,
+   "titre": "Fonds Marianne : une information judiciaire ouverte",
+   "editeur": "Europe 1 (AFP)",
+   "url": "https://www.europe1.fr/politique/fonds-marianne-le-parquet-national-financier-ouvre-une-information-judiciaire-4181397",
+   "date": "2023-05-04",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

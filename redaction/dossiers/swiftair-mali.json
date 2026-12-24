@@ -1,0 +1,109 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "titre": "Crash du vol AH5017 au Mali : la compagnie Swiftair condamnée en première instance",
+ "domaine": "Sécurité des transports",
+ "date": "2026-09-29",
+ "accroche": "Des pilotes mal formés au givre, selon le tribunal. 114 morts en 2014.",
+ "procedure": "Condamnation en première instance",
+ "preuve": "Source primaire consultée",
+ "resume": [
+  {
+   "t": "Le 29 septembre 2026, le tribunal de Paris a condamné la compagnie espagnole Swiftair à 225 000 € d’amende pour homicide involontaire.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Son avion s’est écrasé le 24 juillet 2014 dans le nord du Mali. Les 114 personnes à bord sont mortes.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Des sondes du moteur ont gelé. L’équipage n’a pas mis en marche le système contre le givre.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Le tribunal reproche à la compagnie une formation insuffisante des pilotes, sur le givre et sur la perte de vitesse.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Un audit d’octobre 2013 avait déjà signalé l’absence d’entraînement à une manœuvre essentielle.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "La justice espagnole avait, elle, arrêté les poursuites. Le tribunal français s’est jugé compétent.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2013-10",
+   "t": "Un audit signale un manque dans la formation.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2014-07-24",
+   "t": "L’avion s’écrase.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-09-29",
+   "t": "Jugement.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-swiftair",
+   "nom": "Swiftair",
+   "role": "Compagnie propriétaire de l’avion. Coupable d’homicide involontaire.",
+   "etape": "condamnation non définitive",
+   "type": "organisation",
+   "montant": 225000
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Swiftair",
+   "t": "A soutenu qu’elle ne pouvait pas être jugée deux fois, et que le constructeur l’avait mal informée. Le tribunal a écarté ces arguments.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Un appel éventuel n’a pas été vérifié.",
+  "Les indemnités versées aux familles ne sont pas détaillées dans le communiqué.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Jugement du 29 septembre 2026",
+   "editeur": "Tribunal judiciaire de Paris",
+   "url": "https://www.tribunal-de-paris.justice.fr/sites/default/files/2026-10/CP%202026.09.28%2031%C3%A8me%20chambre.pdf",
+   "date": "2026-09-29",
+   "primaire": true,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

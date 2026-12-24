@@ -1,0 +1,114 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "titre": "Vosges : Nestlé Waters sera rejugé pour quatre décharges sauvages",
+ "domaine": "Environnement",
+ "date": "2026-09-17",
+ "accroche": "La cour d’appel remet dans le dossier des analyses qui avaient été écartées.",
+ "procedure": "Nouveau procès ordonné en appel",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "En septembre 2026, la cour d’appel de Nancy a ordonné un nouveau procès de Nestlé Waters pour quatre décharges sauvages dans les Vosges.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "t": "Le premier procès, en mars, est annulé : le tribunal avait écarté des analyses qui accusaient l’entreprise.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Ces analyses montraient des taux très élevés de microplastiques dans l’eau autour des déchets.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Sans elles, il ne restait au dossier que des analyses commandées par Nestlé, beaucoup plus rassurantes.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "En mars, le procureur demandait 750 000 € d’amende, le maximum, et la remise en état de trois décharges. Il avait abandonné l’accusation de pollution.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "1992",
+   "t": "Nestlé achète toute la société des eaux de Vittel.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-03-23",
+   "t": "Ouverture du premier procès.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-09-17",
+   "t": "La cour d’appel ordonne un nouveau procès.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-nestle-waters",
+   "nom": "Nestlé Waters",
+   "role": "Entreprise propriétaire des terrains. Rien n’est encore jugé.",
+   "etape": "renvoi devant un tribunal",
+   "type": "organisation"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Nestlé Waters",
+   "t": "Rappelle que les décharges existaient avant qu’elle n’achète les terrains.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "La date du nouveau procès n’a pas été retrouvée.",
+  "La décision de la cour d’appel a été lue par extrait de presse.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Les décharges illégales de Vittel, l’autre casserole de Nestlé Waters",
+   "editeur": "UFC-Que Choisir",
+   "url": "https://www.quechoisir.org/actualite-proces-les-decharges-illegales-de-vittel-l-autre-casserole-de-nestle-waters-n175158/",
+   "date": "2026-03-30",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 2,
+   "titre": "Nestlé sera rejugé pour ses décharges sauvages dans les Vosges",
+   "editeur": "Bourse Direct (AFP)",
+   "url": "https://www.boursedirect.fr/fr/actualites/categorie/economie/nestle-sera-rejuge-pour-ses-decharges-sauvages-dans-les-vosges-afp-08a9c9970c6c2d4a23800344aff37d0fe172d39c",
+   "date": "2026-09-17",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

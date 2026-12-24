@@ -81,15 +81,15 @@ def rapports_et_communes(F, rec, fichiers, ecrire):
     for d, C in A[der].items():
         for c, x in C.items():
             n = X['1'].get(c, [0, 0])[1] or x[0].title(); noms[c] = n; par_nom[d, norm(n)] = c; par_nom.setdefault((d, norm(x[0])), c); k = norm(n).replace(' ', '')[:2] or '0'; I[k].append([n, d, c, x[1]])
-    rap = defaultdict(list)
+    rap = defaultdict(list); sru = annexe(rec, 'logement_social').get('A') or {}
     for d, a, t, u, th in R:
         if not (m := re.match(r'(.+?)\s*\(([^()]+)\)', t)) or not (q := COMMUNE.match(norm(m[1]))): continue
         dep = deps.get(norm(m[2])); c = par_nom.get((dep, q[1])) if dep else None
         if c: rap[c].append([d, t, u.removeprefix('/fr/publications/')])
     for d, C in A[der].items():
-        ecrire(f'communes/{d.lower()}.json', {c: [noms[c], x[1], x[2], x[3], x[4], [[a, A[a].get(d, {}).get(c, [0] * 5)[4][-1][0] if A[a].get(d, {}).get(c) else None] for a in ans], rap.get(c, [])[:6]] for c, x in sorted(C.items())})
+        ecrire(f'communes/{d.lower()}.json', {c: [noms[c], x[1], x[2], x[3], x[4], [[a, A[a].get(d, {}).get(c, [0] * 5)[4][-1][0] if A[a].get(d, {}).get(c) else None] for a in ans], rap.get(c, [])[:6], sru.get(c, 0)] for c, x in sorted(C.items())})
     for k, L in I.items(): ecrire(f'communes/noms/{k}.json', sorted(L, key=lambda l: (norm(l[0]), l[2])))
-    ecrire('communes.json', {'an': der, 'ans': ans, 'n': len(noms), 'rapports': sum(map(len, rap.values())), 'deps': {x[0].lower(): x[1] for x in (fichiers.get('locaux.json') or {}).get('deps', [])}}); print('budgets de communes :', len(noms), ';', sum(map(len, rap.values())), 'rapports rattachés à', len(rap), 'communes')
+    ecrire('communes.json', {'an': der, 'sru': annexe(rec, 'logement_social').get('an'), 'ans': ans, 'n': len(noms), 'rapports': sum(map(len, rap.values())), 'deps': {x[0].lower(): x[1] for x in (fichiers.get('locaux.json') or {}).get('deps', [])}}); print('budgets de communes :', len(noms), ';', sum(map(len, rap.values())), 'rapports rattachés à', len(rap), 'communes')
 
 
 # ---------- qui vote comme qui ----------

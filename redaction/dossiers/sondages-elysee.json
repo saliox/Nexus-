@@ -1,0 +1,151 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "UMP et Les Républicains"
+ ],
+ "titre": "Sondages de l’Élysée : Claude Guéant condamné en appel",
+ "domaine": "Marchés et aides publics",
+ "date": "2025-11-04",
+ "accroche": "Des millions d’euros de sondages achetés sans mise en concurrence.",
+ "procedure": "Condamnations en appel, pourvoi annoncé",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "Le 4 novembre 2025, la cour d’appel de Paris a condamné Claude Guéant à un an de prison avec sursis et 15 000 € d’amende.",
+   "s": [
+    2,
+    3
+   ]
+  },
+  {
+   "t": "Entre 2007 et 2012, la présidence de Nicolas Sarkozy avait acheté des sondages et des conseils sans respecter les règles des marchés publics.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Le parquet financier estime ces achats à 4,7 millions d’euros.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "t": "L’ancien sondeur Pierre Giacometti est condamné en appel à six mois avec sursis et 70 000 € d’amende.",
+   "s": [
+    3
+   ]
+  },
+  {
+   "t": "En 2022, le tribunal avait aussi condamné Emmanuelle Mignon à six mois avec sursis, Patrick Buisson à deux ans avec sursis et Ipsos France à un million d’euros d’amende.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Un ancien conseiller, Julien Vaulpré, avait été relaxé.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Nicolas Sarkozy, protégé par l’immunité présidentielle, a été entendu comme témoin.",
+   "s": [
+    3
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2022-01-21",
+   "t": "Jugement en première instance.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2025-11-04",
+   "t": "Arrêt de la cour d’appel.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA427486",
+   "nom": "Claude Guéant",
+   "role": "Ancien secrétaire général de l’Élysée. Annonce un pourvoi en cassation.",
+   "etape": "condamnation non définitive",
+   "type": "personne",
+   "montant": 15000
+  },
+  {
+   "id": "nom-pierre-giacometti",
+   "nom": "Pierre Giacometti",
+   "role": "Ancien sondeur. Condamné pour recel de favoritisme.",
+   "etape": "condamnation non définitive",
+   "type": "personne",
+   "montant": 70000
+  },
+  {
+   "id": "siren-392901856",
+   "nom": "Ipsos (France)",
+   "role": "Institut condamné en première instance. La suite n’a pas été vérifiée.",
+   "etape": "condamnation non définitive",
+   "type": "organisation",
+   "montant": 1000000
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Claude Guéant",
+   "t": "Estime que des arguments de droit très forts n’ont pas été pris en compte. Son avocat dit qu’il suivait les instructions.",
+   "s": [
+    2,
+    3
+   ]
+  }
+ ],
+ "limites": [
+  "La suite pour Emmanuelle Mignon n’a pas été vérifiée. Patrick Buisson est mort en 2023.",
+  "Le résultat du pourvoi n’a pas été retrouvé.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Communiqué sur le jugement du 21 janvier 2022",
+   "editeur": "Parquet national financier",
+   "url": "https://www.tribunal-de-paris.justice.fr/sites/default/files/2022-01/CP%2021%20janvier%202022%20d%C3%A9lib%C3%A9r%C3%A9%20Sondages%20de%20l%27Elys%C3%A9e.pdf",
+   "date": "2022-01-21",
+   "primaire": true,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 2,
+   "titre": "Sondages de l’Élysée : Claude Guéant condamné en appel",
+   "editeur": "Le Club des juristes",
+   "url": "https://www.leclubdesjuristes.com/en-bref/affaire-des-sondages-de-lelysee-claude-gueant-condamne-a-un-an-de-prison-avec-sursis-en-appel-12809/",
+   "date": "2025-11-05",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 3,
+   "titre": "Claude Guéant condamné en appel à un an avec sursis",
+   "editeur": "La Télé (AFP)",
+   "url": "https://latele.ch/articles/claude-gueant-condamne-en-appel-a-un-an-de-prison-avec-sursis",
+   "date": "2025-11-04",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

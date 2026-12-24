@@ -1,0 +1,125 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "titre": "Réseau social X et Grok : un juge enquête",
+ "domaine": "Données personnelles",
+ "date": "2026-05-06",
+ "accroche": "Fausses images sexuelles, images d’enfants, négationnisme : neuf infractions visées.",
+ "procedure": "Information judiciaire en cours",
+ "preuve": "Source primaire consultée",
+ "resume": [
+  {
+   "t": "Le 6 mai 2026, le parquet de Paris a confié à des juges une enquête sur le réseau social X et son intelligence artificielle Grok.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "t": "Il demande la mise en examen de trois sociétés, d’Elon Musk et de l’ancienne directrice générale. Aucune n’est annoncée dans les documents lus.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "L’enquête a commencé en janvier 2025, après deux signalements sur le fonctionnement de la plateforme.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Elle a été élargie à Grok, accusé d’avoir diffusé des contenus niant la Shoah et de fausses images sexuelles de personnes réelles.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Les locaux français de X ont été perquisitionnés le 3 février 2026.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Le parquet vise aussi la diffusion d’images pédopornographiques et la collecte illégale de données.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2025-01-12",
+   "t": "Deux signalements arrivent au parquet.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-02-03",
+   "t": "Perquisition des bureaux de X à Paris.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-05-06",
+   "t": "Des juges d’instruction sont saisis.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-x-corp",
+   "nom": "X Corp",
+   "role": "Société du réseau social X. Le parquet demande sa mise en examen.",
+   "etape": "information judiciaire",
+   "type": "organisation"
+  },
+  {
+   "id": "nom-xai",
+   "nom": "xAI",
+   "role": "Société qui développe Grok. Le parquet demande sa mise en examen.",
+   "etape": "information judiciaire",
+   "type": "organisation"
+  },
+  {
+   "id": "nom-elon-musk",
+   "nom": "Elon Musk",
+   "role": "Dirigeant de fait de X selon le parquet. Aucune mise en examen n’est annoncée.",
+   "etape": "information judiciaire",
+   "type": "personne"
+  }
+ ],
+ "reponses": [],
+ "limites": [
+  "La réponse de X n’est pas donnée dans ces communiqués et n’a pas été retrouvée.",
+  "La suite depuis mai 2026 n’a pas été vérifiée.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Perquisition chez X France",
+   "editeur": "Parquet de Paris",
+   "url": "https://www.tribunal-de-paris.justice.fr/sites/default/files/2026-02/20260203CPXFrance.pdf",
+   "date": "2026-02-03",
+   "primaire": true,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 2,
+   "titre": "Ouverture d’une information judiciaire sur X",
+   "editeur": "Parquet de Paris",
+   "url": "https://www.tribunal-de-paris.justice.fr/sites/default/files/2026-05/2026-05-07%20-%20CP%20ouverture%20d%27information%20sur%20X.pdf",
+   "date": "2026-05-07",
+   "primaire": true,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

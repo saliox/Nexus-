@@ -87,14 +87,14 @@
    "nom": "Volkswagen AG",
    "role": "Poursuivi pour tromperie aggravée. Conteste la procédure.",
    "etape": "renvoi devant un tribunal",
-   "type": "personne"
+   "type": "organisation"
   },
   {
    "id": "nom-fiat-chrysler",
    "nom": "Fiat Chrysler (FCA)",
    "role": "Poursuivi pour tromperie aggravée.",
    "etape": "renvoi devant un tribunal",
-   "type": "personne"
+   "type": "organisation"
   }
  ],
  "reponses": [

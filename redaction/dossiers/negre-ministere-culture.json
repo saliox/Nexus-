@@ -1,0 +1,102 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "titre": "Ministère de la Culture : un ancien haut fonctionnaire mis en examen, 248 victimes recensées",
+ "domaine": "Services publics",
+ "date": "2026-02-05",
+ "accroche": "Des femmes auraient bu un diurétique à leur insu pendant des entretiens.",
+ "procedure": "Information judiciaire en cours",
+ "preuve": "Source primaire consultée",
+ "resume": [
+  {
+   "t": "Christian Nègre, ancien directeur régional des affaires culturelles, est mis en examen depuis le 24 octobre 2019, notamment pour administration de substances nuisibles et agressions sexuelles.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "En février 2026, la justice recensait 248 victimes. Il n’a pas été jugé.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Il est soupçonné d’avoir fait boire à des femmes, sans le dire, un produit qui donne envie d’uriner, pendant des entretiens.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Un tableau trouvé dans son ordinateur recensait 181 entretiens. Les faits visés vont de 2009 à 2018.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Il a été suspendu le 15 juin 2018, après avoir été surpris en train de photographier une interlocutrice sous une table.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Le parquet attendait la fin de l’enquête avant la fin de 2026.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2018-06-15",
+   "t": "Suspension de ses fonctions.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2019-10-24",
+   "t": "Mise en examen.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-02-05",
+   "t": "Le parquet appelle les autres victimes à se signaler.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-christian-negre",
+   "nom": "Christian Nègre",
+   "role": "Ancien directeur régional des affaires culturelles du Grand Est. Présumé innocent.",
+   "etape": "mise en examen",
+   "type": "personne"
+  }
+ ],
+ "reponses": [],
+ "limites": [
+  "Sa défense n’est pas exposée dans le communiqué.",
+  "Les victimes ne sont pas nommées.",
+  "La clôture de l’enquête n’a pas été vérifiée.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Information aux victimes, communiqué du 5 février 2026",
+   "editeur": "Parquet de Paris",
+   "url": "https://www.tribunal-de-paris.justice.fr/sites/default/files/2026-02/2026-02-05%20-%20information%20aux%20victimes%20-%20affaire%20Christian%20Negre.pdf",
+   "date": "2026-02-05",
+   "primaire": true,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

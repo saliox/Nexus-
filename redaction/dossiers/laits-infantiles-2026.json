@@ -85,14 +85,14 @@
    "nom": "Babybio",
    "role": "Distributeur d’un lait visé par une enquête.",
    "etape": "enquête",
-   "type": "personne"
+   "type": "organisation"
   },
   {
    "id": "nom-la-marque-en-moins",
    "nom": "La Marque en moins",
    "role": "Distributeur d’un lait visé par une enquête.",
    "etape": "enquête",
-   "type": "personne"
+   "type": "organisation"
   }
  ],
  "reponses": [],

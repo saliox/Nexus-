@@ -1,0 +1,89 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "titre": "UberPop : Uber France doit indemniser une centaine de taxis",
+ "domaine": "Travail",
+ "date": "2023-10-04",
+ "accroche": "Le service avait contourné les règles du transport de personnes.",
+ "procedure": "Arrêt de cour d’appel, recours possible",
+ "preuve": "Source primaire consultée",
+ "resume": [
+  {
+   "t": "Le 4 octobre 2023, la cour d’appel de Paris a condamné Uber France à indemniser une centaine d’artisans taxis.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Du 5 février 2014 au 3 juillet 2015, UberPop mettait en relation des clients et des particuliers qui conduisaient leur propre voiture, sans respecter les règles du métier.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "La cour parle de concurrence déloyale : ne pas payer les charges obligatoires donnait un avantage illicite.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Elle calcule l’indemnité à partir des charges que chaque taxi aurait économisées avec les mêmes conditions.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2014-02-05",
+   "t": "Lancement d’UberPop en France.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2015-07-03",
+   "t": "Arrêt du service.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2023-10-04",
+   "t": "Arrêt de la cour d’appel.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-uber-france",
+   "nom": "Uber France",
+   "role": "Société qui faisait la promotion d’UberPop en France.",
+   "etape": "responsabilité retenue, recours possible",
+   "type": "organisation"
+  }
+ ],
+ "reponses": [],
+ "limites": [
+  "Un pourvoi éventuel n’a pas été vérifié.",
+  "Le montant total des indemnités n’est pas donné par le communiqué.",
+  "La réponse d’Uber n’a pas été retrouvée.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Décision concernant la plateforme UberPop",
+   "editeur": "Cour d’appel de Paris",
+   "url": "https://www.cours-appel.justice.fr/sites/default/files/2023-11/communiqu%C3%A9%20de%20presse%20arr%C3%AAt_CA_Paris_5-4_Uber_Pop.pdf",
+   "date": "2023-10-04",
+   "primaire": true,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

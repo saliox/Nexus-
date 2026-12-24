@@ -1,0 +1,122 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "Rassemblement national"
+ ],
+ "titre": "Fréjus : David Rachline relaxé en première instance, le parquet fait appel",
+ "domaine": "Corruption et probité",
+ "date": "2026-01-27",
+ "accroche": "Un second dossier, pour favoritisme, devait être jugé en septembre 2026.",
+ "procedure": "Relaxe en première instance, appel du parquet",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "Le 27 janvier 2026, le tribunal de Draguignan a relaxé David Rachline, maire de Fréjus, de l’accusation de prise illégale d’intérêts.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Le parquet a fait appel de cette relaxe.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Il était poursuivi pour être resté dans la salle quand le conseil municipal l’a nommé, en 2017, à la tête de deux sociétés de la ville.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Ces postes rapportaient environ 1 000 € de plus par mois.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "t": "Le parquet demandait 30 000 € d’amende, dont une partie avec sursis, et un an d’inéligibilité.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "t": "Un autre procès était prévu en septembre 2026 : il est soupçonné d’avoir favorisé la société de sécurité d’un proche.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2017",
+   "t": "Nomination à la tête des deux sociétés.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-01-27",
+   "t": "Relaxe.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-02",
+   "t": "Le parquet fait appel.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "senat-14247U",
+   "nom": "David Rachline",
+   "role": "Maire de Fréjus, ancien vice-président du Rassemblement national. Relaxé en première instance.",
+   "etape": "relaxe",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "David Rachline",
+   "t": "Salue une décision qui confirme selon lui sa probité, et dit avoir fait confiance à ses services.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "limites": [
+  "Le résultat du procès en appel et celui du procès pour favoritisme n’ont pas été retrouvés.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Fréjus : David Rachline relaxé pour prise illégale d’intérêts",
+   "editeur": "Le Club des juristes",
+   "url": "https://www.leclubdesjuristes.com/en-bref/frejus-david-rachline-relaxe-pour-prise-illegale-dinterets-13994/",
+   "date": "2026-01-27",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 2,
+   "titre": "Le parquet fait appel de la relaxe de David Rachline",
+   "editeur": "La Gazette France (AFP)",
+   "url": "https://www.lagazettefrance.fr/article/prise-illegale-d-interets-le-parquet-fait-appel-de-la-relaxe-du-rn-david-rachline",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

@@ -93,7 +93,7 @@
    "nom": "Airbus",
    "role": "Constructeur de l’avion. Amende maximale.",
    "etape": "condamnation non définitive",
-   "type": "personne",
+   "type": "organisation",
    "montant": 225000
   },
   {

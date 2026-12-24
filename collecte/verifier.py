@@ -70,6 +70,7 @@ for p in sorted((R / 'redaction' / 'dossiers').glob('*.json')):
     if any('non définitive' in a['etape'] for a in d['acteurs']) and re.search(r'condamn|coupable', d['titre'], re.I): exige(re.search(r'première instance|en appel', d['titre']), f"{p.name} : le titre annonce une condamnation qui n’est pas définitive sans le dire")
     for a in d['acteurs']:
         exige(a['etape'] in etapes, f"{p.name} : étape inconnue {a['etape']}")
+        if a['id'].startswith('nom-') and a.get('type') == 'personne': exige(re.fullmatch(r"[A-ZÉÈÀÇ][\w'’-]+(?: (?:de|du|d’[A-ZÉ][\w’-]+|des|la|le|Saint|[A-ZÉÈÀÇ][\w'’-]*[a-zé][\w'’-]*))+", a['nom']) and not re.match(r'(?:Société|Association|Groupe|La|Le|Les)\b', a['nom']), f"{p.name} : {a['nom']} ressemble à une organisation classée comme une personne")
         exige(a.get('type') != 'personne' or d.get('accord_editeur'), f"{p.name} : {a['nom']} est une personne physique, accord de l’éditeur requis")
     for s in d['sources']: exige(s['url'].startswith('https://') and s.get('consulte_le'), f"{p.name} : source {s['n']} incomplète")
 # pages rédigées à la main : chaque phrase a une source lue et datée, et un chiffre dit « officiel » vient d'une source officielle

@@ -52,7 +52,9 @@ def e_muni():
 
 @essai
 def e_enq():
-    n, t, a = essayer('enquetes', None); c = a['cache']; return [n, t, {k: [len(v), v[:2]] for k, v in c['an'].items()}, len(c['senat']), c['senat'][:5], c['senat'][-5:], [x for x in c['senat'] if not x[0]][:6]]
+    import enquetes as E
+    t = texte(telecharger(E.SENAT)); u = re.sub(r'(?s)<(script|style).*?</\1>', '', t); i = [m.start() for m in re.finditer(r"(?i)commission d.enqu", u)]; S = E.senat(t)
+    return [len(t), len(i), len(S), S[:3], S[-3:], [u[j - 350:j + 350] for j in (i[len(i) // 4], i[len(i) // 2], i[-30])]]
 
 
 def lancer(g):

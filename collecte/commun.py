@@ -1,19 +1,25 @@
 """Outils partagés par les collecteurs. Bibliothèque standard uniquement."""
 import csv, io, json, re, time, unicodedata
+from collections import Counter
 from datetime import date, datetime, timezone
 from http.client import IncompleteRead
 from urllib.error import HTTPError
+from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
 UA = {'User-Agent': 'Nexus/1.0 (+https://github.com/saliox/Nexus-)'}
 MOIS = {m: i + 1 for i, m in enumerate('janvier février mars avril mai juin juillet août septembre octobre novembre décembre'.split())}
 
 
+MUETS = Counter()  # serveurs qui n'ont pas répondu du tout pendant cette exécution
+
+
 def telecharger(url, essais=3, accept=None, delai=300):
     """Télécharge en HTTPS, trois tentatives au plus. Un gros fichier coupé en route reprend là où il s'est arrêté, si le serveur le permet."""
     if not url.startswith('https://'):
         raise ValueError(f'HTTPS exigé : {url}')
-    debut, n = b'', 0
+    debut, n, hote = b'', 0, urlsplit(url).hostname
+    if MUETS[hote] > 1: essais, delai = 1, min(delai, 20)  # déjà injoignable deux fois : un seul essai, pour ne pas bloquer les autres sources
     while n < essais:
         n += 1
         try:
@@ -28,7 +34,7 @@ def telecharger(url, essais=3, accept=None, delai=300):
                 raise
         except OSError:
             if n == essais:
-                raise
+                MUETS[hote] += 1; raise
         time.sleep(4 * n)
 
 

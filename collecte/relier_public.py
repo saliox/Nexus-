@@ -140,7 +140,7 @@ def municipales(rec, poser_locaux):
     R, n, seules, tot = defaultdict(dict), 0, 0, 0
     for code, (dep, com, *un) in X['1'].items():
         d = X['2'].get(code); ins, vot, exp, C = d[2:] if d else un; tot += 1; seules += len(un[3]) == 1
-        R[dep.zfill(2)][norm(com)] = [2 if d else 1, len(un[3]), round((1 - vot / ins) * 100, 1) if ins else None, [[c[0], c[1], c[2], round(c[3] / exp * 100, 1) if exp else None] for c in C[:3]]]
+        R[dep.zfill(2)][norm(com)] = [2 if d else 1, len(un[3]), round((1 - vot / ins) * 100, 1) if ins else None, [[c[0].strip(), c[1], c[2], round(c[3] / exp * 100, 1) if exp else None] for c in C[:3]]]
     for dep, D in R.items():
         x = poser_locaux(f'locaux/{slug(dep)}.json')
         for m in (x or {}).get('maires', []):

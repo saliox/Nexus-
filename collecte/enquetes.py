@@ -38,6 +38,10 @@ def collecter(cache=None):
     for leg in (17, 16, 15):
         if leg < 17 and str(leg) in c['an']: continue
         c['an'][str(leg)] = assemblee(zipfile.ZipFile(io.BytesIO(telecharger(URL.format(leg) if leg > 15 else URL.format(leg).replace('Legislatifs.json', 'Legislatifs_XV.json')))))
-    c['senat'] = senat(texte(telecharger(SENAT)))
-    if len(c['senat']) < 45 or sum(map(len, c['an'].values())) < 30: raise ValueError(f"{len(c['senat'])} commissions du Sénat, { {k: len(v) for k, v in c['an'].items()} } rapports de l'Assemblée")
+    try:
+        S = senat(texte(telecharger(SENAT)))
+        if len(S) < 45: raise ValueError(f'{len(S)} commissions du Sénat')
+        c['senat'] = S
+    except OSError as e: r.notes.append(f'Sénat injoignable, liste précédente gardée : {e}'); c.setdefault('senat', [])
+    if sum(map(len, c['an'].values())) < 30: raise ValueError(f"{len(c['senat'])} commissions du Sénat, { {k: len(v) for k, v in c['an'].items()} } rapports de l'Assemblée")
     r.annexes['cache'] = c; r.notes.append(f"Assemblée : {sum(map(len, c['an'].values()))} rapports ; Sénat : {len(c['senat'])} commissions depuis 1998"); return r

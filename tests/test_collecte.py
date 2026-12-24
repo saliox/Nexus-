@@ -564,6 +564,45 @@ class Deuxieme(unittest.TestCase):
         b = '<Series IDBANK="010777608" TITLE_FR="Dette"><Obs TIME_PERIOD="2026-Q1" OBS_VALUE="115.1"/><Obs TIME_PERIOD="2025-Q4" OBS_VALUE="114.0"/><Obs TIME_PERIOD="1950-Q1" OBS_VALUE="NaN"/></Series>'
         self.assertEqual(insee.lire(b), {'dette': ['Dette', [['2025-Q4', 114.0], ['2026-Q1', 115.1]]]})
 
+    def test_eau(self):
+        import eau as M
+        self.assertEqual([M.depasse(*x) for x in (('0,12', '<=0,1 µg/L'), ('0,1', '<=0,1 µg/L'), ('9.5', '>=6,5 et <=9 unité pH'), ('5', '>=6,5 et <=9 unité pH'), ('<0,1', '<=0,1 µg/L'), ('3', ''))], [True, False, True, True, False, False])
+        b = io.BytesIO()
+        with zipfile.ZipFile(b, 'w') as z:
+            z.writestr('DIS_PLV_2025.txt', 'cdreseau,referenceprel,dateprel,plvconformitebacterio,plvconformitechimique\nR1,A,2025-03-01,C,N\nR1,B,2025-04-01,C,C\nR2,D,2025-02-01,N,C\n')
+            z.writestr('DIS_RESULT_2025.txt', 'cddept,referenceprel,libminparametre,limitequal,valtraduite\n01,A,Atrazine,"<=0,1 µg/L",0.3\n01,A,Nitrates,<=50 mg/L,20\n01,B,Atrazine,"<=0,1 µg/L",0.3\n')
+            z.writestr('DIS_COM_UDI_2025.txt', 'inseecommune,cdreseau\n01001,R1\n01002,R1\n01002,R2\n01003,R9\n')
+        A, der = M.annee(zipfile.ZipFile(b)); self.assertEqual((A, der), ({'01001': [2, 0, 1, [('Atrazine', 1)], 1], '01002': [3, 1, 1, [('Atrazine', 1)], 2]}, '2025-04-01'))  # une commune sans contrôle n'a pas de ligne
+
+    def test_delinquance(self):
+        import delinquance as M
+        A, I, ans = M.communes(io.StringIO('"CODGEO_2025";"annee";"indicateur";"nombre";"est_diffuse"\n01001;2024;Vols;3;diff\n01001;2025;Vols;NA;ndiff\n01002;2025;Vols;7;diff\n'))
+        self.assertEqual((dict(A), I, ans), ({'01001': {0: [[2024, 3]]}, '01002': {0: [[2025, 7]]}}, ['Vols'], ['2024', '2025']))  # un nombre caché par la source n'est jamais estimé
+        self.assertEqual(M.departements('Code_departement;annee;indicateur;nombre;taux_pour_mille;insee_pop\n01;2025;Vols;7;0,5;14000\n'), {'01': {'Vols': {'2025': [7, .5, 14000]}}})
+
+    def test_vote_commune(self):
+        import vote_commune as M
+        self.assertEqual([M.insee(*x) for x in (('01', '4'), ('ZA', '105'), ('2A', '004'), ('ZD', '411'))], ['01004', '97105', '2A004', '97411'])
+
+    def test_voisins(self):
+        import voisins as M
+        x = {'id': ['age', 'geo', 'time'], 'size': [2, 2, 2], 'value': {'4': 1.5, '5': 2, '7': 3}, 'dimension': {'age': {'category': {'index': {'Y1': 0, 'TOTAL': 1}}}, 'geo': {'category': {'index': {'DE': 0, 'FR': 1}}}, 'time': {'category': {'index': {'2024': 0, '2025': 1}}}}}
+        self.assertEqual(M.valeurs(x), {'DE': {'2024': 1.5, '2025': 2}, 'FR': {'2025': 3}}); x['dimension']['age']['category']['index'] = {'Y1': 0, 'Y2': 1}
+        self.assertRaises(ValueError, M.valeurs, x)  # une dimension ambiguë arrête la lecture
+
+    def test_elus_de_la_commune(self):
+        import relier_communes as M
+        f = lambda n, m, actif=1: {'t': 'personne', 'n': n, 'actif': actif, 'fac': 'Groupe', 'mandats': m}
+        F = {'a': f('Zoé', [['Députée', 'Réunion, 2e circonscription', '2024-07-07', None]]), 'b': f('Yves', [['Député', 'Nord, 1re circonscription', '2017-06-01', '2022-06-01']]), 'c': f('Xavier', [['Sénateur', 'Nord', '2020-10-01', None]]), 'd': f('Wanda', [['Sénatrice', 'Nord', '2020-10-01', None]], 0)}
+        D, S = M.elus(F, [('59', 'Nord'), ('974', 'La Réunion')]); self.assertEqual(({k: dict(v) for k, v in D.items()}, S), ({'974': {'2': [['a', 'Zoé', 'Groupe']]}}, {'59': [['c', 'Xavier', 'Groupe']]}))  # un mandat terminé ne compte pas
+
+    def test_lobbying_par_sujet(self):
+        import relier_lobbying as M
+        act = {'o1': [['2025', 'Réforme des retraites', [0], [0], [], [], []]] * 40, 'o2': [['2024', 'Autre chose', [0], [1], [], [], []]]}; F = {i: {'n': i} for i in act}; S = {}
+        M.sujets(F, {'lobbying': {'annexes': {'activites': act, 'dico': {'domaines': ['Travail'], 'publics': ['Député ; sénateur', 'Membre du Gouvernement']}}}}, S.__setitem__)
+        self.assertEqual([x[:4] for x in S['lobbying-sujets.json']['sujets']], [['retraites', 'Retraites', 40, 1]]); X = S['lobbying/retraites.json']
+        self.assertEqual((X['cibles'], X['ans'], len(X['der'])), ([['Députés et sénateurs', 40]], [('2025', 40)], 1))  # la même action répétée n'est citée qu'une fois
+
     def test_noms_uniques(self):
         import construire, types as T
         texte = (RACINE_COLLECTE / 'construire.py').read_text(encoding='utf-8'); mods = {n.split(' as ')[-1].strip() for l in texte.split('\n') if l.startswith('import ') for n in l[7:].split(',') if '.' not in n}

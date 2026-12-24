@@ -1,5 +1,13 @@
 # Versions
 
+## 24 décembre 2026, quatrième version
+
+- Ma commune réunit maintenant tout ce qui concerne un lieu : maire, député, sénateurs, budget, contrôles de l'eau du robinet, délinquance enregistrée, votes de 2022 et de 2024, logements sociaux et rapports officiels. Une commune se trouve depuis la barre de recherche.
+- Lobbying par sujet : trente sujets (retraites, tabac, pesticides, PFAS, fin de vie…) et tous les domaines officiels, avec les organisations, les décideurs contactés et les dernières demandes.
+- Où va l'argent public : 1 000 € de dépense publique répartis en vingt postes simples, avec le détail officiel.
+- La France et ses voisins : treize chiffres d'Eurostat pour les vingt-sept pays de l'Union.
+- 22 nouveaux dossiers, soit 146 au total, dont deux relaxes (Dominique Strauss-Kahn, Robert Hue) et une prescription (Richard Ferrand). Nouveaux domaines : numérique, sécurité des bâtiments.
+
 ## 24 décembre 2026, troisième version
 
 - Comparer deux partis depuis 2012 : part des votes identiques année par année et par sujet, textes où l'un vote pour et l'autre contre. Un député se compare aussi à chaque parti.

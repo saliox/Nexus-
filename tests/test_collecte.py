@@ -157,6 +157,7 @@ NSP = 3 %'''
         f = lambda *v: relier_public.sans_erreur([[2020 + i, x * 1_000_000 if x else None, None, 'K'] for i, x in enumerate(v)])
         self.assertEqual([l[0] for l in f(15000, 18000, 118000, 22000, 22500)[0]], [2020, 2021, 2023, 2024])  # un chiffre en trop
         self.assertEqual(f(29, 29, 1240, 1277)[1], 0)  # un changement qui dure est gardé
+        L = relier_public.sans_erreur([[2023, 22369_000000, 15321_000000, 'K'], [2020, 16659_000000, 614_000000, 'K'], [2019, 17000_000000, 1068_000000, 'K']])[0]; self.assertEqual((L[0][2], L[0][4], L[1][2]), (None, 1, 614_000000))  # résultat impossible : signalé, pas affiché
         self.assertEqual(f(4856, None, None, 628220)[0][0][0], 2020); self.assertEqual(f(707000)[1], 1); self.assertEqual(f(12, 472)[1], 2)
 
     def test_silence(self):

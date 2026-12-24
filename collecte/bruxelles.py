@@ -11,12 +11,19 @@ SOURCE = {'titre': 'Registre européen de transparence et réunions de la Commis
 FICHIERS = ('meetingscommissionrepresentatives1924', 'meetingscommissionrepresentatives2429', 'meetingsdirectorgenerals')
 
 
+def propre_xml(b):
+    """Le registre contient des caractères interdits en XML (&#1; et semblables) : ils sont remplacés par une espace."""
+    code = lambda m: int(m[1][1:], 16) if m[1][:1] in b'xX' else int(m[1])
+    b = re.sub(rb'&#([xX][0-9a-fA-F]+|\d+);', lambda m: m[0] if (c := code(m)) in (9, 10, 13) or 32 <= c < 0xD800 or 0xE000 <= c < 0xFFFE or 0x10000 <= c < 0x110000 else b' ', b)
+    return b.translate(None, bytes(c for c in range(32) if c not in (9, 10, 13)))
+
+
 def elements(octets, balise):
     with tempfile.TemporaryFile() as f:
-        f.write(octets); f.seek(0); racine = None
+        f.write(propre_xml(octets)); f.seek(0); racine = None
         for ev, e in iterparse(f, ('start', 'end')):
             if racine is None: racine = e
-            if ev == 'end' and e.tag == balise: yield e; e.clear(); 
+            if ev == 'end' and e.tag == balise: yield e; e.clear()
 
 
 def txt(e, *chemins): return next((propre(x.text) for c in chemins if (x := e.find(c)) is not None and x.text and x.text.strip()), None)

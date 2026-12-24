@@ -12,7 +12,7 @@ SEUIL = 5000
 def lire(t):
     csv.field_size_limit(10_000_000); L = list(csv.DictReader(io.StringIO(t), delimiter=';' if t[:300].count(';') > t[:300].count(',') else ','))
     if manque := {'titre', 'date_publication', 'nb_votes', 'statut', 'commission', 'decision_commission', 'url'} - set(L[0] if L else {}): raise ValueError(f'Colonnes disparues : {sorted(manque)}')
-    P = [[propre(x['titre']), x['date_publication'][:10], int(float(x['nb_votes'] or 0)), x['statut'].strip(), re.sub(r'^Commission (?:des |de la |de l’|de l\'|du )?', '', propre(x['commission']) or ''), propre(re.sub(r'<[^>]+>', ' ', x['decision_commission'] or '')) or None, x['url'].strip()] for x in L if x['url'].startswith('https://petitions.assemblee-nationale.fr/')]
+    P = [[re.sub(r'^[A-ZÉÈ][\w-]+ [A-ZÉÈ][\w-]+ : (?=[A-ZÀÉ])', '', propre(x['titre'])), x['date_publication'][:10], int(float(x['nb_votes'] or 0)), x['statut'].strip(), propre(x['commission']), propre(re.sub(r'<[^>]+>', ' ', x['decision_commission'] or '')) or None, x['url'].strip()] for x in L if x['url'].startswith('https://petitions.assemblee-nationale.fr/')]
     P.sort(key=lambda p: (-p[2], p[6]))
     return {'n': len(P), 'signatures': sum(p[2] for p in P), 'statuts': Counter(p[3] for p in P).most_common(), 'paliers': [[k, sum(p[2] >= k for p in P)] for k in (100000, 500000)], 'L': [p for p in P if p[2] >= SEUIL]}
 

@@ -1,6 +1,7 @@
 """Assemble les récoltes en fichiers publiables. Une source en panne garde sa dernière version valide."""
 import gzip, json, random, re, shutil, signal, sys, time, traceback, urllib.parse
 from collections import Counter, defaultdict
+from difflib import SequenceMatcher
 from datetime import date
 from pathlib import Path
 
@@ -64,8 +65,11 @@ def recolter():
 
 
 # ---------- personnes ----------
-# même personne, mais dates de naissance écrites différemment d'une source à l'autre : cinq cas vérifiés à la main (mandats successifs connus)
-MEMES = {'pe-1977': 'senat-95064M', 'pe-1490': 'senat-96003C', 'pe-28162': 'an-PA588886', 'pe-4359': 'senat-77053G', 'pe-2319': 'senat-95066P'}
+# même personne, mais date de naissance absente ou écrite différemment d'une source à l'autre. Cas vérifiés un par un : mandats successifs connus,
+# identifiants réunis par Wikidata (Q2977355, Q3120121, Q4556137, Q61861497, Q954006) ou biographie officielle (info.gouv.fr, mer.gouv.fr)
+MEMES = {'pe-1977': 'senat-95064M', 'pe-1490': 'senat-96003C', 'pe-28162': 'an-PA588886', 'pe-4359': 'senat-77053G', 'pe-2319': 'senat-95066P',
+         'pe-876': 'senat-86025D', 'pe-30123': 'an-PA719946', 'senat-18153G': 'an-PA610830', 'pe-256894': 'an-PA841075', 'pe-197628': 'an-PA267424',
+         'pe-197502': 'an-PA873628', 'pe-197505': 'an-PA873630', 'pe-197499': 'an-PA791658'}
 
 
 def fusionner_personnes(F, R):
@@ -90,10 +94,10 @@ def fusionner_personnes(F, R):
         else:
             par_naissance[f['naiss']].append(id)
     for id, autre in MEMES.items():
-        if id in F and autre in F and id not in alias and norm(F[id]['nom'][0]) == norm(F[autre]['nom'][0]):
+        if id in F and autre in F and id not in alias and SequenceMatcher(None, norm(F[id]['nom'][0]), norm(F[autre]['nom'][0])).ratio() > .8:
             f, g = F[id], F[autre]; alias[id] = autre
             g['mandats'], g['liens'] = g.get('mandats', []) + f.get('mandats', []), g.get('liens', []) + f.get('liens', [])
-            for k in ('prof', 'deces', 'hatvp', 'ue', 'ministres', 'siege'):
+            for k in ('naiss', 'fem', 'prof', 'deces', 'hatvp', 'ue', 'ministres', 'siege'):
                 if f.get(k) and not g.get(k): g[k] = f[k]
     for id in alias: del F[id]
     for r in R:

@@ -39,7 +39,7 @@ def lire(z, leg):
 def collecter(cache=None):
     r = Recolte(); X = {k: v for k, v in (cache or {}).items() if k == f'16-v{VERSION}'}
     for leg in (17, 16):
-        if leg == 16 and X: continue
+        if f'{leg}-v{VERSION}' in X: continue  # législature close, déjà lue
         X[f'{leg}-v{VERSION}'] = lire(zipfile.ZipFile(io.BytesIO(telecharger(URL.format(leg)))), leg)
         if X[f'{leg}-v{VERSION}']['n'] < 800: raise ValueError(f"{leg}e législature : {X[f'{leg}-v{VERSION}']['n']} propositions")
     r.annexes['cache'] = X; r.notes.append(', '.join(f"{k[:2]}e législature : {v['n']} propositions, {len(v['D'])} députés" for k, v in X.items()))

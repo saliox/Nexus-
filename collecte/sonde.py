@@ -21,25 +21,6 @@ def tete(u, n=9000, delai=200):
 
 
 @essai
-def elections():
-    import elections as E
-    X = E.collecter().annexes['cache']; S = X['S']
-    return {'cles': {a: {t: [len(D), list(D)[:3], D[list(D)[0]]] for t, D in x.items()} for a, x in X['X'].items()}, 'sen': [len(S), S['Ain'] if 'Ain' in S else list(S.items())[:2]], 'nuances': {a: sorted({c[0] for D in x.values() for v in D.values() for c in v[3]}) for a, x in X['X'].items()}, 'dep': sorted({k.split('|')[0] for k in X['X']['2024']['1']})[:120]}
-
-
-@essai
-def petitions():
-    import petitions as E
-    r = E.collecter(); X = r.annexes['petitions']; return [r.notes, X['statuts'], X['paliers'], X['signatures'], len(X['L']), X['L'][:45], [p for p in X['L'] if p[5]][:6]]
-
-
-@essai
-def ademe():
-    import ademe as E
-    r = E.collecter(); X = r.annexes['ademe']; return [r.notes, X['total'], X['ans'], sorted(([v[1], k, v[0], v[2][:1]] for k, v in X['A'].items()), reverse=True)[:25]]
-
-
-@essai
 def structure_ue():
     import bruxelles as E
     from collections import defaultdict
@@ -71,12 +52,6 @@ def initiatives():
         except Exception as e: out.append([u, str(e)])
         time.sleep(1)
     return out
-
-
-@essai
-def deports():
-    import assemblee as E
-    r = E.collecter(); F = r.fiches; return [r.annexes['deports'], F['an-PA720242']['mandats'], sum(1 for f in F.values() if f['t'] == 'personne')]
 
 
 def lancer(g):

@@ -23,7 +23,9 @@ PROCHE = re.compile(r"\b(conjointe?|compagn(e|on)|epou(x|se)|mari|femme|famil\w+
 def deport(d):
     """Un député s'écarte lui-même d'un débat. L'explication n'est pas reprise si elle parle d'un proche : ces données familiales n'ont pas leur place ici."""
     x = propre(re.sub(r'<[^>]+>', ' ', html.unescape(d.get('explication') or ''))) or None; prive = bool(x and PROCHE.search(norm(x))); c = d.get('cible') or {}
-    return [(d.get('datePublication') or '')[:10], propre(c.get('referenceTextuelle')) or (c.get('type') or {}).get('libelle'), (d.get('portee') or {}).get('libelle'), (d.get('instance') or {}).get('libelle'), None if prive else x and x[:400], int(prive), str(d.get('legislature') or '')]
+    objet = propre(c.get('referenceTextuelle'))
+    if PROCHE.search(norm(objet)): objet, prive = None, True
+    return [(d.get('datePublication') or '')[:10], objet or (c.get('type') or {}).get('libelle'), (d.get('portee') or {}).get('libelle'), (d.get('instance') or {}).get('libelle'), None if prive else x and x[:400], int(prive), str(d.get('legislature') or '')]
 
 
 def collecter(octets=None):

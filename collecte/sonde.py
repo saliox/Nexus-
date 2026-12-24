@@ -37,32 +37,30 @@ def ligne_csv(b, sep=',', n=3):
 
 
 @essai
+def sirens():
+    import relier_public
+    out = {}
+    for m, i in relier_public.ENSEIGNES.items():
+        def un():
+            r = json.loads(telecharger('https://recherche-entreprises.api.gouv.fr/search?q=' + i[6:], essais=3, delai=40))['results']; x = r and r[0]
+            return x and [x['nom_complet'], x['activite_principale'], x['siege'].get('liste_enseignes'), x['nombre_etablissements_ouverts']]
+        out[f'{m} {i}'] = tenter({m: un})[m]; time.sleep(.3)
+    out['cherche'] = {q: tenter({q: lambda: [[x['siren'], x['nom_complet'], x['nombre_etablissements_ouverts']] for x in json.loads(telecharger('https://recherche-entreprises.api.gouv.fr/search?q=' + q, essais=3, delai=40))['results'][:6]]})[q] for q in ('action%20france', 'leader%20price', 'franprix', 'intermarche', 'galec%20leclerc')}
+    return out
+
+
+@essai
 def articles():
     """Relit les pages citées dans les dossiers en préparation : titre, date, premier texte."""
-    U = """https://www.publicsenat.fr/actualites/politique/presidentielle-2027-5-choses-a-savoir-sur-lorganisation-du-scrutin
-https://www.europe1.fr/node/75190
-https://www.consultor.fr/articles/le-pnf-enquete-sur-les-liens-entre-mckinsey-et-emmanuel-macron
-https://www.publicsenat.fr/actualites/politique/affaire-mckinsey-toute-la-lumiere-doit-etre-faite-demandent-les-senateurs-de
-https://www.moneyvox.fr/actu/61164/affaire-tapie-christine-lagarde-coupable-mais-dispensee-de-peine
-https://www.letemps.ch/economie/christine-lagarde-bien-commis-une-negligence-laffaire-tapie-dispensee-peine
-https://www.moneyvox.fr/actu/14701/clearstream-villepin-relaxe-gergorin-juge-coupable
-https://www.europe1.fr/societe/Les-dates-cles-de-l-affaire-Clearstream-314546
-https://www.letemps.ch/monde/affaire-bettencourt-prison-ferme-francoismarie-banier-ministre-woerth-relaxe
-https://www.slate.fr/story/20671/charles-pasqua-justice-corruption-prisonnier-personnage
-https://www.macommune.info/charles-pasqua-echappe-la-prison-ferme
-https://www.mediaterranee.com/2232013-marseille-sylvie-andrieux-condamnee-un-de-prison-ferme.html
-https://www.europe1.fr/node/941060
-https://www.lagazettefrance.fr/article/sophia-chikirou-relaxee-pour-tentative-d-escroquerie-envers-son-ex-media-condamnee-pour-vol
-https://www.lalibre.be/international/2011/12/16/jacques-chirac-trois-fois-coupable-TUZ4NJL6EBGFPLWETZAITFDQ5Y/
-https://www.lalibre.be/international/2002/07/04/rideau-sur-laffaire-du-sang-contamine-XZUUCHQYKJHSLBG6LN2T2UUPXQ/
-https://www.leclubdesjuristes.com/justice/cour-de-justice-de-la-republique-dix-ministres-mis-en-cause-dans-le-passe-1430/
-https://h24info.ma/monde/france-edouard-philippe-covid-19/
-https://www.letemps.ch/monde/europe/accusations-de-viol-le-non-lieu-en-faveur-de-gerald-darmanin-est-valide-par-la-cour-de-cassation
-https://www.slate.fr/story/47563/chirac-proces-exceptionnel
-https://www.europe1.fr/node/362401
-https://www.leclubdesjuristes.com/justice/lannulation-de-la-mise-en-examen-de-mme-agnes-buzyn-explication-et-consequences-658/
-https://www.publicsenat.fr/actualites/politique/sophia-chikirou
-https://next.ink/5345/pourquoi-marine-le-pen-a-ete-relaxee-apres-avoir-diffuse-trois-photos-daech-sur-twitter/""".split()
+    U = """https://www.cada.fr/particulier/quand-et-comment-saisir-la-cada
+https://www.cada.fr/administration/la-cada
+https://www.service-public.gouv.fr/particuliers/vosdroits/F2467
+https://entreprendre.service-public.gouv.fr/vosdroits/F35103
+https://www.assemblee-nationale.fr/dyn/synthese/fonctionnement-assemblee-nationale/les-fonctions-de-l-assemblee-nationale/les-commissions-d-enquete-et-les-missions-d-information
+https://www.assemblee-nationale.fr/dyn/synthese/fonctionnement-assemblee-nationale/le-controle-de-l-action-du-gouvernement/les-commissions-d-enquete-et-les-missions-d-information-creees-par-la-conference-des-presidents
+https://www2.assemblee-nationale.fr/decouvrir-l-assemblee/role-et-pouvoirs-de-l-assemblee-nationale/les-fonctions-de-l-assemblee-nationale/les-fonctions-de-controle-et-l-information-des-deputes/les-commissions-d-enquete
+https://www.senat.fr/connaitre-le-senat/role-et-fonctionnement/les-commissions-denquete.html
+https://www.vie-publique.fr/fiches/19505-quest-ce-quune-commission-denquete-parlementaire""".split()
     def un(u):
         t = texte(telecharger(u, essais=1, delai=40)); d = re.search(r'"datePublished"\s*:\s*"([^"]{10,25})|article:published_time" content="([^"]{10,25})', t); ti = re.search(r'(?s)<title[^>]*>(.*?)</title>', t)
         P = [propre(__import__('html').unescape(re.sub('<[^>]+>', ' ', x))) for x in re.findall(r'(?s)<p[^>]*>(.*?)</p>', re.sub(r'(?s)<(script|style|nav|footer|header|aside).*?</\\1>', '', t))]; P = [x for x in P if len(x) > 70]

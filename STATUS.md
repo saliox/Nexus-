@@ -26,6 +26,7 @@
 - Programmes et votes : douze sujets, quatre programmes de 2024, vote de chaque groupe et de chaque député (`redaction/programmes.json`).
 - Amendements de l'Assemblée (17e et 16e législatures) et du Sénat (depuis juin 2022) : origine déclarée par le député, textes identiques. Table des organisations : `redaction/origines.json`.
 - Surveillance et libertés : treize lois expliquées (`redaction/libertes.json`).
+- Référendums : dix votes nationaux depuis 1958, carte de 1992, 2000 et 2005, votes d'avant 1958, consultations d'un territoire, initiatives partagées (`redaction/referendums.json`).
 - Conseil constitutionnel (fonds CONSTIT), aides à la presse, subventions de l'État aux associations, cabinets de conseil.
 - Résultats des législatives 2022 et 2024, sénatoriales 2026. Propositions de loi, rapports et déports des députés. Pétitions. Aides de l'ADEME. Lobbying à Bruxelles et réunions de la Commission.
 

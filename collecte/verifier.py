@@ -35,6 +35,15 @@ for s in x['sources'].values(): exige(s['url'].startswith('https://') and s.get(
 for l in x['lois']:
     exige(l['permet'], f"libertes.json : {l['id']} sans contenu")
     for a in l['permet'] + l['retire']: exige(a['s'] and set(a['s']) <= set(x['sources']), f"libertes.json : phrase sans source : {a['t'][:60]}")
+# référendums : une source par ligne, et les voix proclamées redonnent les pourcentages publiés par le Conseil constitutionnel
+x = json.loads((R / 'redaction' / 'referendums.json').read_text(encoding='utf-8')); S = set(x['sources'])
+for s in x['sources'].values(): exige(s['url'].startswith('https://') and s.get('consulte_le') and s.get('nature') in ('officiel', 'media', 'etude'), f"referendums.json : source incomplète : {s['titre']}")
+for l in [(y['t'], y['s']) for n in x['nationaux'] for y in n['suite']] + [(a[1], a[4]) for a in x['avant']] + [(f'{t[1]}, {t[2]}', t[6]) for t in x['territoires']]: exige(l[1] and set(l[1]) <= S, f'referendums.json : ligne sans source : {l[0][:60]}')
+if (D / 'referendums.json').exists():
+    publie = {'1961-01-08': 74.99, '1962-04-08': 90.81, '1962-10-28': 62.25, '1969-04-27': 47.59, '1972-04-23': 68.32, '1988-11-06': 79.99, '1992-09-20': 51.04, '2000-09-24': 73.21, '2005-05-29': 45.33}
+    x = json.loads((D / 'referendums.json').read_text(encoding='utf-8')); N = {n['date']: n for n in x['nationaux']}
+    for d, v in publie.items(): exige(d in N and N[d]['voix'] and abs(N[d]['oui'] - v) < .02 and N[d]['url'].startswith('https://www.conseil-constitutionnel.fr/'), f'Référendum absent ou contraire au Conseil constitutionnel : {d}')
+    for an, X in x['departements']['resultats'].items(): exige(len(X) == 106 and all(i >= v >= e >= o >= 0 for i, v, e, o in X.values()), f'Référendum de {an} : départements incohérents')
 # registres : pas de coordonnées dans les textes recopiés, et des résultats électoraux cohérents
 for nom in ('deports', 'petitions', 'bruxelles', 'ademe', 'legislatives'):
     if not (D / f'{nom}.json').exists(): continue

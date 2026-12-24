@@ -2,6 +2,7 @@
 
 ## 24 décembre 2026
 
+- Référendums : les dix votes nationaux depuis 1958 avec leurs suites, la carte par département de 1992, 2000 et 2005, les votes de 1793 à 1946, les consultations d'un territoire depuis 1998 et les demandes de référendum d'initiative partagée. Rappel sur la fiche des présidents et des Premiers ministres, et dans la frise.
 - Résultats des législatives de 2022 et 2024 et des sénatoriales de 2026 sur la fiche des élus, avec une page par circonscription.
 - Propositions de loi, cosignatures et rapports de chaque député depuis 2022. Déports des députés.
 - Lobbying à Bruxelles : organisations françaises du registre européen, réunions avec la Commission, commissaires français.

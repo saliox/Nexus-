@@ -21,11 +21,19 @@ def tete(u, n=9000, delai=200):
 
 
 @essai
-def ministres():
-    """Anciens ministres qui ont deux fiches : dates de naissance et fonctions ministérielles d'après Wikidata, par identifiant du Parlement européen ou de l'Assemblée."""
-    pe = '1171 1028 874 888 937 1153 429 1084 2127 885 786 573'.split(); an = '793278 1587 332'.split()
-    q = 'SELECT ?p ?l ?pe ?an ?n (GROUP_CONCAT(DISTINCT ?fl; separator=" / ") AS ?f) WHERE { { VALUES ?pe {' + ' '.join(f'"{x}"' for x in pe) + '} ?p wdt:P1186 ?pe } UNION { VALUES ?an {' + ' '.join(f'"{x}"' for x in an) + '} ?p wdt:P4123 ?an } OPTIONAL { ?p wdt:P569 ?n } OPTIONAL { ?p rdfs:label ?l . FILTER(lang(?l)="fr") } OPTIONAL { ?p p:P39 ?m . ?m ps:P39 ?o . ?o rdfs:label ?ol . FILTER(lang(?ol)="fr" && regex(?ol, "inistre|ecrétaire", "i")) OPTIONAL { ?m pq:P580 ?d } BIND(CONCAT(?ol, " ", SUBSTR(STR(?d), 1, 10)) AS ?fl) } } GROUP BY ?p ?l ?pe ?an ?n'
-    d = j('https://query.wikidata.org/sparql?format=json&query=' + Q(q)); return [[b.get(k, {}).get('value', '').split('/entity/')[-1] for k in ('p', 'l', 'pe', 'an', 'n', 'f')] for b in d['results']['bindings']]
+def anciens():
+    """Fichiers .xls de référendums passés (données closes) et annexes d'un livre de Sciences Po : lus une fois, ici, avec des outils installés seulement pour cet essai."""
+    import subprocess; subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'xlrd', 'pypdf', '--target', '/tmp/outils'], check=True); sys.path.insert(0, '/tmp/outils')
+    import xlrd, pypdf; out = {}
+    for slug in ('referendum-de-1992-571465', 'referendum-de-1992-571467', 'referendum-de-2000-571469', 'referendum-de-2000-571471', 'referendum-de-2005-571473', 'referendum-de-2005-571475', 'referendum-du-7-avril-2013-alsace-resultats-572264', 'resultats-de-la-consultation-des-electeurs-de-la-nouvelle-caledonie-du-4-novembre-2018'):
+        try:
+            d = j(f'https://www.data.gouv.fr/api/1/datasets/{slug}/'); u = d['resources'][0]['url']; w = xlrd.open_workbook(file_contents=telecharger(u))
+            out[slug] = [u, d.get('license'), [[f.name, f.nrows, f.ncols, [f.row_values(k) for k in range(min(f.nrows, 130 if f.nrows < 200 else 8))]] for f in w.sheets()]]
+        except Exception as e: out[slug] = repr(e)
+    for u in ('http://www.pressesdesciencespo.fr/resources/titles/27246100996600/extras/Referendum_Annexes237.pdf', 'https://www.pressesdesciencespo.fr/resources/titles/27246100996600/extras/Referendum_Annexes237.pdf'):
+        try: out['scpo'] = [p.extract_text() for p in pypdf.PdfReader(io.BytesIO(telecharger(u))).pages]; break
+        except Exception as e: out['scpo'] = repr(e)
+    return out
 
 
 def lancer(g):

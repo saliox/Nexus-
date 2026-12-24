@@ -36,7 +36,7 @@ def departements(t):
 def collecter(cache=None):
     r = Recolte()
     if not frais(cache, VERSION, JOURS):
-        L = json.loads(telecharger(API))['resources']; u = lambda m: next(x['url'] for x in L if re.search(m, x['url']))
+        fichiers = json.loads(telecharger(API))['resources']; u = lambda m: next(x['url'] for x in fichiers if re.search(m, x['url']))
         A, I, ans = communes(io.TextIOWrapper(gzip.GzipFile(fileobj=io.BytesIO(telecharger(u(r'/donnee-(?!dep|reg)[^/]*\.csv\.gz$'), delai=400))), encoding='utf-8')); der = ans[-3:]
         if len(A) < MINI or len(I) < 10: raise ValueError(f'{len(A)} communes, {len(I)} indicateurs')
         X = {c: L for c, x in A.items() if (L := [[i, *[dict(v).get(int(a)) for a in der]] for i, v in sorted(x.items()) if dict(v).get(int(der[-1])) is not None])}

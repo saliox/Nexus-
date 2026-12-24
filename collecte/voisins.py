@@ -11,7 +11,7 @@ UE = 'AT BE BG CY CZ DE DK EE EL ES FI FR HR HU IE IT LT LU LV MT NL PL PT RO SE
 SERIES = {  # clé : (jeu, filtres)
     'dette': ('gov_10dd_edpt1', 'sector=S13&na_item=GD&unit=PC_GDP'), 'deficit': ('gov_10dd_edpt1', 'sector=S13&na_item=B9&unit=PC_GDP'), 'depense': ('gov_10a_exp', 'sector=S13&na_item=TE&unit=PC_GDP&cofog99=TOTAL'),
     'impots': ('gov_10a_taxag', 'sector=S13_S212&na_item=D2_D5_D91_D61_M_D995&unit=PC_GDP'), 'chomage': ('une_rt_a', 'sex=T&age=Y15-74&unit=PC_ACT'), 'inflation': ('prc_hicp_aind', 'coicop=CP00&unit=RCH_A_AVG'),
-    'richesse': ('nama_10_pc', 'na_item=B1GQ&unit=CP_PPS_EU27_2020_HAB'), 'gini': ('ilc_di12', 'age=TOTAL'), 'pauvrete': ('ilc_li02', 'indic_il=LI_R_MD60&unit=PC&sex=T'), 'vie': ('demo_mlexpec', 'sex=T&age=Y_LT1'), 'salaires': ('sdg_05_20', 'nace_r2=B-S_X_O'),
+    'richesse': ('nama_10_pc', 'na_item=B1GQ&unit=CP_PPS_EU27_2020_HAB'), 'gini': ('ilc_di12', 'age=TOTAL'), 'vie': ('demo_mlexpec', 'sex=T&age=Y_LT1'), 'salaires': ('sdg_05_20', 'nace_r2=B-S_X_O'),
     'femmes': ('sdg_05_50', 'org_inst=PARL_NAT'), 'prison': ('crim_pris_cap', 'indic_cr=PRIS_ACT_CAP&unit=P_HTHAB'), 'homicides': ('crim_off_cat', 'iccs=ICCS0101&unit=P_HTHAB')}
 MINI = 20  # une année n'est retenue que si au moins vingt pays ont publié
 

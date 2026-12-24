@@ -23,7 +23,7 @@ def tete(u, n=9000, delai=200):
 @essai
 def anciens():
     """Fichiers .xls de référendums passés (données closes) et annexes d'un livre de Sciences Po : lus une fois, ici, avec des outils installés seulement pour cet essai."""
-    import subprocess; subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'xlrd', 'pypdf', '--break-system-packages'], check=True)
+    import subprocess; subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'xlrd', 'pypdf', '--target', '/tmp/outils'], check=True); sys.path.insert(0, '/tmp/outils')
     import xlrd, pypdf; out = {}
     for slug in ('referendum-de-1992-571465', 'referendum-de-1992-571467', 'referendum-de-2000-571469', 'referendum-de-2000-571471', 'referendum-de-2005-571473', 'referendum-de-2005-571475', 'referendum-du-7-avril-2013-alsace-resultats-572264', 'resultats-de-la-consultation-des-electeurs-de-la-nouvelle-caledonie-du-4-novembre-2018'):
         try:

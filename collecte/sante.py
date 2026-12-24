@@ -6,7 +6,7 @@ from datetime import date
 from commun import Recolte, frais, norm, propre, telecharger, titre_nom
 from finances import decoder
 
-B = 'https://www.transparence.sante.gouv.fr/api/explore/v2.1/catalog/datasets/declarations/records?'
+B = 'https://www.transparence.sante.gouv.fr/api/explore/v2.1/catalog/datasets/declarations/exports/json?'
 SOURCE = {'titre': 'Base Transparence Santé', 'editeur': 'Ministère de la Santé', 'licence': 'CC BY-NC-SA 4.0', 'url': 'https://www.transparence.sante.gouv.fr/', 'frequence': 'deux fois par an'}
 VERSION, JOURS = 1, 10
 CATS = {'PRE': 'Presse et médias', 'AUS': 'Associations de patients', 'FON': 'Fondations, sociétés savantes, organismes de conseil', 'APS': 'Associations de soignants', 'PMO': 'Organismes de formation', 'ETA': 'Hôpitaux et établissements de santé',
@@ -15,9 +15,9 @@ ORGAS = ('PRE', 'AUS', 'FON', 'APS', 'PMO')
 ENTRE = 'date>="2017-01-01" and date<="' + date.today().isoformat() + '"'
 
 
-def lire(group, where='', limit=20000):
-    q = {'select': 'count(*) as n,sum(montant) as m,max(montant) as x', 'group_by': group, 'where': ENTRE + (f' and {where}' if where else ''), 'order_by': 'm desc', 'limit': limit}
-    return decoder(telecharger(B + urllib.parse.urlencode(q), delai=150))['results']
+def lire(group, where=''):
+    q = {'select': 'count(*) as n,sum(montant) as m,max(montant) as x', 'group_by': group, 'where': ENTRE + (f' and {where}' if where else ''), 'order_by': 'm desc', 'limit': -1}
+    return decoder(telecharger(B + urllib.parse.urlencode(q), delai=200))
 
 
 def cumul(t, x):
@@ -29,7 +29,7 @@ def collecter(cache=None):
     r = Recolte(); vide = lambda: [0, 0.0, 0.0, 0.0]
     if not frais(cache, VERSION, JOURS):
         T, E, O, P = defaultdict(vide), {}, {}, defaultdict(lambda: defaultdict(vide))
-        for x in lire('beneficiaire_categorie_code,lien_interet', limit=100): cumul(T[x['beneficiaire_categorie_code']], x)
+        for x in lire('beneficiaire_categorie_code,lien_interet'): cumul(T[x['beneficiaire_categorie_code']], x)
         for lien in ('remuneration', 'avantage', 'convention'):
             for x in lire('numero_siren,raison_sociale,beneficiaire_categorie_code,lien_interet', f'lien_interet="{lien}"'):
                 s = x['numero_siren'] if re.fullmatch(r'\d{9}', x['numero_siren'] or '') else None; k = s or 'n:' + norm(x['raison_sociale'])

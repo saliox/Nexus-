@@ -10,12 +10,20 @@ VERSION, GARDES = 1, 25
 SUITE = re.compile(r'(?:demande (?:tendant à la )?(?:de |d’|d\')(?:communication|copie|consultation|publication|mise en ligne|transmission)[^.:]{0,60}?|demande de [^.:]{0,80}?)(?:, [^,:]{0,160},)? ?((?:de |du |des |d’|d\'|par |sur |relatif|copie|les |la |le |l\').*)', re.S)
 
 
+# un dossier médical, une carrière ou une sanction peuvent désigner quelqu'un, même sans nom : l'objet n'est pas repris
+PERSO = re.compile(r"m[ée]dica|disciplin|dossier (?:administratif|personnel|individuel|professionnel|scolaire|social)|\b(?:le|la|les) concernant|\b(?:sa|son|ses|leur|leurs) (?:client|m[èe]re|p[èe]re|fil|[ée]pou|enfant|conjoint|fr[èe]re|s[œo]|mari|dossier|carri|situation|demande|notation|contrat|permis|agent|affectation|recrutement|arr[êe]t|avancement|r[ée]mun[ée]ration|propri|domicile|appartement|habitation|naturalisation|titre de s[ée]jour)|d[ée]c[èe]s|d[ée]c[ée]d|l.int[ée]ress[ée]|naturalisation|allocat|harc[èe]lement|entretien|[ée]valuation (?:annuelle|professionnelle)|enqu[êe]te administrative|plainte|signalement|main courante|bulletins? de (?:paie|salaire)|cadastr.{0,40}(?:sa|son|ses) |hospitalis|patient|d[ée]tenu|incarc[ée]r|copies? d.examen|concours|notes? obtenue", re.I)
+
+
 def objet(t):
     """Ce qui était demandé, tiré de la première phrase de l'avis."""
     d = t.split('\n\n')[0]; k = d.find('demande')
     m = SUITE.search(d[max(0, k - 5):]) if k > 0 else None; o = propre(m[1] if m else d[k:] if k > 0 else d)
     o = re.sub(r'^.{0,160}?documents? suivants?[^:]{0,220}: ?', '', o); o = re.sub(r'^1 ?[)°.] ?', '', o); o = re.sub(r'\bX+(?: X+)*\b', '…', sans_contact(o))
     o = re.sub(r"^(?:de |du |des |d'|d’)?(?:la |l'|l’)?(?:copie|communication) (?=(?:de|du|des|d)\b)", '', o); o = o[:1].upper() + o[1:]
+    if PERSO.search(d): return ''
+    o = re.sub(r"^Par [^,]{3,90}, (?=d)", '', o); o = re.sub(r"^S['’]agissant (?=d)", '', o)
+    for a, b in ((r"^De l['’] ?", 'L’'), (r'^De la ', 'La '), (r'^Du ', 'Le '), (r"^D['’](?=une? )", ''), (r'^De (?=[a-zé]+s )', 'Des ')): o = re.sub(a, b, o, flags=re.I)
+    o = o[:1].upper() + o[1:]
     return (o[:230].rsplit(' ', 1)[0] + '…') if len(o) > 240 else o.rstrip(' ;:,')
 
 

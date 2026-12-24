@@ -51,24 +51,22 @@ def e_pres():
 
 @essai
 def e_cada():
-    n, t, a = essayer('cada', None); c = a['cache']; import random; random.seed(5); K = random.sample(list(c['A']), 25); G = sorted(c['A'].items(), key=lambda x: -sum(x[1][1].values()))
-    return [n, t, c['ans'], c['themes'], [[k, v[0], v[1], v[2][:2]] for k, v in G[:12]], [[c['A'][k][0], c['A'][k][2][:1]] for k in K], len(json.dumps(c)), sum(sum(v[1].values()) > 2 for v in c['A'].values())]
+    n, t, a = essayer('cada', None); c = a['cache']; import random; random.seed(8); L = [x for v in c['A'].values() for x in v[2]]; return [n, t, sum(not x[3] for x in L), len(L), [x[3] for x in random.sample([x for x in L if x[3]], 60)]]
 
 
 @essai
 def e_sante():
     n, t, a = essayer('sante', None); c = a['cache']; S = lambda k: sorted((b for b in c['B'] if b[0] == k), key=lambda b: -b[4])
-    return [n, t, c['T'], {k: [len(S(k)), [b[:7] + [b[7][:2]] for b in S(k)[:10]]] for k in ('PRE', 'AUS', 'FON', 'APS', 'PMO')}, sorted(((e[0], e[1], sum(v[1] for v in e[2].values()), sum(v[2] for v in e[2].values())) for e in c['E'].values()), key=lambda e: -e[2])[:15]]
+    return [n, t, {k: [len(S(k)), [b[:7] + [b[7][:1]] for b in S(k)[:12]]] for k in ('PRE', 'AUS', 'FON')}, len(json.dumps(c))]
 
 
 @essai
-def e_ega():
-    n, t, a = essayer('egapro', None); return [n, t, list(a['cache']['A'].items())[:4], a['cache']['A'].get('652014051')]
-
-
-@essai
-def e_rappels():
-    n, t, a = essayer('rappels'); c = a['rappels']; return [n, t, c['ans'], c['cats'], c['risques'], [[k, v[0], len(v[1]), v[1][:1]] for k, v in sorted(c['M'].items(), key=lambda x: -len(x[1][1]))[:12]]]
+def entetes():
+    out = {}
+    for id in ('5901a718c751df3f49b29ff8', '62581fdf02e05e365ea227a1', '626a86215fb310e32b48b137', '5914141088ee386741d8d6f1'):
+        for f in j(f'https://www.data.gouv.fr/api/1/datasets/{id}/')['resources']:
+            if re.search(r'dpt.*txt$|BVot.*txt$', f['url']): L = texte(telecharger(f['url'])).splitlines(); out[f['url'][-60:]] = [len(L), L[0][:700], L[1][:400]]
+    return out
 
 
 @essai
@@ -78,7 +76,7 @@ def e_enq():
 
 @essai
 def e_fin():
-    import json as J, urllib.request; b = urlopen(Request('https://saliox.github.io/Nexus-/donnees/index-organisations.json', headers=UA), timeout=60).read(); S = sorted(set(re.findall(r'siren-(\\d{9})', b.decode())))[:3000]
+    import json as J, urllib.request; b = urlopen(Request('https://saliox.github.io/Nexus-/donnees/index-organisations.json', headers=UA), timeout=60).read(); S = sorted(set(re.findall(r'siren-(\d{9})', b.decode())))[:3000]
     n, t, a = essayer('finances', None, {'x': {'fiches': {'siren-' + s: 1 for s in S} | {'siren-652014051': 1, 'siren-300349636': 1, 'siren-552032534': 1}}}); c = a['cache']
     return [len(S), n, t, [c['A'].get(k) for k in ('652014051', '300349636', '552032534')], list(c['A'].items())[:3]]
 
@@ -88,7 +86,7 @@ def municipales():
     out = {}
     for id in ('69c17fed9f18c7781fd11a14', '69b82a7de5d58cc06ad35ce0'):
         for f in j(f'https://www.data.gouv.fr/api/1/datasets/{id}/')['resources']:
-            if re.search(r'municipales-2026-resultats-communes', f['url']): L = texte(telecharger(f['url'])).splitlines(); out[f['url']] = [len(L), L[0][:1500], L[1][:700], L[4000][:900]]
+            if re.search(r'municipales-2026-resultats-communes', f['url']): L = texte(telecharger(f['url'])).splitlines(); out[f['url']] = [len(L), L[0][:1500], L[1][:700], L[-1][:500]]
     return out
 
 

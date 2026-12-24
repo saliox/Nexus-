@@ -1,5 +1,5 @@
 // En ligne, le site et ses données viennent toujours du réseau : personne ne doit rester sur une ancienne version. Le cache sert hors ligne ou quand le réseau tarde.
-const V = 'nexus-6bc7408f92';
+const V = 'nexus-6359c3a019';
 const COQUILLE = ['./', 'app/style.css', 'app/theme.js', 'app/app.js', 'app/donnees.js', 'app/outils.js', 'app/reseau.js', 'app/eventail.js', 'app/vues.js', 'app/vivant.js', 'app/rendu.js', 'app/votes.js', 'app/public.js', 'app/argent.js', 'app/medias.js', 'app/affaires.js', 'app/elus.js', 'app/textes.js', 'app/programmes.js', 'app/registres.js', 'app/referendums.js', 'app/entreprises.js', 'app/etat.js', 'app/budget.js', 'app/accords.js', 'app/france.js', 'app/guide.js', 'app/polices/source-serif.woff', 'app/polices/source-sans.woff2', 'app/icone.svg', 'pages/methode.html', 'pages/mentions.html', 'pages/corrections.html'];
 const ATTENTE = 3500, depuisCache = new Set(); // onglets ouverts depuis le cache : tous leurs fichiers en viennent, pour ne pas mélanger deux versions
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(COQUILLE.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())));

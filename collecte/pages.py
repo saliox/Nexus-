@@ -19,7 +19,10 @@ def jour(d):
     return f'{m} {p[0]}' if len(p) == 2 else f"{'1er' if p[2] == '01' else int(p[2])} {m} {p[0]}"
 
 
-def euros(v): return f'{v / 1e9:.2f} Md€'.replace('.', ',') if v >= 1e9 else f'{v / 1e6:g} M€'.replace('.', ',') if v >= 1e6 else f'{v:,.0f} €'.replace(',', ' ')
+def euros(v):
+    for d, u in ((1e9, 'milliard'), (1e6, 'million')):
+        if v >= d: x = v / d; return f"{x:.{2 if x < 10 else 1 if x < 100 else 0}f}".rstrip('0').rstrip('.').replace('.', ',') + f" {u}{'s' if x >= 2 else ''} d’euros" if x < 100 else f"{x:.0f} {u}s d’euros"
+    return f'{v:,.0f} €'.replace(',', ' ')
 
 
 def coquille(titre, description, adresse, corps, h='../', extra=''):

@@ -35,36 +35,52 @@ def bdm(ids, d='1950'):
     b = telecharger('https://bdm.insee.fr/series/sdmx/data/SERIES_BDM/%s?startPeriod=%s' % (ids, d), delai=60).decode(); return re.sub(r'\s+', ' ', b)[:2600]
 
 
+
+EC = 'https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets'
+
+
+def ods(base, q, n=40):
+    x = j(base + '?limit=%d&where=%s' % (n, Q('search("%s")' % q)))
+    return [[d['dataset_id'], d['metas']['default'].get('title'), d['metas']['default'].get('records_count')] for d in x['results']]
+
+
+def serie(ids, d='1950'):
+    b = telecharger('https://bdm.insee.fr/series/sdmx/data/SERIES_BDM/%s?startPeriod=%s' % (ids, d), delai=60).decode()
+    return [[m[0], m[1], re.findall(r'TIME_PERIOD="([^"]+)" OBS_VALUE="([^"]+)"', m[2])[:3], len(re.findall('TIME_PERIOD=', m[2])), re.findall(r'TIME_PERIOD="([^"]+)" OBS_VALUE="([^"]+)"', m[2])[-1:]] for m in re.findall(r'<Series IDBANK="([^"]+)".*?TITLE_FR="([^"]+)"[^>]*>(.*?)</Series>', b, re.S)]
+
+
+def flux(f, motif, n=60):
+    b = telecharger('https://bdm.insee.fr/series/sdmx/data/%s?lastNObservations=1' % f, delai=90).decode()
+    return [[a, t, o] for a, t, o in re.findall(r'<Series IDBANK="([^"]+)".*?TITLE_FR="([^"]+)"[^>]*>\\s*<Obs TIME_PERIOD="([^"]+)"', b, re.S) if re.search(motif, t, re.I)][:n]
+
+
 @essai
 def recherche():
-    return tenter({q: (lambda q=q: dg(q)) for q in ('élections européennes résultats 2024 communes', 'élections européennes 2019 résultats', 'logements sociaux SRU inventaire communes carencées', 'atteintes à la probité', 'aide publique au développement projets', 'dépenses fiscales PLF 2027', 'cabinets ministériels effectifs', 'revenus des communes Filosofi 2022', 'registre des émissions polluantes installations', 'élections législatives résultats candidats 1958', 'légion d honneur', 'délits routiers excès de vitesse radars', 'jurys nominations autorités administratives indépendantes', 'dons partis politiques', 'fraude fiscale statistiques', 'rémunérations élus indemnités', 'qualité de l eau potable résultats 2025', 'condamnations infractions justice')})
+    return tenter({q: (lambda q=q: [[x[0], x[1], x[2], x[3], x[4][:4]] for x in dg(q, 5)]) for q in ('SRU logement social', 'inventaire SRU', 'aide publique développement', 'Filosofi', 'pollution installations rejets', 'IREP', 'résultats européennes 2024', 'législatives 1958', 'cabinets ministériels', 'eau potable', 'comptes de campagne', 'haut fonctionnaire', 'conventions fiscales', 'Légion d honneur promotions', 'sanctions délais de paiement', 'travail illégal condamnations', 'exportations d armement', 'déclarations domaniales', 'logements ministres', 'marchés publics sans concurrence')})
 
 
 @essai
-def insee():
-    return tenter({'dette': lambda: bdm('010777608'), 'chomage': lambda: bdm('001688526', '1975'), 'recherche': lambda: re.findall(r'IDBANK="(\\d+)"[^>]*TITLE_FR="([^"]+)"', telecharger('https://bdm.insee.fr/series/sdmx/data/CNA-2020-FINANCES-PUBLIQUES?lastNObservations=1', delai=90).decode())[:60]
-        , 'flux': lambda: [x for x in re.findall(r'<str:Dataflow id="([^"]+)".*?<com:Name xml:lang="fr">([^<]+)', telecharger('https://bdm.insee.fr/series/sdmx/dataflow/FR1/all', delai=60).decode(), re.S) if re.search(r'finances|dette|deficit|ch[oô]mage|prix à la conso|smic|pauvre|PIB|administrations publiques', x[1], re.I)][:60]})
+def probite():
+    B = 'https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/'
+    f = lambda d: (lambda x: [len(x), x[:3], x[-2:], {k: Counter(str(l.get(k)) for l in x).most_common(14) for k in list(x[0])[:14]}])(j(B + d + '/exports/json'))
+    return tenter({'police': lambda: f('ssmsi-afa-atteintes-a-la-probite0'), 'ressort': lambda: f('afa-atteintes-a-la-probite-dans-les-decisions-de-justice-par-ressort-2021-2025'), 'national': lambda: f('atteintes-a-la-probite-dans-les-decisions-de-justice-donnees-nationales-agregees-2021-2025')})
 
 
 @essai
 def budget():
-    C = 'https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets?limit=60&select=dataset_id,metas&where='
-    f = lambda q: [[d['dataset_id'], d['metas']['default']['title'], d['metas']['default'].get('records_count'), (d['metas']['default'].get('modified') or '')[:10]] for d in j(C + Q(q))['results']]
-    return tenter({'plf27': lambda: f('search("plf 2027")'), 'fiscales': lambda: f('search("dépenses fiscales")'), 'exec': lambda: f('search("situation mensuelle budgétaire")'), 'mission': lambda: f('search("budget de l etat mission")')})
+    return tenter({q: (lambda q=q: ods(EC, q)) for q in ('plf 2027', 'dépenses fiscales', 'AFA', 'cabinets', 'contrôle fiscal', 'exécution budget', 'crédit impôt recherche', 'participations de l Etat')})
+
+
+@essai
+def insee():
+    return tenter({'chomage': lambda: flux('CHOMAGE-TRIM-NATIONAL', 'ensemble'), 'dette': lambda: flux('DETTE-TRIM-APU-2020', 'point de PIB'), 'prix': lambda: flux('IPC-2025', 'annuel.*ensemble des m|ensemble hors tabac.*annuel', 20), 'pauvrete': lambda: flux('ODD-ERADICATION-PAUVRETE', 'taux de pauvret', 20), 'deficit14': lambda: flux('CNA-2014-DETTE-APU', 'point|%|PIB', 30), 'deficit10': lambda: flux('CNA-2010-DETTE-APU', 'point|%|PIB', 30), 'pib': lambda: flux('CNA-2020-PIB', 'produit int', 20)})
 
 
 @essai
 def ofgl():
-    C = 'https://data.ofgl.fr/api/explore/v2.1/catalog/datasets?limit=100&select=dataset_id,metas'
-    return tenter({'cat': lambda: [[d['dataset_id'], d['metas']['default']['title'], d['metas']['default'].get('records_count')] for d in j(C)['results']],
-        'reg': lambda: j('https://data.ofgl.fr/api/explore/v2.1/catalog/datasets/ofgl-base-regions-consolidee/records?limit=3&order_by=exer%20desc'), 'dep': lambda: j('https://data.ofgl.fr/api/explore/v2.1/catalog/datasets/ofgl-base-departements-consolidee/records?limit=2&order_by=exer%20desc')})
-
-
-@essai
-def parlement():
-    return tenter({'reunions': lambda: texte(telecharger('https://www.europarl.europa.eu/meps/fr/search-meetings?countryCode=FR', delai=60).decode('utf-8', 'replace'))[:1500],
-        'csv': lambda: telecharger('https://www.europarl.europa.eu/meps/fr/search-meetings/download/csv?countryCode=FR', delai=90)[:1500].decode('utf-8', 'replace'),
-        'api': lambda: json.dumps(j('https://data.europarl.europa.eu/api/v2/meetings?limit=2&format=application%2Fld%2Bjson'))[:900]})
+    B = 'https://data.ofgl.fr/api/explore/v2.1/catalog/datasets'
+    g = lambda d: j(B + '/' + d + '/records?limit=100&group_by=agregat&select=' + Q('agregat,count(*) as n'))['results']
+    return tenter({'cat': lambda: [[d['dataset_id'], d['metas']['default'].get('title'), d['metas']['default'].get('records_count')] for d in j(B + '?limit=100')['results']], 'dep': lambda: g('ofgl-base-departements-consolidee'), 'reg': lambda: g('ofgl-base-regions-consolidee'), 'ans': lambda: j(B + '/ofgl-base-departements-consolidee/records?limit=30&group_by=exer&select=' + Q('exer,count(*) as n'))['results']})
 
 
 def lancer(g):

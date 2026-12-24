@@ -7,7 +7,7 @@ from pathlib import Path
 from relier import annexe
 
 R = Path(__file__).resolve().parents[1] / 'redaction'
-pct = lambda a, b: round(a / b * 100, 2)
+pct = lambda a, b: round(a / b * 100, 5)  # arrondi à l'affichage seulement : 51,0449 arrondi deux fois donnait 51,1
 
 
 def referendums(F, alias, rec, ecrire):

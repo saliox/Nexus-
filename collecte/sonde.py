@@ -58,29 +58,40 @@ def liens(h, motif):
     L = [[u, propre(html.unescape(re.sub('<[^>]+>', ' ', x)))[:140]] for u, x in re.findall(r'(?s)<a\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>', t)]
     return [x for x in L if re.search(motif, x[0] + ' ' + x[1], re.I) and len(x[1]) > 25][:7]
 
-@essai
-def pages():
-    L = ['https://www.leclubdesjuristes.com/en-bref/eric-ciotti-le-parquet-de-nice-ouvre-une-enquete-pour-detournement-de-fonds-publics-lors-de-sa-campagne-pour-pour-les-legislatives-de-2022-6277/']; return {h: lu(h) for h in L}
+import base64, gzip as gz
+GARDE = {'75056', '69123', '97411', '13055', '59350'}
+def reduire(x):
+    if isinstance(x, dict): return {k: reduire(v) for k, v in x.items() if len(x) < 1000 or str(k).startswith('14') or k in GARDE}
+    return x
+def paquet(x): b = base64.b64encode(gz.compress(json.dumps(x, ensure_ascii=False).encode())).decode(); return [b[i:i + 3000] for i in range(0, len(b), 3000)]
 
 
 @essai
 def voisins_():
-    import voisins; c = voisins.collecter(None); X = c.annexes['cache']; return [c.notes, {k: [x['an'], x['V'].get('FR'), x['V'].get('DE'), x['V'].get('EU27_2020')] for k, x in X['X'].items()}, [l for l in X['depenses']['L'] if len(l[0]) == 4]]
+    import voisins; c = voisins.collecter(None); return [c.notes, paquet(c.annexes['cache'])]
 
 
 @essai
-def delits():
-    import delinquance; c = delinquance.collecter(None); X = c.annexes['cache']; return [c.notes, X['I'], X['ans'], X['A'].get('14258'), X['A'].get('76540'), {k: v.get('2025') for k, v in X['D']['14'].items()}, len(json.dumps(X))]
+def etiquettes():
+    import voisins; O = {}
+    for k in ('prison', 'femmes', 'salaires', 'gini', 'richesse', 'homicides', 'impots', 'vie', 'chomage', 'inflation'):
+        jeu, q = voisins.SERIES[k]; x = json.loads(telecharger(f'{voisins.B}{jeu}?format=JSON&lang=fr&geo=FR&{q}&lastTimePeriod=1')); O[k] = [x['label'], {d: list(x['dimension'][d]['category']['label'].values())[:4] for d in x['id']}, x.get('updated')]
+    return O
+
+
+@essai
+def delits_():
+    import delinquance; c = delinquance.collecter(None); return [c.notes, paquet(reduire(c.annexes['cache']))]
 
 
 @essai
 def eau_():
-    import eau; c = eau.collecter(None); X = c.annexes['cache']; return [c.notes, {a: [x['A'].get('14258'), x['A'].get('76540'), x['A'].get('75056'), sum(v[2] > 0 for v in x['A'].values()), sum(v[1] > 0 for v in x['A'].values()), Counter(p for v in x['A'].values() for p, _ in v[3]).most_common(25)] for a, x in X['X'].items()}, len(json.dumps(X))]
+    import eau; c = eau.collecter(None); return [c.notes, paquet(reduire(c.annexes['cache']))]
 
 
 @essai
 def votes_():
-    import vote_commune; c = vote_commune.collecter(None); X = c.annexes['cache']; return [c.notes, X['N1'], X['N2'], X['P1'].get('14258'), X['P2'].get('14258'), X['G'].get('14258'), X['G'].get('14118'), X['G'].get('97411'), len(json.dumps(X))]
+    import vote_commune; c = vote_commune.collecter(None); return [c.notes, paquet(reduire(c.annexes['cache']))]
 
 
 def lancer(g):

@@ -226,6 +226,8 @@ class Deuxieme(unittest.TestCase):
         with self.assertRaises(ValueError): presidentielle.collecter(c.replace('déclarée', 'surprise').encode(), t.encode())
         F = {'an-1': {'id': 'an-1', 't': 'personne', 'n': 'Zoé Fictive1', 'mandats': [1]}}; tab = {'noms': ['Zoé Fictive1', 'Autre Personne'], 'lignes': [['1', construire.AUJ, 'Présidentielle', 'I', None, 1, 1, [[0, 1]], 0, []]]}
         p = construire.presidentielle_2027(F, {'presidentielle': r.etat()}, tab); x = next(c for c in p['candidats'] if c[0] == 'an-1'); self.assertEqual(x[5], 1); self.assertEqual(p['autres'], [[None, 'Autre Personne', 1]]); self.assertEqual([c[1] for c in p['candidats']], sorted(c[1] for c in p['candidats']))
+        fin = {'annexes': {'cache': {'X': {'2022': {'2': [['Zoé Fictive1', 'Zoé Fictive2'], {'01': [500, 400, 340, 199, 141]}, {}]}}}}}  # chiffres définitifs, après contrôle
+        p = construire.presidentielle_2027(F, {'presidentielle': r.etat(), 'presidentielles': fin}, tab); self.assertEqual(next(x for x in p['resultats2022'] if x[0] == 'an-1')[2:4], [[100, 12.5], [199, 58.53]])
 
     def test_verifications(self):
         c = {'@type': 'ClaimReview', 'claimReviewed': 'Une phrase', 'itemReviewed': {'author': {'name': 'Zoé Fictive'}, 'datePublished': '2026-01-01'}, 'reviewRating': {'alternateName': 'Faux'}, 'datePublished': '2026-01-02'}

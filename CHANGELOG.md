@@ -9,6 +9,7 @@
 - Documents refusés par les administrations (avis de la CADA), rapports des commissions d'enquête, présidentielles depuis 1965 par département, municipales de 2026 par commune.
 - Comptes : une année isolée quatre fois plus grande ou plus petite que ses voisines est écartée (443 cas, dus à un zéro de trop ou de moins dans la source).
 - Fiche d'un parti ou d'un eurodéputé plus légère d'environ 100 Ko.
+- Second tour de 2022 : chiffres définitifs (58,55 % et 41,45 %) au lieu de ceux du soir du vote (58,54 % et 41,46 %).
 - Menu rangé en familles plus courtes. La recherche propose aussi les rubriques du site.
 - Référendums : les dix votes nationaux depuis 1958 avec leurs suites, la carte par département de 1992, 2000 et 2005, les votes de 1793 à 1946, les consultations d'un territoire depuis 1998 et les demandes de référendum d'initiative partagée. Rappel sur la fiche des présidents et des Premiers ministres, et dans la frise.
 - Résultats des législatives de 2022 et 2024 et des sénatoriales de 2026 sur la fiche des élus, avec une page par circonscription.

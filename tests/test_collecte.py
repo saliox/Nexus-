@@ -26,6 +26,10 @@ MANDATS = "% commentaire\nMatricule,Date de début de mandat,Date de fin de mand
 GROUPES = "Matricule,Code du groupe politique,Nom court du groupe politique,Date de début d'appartenance,Date de fin d'appartenance,Nom court fonction\n01001A,GT,Groupe Test,2011-10-01 00:00:00.0,2017-09-30 00:00:00.0,Membre\n".encode('cp1252')
 
 
+import pathlib
+RACINE_COLLECTE = pathlib.Path(__file__).resolve().parent.parent / 'collecte'
+
+
 class Outils(unittest.TestCase):
     def test_dates(self):
         for a, b in {'jeudi 8 janvier 1959': '1959-01-08', '30/06/2024': '2024-06-30', '2024/06/30 00:00:00': '2024-06-30', '01-10-2023': '2023-10-01', 'inconnu': None, '': None}.items():
@@ -559,6 +563,11 @@ class Deuxieme(unittest.TestCase):
         import insee
         b = '<Series IDBANK="010777608" TITLE_FR="Dette"><Obs TIME_PERIOD="2026-Q1" OBS_VALUE="115.1"/><Obs TIME_PERIOD="2025-Q4" OBS_VALUE="114.0"/><Obs TIME_PERIOD="1950-Q1" OBS_VALUE="NaN"/></Series>'
         self.assertEqual(insee.lire(b), {'dette': ['Dette', [['2025-Q4', 114.0], ['2026-Q1', 115.1]]]})
+
+    def test_noms_uniques(self):
+        import construire, types as T
+        texte = (RACINE_COLLECTE / 'construire.py').read_text(encoding='utf-8'); mods = {n.split(' as ')[-1].strip() for l in texte.split('\n') if l.startswith('import ') for n in l[7:].split(',') if '.' not in n}
+        self.assertEqual([m for m in mods if not isinstance(getattr(construire, m), T.ModuleType)], [])  # une fonction qui porte le nom d'un module l'efface
 
 
 if __name__ == '__main__': unittest.main()

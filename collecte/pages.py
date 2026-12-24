@@ -43,9 +43,9 @@ def dossier(nom, d):
 <p class="actions"><a class="bouton" href="../#/fiche/dossier-{e(nom)}">Ouvrir dans le réseau</a></p>
 <h2>Chronologie</h2><ol class="chrono">{''.join(f"<li><b>{jour(c['d'])}</b>{e(c['t'])}{ap(c.get('s'))}</li>" for c in d['chronologie'])}</ol>
 {'<h2>Ce que disent les documents</h2>' + ''.join(map(bloc, d['faits'])) if d.get('faits') else ''}
-<h2>Acteurs et rôle exact</h2><div class="cadre" tabindex="0" role="region" aria-label="Tableau"><table class="empile"><thead><tr><th>Acteur</th><th>Rôle</th><th>Étape le concernant</th>{'<th class="num">Montant</th>' if montants else ''}</tr></thead><tbody>{lignes}</tbody></table></div>
+<h2>Qui est concerné, et à quel titre</h2><div class="cadre" tabindex="0" role="region" aria-label="Tableau"><table class="empile"><thead><tr><th>Acteur</th><th>Rôle</th><th>Étape le concernant</th>{'<th class="num">Montant</th>' if montants else ''}</tr></thead><tbody>{lignes}</tbody></table></div>
 <h2>Réponses des intéressés</h2>{reponses}
-<h2>Limites</h2><ul>{''.join(f'<li>{e(l)}</li>' for l in d['limites'])}</ul>
+<h2>Ce qu’on ne sait pas</h2><ul>{''.join(f'<li>{e(l)}</li>' for l in d['limites'])}</ul>
 <h2>Sources</h2><ol class="sources">{''.join(f"""<li id="s{s['n']}" value="{s['n']}"><a href="{e(s['url'])}" rel="noopener">{e(s['titre'])}</a>. {e(s['editeur'])}{', ' + jour(s['date']) if s.get('date') else ''}. {'Source primaire' if s.get('primaire') else 'Source secondaire'}{', ' + e(s['lecture']) if s.get('lecture') else ''}. Consultée le {jour(s['consulte_le'])}.</li>""" for s in d['sources'])}</ol>
 {'<h2>Corrections</h2><ul>' + ''.join(f"<li>{jour(c['d'])} : {e(c['t'])}</li>" for c in d['corrections']) + '</ul>' if d.get('corrections') else ''}
 <p class="note">Un lien montre un fait documenté. Il ne prouve ni complicité ni faute. <a href="../pages/mentions.html">Droit de réponse</a></p></article>'''

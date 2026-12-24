@@ -253,7 +253,7 @@ def relier_sondages(F, R, rec):
     return {'noms': noms_c, 'lignes': sorted(table, key=lambda t: (t[1], int(t[0])), reverse=True)}
 
 
-def relier_partis(F, rec):
+def comptes_partis(F, rec):
     p = rec.get('partis')
     if not p: return
     par_nom = {norm(f['n']): i for i, f in F.items() if f['t'] == 'parti'}
@@ -749,7 +749,7 @@ def principal():
         R += r['relations']
     alias = fusionner_personnes(F, R)
     gouvernements(F, R, rec); totaux = presidentielles(F, R, rec); declarations_interets(F, rec)
-    tab_sondages = relier_sondages(F, R, rec); relier_partis(F, rec); V, par_elu = relier_votes(F, rec)
+    tab_sondages = relier_sondages(F, R, rec); comptes_partis(F, rec); V, par_elu = relier_votes(F, rec)
     P27 = presidentielle_2027(F, rec, tab_sondages); verifs = relier_verifications(F, rec); relier_marches(F, R, rec); print('comptes de campagne rattachés :', relier_campagnes(F, rec))
     testes(F, tab_sondages); relier.vagues(tab_sondages, F)
     relier_elus.retirer_particuliers(F, R, rec); D = dossiers(F, R)

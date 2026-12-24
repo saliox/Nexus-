@@ -21,37 +21,11 @@ def tete(u, n=9000, delai=200):
 
 
 @essai
-def structure_ue():
-    import bruxelles as E
-    from collections import defaultdict
-    C, ex, n = Counter(), {}, 0
-    def marche(e, p):
-        for x in e:
-            q = p + '/' + x.tag; C[q] += 1
-            if q not in ex and x.text and x.text.strip(): ex[q] = x.text.strip()[:60]
-            marche(x, q)
-    for e in E.elements(telecharger(E.REGISTRE), 'interestRepresentative'):
-        if (E.txt(e, 'headOffice/country') or '') == 'FRANCE': n += 1; marche(e, '')
-    return [n, [[k, v, ex.get(k)] for k, v in C.most_common(130)]]
-
-
-@essai
-def bruxelles():
-    import bruxelles as E
-    r = E.collecter(); A = r.annexes; O = A['organisations']; return [r.notes, [[len(L), O[i], L[:2]] for i, L in sorted(A['reunions'].items(), key=lambda x: -len(x[1]))[:30]], {c: L[:25] for c, L in A['commissaires'].items()}, [o for o in O.values() if 'EDF' in (o[0] or '')][:5]]
-
-
-@essai
-def initiatives():
-    import initiatives as E
-    r = E.collecter(); X = r.annexes['cache']; k = '17-v1'; D = X[k]['D']; out = [r.notes, sorted(([len(v[0]), v[1], len(v[2]), a] for a, v in D.items()), reverse=True)[:8], D.get('PA722190'), sum(sum(p[3] for p in v[0]) for v in D.values())]
-    for d in [v[0][0][2] for v in D.values() if v[0]][:3] + [v[2][0][2] for v in D.values() if v[2]][:3]:
-        u = f'https://www.assemblee-nationale.fr/dyn/17/dossiers/{d}'
-        try:
-            with urlopen(Request(u, headers=UA), timeout=40) as x: out.append([u, x.status, x.url])
-        except Exception as e: out.append([u, str(e)])
-        time.sleep(1)
-    return out
+def ministres():
+    """Anciens ministres qui ont deux fiches : dates de naissance et fonctions ministérielles d'après Wikidata, par identifiant du Parlement européen ou de l'Assemblée."""
+    pe = '1171 1028 874 888 937 1153 429 1084 2127 885 786 573'.split(); an = '793278 1587 332'.split()
+    q = 'SELECT ?p ?l ?pe ?an ?n (GROUP_CONCAT(DISTINCT ?fl; separator=" / ") AS ?f) WHERE { { VALUES ?pe {' + ' '.join(f'"{x}"' for x in pe) + '} ?p wdt:P1186 ?pe } UNION { VALUES ?an {' + ' '.join(f'"{x}"' for x in an) + '} ?p wdt:P4123 ?an } OPTIONAL { ?p wdt:P569 ?n } OPTIONAL { ?p rdfs:label ?l . FILTER(lang(?l)="fr") } OPTIONAL { ?p p:P39 ?m . ?m ps:P39 ?o . ?o rdfs:label ?ol . FILTER(lang(?ol)="fr" && regex(?ol, "inistre|ecrétaire", "i")) OPTIONAL { ?m pq:P580 ?d } BIND(CONCAT(?ol, " ", SUBSTR(STR(?d), 1, 10)) AS ?fl) } } GROUP BY ?p ?l ?pe ?an ?n'
+    d = j('https://query.wikidata.org/sparql?format=json&query=' + Q(q)); return [[b.get(k, {}).get('value', '').split('/entity/')[-1] for k in ('p', 'l', 'pe', 'an', 'n', 'f')] for b in d['results']['bindings']]
 
 
 def lancer(g):

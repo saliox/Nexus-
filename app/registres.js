@@ -16,7 +16,7 @@ const ANGLAIS = 'La Commission écrit souvent le sujet en anglais : il est recop
 const doss = u => `https://www.assemblee-nationale.fr/dyn/${u[1]}/dossiers/${encodeURIComponent(u[0])}`;
 const aide = x => `<li class="act"><p class="gp"><span>${esc(maj(x[2] || 'Objet non précisé'))}</span><b>${euros(x[0])}</b></p><p class="etiq">${[jour(x[1]), x[3] && esc(x[3])].filter(Boolean).join('. ')}</p></li>`;
 const SENS = 'Un déport est une précaution : l’élu dit qu’un intérêt personnel ou professionnel pourrait se mêler à son travail, et se met en retrait. Le faire est un geste de transparence, pas un aveu.';
-const deport = (x, qui = '') => `<li class="act">${qui}<p>${esc(maj(x[1]))}</p><p class="etiq">${jour(x[0])}. ${esc(x[2])}${x[3] ? ` (${esc(x[3].toLowerCase())})` : ''}</p>${x[4] ? `<p>« ${esc(x[4])} »</p>` : `<p class="note">${x[5] ? 'Motif personnel ou familial : Nexus ne le reprend pas.' : 'Motif non publié.'}</p>`}</li>`;
+const deport = (x, qui = '') => `<li class="act">${qui}<p>${esc(maj(x[1]))}</p><p class="etiq">${jour(x[0])}. ${esc(x[2])}${x[3] ? ` (${esc(x[3].toLowerCase())})` : ''}</p>${x[4] ? `<p>« ${esc(x[4])} »</p>` : `<p class="note">${x[5] ? 'Motif lié à la vie privée : Nexus ne le reprend pas.' : 'Motif non publié.'}</p>`}</li>`;
 
 /* ---------- blocs d'une fiche ---------- */
 export const blocs = {

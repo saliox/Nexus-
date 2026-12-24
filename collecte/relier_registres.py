@@ -15,6 +15,7 @@ SERVICES = {'Secretariat-General': 'Secrétariat général', 'Energy': 'Énergie
 TITRE = re.compile(r'^Cabinet of (?:the )?(?:Executive Vice-President|First Vice-President|Vice-President|High Representative(?: and |/)?(?:Vice-President)?|Commissioner|President) (.+)$')
 service = lambda s: f'Cabinet de {m[1]}' if (m := TITRE.match(s or '')) else SERVICES.get(s, s) or 'Service non précisé'
 nu = lambda s: re.sub(' +', ' ', FORMES.sub('', norm(s))).strip()
+dep_nu = lambda s: ' '.join(sorted(set(norm(s).split()) - {'la', 'et'}))  # « La Réunion » et « Réunion », « Saint-Martin/Saint-Barthélemy » et l'inverse
 pct = lambda a, b: round(a / b * 100, 1) if b else None
 
 
@@ -25,13 +26,17 @@ def elections(F, rec, ecrire):
     P = defaultdict(list)
     for id, f in F.items():
         if f['t'] == 'personne': P[norm(f['n'])].append(id)
+    # qui a tenu quel siège, et à partir de quelle année : un nom ne suffit jamais
+    sieges = defaultdict(set)
+    for id, f in F.items():
+        for m in f.get('mandats', []) if f['t'] == 'personne' else []:
+            if m[0].startswith('Député') and m[2] and (c := re.match(r'(.+), (\d+)(?:re|e) circ', m[1] or '')): sieges[dep_nu(c[1]), int(c[2]), m[2][:4]].add(id)
+    colle = lambda s: norm(s).replace(' ', '')
     T, perdus = [], []
     for an, D in sorted(X.items(), reverse=True):
         for cle, un in D['1'].items():
             dep, num = cle.split('|'); num = int(num); deux = D['2'].get(cle); fin = deux or un; el = fin[3][0]; nom = f'{el[2]} {el[1]}'
-            siege = lambda m: m[0].startswith('Député') and (m[2] or '')[:4] == an and re.search(rf', {num}(?:re|e) circ', m[1] or '') and norm(m[1]).startswith(norm(dep)[:9])
-            c = [i for i in P.get(norm(nom), []) if any(siege(m) for m in F[i].get('mandats', []))]
-            if not c: c = [i for i, f in F.items() if f['t'] == 'personne' and norm(el[1]) in norm(f['n']) and norm(el[2])[:4] in norm(f['n']) and any(siege(m) for m in f.get('mandats', []))]
+            c = [i for i in sieges[dep_nu(dep), num, an] if colle(F[i]['n']) == colle(nom)] or [i for i in sieges[dep_nu(dep), num, an] if len(set(norm(F[i]['n']).split()) & set(norm(nom).split())) > 1]  # nom d'usage plus court ou plus long, même siège
             id = c[0] if len(c) == 1 else None
             if not id: perdus.append(f'{an} {nom} ({cle})')
             rang = next(k for k, x in enumerate(un[3], 1) if x[1] == el[1] and x[2] == el[2]) if any(x[1] == el[1] and x[2] == el[2] for x in un[3]) else None; t1 = next((x for x in un[3] if x[1] == el[1] and x[2] == el[2]), None)

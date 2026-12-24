@@ -67,6 +67,7 @@ for p in sorted((R / 'redaction' / 'dossiers').glob('*.json')):
     for k in ('titre', 'domaine', 'date', 'accroche', 'resume', 'procedure', 'chronologie', 'acteurs', 'sources', 'limites', 'verifie_le'): exige(d.get(k), f'{p.name} : champ {k} manquant')
     for bloc in d['resume'] + d['chronologie'] + d.get('faits', []) + d.get('reponses', []):
         exige(bloc.get('s') and set(bloc['s']) <= S, f"{p.name} : affirmation sans source : {bloc['t'][:60]}")
+    if any('non définitive' in a['etape'] for a in d['acteurs']) and re.search(r'condamn|coupable', d['titre'], re.I): exige(re.search(r'première instance|en appel', d['titre']), f"{p.name} : le titre annonce une condamnation qui n’est pas définitive sans le dire")
     for a in d['acteurs']:
         exige(a['etape'] in etapes, f"{p.name} : étape inconnue {a['etape']}")
         exige(a.get('type') != 'personne' or d.get('accord_editeur'), f"{p.name} : {a['nom']} est une personne physique, accord de l’éditeur requis")

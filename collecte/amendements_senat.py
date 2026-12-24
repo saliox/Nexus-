@@ -30,7 +30,7 @@ def lignes(f):
         elif l.startswith('\\.'): table = pos = None
         elif pos:
             v = l.rstrip('\n').split('\t')
-            if table == 'amd' and v[pos['datdep']][:10] < DEBUT: continue
+            if table == 'amd' and not (v[pos['datdep']][:2] == '20' and v[pos['datdep']] >= DEBUT): continue  # sans date de dépôt : jamais déposé
             yield table, {c: champ(v[i]) for c, i in pos.items()}
     if manque := set(ATTENDU) - vues: raise ValueError(f'Tables disparues : {sorted(manque)}')
 
@@ -46,7 +46,7 @@ def lire(f):
     A, S, T = {}, {}, defaultdict(dict)
     for t, x in lignes(f):
         if t == 'amd':
-            ex, d = net(x['obj']), norm(net(x['dis']))
+            ex, d = net(x['obj'] or ''), norm(net(x['dis'] or ''))
             A[x['id']] = [x['subid'], x['sorid'], x['txtid'], x['num'], x['datdep'][:10], blake2b(d.encode(), digest_size=8).hexdigest() if len(d) > 220 else None, origine(ex) if re.search(r'avec|par |propos|inspir|demande|suggest', ex, re.I) else [], bool(x['irrid'])]
         elif t == 'amdsen':
             if x['amdid'] in A and (x['amdid'] not in S or int(x['rng'] or 0) < S[x['amdid']][0]): S[x['amdid']] = (int(x['rng'] or 0), x['senid'], x['grpid'])

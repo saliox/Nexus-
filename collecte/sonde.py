@@ -58,13 +58,9 @@ def liens(h, motif):
     L = [[u, propre(html.unescape(re.sub('<[^>]+>', ' ', x)))[:140]] for u, x in re.findall(r'(?s)<a\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>', t)]
     return [x for x in L if re.search(motif, x[0] + ' ' + x[1], re.I) and len(x[1]) > 25][:7]
 
-PO = 'https://poligraph.fr/affaires'
-PAGES = ['https://www.france24.com/fr/info-en-continu/20260519-agression-et-harc%C3%A8lement-sexuels-fran%C3%A7ois-asselineau-renvoy%C3%A9-en-proc%C3%A8s', 'https://www.franceinfo.fr/politique/francois-asselineau/info-franceinfo-francois-asselineau-finalement-renvoye-devant-le-tribunal-correctionnel-notamment-pour-harcelement-sexuel-et-agressions-sexuelles-sur-deux-collaborateurs_8002061.html',
-    'https://www.lyoncapitale.fr/actualite/lyon-la-condamnation-pour-violences-du-depute-lfi-raphael-arnault-confirmee', 'https://www.lyonmag.com/article/148734/le-depute-lfi-raphael-arnault-definitivement-condamne-pour-violences-volontaires-en-reunion-a-lyon',
-    'https://www.france24.com/fr/info-en-continu/20211208-son-pourvoi-rejet%C3%A9-georges-tron-d%C3%A9finitivement-condamn%C3%A9-pour-viol-et-agressions-sexuelles', 'https://www.ici.fr/hauts-de-france/pas-de-calais-62/mort-de-27-migrants-dans-la-manche-la-cour-de-cassation-rejette-le-recours-des-militaires-8030900', 'https://www.ici.fr/hauts-de-france/pas-de-calais-62/calais/naufrage-de-31-migrants-dans-la-manche-en-novembre-2021-un-premier-proces-s-ouvre-ce-mardi-a-paris-7097772',
-    'https://www.lessentiel.lu/fr/story/nice-ciotti-balance-estrosi-a-la-justice-pour-ses-notes-de-frais-103634624', 'https://www.planet.fr/nice-enquete-ouverte-pour-detournement-de-fonds-publics-la-guerre-ciotti-estrosi-continue.2999270.817022.html',
-    'https://informations.handicap.fr/a-l-ex-ministre-d-abad-mis-en-examen-pour-tentative-de-viol-36709.php', 'http://www.gaullisme.fr/2018/03/27/chambres-a-gaz-qualifiees-de-detail-jean-marie-le-pen-definitivement-condamne/', 'https://www.france24.com/fr/info-en-continu/20221207-emploi-fictif-%C3%A0-l-assembl%C3%A9e-dix-mois-avec-sursis-pour-jean-christophe-lagarde-udi']
-FICHES = ['didier-robert-2-emplois-fictifs-de-la-region-reunion', 'franck-marlin-relaxe-dans-le-dossier-de-l-indemnite-versee-a-un-ancien-adjoint', 'sebastien-delogu-renvoi-en-correctionnelle-de-sebastien-delogu-pour-recel-de-vol-et-atteinte-a-la-vie-privee', 'relaxe-de-mathilde-hignet-dans-le-proces-en-diffamation-intente-par-le-canon-francais', 'isabelle-perigault-prise-illegale-interets-favoritisme-soubes-le-pouget']
+PAGES = ['https://la1ere.franceinfo.fr/reunion/emplois-fictifs-didier-robert-condamne-a-deux-ans-de-prison-avec-sursis-et-sept-ans-d-ineligibilite-1768238.html', 'https://www.linfo.re/la-reunion/faits-divers/justice-didier-robert-condamne-a-2-ans-de-prison-avec-sursis-et-7-ans-d-ineligibilite', 'https://www.koafe.info/index.php/2026/12/17/emplois-fictifs-a-la-region-didier-robert-condamne-a-sept-ans-dineligibilite/',
+    'https://www.francemag.fr/article/4401/sebastien-delogu-condamne-deux-ans-de-prison-avec-sursis-et-un-an-d-ineligibilite-pour-le-depute-lfi', 'https://entrevue.fr/politique/sebastien-delogu-condamne-a-deux-ans-de-prison-avec-sursis-et-un-an/', 'https://jss.fr/post/etampes-franck-marlin-et-son-adjoint-relaxes-au-benefice-du-doute', 'https://kohenavocats.com/franck-marlin-etampes-detournement-fonds-publics-ineligibilite-jugement-17-novembre/',
+    'https://kohenavocats.com/damien-abad-mis-en-examen-tentative-viol-president-agglomeration-instruction-2026/', 'https://www.universalis.fr/evenement/14-novembre-2001-relaxe-de-robert-hue-dans-l-affaire-du-financement-du-p-c-f/', 'https://france3-regions.franceinfo.fr/hauts-de-france/2015/06/12/carlton-dsk-le-jugement-pour-les-13-prevenus-745601.html', 'https://www.france24.com/fr/20150612-affaire-proces-carlton-lille-dsk-relaxe-accusation-proxenetisme-aggrave', 'https://jss.fr/post/tag/franck-marlin']
 
 
 @essai
@@ -72,53 +68,31 @@ def pages():
     with ThreadPoolExecutor(5) as X: return dict(X.map(lambda h: (h, lu(h)), PAGES))
 
 
-def toile(h):
-    t = texte(telecharger(h, essais=1, delai=40)); return [[u, propre(html.unescape(re.sub('<[^>]+>', ' ', x)))[:200]] for u, x in re.findall(r'(?s)<a\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>', t)]
+def fichiers(i): return [[r['title'], r['format'], r['url']] for r in j(f'https://www.data.gouv.fr/api/1/datasets/{i}/')['resources']]
 
 
 @essai
-def fiches(): return tenter({f: (lambda f=f: [lu(f'{PO}/{f}')[:3500], [x for x in toile(f'{PO}/{f}') if x[0].startswith('http') and 'poligraph' not in x[0]][:12]]) for f in FICHES})
-
-
-@essai
-def pistes(): return tenter({n: (lambda n=n: [x for x in toile(f'{PO}?page={n}') if '/affaires/' in x[0]]) for n in range(1, 18)})
-
-
-@essai
-def jeux(): return tenter({q: (lambda q=q: dg(q, 4)) for q in ['élections agrégées', 'élections européennes 2024', 'élection présidentielle 2022 résultats définitifs', 'élections législatives 2024 résultats définitifs', 'APL médecins généralistes', 'détenus prison', 'délinquance enregistrée communale', 'contrôle sanitaire eau', 'prénoms', 'comptes sécurité sociale']})
-
-
-@essai
-def eau():
-    x = j('https://www.data.gouv.fr/api/1/datasets/5cf8d9ed8b4c4110294c841d/'); L = [[r['title'], r['format'], (r.get('filesize') or 0) // 10**6, r['url']] for r in x['resources']]; out = {'liste': L[:9]}
-    b = telecharger(next(u[3] for u in L if '2025' in u[0] and u[1] == 'zip'), delai=400); z = zipfile.ZipFile(io.BytesIO(b)); out['noms'] = [[i.filename, i.file_size // 10**6] for i in z.infolist()]
-    for i in z.infolist():
-        with z.open(i) as f: out[i.filename] = [f.readline().decode('utf-8', 'replace')[:900] for _ in range(3)]
-        if len(out) > 8: break
-    return out
-
-
-@essai
-def delits():
-    x = j('https://www.data.gouv.fr/api/1/datasets/621df2954fa5a3b5a023e23c/'); L = [[r['title'], r['format'], (r.get('filesize') or 0) // 10**6, r['url']] for r in x['resources']]; out = {'liste': L}
-    for r in L:
-        if r[1] in ('csv', 'csv.gz', 'gz') or '.csv' in r[3]:
-            b = telecharger(r[3], delai=300); b = gzip.decompress(b) if b[:2] == b'\x1f\x8b' else b; t = b[:3000].decode('utf-8', 'replace'); out[r[0]] = [len(b) // 10**6, t.split('\n')[:4]]
-            if 'ommunale' in r[0] or 'COM' in r[0]: R = csv.DictReader(io.StringIO(b.decode('utf-8', 'replace')), delimiter=';'); out['falaise'] = [l for l in R if '14258' in l.values()][-20:]
-    return out
-
-
-@essai
-def circo():
-    import openpyxl
-    x = j('https://www.data.gouv.fr/api/1/datasets/5369a160a3a729239d2065bc/'); u = next(r['url'] for r in x['resources'] if r['format'] == 'xlsx'); w = openpyxl.load_workbook(io.BytesIO(telecharger(u)), read_only=True); return {s.title: [[c for c in l] for l in list(s.iter_rows(values_only=True))[:5]] for s in w}
-
-
-@essai
-def insee2():
+def votes():
     out = {}
-    for ids in ('001710986', '010777621', '010777616', '001565195', '000822484', '001763852', '010751378', '001686743'): out[ids] = tenter({'x': lambda: bdm(ids, '2025')[-700:]})
+    for i, m in (('62581fdf02e05e365ea227a1', r'subcom.*txt'), ('626a86215fb310e32b48b137', r'subcom.*txt'), ('6682d0c255dcda5df20b1d90', r'communes?\.csv'), ('668b4092826ddcf70e9e62cd', r'communes?\.csv')):
+        L = fichiers(i); out[i] = [x[0] for x in L]; u = next((x[2] for x in L if re.search(m, x[0])), None)
+        if u: b = telecharger(u, delai=200); t = b.decode('latin-1' if b'\xe9' in b[:4000] else 'utf-8', 'replace').split('\n'); out[i] = [u, t[0][:900], t[1][:900], next((l[:1500] for l in t if 'Falaise' in l), ''), len(t)]
     return out
+
+
+@essai
+def europeennes():
+    x = j('https://www.data.gouv.fr/api/1/datasets/?page_size=20&organization=534fff91a3a7292c64a77f02&q=' + Q('élections européennes')); return [[d['title'], d['id'], [r['title'] for r in d['resources']][:9]] for d in x['data']]
+
+
+@essai
+def depenses():
+    x = j('https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_exp?format=JSON&lang=fr&geo=FR&sector=S13&na_item=TE&unit=MIO_EUR&sinceTimePeriod=2024'); return [x['label'], x['id'], x['size'], x['dimension']['cofog99']['category']['label'], x['dimension']['time']['category']['index'], x['value']]
+
+
+@essai
+def prisons():
+    return tenter({'ej': lambda: liens('https://www.justice.gouv.fr/documentation/etudes-et-statistiques', 'écrou|détenu|prison'), 'dg': lambda: dg('écrou', 5), 'dg2': lambda: dg('population détenue', 5)})
 
 
 def lancer(g):

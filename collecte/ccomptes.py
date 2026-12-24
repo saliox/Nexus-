@@ -31,9 +31,11 @@ def collecter(cache=None):
         L.update({x[3]: x for x in X}); n += 1
         if not neuf or not C['fond']: break
     if len(L) < MAXI:
-        P = range(max(C['fond'], n), max(C['fond'], n) + (PREMIER if not C['fond'] else SUIVANT)); lues = 0
-        with ThreadPoolExecutor(4) as T:
-            for x in T.map(lambda k: (lambda: page(k))() if True else [], P):
-                L.update({y[3]: y for y in x}); lues += 1
-        C['fond'] = P.start + lues
+        def sure(k):
+            try: return page(k)
+            except Exception: return []  # une page manquée sera relue plus tard : les archives ne bloquent pas les nouveautés
+        debut = max(C['fond'], n); P = range(debut, debut + (SUIVANT if C['fond'] else PREMIER))
+        with ThreadPoolExecutor(4) as T: X = list(T.map(sure, P))
+        for x in X: L.update({y[3]: y for y in x})
+        C['fond'] = debut + next((i for i, x in enumerate(X) if not x), len(X))
     C['le'] = date.today().isoformat(); r.annexes['cache'] = C; D = sorted(x[0] for x in L.values()); r.notes.append(f'{len(L)} publications, du {D[0]} au {D[-1]}'); return r

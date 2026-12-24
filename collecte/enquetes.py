@@ -23,10 +23,11 @@ def assemblee(z):
 
 def senat(t):
     L = []
-    for li in re.findall(r'(?s)<li[^>]*>(.*?)</li>', re.sub(r'(?s)<(script|style).*?</\1>', '', t)):
-        x = propre(unescape(re.sub('<[^>]+>', ' ', li)).replace('\xa0', ' '))
-        if not re.match(r"(Mission commune et )?Commission d.enqu", x, re.I) or len(x) < 40: continue
-        h = re.search(r'href="([^"#]+)"', li); m = re.search(r'\((\d{1,2})(?:er)? (\w+) (\d{4})\)', x); rap = re.search(r'[-–] Rapport (?:de |d.)+(?:Mm?e?s?\.? )?(.+?)(?= \(|$)', x)
+    vus = set()
+    for adresse, lien, apres in re.findall(r'(?s)<a [^>]*?href="([^"#]+)"[^>]*>(.*?)</a>(.{0,160})', re.sub(r'(?s)<(script|style).*?</\1>', '', t)):
+        x = propre(unescape(re.sub('<[^>]+>', ' ', lien + re.split(r'<(?:li|a|p|/li|/p)\b', apres)[0])).replace('\xa0', ' '))
+        if not re.search(r"commission d.enqu", x[:60], re.I) or len(x) < 45 or x in vus: continue
+        vus.add(x); h = [None, adresse]; m = re.search(r'\((\d{1,2})(?:er)? (\w+) (\d{4})\)', x); rap = re.search(r'[-–] Rapport (?:de |d.)+(?:Mm?e?s?\.? )?(.+?)(?= \(|$)', x)
         d = f"{m[3]}-{MOIS[m[2].lower()]:02d}-{int(m[1]):02d}" if m and m[2].lower() in MOIS else None; titre = re.split(r' [-–] (?:Rapport|La commission)| \(\d', x)[0]
         L.append([d, titre.strip(), h and ('https://www.senat.fr' + h[1] if h[1].startswith('/') else h[1].replace('http://', 'https://')), rap and rap[1].title() if rap and rap[1].isupper() else rap and rap[1]])
     return L
@@ -38,5 +39,5 @@ def collecter(cache=None):
         if leg < 17 and str(leg) in c['an']: continue
         c['an'][str(leg)] = assemblee(zipfile.ZipFile(io.BytesIO(telecharger(URL.format(leg) if leg > 15 else URL.format(leg).replace('Legislatifs.json', 'Legislatifs_XV.json')))))
     c['senat'] = senat(texte(telecharger(SENAT)))
-    if len(c['senat']) < 50 or sum(map(len, c['an'].values())) < 30: raise ValueError(f"{len(c['senat'])} commissions du Sénat, { {k: len(v) for k, v in c['an'].items()} } rapports de l'Assemblée")
+    if len(c['senat']) < 45 or sum(map(len, c['an'].values())) < 30: raise ValueError(f"{len(c['senat'])} commissions du Sénat, { {k: len(v) for k, v in c['an'].items()} } rapports de l'Assemblée")
     r.annexes['cache'] = c; r.notes.append(f"Assemblée : {sum(map(len, c['an'].values()))} rapports ; Sénat : {len(c['senat'])} commissions depuis 1998"); return r

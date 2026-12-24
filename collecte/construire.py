@@ -5,14 +5,14 @@ from difflib import SequenceMatcher
 from datetime import date
 from pathlib import Path
 
-import ademe, agenda, amendements, amendements_senat, amf, arcom, art49, assemblee, associations, bruxelles, cadeaux, campagnes, carte, cjip, cnil, concurrence, conseil, constit, declarations, elections, elus_locaux, entreprises, europe, europe_votes, exception, gouvernement, influence, initiatives, interets, lisible, lobbying, marches, medias, mises_au_point, parole, parrainages, particuliers, partis, petitions, presidentielle, presse, questions, recours, relier, relier_elus, relier_programmes, relier_referendums, relier_registres, relier_textes, reserve, senat, senat_votes, sondages, verifications, votes
+import ademe, agenda, cada, egapro, enquetes, finances, municipales, presidentielles as presidentielles_passees, rappels, relier_public, sante, amendements, amendements_senat, amf, arcom, art49, assemblee, associations, bruxelles, cadeaux, campagnes, carte, cjip, cnil, concurrence, conseil, constit, declarations, elections, elus_locaux, entreprises, europe, europe_votes, exception, gouvernement, influence, initiatives, interets, lisible, lobbying, marches, medias, mises_au_point, parole, parrainages, particuliers, partis, petitions, presidentielle, presse, questions, recours, relier, relier_elus, relier_programmes, relier_referendums, relier_registres, relier_textes, reserve, senat, senat_votes, sondages, verifications, votes
 from commun import iso, maintenant, norm, propre, slug, titre_nom
 
 RACINE = Path(__file__).resolve().parents[1]
 SORTIE, CACHE = RACINE / 'donnees', RACINE / '.cache-collecte'
 SOURCES = {'assemblee': assemblee, 'senat': senat, 'gouvernement': gouvernement, 'europe': europe, 'lobbying': lobbying, 'concurrence': concurrence, 'parrainages': parrainages, 'declarations': declarations,
-           'medias': medias, 'sondages': sondages, 'partis': partis, 'votes': votes, 'presidentielle': presidentielle, 'verifications': verifications, 'entreprises': entreprises, 'conseil': conseil, 'marches': marches, 'carte': carte, 'campagnes': campagnes, 'cjip': cjip, 'amf': amf, 'cnil': cnil, 'parole': parole, 'europe_votes': europe_votes, 'senat_votes': senat_votes, 'art49': art49, 'cadeaux': cadeaux, 'arcom': arcom, 'agenda': agenda, 'influence': influence, 'mises_au_point': mises_au_point, 'recours': recours, 'interets': interets, 'elus_locaux': elus_locaux, 'reserve': reserve, 'questions': questions, 'amendements': amendements, 'amendements_senat': amendements_senat, 'constit': constit, 'presse': presse, 'associations': associations, 'exception': exception, 'elections': elections, 'initiatives': initiatives, 'petitions': petitions, 'ademe': ademe, 'bruxelles': bruxelles, 'particuliers': particuliers}
-AVEC_CACHE, AVEC_RECOLTES = {'europe', 'sondages', 'votes', 'verifications', 'campagnes', 'cjip', 'amf', 'europe_votes', 'senat_votes', 'arcom', 'agenda', 'mises_au_point', 'reserve', 'questions', 'amendements', 'amendements_senat', 'constit', 'associations', 'elections', 'initiatives'}, {'entreprises', 'marches', 'recours', 'particuliers'}  # ceux-là partent d'acteurs ou de décisions déjà récoltés
+           'medias': medias, 'sondages': sondages, 'partis': partis, 'votes': votes, 'presidentielle': presidentielle, 'verifications': verifications, 'entreprises': entreprises, 'conseil': conseil, 'marches': marches, 'carte': carte, 'campagnes': campagnes, 'cjip': cjip, 'amf': amf, 'cnil': cnil, 'parole': parole, 'europe_votes': europe_votes, 'senat_votes': senat_votes, 'art49': art49, 'cadeaux': cadeaux, 'arcom': arcom, 'agenda': agenda, 'influence': influence, 'mises_au_point': mises_au_point, 'recours': recours, 'interets': interets, 'elus_locaux': elus_locaux, 'reserve': reserve, 'questions': questions, 'amendements': amendements, 'amendements_senat': amendements_senat, 'constit': constit, 'presse': presse, 'associations': associations, 'exception': exception, 'elections': elections, 'initiatives': initiatives, 'petitions': petitions, 'ademe': ademe, 'bruxelles': bruxelles, 'cada': cada, 'sante': sante, 'egapro': egapro, 'rappels': rappels, 'enquetes': enquetes, 'presidentielles': presidentielles_passees, 'municipales': municipales, 'finances': finances, 'particuliers': particuliers}
+AVEC_CACHE, AVEC_RECOLTES = {'europe', 'sondages', 'votes', 'verifications', 'campagnes', 'cjip', 'amf', 'europe_votes', 'senat_votes', 'arcom', 'agenda', 'mises_au_point', 'reserve', 'questions', 'amendements', 'amendements_senat', 'constit', 'associations', 'elections', 'initiatives', 'cada', 'sante', 'egapro', 'enquetes', 'presidentielles', 'municipales'}, {'entreprises', 'marches', 'recours', 'finances', 'particuliers'}  # ceux-là partent d'acteurs ou de décisions déjà récoltés
 TYPES = ['personne', 'representant', 'organisation', 'parti', 'institution', 'decision', 'dossier', 'proprietaire', 'media', 'sondage']
 AUJ = date.today().isoformat()
 PARTS = 256
@@ -32,7 +32,7 @@ def part(id):
 
 
 # secondes accordées à une source : un site qui ne répond pas ne doit pas bloquer les autres
-LIMITES = {'bruxelles': 700, 'elections': 500, 'initiatives': 700, 'ademe': 400, 'amendements': 1200, 'amendements_senat': 1200, 'constit': 700, 'associations': 600, 'agenda': 500, 'questions': 1200, 'reserve': 500, 'interets': 500, 'particuliers': 900, 'entreprises': 2400, 'europe_votes': 1200, 'senat_votes': 1500, 'recours': 700, 'arcom': 500, 'lobbying': 500, 'sondages': 700, 'europe': 700, 'campagnes': 500, 'cjip': 500, 'amf': 500}
+LIMITES = {'cada': 500, 'sante': 900, 'egapro': 400, 'rappels': 300, 'enquetes': 600, 'presidentielles': 400, 'municipales': 300, 'finances': 700, 'bruxelles': 700, 'elections': 500, 'initiatives': 700, 'ademe': 400, 'amendements': 1200, 'amendements_senat': 1200, 'constit': 700, 'associations': 600, 'agenda': 500, 'questions': 1200, 'reserve': 500, 'interets': 500, 'particuliers': 900, 'entreprises': 2400, 'europe_votes': 1200, 'senat_votes': 1500, 'recours': 700, 'arcom': 500, 'lobbying': 500, 'sondages': 700, 'europe': 700, 'campagnes': 500, 'cjip': 500, 'amf': 500}
 class Depassement(BaseException): pass  # hors de Exception : aucun « except » de collecteur ne doit l'avaler
 def sonner(*_): raise Depassement('la source a mis trop de temps à répondre')
 
@@ -706,7 +706,7 @@ def carte_elus(F, rec):
     print('carte :', len(C), 'contours,', sum(map(len, E.values())), 'élus placés,', {n: len(L) for n, L in ailleurs.items()})
 
 
-def dates(F, rel, V, P27, force, refs=()):
+def dates(F, rel, V, P27, force, refs=(), passees=()):
     """Frise : une ligne par événement daté, avec sa fiche. [date, genre, titre, texte, lien]"""
     E = []
     for id, f in F.items():
@@ -725,6 +725,7 @@ def dates(F, rel, V, P27, force, refs=()):
         for d in p.get('decisions', []): E.append([d['d'], 'force', f"{d['nom']} : {d['issue'].lower()}", d['t'], '#/force?p=cedh'])
     for n in refs or ():
         E.append([n['date'], 'referendum', 'Référendum : ' + (n.get('nom') or 'objet à venir'), f"{'Oui' if n['oui'] > 50 else 'Non'} à {max(n['oui'], 100 - n['oui']):.1f} %. Abstention : {n['abst']:.1f} %".replace('.0 %', ' %').replace('.', ',').replace('%, Ab', '%. Ab'), '#/referendums?d=' + n['date']])
+    for d, nom, p, an in passees or (): E.append([d, 'election', f'Présidentielle : {nom} élu', f'{p:.1f} % au second tour'.replace('.', ','), f'#/elections?a={an}'])
     if P27:
         for d, t in P27['calendrier']['dates']: E.append([d, 'election', 'Présidentielle 2027', t, '#/presidentielle'])
     ecrire(SORTIE / 'dates.json', sorted(E, key=lambda e: (e[0], e[1], e[2]), reverse=True))
@@ -757,6 +758,7 @@ def principal():
     relier_textes.constitution(F, annuaire(F), rec, V, lois, poser); relier_programmes.libertes(F, V, {c[0]: [c[1], c[3], c[4]] for c in (attente.get('constitution.json') or {}).get('lois', [])}, poser); relier_textes.presse(F, rec, nommer, poser); relier_textes.associations(F, rec, nommer, poser); relier_textes.conseil(F, rec, nommer, poser); relier_textes.exception(rec, poser); relier_textes.amendements(F, alias, rec, nommer, poser)
     refs = relier_referendums.referendums(F, alias, rec, poser)
     relier_registres.elections(F, rec, poser); relier_registres.initiatives(F, alias, rec, poser, part); relier_registres.deports(F, alias, rec, poser); relier_registres.ademe(F, rec, nommer, poser); relier_registres.bruxelles(F, rec, poser, nommer); relier_registres.petitions(rec, poser)
+    relier_public.entreprises(F, R, rec, poser); relier_public.rappels(F, rec, poser, part); relier_public.laboratoires(F, rec, nommer, poser); relier_public.refus(F, rec, poser, part); relier_public.enquetes(F, alias, rec, poser); passees = relier_public.presidentielles(F, alias, rec, poser); relier_public.municipales(rec, attente.get)
     R = consolider([r for r in R if r[0] in F and r[2] in F])
     for x in json.loads((RACINE / 'redaction' / 'fuites.json').read_text(encoding='utf-8'))['lignes']:
         for i, role in x['acteurs']:
@@ -852,7 +854,7 @@ def principal():
     if P27: ecrire(SORTIE / 'presidentielle.json', P27)
     ecrire(SORTIE / 'verifications.json', {'lignes': verifs, 'types': {v[0]: F[v[0]]['t'] for v in verifs if v[0]}, 'noms': {v[0]: F[v[0]]['n'] for v in verifs if v[0]}})
     ecrire(SORTIE / 'accueil.json', accueil(F, rel, poids, tab_sondages, V, stats, P27, force, verifs))
-    eventail(F, rel, poids, tab_sondages, V, P27, force, verifs); carte_elus(F, rec); dates(F, rel, V, P27, force, refs); indicateurs(F, rel)
+    eventail(F, rel, poids, tab_sondages, V, P27, force, verifs); carte_elus(F, rec); dates(F, rel, V, P27, force, refs, passees); indicateurs(F, rel)
     ecrire(SORTIE / 'etat.json', {'construit': maintenant(), 'sources': list(etat.values()), 'stats': stats, 'sources_dossiers': sources, 'verifies': None})
     taille = sum(p.stat().st_size for p in SORTIE.rglob('*') if p.is_file())
     print(json.dumps({'fiches': stats['fiches'], 'relations': stats['relations'], 'total_relations': len(R), 'activites': stats['activites'], 'fusions': len(alias), 'grandes': gros, 'Mo': round(taille / 1e6, 1)}, ensure_ascii=False))

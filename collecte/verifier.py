@@ -44,8 +44,19 @@ if (D / 'referendums.json').exists():
     x = json.loads((D / 'referendums.json').read_text(encoding='utf-8')); N = {n['date']: n for n in x['nationaux']}
     for d, v in publie.items(): exige(d in N and N[d]['voix'] and abs(N[d]['oui'] - v) < .02 and N[d]['url'].startswith('https://www.conseil-constitutionnel.fr/'), f'Référendum absent ou contraire au Conseil constitutionnel : {d}')
     for an, X in x['departements']['resultats'].items(): exige(len(X) == 106 and all(i >= v >= e >= o >= 0 for i, v, e, o in X.values()), f'Référendum de {an} : départements incohérents')
+# nouvelles sources : totaux plausibles, aucun nom de soignant, présidentielles cohérentes
+lis = lambda n: json.loads((D / n).read_text(encoding='utf-8')) if (D / n).exists() else None
+if x := lis('presidentielles.json'):
+    elus = {'1965': 'Charles de Gaulle', '1969': 'Georges Pompidou', '1974': 'Valéry Giscard d’Estaing', '1981': 'François Mitterrand', '1988': 'François Mitterrand', '1995': 'Jacques Chirac', '2002': 'Jacques Chirac', '2007': 'Nicolas Sarkozy', '2012': 'François Hollande', '2017': 'Emmanuel Macron', '2022': 'Emmanuel Macron'}
+    for an, nom in elus.items():
+        exige(an in x and x[an]['2']['C'][0][0] == nom, f'Présidentielle {an} : vainqueur inattendu')
+        for t in ('1', '2'): exige(abs(sum(c[3] for c in x[an][t]['C']) - 100) < .1, f'Présidentielle {an}, tour {t} : total différent de 100 %')
+if x := lis('laboratoires.json'): exige({b[0] for b in x['B']} <= {'PRE', 'AUS', 'FON', 'APS', 'PMO'}, 'Laboratoires : une catégorie de personnes physiques est publiée')
+if x := lis('cada.json'): exige(x['n'] > 50000 and sum(sum(a[1:6]) for a in x['A']) <= x['n'], 'CADA : décomptes incohérents')
+if x := lis('entreprises.json'): exige(all(e[3] is None or 0 < e[3] < 1e12 for e in x), 'Comptes : chiffre d’affaires impossible')
+if x := lis('rappels.json'): exige(sum(m[1] for m in x['M']) == x['n'] and all(re.match(r'\d{4}-\d\d-\d\d$', m[2]) for m in x['M']), 'Rappels : décomptes incohérents')
 # registres : pas de coordonnées dans les textes recopiés, et des résultats électoraux cohérents
-for nom in ('deports', 'petitions', 'bruxelles', 'ademe', 'legislatives'):
+for nom in ('deports', 'petitions', 'bruxelles', 'ademe', 'legislatives', 'cada', 'enquetes', 'rappels', 'laboratoires'):
     if not (D / f'{nom}.json').exists(): continue
     t = (D / f'{nom}.json').read_text(encoding='utf-8')
     exige(not re.search(r'[\w.+-]+@[\w-]+\.[a-z]{2,}|(?<![\d-])0[1-9](?:[ .]\d\d){4}(?!\d)', t), f'{nom}.json : coordonnées dans un texte recopié')

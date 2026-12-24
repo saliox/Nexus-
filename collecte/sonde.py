@@ -39,18 +39,19 @@ def ligne_csv(b, sep=',', n=3):
 @essai
 def articles():
     """Relit les pages citées dans les dossiers en préparation : titre, date, premier texte."""
-    acc = texte(telecharger('https://www.leclubdesjuristes.com/en-bref/', essais=1, delai=40)); U = list(dict.fromkeys(re.findall(r'https://www\.leclubdesjuristes\.com/en-bref/[^"\' ]*presidentielle-2027[^"\' ]*', acc + texte(telecharger('https://www.leclubdesjuristes.com/en-bref/quatre-mises-en-examen-dans-laffaire-des-comptes-de-campagnes-de-lfi-de-2017-16141/', essais=1, delai=40)))))[:4]
-    U += """https://www.publicsenat.fr/actualites/politique/giacobbi-defintivement-condamne-pour-detournement-de-fonds-publics-140322
-https://www.publicsenat.fr/article/politique/dans-la-douleur-le-ps-marseillais-tente-de-tourner-la-page-andrieux-avant-les
-https://www.leclubdesjuristes.com/?p=10859
-https://www.service-public.fr/particuliers/vosdroits/F1939
-https://www.service-public.gouv.fr/particuliers/vosdroits/F1939
-https://www.elysee.fr/toutes-les-actualites
-https://www.info.gouv.fr/actualite/quelles-sont-les-dates-de-l-election-presidentielle-2027""".split()
+    U = """https://www.service-public.gouv.fr/particuliers/vosdroits/F1939
+https://www.service-public.gouv.fr/particuliers/vosdroits/F1367
+https://www.service-public.gouv.fr/particuliers/actualites/A18997
+https://presidentielle2027.conseil-constitutionnel.fr/
+https://www.conseil-constitutionnel.fr/
+https://www.interieur.gouv.fr/actualites/actualites-du-ministere/election-presidentielle-2027
+https://www.vie-publique.fr/questions-reponses/election-presidentielle-2027
+https://lcp.fr/actualites/presidentielle-2027
+https://www.publicsenat.fr/actualites/politique""".split()
     def un(u):
         t = texte(telecharger(u, essais=1, delai=40)); d = re.search(r'"datePublished"\s*:\s*"([^"]{10,25})|article:published_time" content="([^"]{10,25})', t); ti = re.search(r'(?s)<title[^>]*>(.*?)</title>', t)
         P = [propre(__import__('html').unescape(re.sub('<[^>]+>', ' ', x))) for x in re.findall(r'(?s)<p[^>]*>(.*?)</p>', re.sub(r'(?s)<(script|style|nav|footer|header|aside).*?</\\1>', '', t))]; P = [x for x in P if len(x) > 70]
-        return [d and (d[1] or d[2]), ti and propre(ti[1])[:120], ' ¶ '.join(P)[:2700]]
+        return [d and (d[1] or d[2]), ti and propre(ti[1])[:120], [x for x in re.split(r'(?<=[.!?¶]) ', ' '.join(P)) if re.search(r'2027|avril|mars|parrainage|inscri|candidats', x)][:30], [x for x in re.findall(r'href="([^"]*2027[^"]*)"', t)][:25]]
     with ThreadPoolExecutor(6) as x: L = list(x.map(lambda u: tenter({u: lambda: un(u)}), U))
     return {k: v for d in L for k, v in d.items()}
 

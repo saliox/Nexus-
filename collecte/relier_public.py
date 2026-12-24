@@ -9,11 +9,24 @@ pct = lambda a, b: round(a / b * 100, 2) if b else None
 
 
 # ---------- entreprises ----------
+def sans_erreur(L):
+    """Écarte une année isolée dont le chiffre d'affaires est au moins quatre fois plus grand ou plus petit que celui des deux années les plus proches, elles-mêmes stables : c'est un zéro de trop ou de moins dans la source.
+    Un changement qui dure (fusion, scission) est gardé. Deux années seules et incompatibles sont écartées toutes les deux, comme tout montant au-dessus de 300 milliards."""
+    V = [l for l in L if l[1]]; mal = {l[0] for l in V if l[1] > 3e11}; W = [l for l in V if l[0] not in mal]
+    if len(W) == 2 and max(W[0][1], W[1][1]) > 20 * min(W[0][1], W[1][1]) and max(W[0][1], W[1][1]) > 1e8: mal |= {l[0] for l in W}
+    for l in W if len(W) > 2 else []:
+        av, ap = [x for x in W if x[0] < l[0]], [x for x in W if x[0] > l[0]]; a, b = (max(av)[1], min(ap)[1]) if av and ap else [x[1] for x in sorted((x for x in W if x is not l), key=lambda x: abs(x[0] - l[0]))[:2]]
+        if max(a, b) < 2 * min(a, b) and (l[1] > 4 * max(a, b) or l[1] * 4 < min(a, b)): mal.add(l[0])
+    return [l for l in L if l[0] not in mal], len(mal)
+
+
 def entreprises(F, R, rec, ecrire):
     A, E = annexe(rec, 'finances').get('A') or {}, annexe(rec, 'egapro').get('A') or {}; n = Counter()
     for id, f in F.items():
         s = id[6:] if id.startswith('siren-') else None
-        if s in A: f['bil'] = A[s]; n['comptes'] += 1
+        if s in A:
+            L, k = sans_erreur(A[s]); n['années écartées'] += k
+            if L: f['bil'] = L; n['comptes'] += 1
         if s in E: f['ega'] = E[s][:8]; n['égalité'] += 1
     sanctions = {i for r in R if r[1] == 'sanction' for i in (r[0], r[2])}
     T = []
@@ -27,7 +40,7 @@ def entreprises(F, R, rec, ecrire):
 
 # enseignes et marques de distributeur : rattachées à la main à la société qui les exploite
 ENSEIGNES = {'auchan': 'siren-410409460', 'carrefour': 'siren-652014051', 'casino': 'siren-554501171', 'monoprix': 'siren-552018020', 'lidl': 'siren-343262622', 'picard': 'siren-784939688', 'cora': 'siren-786920306', 'biocoop': 'siren-382891752', 'decathlon': 'siren-500569405',
-             'netto': 'siren-722064102', 'marque repere': 'siren-642007991', 'eco plus': 'siren-642007991', 'bio village': 'siren-642007991', 'action': 'siren-753308238'}
+             'netto': 'siren-722064102', 'marque repere': 'siren-642007991', 'eco plus': 'siren-642007991', 'bio village': 'siren-642007991'}
 
 
 def rappels(F, rec, ecrire, part):
@@ -37,7 +50,7 @@ def rappels(F, rec, ecrire, part):
     for k, (nom, L) in X['M'].items():
         id = next((ENSEIGNES[e] for e in sorted(ENSEIGNES, key=len, reverse=True) if k == e or k.startswith(e + ' ')), None); id = id if id in F else None
         if id: G[id] += L
-        M.append([majus(nom), len(L), L[0][0], Counter(l[3] for l in L).most_common(1)[0][0], id, k]); S[part(k)][k] = L[:60]
+        M.append(['Sans marque' if k == 'sans marque' else majus(nom), len(L), L[0][0], Counter(l[3] for l in L).most_common(1)[0][0], id, k]); S[part(k)][k] = L[:60]
     for id, L in G.items(): L.sort(reverse=True); F[id]['rap'] = [len(L), Counter(l[3] for l in L).most_common(4), L[:5]]
     for p, D in S.items(): ecrire(f'rappels/{p}.json', D)
     ecrire('rappels.json', {k: X[k] for k in ('n', 'ans', 'cats', 'risques')} | {'M': sorted(M, key=lambda m: (-m[1], m[5]))}); print('rappels :', X['n'], 'dont rattachés', {F[i]['n']: len(L) for i, L in G.items()})
@@ -100,7 +113,7 @@ def enquetes(F, alias, rec, ecrire):
         N = [n for n in (re.sub(r'^(?:MM?\.|Mmes?) ', '', n).strip() for n in re.split(r', | et ', x or '')) if ' ' in n]; ids = [{i for i, a, b in S.get(norm(n), []) if d and a <= d <= b} for n in N]
         return [[next(iter(i)) if len(i) == 1 else None, n] for n, i in zip(N, ids)]
     for d, t, u, rap in C['senat']: L.append(['s', d or '', t, u, None, rapporteurs(rap, d)])
-    net = lambda t: (lambda x: x[:1].upper() + x[1:])(re.sub(r"^(?:Commission d.enqu[êe]te (?:parlementaire )?)?(?:(?:relative|sur|portant sur|visant [àa]|concernant|charg[ée]e d.examiner|charg[ée]e de) )?", '', t, flags=re.I).strip(' :-"«»'))
+    net = lambda t: (lambda x: x[:1].upper() + x[1:])(re.sub(r"^(?:Commission d.enqu[êe]te (?:parlementaire )?)?(?:(?:relatives? (?:à|aux|au)|relative|sur|portant sur|visant [àa]|concernant|charg[ée]e d.examiner|charg[ée]e de) )?", '', t, flags=re.I).strip(' :-"«»'))
     for x in L: x[2] = net(x[2])
     ecrire('enquetes.json', sorted(L, key=lambda x: x[1], reverse=True)); print("commissions d'enquête :", Counter(x[0] for x in L), sum(1 for x in L if x[4]), 'avec une fiche')
 

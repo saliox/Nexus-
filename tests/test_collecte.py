@@ -152,6 +152,13 @@ NSP = 3 %'''
         self.assertEqual([x[0] for x in S], ['2026-07-07', '2013-07-17', '2001-05-15', None]); self.assertEqual([x[3] for x in S], [None, 'Jean-Jacques Lozach', 'Gérard Deriot', None])
         self.assertEqual(S[0][1], 'Marges de la grande distribution'); self.assertTrue(S[2][1].endswith('farines animales')); self.assertTrue(S[3][1].endswith('impôt recherche'))
 
+    def test_comptes_aberrants(self):
+        import relier_public
+        f = lambda *v: relier_public.sans_erreur([[2020 + i, x * 1_000_000 if x else None, None, 'K'] for i, x in enumerate(v)])
+        self.assertEqual([l[0] for l in f(15000, 18000, 118000, 22000, 22500)[0]], [2020, 2021, 2023, 2024])  # un chiffre en trop
+        self.assertEqual(f(29, 29, 1240, 1277)[1], 0)  # un changement qui dure est gardé
+        self.assertEqual(f(4856, None, None, 628220)[0][0][0], 2020); self.assertEqual(f(707000)[1], 1); self.assertEqual(f(12, 472)[1], 2)
+
     def test_silence(self):
         from datetime import datetime
         self.assertTrue(sondages.silence(datetime(2027, 4, 10, 9))); self.assertTrue(sondages.silence(datetime(2027, 4, 11, 19, 59))); self.assertFalse(sondages.silence(datetime(2027, 4, 11, 20, 1))); self.assertFalse(sondages.silence(datetime(2027, 4, 9, 23)))

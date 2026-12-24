@@ -91,8 +91,16 @@ def enquetes(F, alias, rec, ecrire):
             t = re.sub(r"^rapport (?:d.enqu[êe]te |fait au nom de la )?(?:de la )?(?:commission d.enqu[êe]te )?(?:charg[ée]e? (?:de |d.))?", '', F[id]['n'] if id else titre, flags=re.I); L.append(['a', d, t, url, id, [p for p in map(personne, rap) if p[1]]])
     for id, f in F.items():
         if f.get('s', '').startswith('Commission d’enquête de l’Assemblée nationale') and id not in faits: L.append(['a', f.get('fin') or f.get('debut') or '', f['n'], None, id, []])
-    for d, t, u, rap in C['senat']: L.append(['s', d or '', t, u, None, [[None, rap]] if rap else []])
-    net = lambda t: (lambda x: x[:1].upper() + x[1:])(re.sub(r"^(?:Commission d.enqu[êe]te (?:parlementaire )?)?(?:(?:relative|sur|portant sur|visant [àa]|concernant|charg[ée]e d.examiner|charg[ée]e de) )?", '', t, flags=re.I).strip(' :-'))
+    # rapporteur au Sénat : relié seulement si un seul élu de ce nom siégeait au Sénat à la date du rapport
+    S = defaultdict(list)
+    for id, f in F.items():
+        for m in f.get('mandats') or []:
+            if m[0] in ('Sénateur', 'Sénatrice'): S[norm(f['n'])].append((id, m[2] or '', m[3] or '9999'))
+    def rapporteurs(x, d):
+        N = [n for n in (re.sub(r'^(?:MM?\.|Mmes?) ', '', n).strip() for n in re.split(r', | et ', x or '')) if ' ' in n]; ids = [{i for i, a, b in S.get(norm(n), []) if d and a <= d <= b} for n in N]
+        return [[next(iter(i)) if len(i) == 1 else None, n] for n, i in zip(N, ids)]
+    for d, t, u, rap in C['senat']: L.append(['s', d or '', t, u, None, rapporteurs(rap, d)])
+    net = lambda t: (lambda x: x[:1].upper() + x[1:])(re.sub(r"^(?:Commission d.enqu[êe]te (?:parlementaire )?)?(?:(?:relative|sur|portant sur|visant [àa]|concernant|charg[ée]e d.examiner|charg[ée]e de) )?", '', t, flags=re.I).strip(' :-"«»'))
     for x in L: x[2] = net(x[2])
     ecrire('enquetes.json', sorted(L, key=lambda x: x[1], reverse=True)); print("commissions d'enquête :", Counter(x[0] for x in L), sum(1 for x in L if x[4]), 'avec une fiche')
 

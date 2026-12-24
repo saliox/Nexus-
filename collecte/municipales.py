@@ -12,10 +12,10 @@ JEUX = {1: '69b82a7de5d58cc06ad35ce0', 2: '69c17fed9f18c7781fd11a14'}
 def lire(t):
     """{code commune: [département, commune, inscrits, votants, exprimés, [[tête de liste, liste, nuance, voix], …]]}. Au premier tour, le ministère ne donne pas la tête de liste : seulement le nom de la liste."""
     L = csv.reader(io.StringIO(t), delimiter=';'); T = [propre(c) for c in next(L)]; k = {c: T.index(c) for c in ('Code département', 'Code commune', 'Libellé commune', 'Inscrits', 'Votants', 'Exprimés')}; P, R = [], {}
-    while f'Voix {len(P) + 1}' in T: P.append([T.index(f'{c} {len(P) + 1}') for c in ('Prénom candidat', 'Nom candidat', 'Libellé abrégé de liste', 'Nuance liste', 'Voix')])
+    while f'Voix {len(P) + 1}' in T: P.append([T.index(f'{c} {len(P) + 1}') for c in ('Prénom candidat', 'Nom candidat', 'Libellé abrégé de liste', 'Nuance liste', 'Voix')] + [T.index(f'Libellé de liste {len(P) + 1}') if f'Libellé de liste {len(P) + 1}' in T else None])
     for l in L:
         if len(l) < 20: continue
-        l += [''] * (len(T) - len(l)); C = [[f'{propre(l[a])} {titre_nom(propre(l[b]))}', propre(l[c]), propre(l[d]), entier(l[e])] for a, b, c, d, e in P if (l[b] + l[c]).strip() and l[e].strip()]
+        l += [''] * (len(T) - len(l)); C = [[f'{propre(l[a])} {titre_nom(propre(l[b]))}', propre(l[c]) if g is None or len(propre(l[c])) > 8 else propre(l[g])[:90], propre(l[d]), entier(l[e])] for a, b, c, d, e, g in P if (l[b] + l[c]).strip() and l[e].strip()]
         if C: R[l[k['Code commune']]] = [l[k['Code département']], propre(l[k['Libellé commune']]), entier(l[k['Inscrits']]), entier(l[k['Votants']]), entier(l[k['Exprimés']]), sorted(C, key=lambda c: -c[3])]
     return R
 

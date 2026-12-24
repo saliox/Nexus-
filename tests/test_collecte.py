@@ -143,6 +143,15 @@ NSP = 3 %'''
                 with self.assertRaises(OSError): commun.telecharger('https://muet.example/x')
         self.assertEqual(u.call_count, 7); commun.MUETS.clear()  # deux fois trois essais, puis un seul
 
+    def test_enquetes_senat(self):
+        import enquetes
+        S = enquetes.senat("""<li><h2><a href="/x/commissions-denquete/marges.html">Marges de la grande distribution : consultez le rapport</a></h2><p>Contrôle</p><time datetime="x">7 juil. 2026</time></li><li><a href="/agenda.html">Agenda</a></li>
+            <li>• <a href="/commission/enquete/dopage/index.html">Commission d'enquête sur l'efficacité de la lutte contre le dopage - Rapport de Jean-Jacques LOZACH (17 juillet 2013)</a></li>
+            <li>• <a href="/commission/enquete/Farinesanimales/Index.html">Commission d'enquête sur les conditions d’utilisation des farines animales</a> - <a href="/rap/r00.html">Rapport de Gérard DERIOT</a> ( 15 mai 2001)</li>
+            <li>• <a href="/commission/enquete/cir.html">Commission d'enquête sur la réalité du détournement du crédit d'impôt recherche - La commission d'enquête n'a pas adopté le projet de rapport.</a></li>""")
+        self.assertEqual([x[0] for x in S], ['2026-07-07', '2013-07-17', '2001-05-15', None]); self.assertEqual([x[3] for x in S], [None, 'Jean-Jacques Lozach', 'Gérard Deriot', None])
+        self.assertEqual(S[0][1], 'Marges de la grande distribution'); self.assertTrue(S[2][1].endswith('farines animales')); self.assertTrue(S[3][1].endswith('impôt recherche'))
+
     def test_silence(self):
         from datetime import datetime
         self.assertTrue(sondages.silence(datetime(2027, 4, 10, 9))); self.assertTrue(sondages.silence(datetime(2027, 4, 11, 19, 59))); self.assertFalse(sondages.silence(datetime(2027, 4, 11, 20, 1))); self.assertFalse(sondages.silence(datetime(2027, 4, 9, 23)))

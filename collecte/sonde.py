@@ -41,20 +41,8 @@ def essayer(nom, *args):
 
 
 @essai
-def e_pres():
-    n, t, a = essayer('presidentielles', None); X = a['cache']['X']; return [n, t, {f'{an}-{k}': round(sum(v[j] for v in D.values() for j in range(3, len(v))) / sum(v[2] for v in D.values()) * 100, 3) for an, T in X.items() for k, (C, D, noms) in T.items()}]
-
-
-@essai
-def e_muni():
-    n, t, a = essayer('municipales', None); X = a['cache']['X']; return [n, t, [X['1'].get(c) for c in ('14258', '61006', '75056')], [X['2'].get(c) for c in ('14258', '61006', '75056')], sum(1 for x in X['2'].values() if not x[5][0][0].strip())]
-
-
-@essai
 def e_enq():
-    import enquetes as E
-    t = texte(telecharger(E.SENAT)); u = re.sub(r'(?s)<(script|style).*?</\1>', '', t); i = [m.start() for m in re.finditer(r"(?i)commission d.enqu", u)]; S = E.senat(t)
-    return [len(t), len(i), len(S), S[:3], S[-3:], [u[j - 350:j + 350] for j in (i[len(i) // 4], i[len(i) // 2], i[-30])]]
+    n, t, a = essayer('enquetes', None); c = a['cache']; return [n, t, len(c['senat']), [[x[0], x[1][:90], x[3]] for x in c['senat']]]
 
 
 def lancer(g):

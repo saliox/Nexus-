@@ -2,7 +2,7 @@
 
 ## 24 décembre 2026, seconde version
 
-- 42 nouveaux dossiers, soit 105 au total, dont la plupart s'appuient sur les communiqués officiels des tribunaux, des cours d'appel et du parquet national financier. Trois domaines ouverts : travail, environnement, consommation. Neuf affaires terminées sans condamnation (classements, non-lieux, relaxe) au même niveau que les autres.
+- 42 nouveaux dossiers, soit 105 au total, dont la plupart s'appuient sur les communiqués officiels des tribunaux, des cours d'appel et du parquet national financier. Trois domaines ouverts : travail, environnement, consommation. Six affaires terminées sans condamnation (classements, non-lieux, relaxe) au même niveau que les autres.
 - Deux étapes ajoutées : « responsabilité retenue, recours possible » (juge civil ou administratif) et « accord homologué par un juge ».
 - Qui vote comme qui : part des votes identiques entre deux groupes de l'Assemblée depuis 2012, et comparaison de deux députés.
 - Ma commune : budget, dette et impôts par habitant, comparés aux communes semblables, avec le maire et les rapports de la chambre régionale des comptes.

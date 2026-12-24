@@ -20,7 +20,7 @@ const QUESTIONS = [
   ['L’argent', [
     ['Combien dépense ma commune ?', '#/commune', 'Budget, dette, impôts et logements sociaux.'],
     ['À quelles associations l’État donne-t-il ?', '#/subventions', 'Les plus aidées, ministère par ministère.'],
-    ['Combien gagnent les dirigeants des agences publiques ?', '#/operateurs', 'Le total des dix plus hauts salaires.'],
+    ['Combien gagnent les mieux payés des agences publiques ?', '#/operateurs', 'Le total des dix plus hauts salaires de chaque agence.'],
     ['Que doit la France ?', '#/economie', 'La dette, le chômage et la croissance, année après année.'],
     ['Quelles entreprises font du lobbying ?', '#/entreprises', 'Leurs comptes, leurs dépenses de lobbying et les aides reçues.']]],
   ['La justice', [

@@ -40,6 +40,7 @@
 
 - Affaires visant des responsables politiques : 81 dossiers citant une personne, publiés avec l'accord du propriétaire. Le 23 décembre 2026, il a aussi donné un accord général pour les suivantes, « du moment que c'est sourcé et vérifié ». Chaque nouvelle affaire lui est signalée. L'accord au cas par cas reste nécessaire pour un policier ou un gendarme.
 - Programmes et votes : ajouter les programmes de 2027 quand ils seront publiés, avec les mêmes sujets pour tous.
+- Collecte du 24 décembre : le site du Sénat a mis trop de temps à répondre (votes, cadeaux) et l'AMF aussi. La dernière version valide reste en ligne ; à revoir le 25.
 - Mise à jour planifiée : première exécution « schedule » de GitHub constatée le 24 décembre 2026 à 16 h 39 UTC. Elle s'arrête en quelques secondes quand la collecte du jour est déjà faite. Vérifier le 25 qu'une collecte complète est partie seule (`gh run list --event schedule`).
 - AMF : le site répond « 503 » depuis le 23 décembre. La dernière version valide reste en ligne.
 

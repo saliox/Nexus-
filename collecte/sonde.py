@@ -58,11 +58,13 @@ def liens(h, motif):
     L = [[u, propre(html.unescape(re.sub('<[^>]+>', ' ', x)))[:140]] for u, x in re.findall(r'(?s)<a\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>', t)]
     return [x for x in L if re.search(motif, x[0] + ' ' + x[1], re.I) and len(x[1]) > 25][:7]
 
-PS, CJ = 'https://www.publicsenat.fr/actualites/', 'https://www.leclubdesjuristes.com/'
-PAGES = ['https://www.europe1.fr/node/73896', PS + 'politique/solere-mis-en-examen-pour-detournement-de-fonds-publics-et-trafic-d-influence', PS + 'politique/melenchon-condamne-a-trois-mois-avec-sursis-pour-la-perquisition-houleuse-a-lfi', PS + 'politique/perquisition-a-lfi-jean-luc-melenchon-condamne-a-trois-mois-de-prison-avec-sursis',
-    'https://www.jeanmarcmorandini.com/article-513985-affaire-des-mutuelles-de-bretagne-la-prescription-confirmee-par-la-cour-de-cassation-pas-de-nouveau-proces-pour-l-ex-president-de-l-assemblee-nationale-richard-ferrand.html', PS + 'politique/mutuelles-de-bretagne-ferrand-mis-en-examen-entend-rester-a-son-poste-145289', 'https://www.politis.fr/articles/2017/10/richard-ferrand-sauve-par-la-prescription-37753/',
-    'https://www.dalloz-actualite.fr/flash/perquisition-france-insoumise-jugement-condamnant-jean-luc-melenchon', 'https://france3-regions.franceinfo.fr/occitanie/gers/auch/840-000-euros-caches-a-l-etranger-juge-pour-fraude-fiscal-l-ex-senateur-du-gers-aymeri-de-montesquiou-fixe-sur-son-sort-ce-jeudi-3346396.html', PS + 'non-classe/dassault-condamne-a-5-ans-d-ineligibilite-et-2-millions-d-euros-d-amende-54125',
-    'https://www.publicsenat.fr/article/politique/l-ex-depute-alain-marsaud-condamne-pour-l-emploi-fictif-de-sa-fille-136451']
+PO = 'https://poligraph.fr/affaires'
+PAGES = ['https://www.france24.com/fr/info-en-continu/20260519-agression-et-harc%C3%A8lement-sexuels-fran%C3%A7ois-asselineau-renvoy%C3%A9-en-proc%C3%A8s', 'https://www.franceinfo.fr/politique/francois-asselineau/info-franceinfo-francois-asselineau-finalement-renvoye-devant-le-tribunal-correctionnel-notamment-pour-harcelement-sexuel-et-agressions-sexuelles-sur-deux-collaborateurs_8002061.html',
+    'https://www.lyoncapitale.fr/actualite/lyon-la-condamnation-pour-violences-du-depute-lfi-raphael-arnault-confirmee', 'https://www.lyonmag.com/article/148734/le-depute-lfi-raphael-arnault-definitivement-condamne-pour-violences-volontaires-en-reunion-a-lyon',
+    'https://www.france24.com/fr/info-en-continu/20211208-son-pourvoi-rejet%C3%A9-georges-tron-d%C3%A9finitivement-condamn%C3%A9-pour-viol-et-agressions-sexuelles', 'https://www.ici.fr/hauts-de-france/pas-de-calais-62/mort-de-27-migrants-dans-la-manche-la-cour-de-cassation-rejette-le-recours-des-militaires-8030900', 'https://www.ici.fr/hauts-de-france/pas-de-calais-62/calais/naufrage-de-31-migrants-dans-la-manche-en-novembre-2021-un-premier-proces-s-ouvre-ce-mardi-a-paris-7097772',
+    'https://www.lessentiel.lu/fr/story/nice-ciotti-balance-estrosi-a-la-justice-pour-ses-notes-de-frais-103634624', 'https://www.planet.fr/nice-enquete-ouverte-pour-detournement-de-fonds-publics-la-guerre-ciotti-estrosi-continue.2999270.817022.html',
+    'https://informations.handicap.fr/a-l-ex-ministre-d-abad-mis-en-examen-pour-tentative-de-viol-36709.php', 'http://www.gaullisme.fr/2018/03/27/chambres-a-gaz-qualifiees-de-detail-jean-marie-le-pen-definitivement-condamne/', 'https://www.france24.com/fr/info-en-continu/20221207-emploi-fictif-%C3%A0-l-assembl%C3%A9e-dix-mois-avec-sursis-pour-jean-christophe-lagarde-udi']
+FICHES = ['didier-robert-2-emplois-fictifs-de-la-region-reunion', 'franck-marlin-relaxe-dans-le-dossier-de-l-indemnite-versee-a-un-ancien-adjoint', 'sebastien-delogu-renvoi-en-correctionnelle-de-sebastien-delogu-pour-recel-de-vol-et-atteinte-a-la-vie-privee', 'relaxe-de-mathilde-hignet-dans-le-proces-en-diffamation-intente-par-le-canon-francais', 'isabelle-perigault-prise-illegale-interets-favoritisme-soubes-le-pouget']
 
 
 @essai
@@ -70,40 +72,53 @@ def pages():
     with ThreadPoolExecutor(5) as X: return dict(X.map(lambda h: (h, lu(h)), PAGES))
 
 
-@essai
-def recherches():
-    q = ['Lagarde emploi fictif appel', 'Solère procès', 'Dassault condamné', 'Huchon condamné', 'Tron condamné', 'Strauss-Kahn relaxe', 'Dray', 'Cambadélis', 'Abad', 'Hulot classement', 'Wauquiez enquête', 'Gaudin temps de travail', 'Pénicaud Business France', 'Asselineau', 'Dupont-Aignan condamné', 'Arnault condamné violences', 'Aliot condamné', 'Odoul', 'Rugy enquête', 'Rebsamen', 'Collomb enquête', 'Aubry mise en examen', 'Estrosi enquête', 'Ciotti enquête', 'Muselier', 'Payet', 'Annette Robert', 'Vergès', 'Placé Pocrain']
-    with ThreadPoolExecutor(4) as X: return dict(X.map(lambda n: (n, liens('https://www.publicsenat.fr/recherche?q=' + Q(n), '|'.join(w for w in n.split() if len(w) > 4)) or liens('https://www.leclubdesjuristes.com/?s=' + Q(n), n.split()[0])), q))
+def toile(h):
+    t = texte(telecharger(h, essais=1, delai=40)); return [[u, propre(html.unescape(re.sub('<[^>]+>', ' ', x)))[:200]] for u, x in re.findall(r'(?s)<a\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>', t)]
 
 
 @essai
-def jeux(): return tenter({q: (lambda q=q: dg(q, 5)) for q in ['circonscriptions législatives communes correspondance', 'délinquance enregistrée communale', 'contrôle sanitaire eau distribuée commune', 'accessibilité potentielle localisée médecins', 'personnes écrouées détenues statistique mensuelle', 'résultats élections européennes 2024 communes', 'résultats élection présidentielle 2022 communes', 'installations classées Seveso', 'résultats législatives 2024 bureaux de vote', 'agenda ministre rendez-vous', 'indemnités élus', 'police nationale effectifs']})
+def fiches(): return tenter({f: (lambda f=f: [lu(f'{PO}/{f}')[:3500], [x for x in toile(f'{PO}/{f}') if x[0].startswith('http') and 'poligraph' not in x[0]][:12]]) for f in FICHES})
 
 
 @essai
-def budget():
-    x = j('https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets?limit=60&where=' + Q('search("plf destination") or search("dépenses budget général état mission")') + '&select=dataset_id,metas')
-    return [d['dataset_id'] for d in x['results']]
+def pistes(): return tenter({n: (lambda n=n: [x for x in toile(f'{PO}?page={n}') if '/affaires/' in x[0]]) for n in range(1, 18)})
 
 
 @essai
-def budget2():
-    x = j('https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets?limit=100&where=' + Q('search("plf 2027")')); return [[d['dataset_id'], d.get('metas', {}).get('default', {}).get('title')] for d in x['results']]
-
-
-E = 'https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/'
-
-
-def es(q):
-    x = j(E + q); return [x['label'], x['updated'], {k: list(x['dimension'][k]['category']['index'])[-12:] for k in x['id']}, len(x['value']), dict(list(x['value'].items())[-6:])]
+def jeux(): return tenter({q: (lambda q=q: dg(q, 4)) for q in ['élections agrégées', 'élections européennes 2024', 'élection présidentielle 2022 résultats définitifs', 'élections législatives 2024 résultats définitifs', 'APL médecins généralistes', 'détenus prison', 'délinquance enregistrée communale', 'contrôle sanitaire eau', 'prénoms', 'comptes sécurité sociale']})
 
 
 @essai
-def eurostat():
-    return tenter({k: (lambda q=q: es(q)) for k, q in {
-        'cofog': 'gov_10a_exp?format=JSON&lang=fr&geo=FR&geo=EU27_2020&geo=DE&sector=S13&na_item=TE&unit=PC_GDP&sinceTimePeriod=2022', 'dette': 'gov_10dd_edpt1?format=JSON&lang=fr&sector=S13&na_item=GD&unit=PC_GDP&sinceTimePeriod=2023', 'deficit': 'gov_10dd_edpt1?format=JSON&lang=fr&sector=S13&na_item=B9&unit=PC_GDP&sinceTimePeriod=2023',
-        'chomage': 'une_rt_a?format=JSON&lang=fr&sex=T&age=Y15-74&unit=PC_ACT&sinceTimePeriod=2023', 'gini': 'ilc_di12?format=JSON&lang=fr&sinceTimePeriod=2022', 'pauvrete': 'ilc_li02?format=JSON&lang=fr&sex=T&age=TOTAL&unit=PC&indic_il=LI_R_MD60&sinceTimePeriod=2022', 'impots': 'gov_10a_taxag?format=JSON&lang=fr&sector=S13_S212&na_item=D2_D5_D91_D61_M_D995&unit=PC_GDP&sinceTimePeriod=2022',
-        'pib': 'nama_10_pc?format=JSON&lang=fr&na_item=B1GQ&unit=CP_PPS_EU27_2020_HAB&sinceTimePeriod=2023', 'salaire_f': 'sdg_05_20?format=JSON&lang=fr&sinceTimePeriod=2022', 'vie': 'demo_mlexpec?format=JSON&lang=fr&sex=T&age=Y_LT1&sinceTimePeriod=2022', 'prisons': 'crim_pris_cap?format=JSON&lang=fr&sinceTimePeriod=2021', 'homicides': 'crim_off_cat?format=JSON&lang=fr&iccs=ICCS0101&unit=P_HTHAB&sinceTimePeriod=2021', 'inflation': 'prc_hicp_aind?format=JSON&lang=fr&coicop=CP00&unit=RCH_A_AVG&sinceTimePeriod=2023', 'femmes': 'sdg_05_50?format=JSON&lang=fr&sinceTimePeriod=2024', 'asile': 'migr_asyappctza?format=JSON&lang=fr&citizen=EXT_EU27_2020&applicant=FRST&sex=T&age=TOTAL&sinceTimePeriod=2023', 'corr': 'sdg_16_50?format=JSON&lang=fr&sinceTimePeriod=2022'}.items()})
+def eau():
+    x = j('https://www.data.gouv.fr/api/1/datasets/5cf8d9ed8b4c4110294c841d/'); L = [[r['title'], r['format'], (r.get('filesize') or 0) // 10**6, r['url']] for r in x['resources']]; out = {'liste': L[:9]}
+    b = telecharger(next(u[3] for u in L if '2025' in u[0] and u[1] == 'zip'), delai=400); z = zipfile.ZipFile(io.BytesIO(b)); out['noms'] = [[i.filename, i.file_size // 10**6] for i in z.infolist()]
+    for i in z.infolist():
+        with z.open(i) as f: out[i.filename] = [f.readline().decode('utf-8', 'replace')[:900] for _ in range(3)]
+        if len(out) > 8: break
+    return out
+
+
+@essai
+def delits():
+    x = j('https://www.data.gouv.fr/api/1/datasets/621df2954fa5a3b5a023e23c/'); L = [[r['title'], r['format'], (r.get('filesize') or 0) // 10**6, r['url']] for r in x['resources']]; out = {'liste': L}
+    for r in L:
+        if r[1] in ('csv', 'csv.gz', 'gz') or '.csv' in r[3]:
+            b = telecharger(r[3], delai=300); b = gzip.decompress(b) if b[:2] == b'\x1f\x8b' else b; t = b[:3000].decode('utf-8', 'replace'); out[r[0]] = [len(b) // 10**6, t.split('\n')[:4]]
+            if 'ommunale' in r[0] or 'COM' in r[0]: R = csv.DictReader(io.StringIO(b.decode('utf-8', 'replace')), delimiter=';'); out['falaise'] = [l for l in R if '14258' in l.values()][-20:]
+    return out
+
+
+@essai
+def circo():
+    import openpyxl
+    x = j('https://www.data.gouv.fr/api/1/datasets/5369a160a3a729239d2065bc/'); u = next(r['url'] for r in x['resources'] if r['format'] == 'xlsx'); w = openpyxl.load_workbook(io.BytesIO(telecharger(u)), read_only=True); return {s.title: [[c for c in l] for l in list(s.iter_rows(values_only=True))[:5]] for s in w}
+
+
+@essai
+def insee2():
+    out = {}
+    for ids in ('001710986', '010777621', '010777616', '001565195', '000822484', '001763852', '010751378', '001686743'): out[ids] = tenter({'x': lambda: bdm(ids, '2025')[-700:]})
+    return out
 
 
 def lancer(g):
@@ -114,4 +129,4 @@ def lancer(g):
 
 
 with ThreadPoolExecutor(7) as x: list(x.map(lancer, P))
-open('sonde.json', 'w').write('{}'); print(json.dumps(S, ensure_ascii=False, indent=1))
+open('sonde.json', 'w').write('{}'); print(json.dumps(S, ensure_ascii=False, indent=1, default=str))

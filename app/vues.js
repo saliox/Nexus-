@@ -5,14 +5,14 @@ const $ = s => document.querySelector(s), va = id => '#/fiche/' + encodeURICompo
 const quand = d => d.length > 7 ? jour(d).replace(/ \d{4}$/, '') : d.length > 4 ? jour(d + '-01').replace(/^1er /, '').replace(/ \d{4}$/, '') : '';
 
 /* ---------- frise ---------- */
-const GENRES = { '': ['Tout'], affaire: ['Affaires', 'do'], sanction: ['Sanctions', 'do'], convention: ['Conventions judiciaires', 'do'], loi: ['Lois', 'vo'], gouvernement: ['Gouvernements', 'in'], election: ['Présidentielle', 'pe'], force: ['Usage de la force', 'fo'] };
+const GENRES = { '': ['Tout'], affaire: ['Affaires', 'do'], sanction: ['Sanctions', 'do'], convention: ['Conventions judiciaires', 'do'], loi: ['Lois', 'vo'], gouvernement: ['Gouvernements', 'in'], election: ['Présidentielle', 'pe'], referendum: ['Référendums', 'vo'], force: ['Usage de la force', 'fo'] };
 export async function dates(o, p) {
   o.poser('<h1 tabindex="-1">Dates</h1><p class="squelette">Chargement…</p>');
   const encore = o.actuel(), E = await o.lire('dates.json'), g = p.get('g') || '', src = [await o.releve(['concurrence', 'votes', 'gouvernement'])]; if (!encore()) return;
   const L = E.filter(e => g ? e[1] === g : e[1] !== 'loi' || e[3][4] >= 100), auj = new Date().toISOString().slice(0, 10), venir = L.filter(e => e[0] > auj).reverse(), A = new Map(); for (const e of L) if (e[0] <= auj) { const a = e[0].slice(0, 4); if (!A.has(a)) A.set(a, []); A.get(a).push(e); }
   const texte = e => e[1] === 'convention' ? `Poursuites éteintes contre paiement${e[3][1] ? ` : ${euros(e[3][1])}` : ''}. Ce n’est pas une condamnation` : e[1] === 'sanction' ? `${o.plusieurs(e[3][0], 'entreprise sanctionnée', 'entreprises sanctionnées')}${e[3][1] ? `, ${euros(e[3][1])} au total avant recours éventuel` : '. Montant dans la décision'}` : e[1] === 'loi' ? `${e[3][0] ? 'Adopté' : 'Rejeté'} par l’Assemblée : ${nb(e[3][1])} pour, ${nb(e[3][2])} contre, ${nb(e[3][3])} ${e[3][3] > 1 ? 'abstentions' : 'abstention'}` : e[1] === 'gouvernement' ? 'Formation du gouvernement' : e[3];
   const evt = e => `<li class="p-${GENRES[e[1]][1]}"><h3><a href="${e[4]}">${esc(maj(e[2]))}</a></h3><p>${quand(e[0]) ? `<b>${quand(e[0])}</b>. ` : ''}${esc(texte(e))}</p></li>`, an = ([a, T]) => `<li><h2 class="an">${a}</h2><ol class="ev">${T.map(evt).join('')}</ol></li>`, T = [...A];
-  o.poser(`<h1 tabindex="-1">Dates</h1><p class="intro">Affaires, sanctions, lois, gouvernements et élections, année par année.</p>
+  o.poser(`<h1 tabindex="-1">Dates</h1><p class="intro">Affaires, sanctions, lois, référendums, gouvernements et élections, année par année.</p>
     <nav class="sommaire" aria-label="Filtrer la frise"><ul>${Object.entries(GENRES).map(([k, v]) => `<li><a href="#/dates${k ? '?g=' + k : ''}"${k === g ? ' aria-current="true"' : ''}>${v[0]}</a></li>`).join('')}</ul></nav>
     ${venir.length ? `<ol class="frise"><li><h2 class="an venir">À venir</h2><ol class="ev">${venir.map(evt).join('')}</ol></li></ol>` : ''}<ol class="frise" id="fr"></ol><button class="bouton creux" type="button" id="pf">Années précédentes</button>
     <p class="src">Sources : ${src}, et les sources de chaque dossier. ${g ? '' : 'Dans cette vue, seules les lois débattues avec au moins cent scrutins publics sont affichées. '}Chaque ligne ouvre sa fiche, avec les documents.</p>`);

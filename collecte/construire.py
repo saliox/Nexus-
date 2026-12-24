@@ -5,7 +5,7 @@ from difflib import SequenceMatcher
 from datetime import date
 from pathlib import Path
 
-import ademe, agenda, amendements, amendements_senat, amf, arcom, art49, assemblee, associations, bruxelles, cadeaux, campagnes, carte, cjip, cnil, concurrence, conseil, constit, declarations, elections, elus_locaux, entreprises, europe, europe_votes, exception, gouvernement, influence, initiatives, interets, lisible, lobbying, marches, medias, mises_au_point, parole, parrainages, particuliers, partis, petitions, presidentielle, presse, questions, recours, relier, relier_elus, relier_programmes, relier_registres, relier_textes, reserve, senat, senat_votes, sondages, verifications, votes
+import ademe, agenda, amendements, amendements_senat, amf, arcom, art49, assemblee, associations, bruxelles, cadeaux, campagnes, carte, cjip, cnil, concurrence, conseil, constit, declarations, elections, elus_locaux, entreprises, europe, europe_votes, exception, gouvernement, influence, initiatives, interets, lisible, lobbying, marches, medias, mises_au_point, parole, parrainages, particuliers, partis, petitions, presidentielle, presse, questions, recours, relier, relier_elus, relier_programmes, relier_referendums, relier_registres, relier_textes, reserve, senat, senat_votes, sondages, verifications, votes
 from commun import iso, maintenant, norm, propre, slug, titre_nom
 
 RACINE = Path(__file__).resolve().parents[1]
@@ -706,7 +706,7 @@ def carte_elus(F, rec):
     print('carte :', len(C), 'contours,', sum(map(len, E.values())), 'élus placés,', {n: len(L) for n, L in ailleurs.items()})
 
 
-def dates(F, rel, V, P27, force):
+def dates(F, rel, V, P27, force, refs=()):
     """Frise : une ligne par événement daté, avec sa fiche. [date, genre, titre, texte, lien]"""
     E = []
     for id, f in F.items():
@@ -723,6 +723,8 @@ def dates(F, rel, V, P27, force):
             E.append([v[1], 'loi', sujet_loi(l[1])[:140], [v[2], v[3], v[4], v[5], l[2]], f'#/vote/{l[0]}-{v[0]}'])
     for p in force['parties']:
         for d in p.get('decisions', []): E.append([d['d'], 'force', f"{d['nom']} : {d['issue'].lower()}", d['t'], '#/force?p=cedh'])
+    for n in refs or ():
+        E.append([n['date'], 'referendum', 'Référendum : ' + (n.get('nom') or 'objet à venir'), f"{'Oui' if n['oui'] > 50 else 'Non'} à {str(max(n['oui'], 100 - n['oui']).__round__(1)).replace('.', ',')} %. Abstention : {str(round(n['abst'], 1)).replace('.', ',')} %", '#/referendums?d=' + n['date']])
     if P27:
         for d, t in P27['calendrier']['dates']: E.append([d, 'election', 'Présidentielle 2027', t, '#/presidentielle'])
     ecrire(SORTIE / 'dates.json', sorted(E, key=lambda e: (e[0], e[1], e[2]), reverse=True))
@@ -753,6 +755,7 @@ def principal():
     relier_elus.interets(F, R, rec, dico, poser); relier_elus.locaux(F, rec, dico, poser); relier_elus.reserve(F, annuaire(F), trouver, alias, rec, dico, poser); relier_elus.presences(F, alias, rec)
     nommer = lambda n: lisible.lisible(n, dico)
     relier_textes.constitution(F, annuaire(F), rec, V, lois, poser); relier_programmes.libertes(F, V, {c[0]: [c[1], c[3], c[4]] for c in (attente.get('constitution.json') or {}).get('lois', [])}, poser); relier_textes.presse(F, rec, nommer, poser); relier_textes.associations(F, rec, nommer, poser); relier_textes.conseil(F, rec, nommer, poser); relier_textes.exception(rec, poser); relier_textes.amendements(F, alias, rec, nommer, poser)
+    refs = relier_referendums.referendums(F, alias, rec, poser)
     relier_registres.elections(F, rec, poser); relier_registres.initiatives(F, alias, rec, poser, part); relier_registres.deports(F, alias, rec, poser); relier_registres.ademe(F, rec, nommer, poser); relier_registres.bruxelles(F, rec, poser, nommer); relier_registres.petitions(rec, poser)
     R = consolider([r for r in R if r[0] in F and r[2] in F])
     for x in json.loads((RACINE / 'redaction' / 'fuites.json').read_text(encoding='utf-8'))['lignes']:
@@ -849,7 +852,7 @@ def principal():
     if P27: ecrire(SORTIE / 'presidentielle.json', P27)
     ecrire(SORTIE / 'verifications.json', {'lignes': verifs, 'types': {v[0]: F[v[0]]['t'] for v in verifs if v[0]}, 'noms': {v[0]: F[v[0]]['n'] for v in verifs if v[0]}})
     ecrire(SORTIE / 'accueil.json', accueil(F, rel, poids, tab_sondages, V, stats, P27, force, verifs))
-    eventail(F, rel, poids, tab_sondages, V, P27, force, verifs); carte_elus(F, rec); dates(F, rel, V, P27, force); indicateurs(F, rel)
+    eventail(F, rel, poids, tab_sondages, V, P27, force, verifs); carte_elus(F, rec); dates(F, rel, V, P27, force, refs); indicateurs(F, rel)
     ecrire(SORTIE / 'etat.json', {'construit': maintenant(), 'sources': list(etat.values()), 'stats': stats, 'sources_dossiers': sources, 'verifies': None})
     taille = sum(p.stat().st_size for p in SORTIE.rglob('*') if p.is_file())
     print(json.dumps({'fiches': stats['fiches'], 'relations': stats['relations'], 'total_relations': len(R), 'activites': stats['activites'], 'fusions': len(alias), 'grandes': gros, 'Mo': round(taille / 1e6, 1)}, ensure_ascii=False))

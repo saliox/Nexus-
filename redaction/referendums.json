@@ -1,0 +1,817 @@
+{
+ "lu_le": "2026-12-24",
+ "sources": {
+  "cc": {
+   "titre": "Tableau des référendums de la Ve République",
+   "editeur": "Conseil constitutionnel",
+   "url": "https://www.conseil-constitutionnel.fr/referendum-sous-la-ve-republique/tableau-recapitulatif-des-referendums-de-la-veme-republique",
+   "nature": "officiel",
+   "lecture": "entier",
+   "consulte_le": "2026-12-24"
+  },
+  "vp": {
+   "titre": "Les référendums de la Ve République et leurs résultats",
+   "editeur": "Vie publique",
+   "url": "https://www.vie-publique.fr/fiches/23970-les-referendums-de-la-ve-republique-et-leurs-resultats",
+   "nature": "officiel",
+   "lecture": "entier",
+   "consulte_le": "2026-12-24"
+  },
+  "cst": {
+   "titre": "Constitution, articles 11 et 89",
+   "editeur": "Conseil constitutionnel",
+   "url": "https://www.conseil-constitutionnel.fr/le-bloc-de-constitutionnalite/texte-integral-de-la-constitution-du-4-octobre-1958-en-vigueur",
+   "nature": "officiel",
+   "lecture": "entier",
+   "consulte_le": "2026-12-24"
+  },
+  "c62": {
+   "titre": "Décision n° 62-20 DC du 6 novembre 1962",
+   "editeur": "Conseil constitutionnel",
+   "url": "https://www.conseil-constitutionnel.fr/decision/1962/6220DC.htm",
+   "nature": "officiel",
+   "lecture": "extrait",
+   "consulte_le": "2026-12-24"
+  },
+  "lis": {
+   "titre": "Révision de 2008 avant le traité de Lisbonne",
+   "editeur": "Assemblée nationale",
+   "url": "https://www.assemblee-nationale.fr/dyn/congres/revisions-constitution/traite-de-lisbonne-2008",
+   "nature": "officiel",
+   "lecture": "extrait",
+   "consulte_le": "2026-12-24"
+  },
+  "lis2": {
+   "titre": "Séance du 7 février 2008",
+   "editeur": "Sénat",
+   "url": "https://www.senat.fr/cra/s20080207/s20080207_7.html",
+   "nature": "officiel",
+   "lecture": "extrait",
+   "consulte_le": "2026-12-24"
+  },
+  "po": {
+   "titre": "Annexes d’un livre sur le référendum, 2019",
+   "editeur": "Presses de Sciences Po",
+   "url": "https://www.pressesdesciencespo.fr/resources/titles/27246100996600/extras/Referendum_Annexes237.pdf",
+   "nature": "etude",
+   "lecture": "entier",
+   "consulte_le": "2026-12-24"
+  },
+  "wref": {
+   "titre": "Référendum en France, liste depuis 1793",
+   "editeur": "Wikipédia",
+   "url": "https://fr.wikipedia.org/wiki/R%C3%A9f%C3%A9rendum_en_France",
+   "nature": "media",
+   "lecture": "extrait",
+   "consulte_le": "2026-12-24"
+  },
+  "an46": {
+   "titre": "1945-1946, référendums pour une nouvelle Constitution",
+   "editeur": "Assemblée nationale",
+   "url": "https://www.assemblee-nationale.fr/dyn/histoire-et-patrimoine/deuxieme-guerre-mondiale/referendum-pour-une-nouvelle-constitution-assemblees-nationales-constituantes",
+   "nature": "officiel",
+   "lecture": "entier",
+   "consulte_le": "2026-12-24"
+  },
+  "pou": {
+   "titre": "Le référendum, angle mort du républicanisme à la française",
+   "editeur": "Revue Pouvoirs, n° 175",
+   "url": "https://shs.cairn.info/article/POUV_175_0057",
+   "nature": "etude",
+   "lecture": "extrait",
+   "consulte_le": "2026-12-24"
+  },
+  "nc98": {
+   "titre": "Rapport n° 2612",
+   "editeur": "Assemblée nationale",
+   "url": "https://www.assemblee-nationale.fr/dyn/docs/RAPPANR5L15B2612.raw",
+   "nature": "officiel",
+   "lecture": "extrait",
+   "consulte_le": "2026-12-24"
+  },
+  "nc98s": {
+   "titre": "Étude d’impact sur la Nouvelle-Calédonie",
+   "editeur": "Sénat",
+   "url": "https://www.senat.fr/leg/etudes-impact/pjl14-402-ei/pjl14-402-ei.html",
+   "nature": "officiel",
+   "lecture": "extrait",
+   "consulte_le": "2026-12-24"
+  },
+  "may00": {
+   "titre": "Rapport n° 490 (2008-2009)",
+   "editeur": "Sénat",
+   "url": "https://www.senat.fr/rap/l08-490/l08-4906.html",
+   "nature": "officiel",
+   "lecture": "extrait",
+   "consulte_le": "2026-12-24"
+  },
+  "cor": {
+   "titre": "Rapport d’information n° 1466",
+   "editeur": "Assemblée nationale",
+   "url": "https://www.assemblee-nationale.fr/dyn/opendata/RINFANR5L17B1466.html",
+   "nature": "officiel",
+   "lecture": "extrait",
+   "consulte_le": "2026-12-24"
+  },
+  "ant": {
+   "titre": "Rapport n° 3555",
+   "editeur": "Assemblée nationale",
+   "url": "https://www.assemblee-nationale.fr/13/rapports/r3555.asp",
+   "nature": "officiel",
+   "lecture": "extrait",
+   "consulte_le": "2026-12-24"
+  },
+  "sxm": {
+   "titre": "Réponse à la question n° 5779",
+   "editeur": "Assemblée nationale",
+   "url": "https://questions.assemblee-nationale.fr/dyn/12/questions/QANR5L12QE5779",
+   "nature": "officiel",
+   "lecture": "extrait",
+   "consulte_le": "2026-12-24"
+  },
+  "may09": {
+   "titre": "Résultats proclamés le 29 mars 2009",
+   "editeur": "Journal officiel",
+   "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000020480585",
+   "nature": "officiel",
+   "lecture": "extrait",
+   "consulte_le": "2026-12-24"
+  },
+  "may09s": {
+   "titre": "Rapport sur le budget de l’outre-mer",
+   "editeur": "Sénat",
+   "url": "https://www.senat.fr/rap/a09-106-7/a09-106-7_mono.html",
+   "nature": "officiel",
+   "lecture": "extrait",
+   "consulte_le": "2026-12-24"
+  },
+  "guy": {
+   "titre": "Résultats proclamés le 25 janvier 2010, Guyane",
+   "editeur": "Journal officiel",
+   "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000021764055",
+   "nature": "officiel",
+   "lecture": "entier",
+   "consulte_le": "2026-12-24"
+  },
+  "mar": {
+   "titre": "Résultats proclamés le 24 janvier 2010, Martinique",
+   "editeur": "Journal officiel",
+   "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000021764050/",
+   "nature": "officiel",
+   "lecture": "entier",
+   "consulte_le": "2026-12-24"
+  },
+  "als": {
+   "titre": "Référendum du 7 avril 2013, résultats",
+   "editeur": "Ministère de l’Intérieur",
+   "url": "https://www.data.gouv.fr/datasets/referendum-du-7-avril-2013-alsace-resultats-572264",
+   "nature": "officiel",
+   "lecture": "entier",
+   "consulte_le": "2026-12-24"
+  },
+  "wloc": {
+   "titre": "Résultats des consultations et référendums locaux",
+   "editeur": "Wikipédia",
+   "url": "https://fr.wikipedia.org/wiki/R%C3%A9sultats_des_consultations_et_r%C3%A9f%C3%A9rendums_locaux_en_France",
+   "nature": "media",
+   "lecture": "extrait",
+   "consulte_le": "2026-12-24"
+  },
+  "f24": {
+   "titre": "Notre-Dame-des-Landes : le « oui » s’impose",
+   "editeur": "France 24",
+   "url": "https://www.france24.com/fr/20160626-notre-dame-landes-environnement-referendum-aeroport-resultats-ayrault-valls",
+   "nature": "media",
+   "lecture": "extrait",
+   "consulte_le": "2026-12-24"
+  },
+  "wndl": {
+   "titre": "Projet d’aéroport du Grand Ouest",
+   "editeur": "Wikipédia",
+   "url": "https://fr.wikipedia.org/wiki/Projet_d%27a%C3%A9roport_du_Grand_Ouest",
+   "nature": "media",
+   "lecture": "extrait",
+   "consulte_le": "2026-12-24"
+  },
+  "nc18": {
+   "titre": "Résultats du 4 novembre 2018",
+   "editeur": "Ministère de l’Intérieur",
+   "url": "https://www.interieur.gouv.fr/Elections/Les-resultats/Locales/Resultats-de-la-consultation-des-electeurs-de-la-Nouvelle-Caledonie-du-4-novembre-2018",
+   "nature": "officiel",
+   "lecture": "extrait",
+   "consulte_le": "2026-12-24"
+  },
+  "nc20": {
+   "titre": "Résultats de 2018 et 2020, commune par commune",
+   "editeur": "Outre-mer La 1ère",
+   "url": "https://la1ere.franceinfo.fr/nouvellecaledonie/carte-interactive-referendum-en-nouvelle-caledonie-retrouvez-les-resultats-de-2018-et-2020-commune-par-commune-1150609.html",
+   "nature": "media",
+   "lecture": "extrait",
+   "consulte_le": "2026-12-24"
+  },
+  "nc21": {
+   "titre": "Résultats proclamés, 12 décembre 2021",
+   "editeur": "Journal officiel",
+   "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000044500674",
+   "nature": "officiel",
+   "lecture": "entier",
+   "consulte_le": "2026-12-24"
+  },
+  "adp": {
+   "titre": "Déclaration du 26 mars 2020",
+   "editeur": "Conseil constitutionnel",
+   "url": "https://www.conseil-constitutionnel.fr/decision/2020/201918RIP.htm",
+   "nature": "officiel",
+   "lecture": "entier",
+   "consulte_le": "2026-12-24"
+  }
+ },
+ "nationaux": [
+  {
+   "date": "2005-05-29",
+   "nom": "Constitution européenne",
+   "quoi": "Approuver ou non le traité établissant une Constitution pour l’Europe.",
+   "president": [
+    "pe-916",
+    "Jacques Chirac"
+   ],
+   "pm": [
+    "senat-95059Q",
+    "Jean-Pierre Raffarin"
+   ],
+   "suite": [
+    {
+     "t": "Le traité est rejeté. Le gouvernement de Jean-Pierre Raffarin est remplacé, Jacques Chirac reste président.",
+     "s": [
+      "vp"
+     ]
+    },
+    {
+     "t": "En février 2008, le Parlement révise la Constitution, puis examine un autre traité européen, celui de Lisbonne. Il n’y a pas eu de nouveau référendum.",
+     "s": [
+      "lis",
+      "lis2",
+      "cc"
+     ]
+    }
+   ],
+   "pct": null
+  },
+  {
+   "date": "2000-09-24",
+   "nom": "Mandat de cinq ans",
+   "quoi": "Passer le mandat du président de la République de sept à cinq ans.",
+   "president": [
+    "pe-916",
+    "Jacques Chirac"
+   ],
+   "pm": [
+    "pe-1715",
+    "Lionel Jospin"
+   ],
+   "suite": [
+    {
+     "t": "Le mandat dure cinq ans depuis cette réforme.",
+     "s": [
+      "vp"
+     ]
+    },
+    {
+     "t": "C’est le référendum où l’abstention a été la plus forte : sept électeurs sur dix.",
+     "s": [
+      "cc"
+     ]
+    }
+   ],
+   "pct": null
+  },
+  {
+   "date": "1992-09-20",
+   "nom": "Traité de Maastricht",
+   "quoi": "Approuver ou non le traité qui crée l’Union européenne.",
+   "president": [
+    "senat-000379",
+    "François Mitterrand"
+   ],
+   "pm": [
+    "min-pierre-beregovoy",
+    "Pierre Bérégovoy"
+   ],
+   "suite": [
+    {
+     "t": "Le oui gagne de justesse et le traité est ratifié.",
+     "s": [
+      "vp"
+     ]
+    }
+   ],
+   "pct": null
+  },
+  {
+   "date": "1988-11-06",
+   "nom": "Nouvelle-Calédonie",
+   "quoi": "Donner un nouveau statut à la Nouvelle-Calédonie, après les accords de Matignon.",
+   "president": [
+    "senat-000379",
+    "François Mitterrand"
+   ],
+   "pm": [
+    "senat-95064M",
+    "Michel Rocard"
+   ],
+   "suite": [
+    {
+     "t": "Le nouveau statut est adopté.",
+     "s": [
+      "vp"
+     ]
+    }
+   ],
+   "pct": null
+  },
+  {
+   "date": "1972-04-23",
+   "nom": "Europe élargie",
+   "quoi": "Accepter l’entrée du Royaume-Uni, du Danemark, de l’Irlande et de la Norvège dans la Communauté européenne.",
+   "president": [
+    "min-georges-pompidou",
+    "Georges Pompidou"
+   ],
+   "pm": [
+    "min-jacques-chaban-delmas",
+    "Jacques Chaban-Delmas"
+   ],
+   "suite": [
+    {
+     "t": "L’élargissement est accepté. La Norvège, finalement, n’est pas entrée.",
+     "s": [
+      "vp",
+      "po"
+     ]
+    }
+   ],
+   "pct": null
+  },
+  {
+   "date": "1969-04-27",
+   "nom": "Régions et Sénat",
+   "quoi": "Créer des régions et réformer le Sénat.",
+   "president": [
+    "min-charles-de-gaulle",
+    "Charles de Gaulle"
+   ],
+   "pm": [
+    "senat-59529V",
+    "Maurice Couve de Murville"
+   ],
+   "suite": [
+    {
+     "t": "Le non gagne. Charles de Gaulle démissionne, et le président du Sénat, Alain Poher, assure l’intérim à partir du 28 avril.",
+     "s": [
+      "vp"
+     ]
+    }
+   ],
+   "pct": null
+  },
+  {
+   "date": "1962-10-28",
+   "nom": "Élection du président",
+   "quoi": "Faire élire le président de la République directement par les citoyens.",
+   "president": [
+    "min-charles-de-gaulle",
+    "Charles de Gaulle"
+   ],
+   "pm": [
+    "min-georges-pompidou",
+    "Georges Pompidou"
+   ],
+   "suite": [
+    {
+     "t": "Le oui gagne. La méthode a été très critiquée : la Constitution prévoit une autre procédure, l’article 89, pour la modifier.",
+     "s": [
+      "vp"
+     ]
+    },
+    {
+     "t": "Le Conseil constitutionnel s’est déclaré incompétent pour juger une loi votée par référendum.",
+     "s": [
+      "c62"
+     ]
+    }
+   ],
+   "pct": null
+  },
+  {
+   "date": "1962-04-08",
+   "nom": "Accords d’Évian",
+   "quoi": "Approuver les accords d’Évian sur l’indépendance de l’Algérie.",
+   "president": [
+    "min-charles-de-gaulle",
+    "Charles de Gaulle"
+   ],
+   "pm": [
+    "pe-888",
+    "Michel Debré"
+   ],
+   "suite": [
+    {
+     "t": "C’est le oui le plus large depuis 1958.",
+     "s": [
+      "cc"
+     ]
+    }
+   ],
+   "pct": null
+  },
+  {
+   "date": "1961-01-08",
+   "nom": "Avenir de l’Algérie",
+   "quoi": "Laisser les habitants de l’Algérie choisir leur avenir.",
+   "president": [
+    "min-charles-de-gaulle",
+    "Charles de Gaulle"
+   ],
+   "pm": [
+    "pe-888",
+    "Michel Debré"
+   ],
+   "suite": [
+    {
+     "t": "Le vote suivant, en avril 1962, porte sur les accords d’Évian.",
+     "s": [
+      "cc"
+     ]
+    }
+   ],
+   "pct": null
+  },
+  {
+   "date": "1958-09-28",
+   "nom": "Constitution de la Ve République",
+   "quoi": "Approuver la Constitution actuelle.",
+   "president": [
+    "",
+    "René Coty"
+   ],
+   "pm": [
+    "min-charles-de-gaulle",
+    "Charles de Gaulle"
+   ],
+   "suite": [
+    {
+     "t": "La Ve République commence. C’est le référendum où l’abstention a été la plus faible.",
+     "s": [
+      "cc"
+     ]
+    }
+   ],
+   "pct": [
+    19.37,
+    82.6,
+    17.4
+   ]
+  }
+ ],
+ "avant": [
+  [
+   "13 octobre 1946",
+   "Constitution de la IVe République, second projet",
+   53.2,
+   67.6,
+   [
+    "po",
+    "an46",
+    "wref"
+   ]
+  ],
+  [
+   "5 mai 1946",
+   "Constitution de la IVe République, premier projet",
+   47.2,
+   79.6,
+   [
+    "po",
+    "wref"
+   ]
+  ],
+  [
+   "21 octobre 1945",
+   "Limiter les pouvoirs de l’Assemblée constituante",
+   66.5,
+   79.1,
+   [
+    "po",
+    "an46",
+    "wref"
+   ]
+  ],
+  [
+   "21 octobre 1945",
+   "Écrire une nouvelle Constitution",
+   96.4,
+   79.1,
+   [
+    "po",
+    "an46",
+    "wref"
+   ]
+  ],
+  [
+   "8 mai 1870",
+   "Réformes du Second Empire",
+   82.4,
+   83.5,
+   [
+    "po",
+    "wref"
+   ]
+  ],
+  [
+   "21 et 22 novembre 1852",
+   "Louis-Napoléon Bonaparte devient empereur",
+   96.9,
+   79.7,
+   [
+    "po",
+    "wref"
+   ]
+  ],
+  [
+   "20 et 21 décembre 1851",
+   "Pouvoirs donnés à Louis-Napoléon Bonaparte",
+   92.1,
+   79.7,
+   [
+    "po",
+    "wref"
+   ]
+  ],
+  [
+   "31 mai 1815",
+   "Constitution des Cent-Jours",
+   99.7,
+   18.8,
+   [
+    "po",
+    "wref"
+   ]
+  ],
+  [
+   "6 novembre 1804",
+   "Empire héréditaire pour les Bonaparte",
+   99.9,
+   43.3,
+   [
+    "po",
+    "wref"
+   ]
+  ],
+  [
+   "2 août 1802",
+   "Napoléon Bonaparte consul à vie",
+   99.7,
+   51.2,
+   [
+    "po",
+    "wref"
+   ]
+  ],
+  [
+   "7 février 1800",
+   "Constitution de l’an VIII",
+   99.9,
+   43.1,
+   [
+    "po",
+    "wref"
+   ]
+  ],
+  [
+   "Septembre 1795",
+   "Constitution de l’an III",
+   95.6,
+   13.7,
+   [
+    "po",
+    "wref"
+   ]
+  ],
+  [
+   "Août 1795",
+   "Réélire les deux tiers des députés sortants",
+   63.8,
+   3.8,
+   [
+    "po",
+    "wref"
+   ]
+  ],
+  [
+   "4 août 1793",
+   "Constitution de l’an I",
+   99.3,
+   26.7,
+   [
+    "po",
+    "wref"
+   ]
+  ]
+ ],
+ "territoires": [
+  [
+   "2021-12-12",
+   "Nouvelle-Calédonie",
+   "Devenir indépendante, troisième vote",
+   3.5,
+   43.87,
+   "Les partis indépendantistes avaient appelé à ne pas voter.",
+   [
+    "nc21"
+   ]
+  ],
+  [
+   "2020-10-04",
+   "Nouvelle-Calédonie",
+   "Devenir indépendante, deuxième vote",
+   46.74,
+   85.69,
+   null,
+   [
+    "nc20",
+    "nc21"
+   ]
+  ],
+  [
+   "2018-11-04",
+   "Nouvelle-Calédonie",
+   "Devenir indépendante, premier vote",
+   43.33,
+   81.01,
+   null,
+   [
+    "nc18",
+    "nc21"
+   ]
+  ],
+  [
+   "2016-06-26",
+   "Loire-Atlantique",
+   "Construire l’aéroport de Notre-Dame-des-Landes",
+   55.17,
+   51.08,
+   "Le gouvernement abandonne quand même le projet le 17 janvier 2018.",
+   [
+    "f24",
+    "wndl"
+   ]
+  ],
+  [
+   "2013-04-07",
+   "Alsace",
+   "Fusionner la région et les deux départements",
+   57.65,
+   35.96,
+   "Le projet est rejeté : il fallait l’accord des deux départements, et le Haut-Rhin a voté non à 55,7 %.",
+   [
+    "als",
+    "wloc"
+   ]
+  ],
+  [
+   "2010-01-24",
+   "Martinique",
+   "Réunir le département et la région",
+   68.33,
+   35.78,
+   null,
+   [
+    "mar"
+   ]
+  ],
+  [
+   "2010-01-24",
+   "Guyane",
+   "Réunir le département et la région",
+   57.49,
+   27.42,
+   null,
+   [
+    "guy",
+    "ant"
+   ]
+  ],
+  [
+   "2010-01-10",
+   "Martinique",
+   "Devenir une collectivité plus autonome",
+   20.69,
+   55.32,
+   "Une autre question est posée deux semaines plus tard.",
+   [
+    "ant"
+   ]
+  ],
+  [
+   "2010-01-10",
+   "Guyane",
+   "Devenir une collectivité plus autonome",
+   29.78,
+   48.16,
+   "Une autre question est posée deux semaines plus tard.",
+   [
+    "ant"
+   ]
+  ],
+  [
+   "2009-03-29",
+   "Mayotte",
+   "Devenir un département",
+   95.24,
+   61.37,
+   null,
+   [
+    "may09",
+    "may09s"
+   ]
+  ],
+  [
+   "2003-12-07",
+   "Saint-Barthélemy",
+   "Se séparer de la Guadeloupe",
+   95.51,
+   null,
+   null,
+   [
+    "sxm"
+   ]
+  ],
+  [
+   "2003-12-07",
+   "Saint-Martin",
+   "Se séparer de la Guadeloupe",
+   76.17,
+   null,
+   null,
+   [
+    "sxm"
+   ]
+  ],
+  [
+   "2003-12-07",
+   "Guadeloupe",
+   "Réunir le département et la région",
+   27.02,
+   50.34,
+   null,
+   [
+    "ant"
+   ]
+  ],
+  [
+   "2003-12-07",
+   "Martinique",
+   "Réunir le département et la région",
+   49.52,
+   43.94,
+   null,
+   [
+    "ant"
+   ]
+  ],
+  [
+   "2003-07-06",
+   "Corse",
+   "Créer une collectivité unique",
+   49,
+   null,
+   null,
+   [
+    "cor"
+   ]
+  ],
+  [
+   "2000-07-02",
+   "Mayotte",
+   "Accord sur l’avenir de l’île",
+   72.94,
+   null,
+   null,
+   [
+    "may00"
+   ]
+  ],
+  [
+   "1998-11-08",
+   "Nouvelle-Calédonie",
+   "Accord de Nouméa",
+   71.86,
+   74.24,
+   null,
+   [
+    "nc98",
+    "nc98s"
+   ]
+  ]
+ ]
+}

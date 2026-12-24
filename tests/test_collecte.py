@@ -369,6 +369,15 @@ class Deuxieme(unittest.TestCase):
         self.assertEqual(lire(['les Armateurs de Fiction et la CFDT']), {'CFDT': None, 'Armateurs de Fiction': 'siren-2'}); self.assertEqual(lire(['la mobilisation de tous']), {})
         self.assertEqual(relier_textes.lien_amendement('AMANR5L17PO1', '1906A', 'CION_FIN', 'I-CF308'), '17/amendements/1906A/CION_FIN/CF308')
 
+    def test_referendums(self):
+        import constit
+        x = '<NATURE>REF</NATURE><TITRE>Proclamation des résultats du référendum du 1er mars 2031</TITRE><URL_CC>http://www.conseil-constitutionnel.fr/decision/2031/1REF.htm</URL_CC><CONTENU>Vu. Oui : 1. Proclame : Electeurs inscrits : 1.000.000 Votants : 600 000 Suffrages exprimé : 500.000 OUI : 300.000 NON : 200.000 Fait</CONTENU>'
+        self.assertEqual(constit.referendum(x), ['REF', '2031-03-01', 'https://www.conseil-constitutionnel.fr/decision/2031/1REF.htm', [1000000, 600000, 500000, 300000, 200000]])
+        with self.assertRaises(ValueError): constit.referendum(x.replace('NON : 200.000', 'NON : 210.000'))  # des voix qui ne s'additionnent pas arrêtent la lecture
+        self.assertIsNone(constit.referendum(x.replace('Proclamation des résultats', 'Observations')))
+        y = '<NATURE>RIP</NATURE><TITRE>Proposition de loi fictive</TITRE><DATE_DEC>2031-01-02</DATE_DEC><NUMERO>2031-1</NUMERO><SOLUTION>Non conformité</SOLUTION><URL_CC>https://a</URL_CC><CONTENU>Elle a recueilli le soutien de 1 093 030 électeurs</CONTENU>'
+        self.assertEqual(constit.referendum(y)[3:], ['2031-1', 'Proposition de loi fictive', 'Non conformité', 1093030])
+
     def test_conseil_constitutionnel(self):
         import constit, relier_textes
         x = '<NATURE>AN</NATURE><TITRE>A.N., Vienne (1ère circ.), Mme Zoé FICTIVE</TITRE><DATE_DEC>2025-02-14</DATE_DEC><NUMERO>2024-1</NUMERO><SOLUTION>Inéligibilité</SOLUTION><URL_CC>http://www.conseil-constitutionnel.fr/decision/x</URL_CC><CONTENU>Au vu de la situation de Mme Zoé FICTIVE, candidate. Article 1er. Mme Zoé FICTIVE est déclarée inéligible à tout mandat pour une durée d’un an.</CONTENU>'

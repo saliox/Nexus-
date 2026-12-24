@@ -1,0 +1,127 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "Gouvernements d’Emmanuel Macron"
+ ],
+ "titre": "Alain Griset, ministre condamné pour une déclaration de patrimoine incomplète",
+ "domaine": "Corruption et probité",
+ "date": "2022-06-28",
+ "accroche": "Deux condamnations, deux appels, une démission.",
+ "procedure": "Condamnations en première instance, appels annoncés",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "Alain Griset, ministre délégué aux petites entreprises, a démissionné le 8 décembre 2021 après sa condamnation à six mois de prison avec sursis.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "En juin 2022, le tribunal de Lille l’a condamné à un an de prison avec sursis pour abus de confiance. Il a fait appel des deux jugements.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Il n’avait pas déclaré un plan d’épargne en actions de 171 000 € ni des participations dans plusieurs sociétés.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "130 000 € de ce plan appartenaient à une organisation d’artisans du Nord qu’il dirigeait.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Le tribunal de Lille a tenu compte du remboursement des fonds et de l’absence de condamnation antérieure.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2020-11",
+   "t": "La Haute Autorité pour la transparence saisit la justice.",
+   "s": [
+    3
+   ]
+  },
+  {
+   "d": "2021-12-08",
+   "t": "Tribunal de Paris : six mois de prison et trois ans d’inéligibilité, avec sursis. Démission le même jour.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2022-06-28",
+   "t": "Tribunal de Lille : un an de prison avec sursis, trois ans d’inéligibilité, 5 000 € d’amende.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA773451",
+   "nom": "Alain Griset",
+   "role": "Ministre délégué de 2020 à 2021. Condamné deux fois en première instance.",
+   "etape": "condamnation non définitive",
+   "type": "personne",
+   "montant": 5000
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Alain Griset",
+   "t": "Il reconnaît une maladresse, mais ni tricherie ni vol.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "limites": [
+  "L’issue des deux appels n’a pas été retrouvée : il reste présumé innocent tant qu’elle n’est pas connue.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Alain Griset, le ministre des PME, démissionne après une condamnation",
+   "editeur": "Public Sénat avec AFP",
+   "url": "https://www.publicsenat.fr/actualites/politique/alain-griset-le-ministre-des-pme-demissionne-apres-une-condamnation-191531",
+   "date": "2021-12-08",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 2,
+   "titre": "L’ex-ministre Alain Griset condamné à un an de prison avec sursis pour abus de confiance",
+   "editeur": "Europe 1 avec AFP",
+   "url": "https://www.europe1.fr/node/82045",
+   "date": "2022-06-28",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 3,
+   "titre": "Sursis requis contre un ministre en exercice pour manquements déclaratifs",
+   "editeur": "Dalloz actualité",
+   "url": "https://www.dalloz-actualite.fr/flash/sursis-requis-contre-un-ministre-en-exercice-pour-manquements-declaratifs-hatvp",
+   "date": "2021-09",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

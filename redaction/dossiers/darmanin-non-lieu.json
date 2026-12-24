@@ -1,0 +1,144 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "Gouvernements d’Emmanuel Macron"
+ ],
+ "titre": "Accusations de viol contre Gérald Darmanin : non-lieu définitif",
+ "domaine": "Vie politique",
+ "date": "2024-02-14",
+ "accroche": "Jamais mis en examen. Non-lieu confirmé trois fois.",
+ "procedure": "Non-lieu définitif",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "La Cour de cassation a rendu définitif, le 14 février 2024, le non-lieu en faveur de Gérald Darmanin. Une femme l’accusait depuis 2017 de l’avoir violée en 2009.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Il conteste ces accusations et n’a jamais été mis en examen.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "À l’époque des faits allégués, il travaillait au service juridique de l’UMP. La plaignante demandait un appui pour faire réviser une condamnation.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Tous deux reconnaissent un rapport sexuel. Elle dit y avoir été contrainte, il dit le contraire.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "La juge d’instruction a relevé la sincérité des déclarations de la plaignante, tout en prononçant un non-lieu.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2017",
+   "t": "La plaignante accuse Gérald Darmanin. L’enquête est classée plusieurs fois.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2020",
+   "t": "Une juge d’instruction est désignée.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2022",
+   "t": "Non-lieu.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "d": "2023",
+   "t": "Non-lieu confirmé en appel.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "d": "2024-02-14",
+   "t": "La Cour de cassation rejette le pourvoi.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA607846",
+   "nom": "Gérald Darmanin",
+   "role": "Ministre de l’Intérieur au moment de la décision. Non-lieu définitif.",
+   "etape": "non-lieu",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Les avocats de Gérald Darmanin",
+   "t": "Pour eux, la décision met un point final à sept ans de procédure.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "de": "L’avocate de la plaignante",
+   "t": "Elle a annoncé saisir la Cour européenne des droits de l’homme.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "limites": [
+  "Nexus ne nomme pas la plaignante.",
+  "L’issue de la requête annoncée devant la Cour européenne n’a pas été retrouvée.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Le non-lieu en faveur de Gérald Darmanin est validé par la Cour de cassation",
+   "editeur": "Le Temps avec AFP",
+   "url": "https://www.letemps.ch/monde/europe/accusations-de-viol-le-non-lieu-en-faveur-de-gerald-darmanin-est-valide-par-la-cour-de-cassation",
+   "date": "2024-02-14",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 2,
+   "titre": "Gérald Darmanin définitivement mis hors de cause par la justice",
+   "editeur": "La Gazette France avec AFP",
+   "url": "https://www.lagazettefrance.fr/article/accusations-de-viol-gerald-darmanin-definitivement-mis-hors-de-cause-par-la-justice",
+   "date": "2024-02-14",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

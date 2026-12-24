@@ -1,0 +1,119 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "La France insoumise"
+ ],
+ "titre": "Le Média : Sophia Chikirou relaxée pour tentative d’escroquerie, condamnée pour vol",
+ "domaine": "Vie politique",
+ "date": "2026-06-08",
+ "accroche": "8 000 € d’amende, dont la moitié avec sursis. Appel annoncé.",
+ "procedure": "Jugé en première instance, appel annoncé",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "Le tribunal de Paris a relaxé Sophia Chikirou de la tentative d’escroquerie, l’accusation principale, le 8 juin 2026.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Il l’a condamnée à 8 000 € d’amende, dont 4 000 avec sursis, pour le vol de deux chèques jamais utilisés. Elle a annoncé faire appel.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "En juillet 2018, elle avait demandé un virement de 67 146 € depuis les comptes du site Le Média, qu’elle venait de quitter. Il n’a jamais abouti.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Le parquet avait demandé 50 000 € d’amende, sans inéligibilité.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "t": "Le tribunal a tenu compte de l’ancienneté des faits et du retrait de la plainte de la société.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2018-07-27",
+   "t": "Demande de virement et retrait des deux chèques.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-05",
+   "t": "Procès.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-06-08",
+   "t": "Relaxe partielle et amende.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA791812",
+   "nom": "Sophia Chikirou",
+   "role": "Relaxée pour tentative d’escroquerie. 8 000 € d’amende pour vol, dont 4 000 avec sursis. Appel annoncé.",
+   "etape": "condamnation non définitive",
+   "type": "personne",
+   "montant": 8000
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Sophia Chikirou",
+   "t": "Elle souligne qu’il n’y a eu ni escroquerie ni tentative d’escroquerie, et dénonce un calendrier politique.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "L’issue de l’appel n’était pas connue dans les sources lues.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Sophia Chikirou relaxée pour tentative d’escroquerie envers son ex-média, condamnée pour vol",
+   "editeur": "La Gazette France avec AFP",
+   "url": "https://www.lagazettefrance.fr/article/sophia-chikirou-relaxee-pour-tentative-d-escroquerie-envers-son-ex-media-condamnee-pour-vol",
+   "date": "2026-06-08",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 2,
+   "titre": "La députée Sophia Chikirou relaxée pour tentative d’escroquerie, condamnée pour vol",
+   "editeur": "Le Club des juristes",
+   "url": "https://www.leclubdesjuristes.com/en-bref/la-deputee-sophia-chikirou-relaxee-pour-tentative-descroquerie-condamnee-pour-vol-16225/",
+   "date": "2026-06-08",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

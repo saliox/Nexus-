@@ -362,7 +362,7 @@ def dossiers(F, R):
             dit = [f"{x['de']} {x['t']}" for x in d.get('reponses', []) if moi in norm(x['de']) or a.get('type') == 'personne' and re.search(rf'\b{re.escape(court)}\b', norm(x['de']))]
             F[a['id']].setdefault('aff', []).append([id, d['titre'], d['domaine'], d['date'], a['role'].rstrip('.'), a['etape'], a.get('montant') or 0, dit[:2], len(d['sources']), d['verifie_le']])
         F[id] = {'id': id, 't': 'dossier', 'n': d['titre'], 's': d['domaine'], 'date': d['date'], 'dossier': d}
-        D.append({k: d[k] for k in ('titre', 'domaine', 'date', 'accroche', 'procedure', 'verifie_le')} | {'id': id, 'nacteurs': len(d['acteurs']), 'nsources': len(d['sources'])})
+        D.append({k: d[k] for k in ('titre', 'domaine', 'date', 'accroche', 'procedure', 'verifie_le')} | {'id': id, 'nacteurs': len(d['acteurs']), 'nsources': len(d['sources']), 'f': d.get('formations', []), 'e': sorted({a['etape'] for a in d['acteurs']}), 'q': ', '.join(a['nom'] for a in d['acteurs'])} | ({'c': d['collection']} if d.get('collection') else {}))
     p = RACINE / 'redaction' / 'declarations-publiques.json'
     for x in json.loads(p.read_text(encoding='utf-8')) if p.exists() else []:
         if x['personne'] in F: F[x['personne']].setdefault('dits', []).append({k: x[k] for k in ('sujet', 'texte', 'date', 'source')})

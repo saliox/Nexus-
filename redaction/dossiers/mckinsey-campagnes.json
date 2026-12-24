@@ -1,0 +1,146 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "Présidence d’Emmanuel Macron"
+ ],
+ "titre": "McKinsey et les campagnes de 2017 et 2022 : trois enquêtes ouvertes",
+ "domaine": "Marchés et aides publics",
+ "date": "2026-09-04",
+ "accroche": "65 millions d’euros saisis dans le volet fiscal.",
+ "procedure": "Deux informations judiciaires et une enquête préliminaire en cours",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "Le parquet national financier enquête depuis 2022 sur le rôle des cabinets de conseil dans les campagnes présidentielles d’Emmanuel Macron, sur des marchés publics et sur les impôts de McKinsey.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Le 4 septembre 2026, il a annoncé une saisie de 65 millions d’euros dans le volet fiscal, avec la justice belge.",
+   "s": [
+    3
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "La première information judiciaire porte sur la tenue des comptes de campagne de 2017 et 2022, et sur des dépenses qui auraient été minorées.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "La deuxième porte sur des soupçons de favoritisme et de recel de favoritisme.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "L’enquête préliminaire vise McKinsey pour blanchiment aggravé de fraude fiscale. La somme saisie représente 96 % du préjudice évalué par le parquet.",
+   "s": [
+    2,
+    3
+   ]
+  },
+  {
+   "t": "Tout part d’un rapport du Sénat de mars 2022 : les contrats entre l’État et des cabinets de conseil avaient plus que doublé entre 2018 et 2021.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2022-03",
+   "t": "Rapport du Sénat, puis ouverture de l’enquête fiscale.",
+   "s": [
+    1,
+    3
+   ]
+  },
+  {
+   "d": "2022-10-20",
+   "t": "Information judiciaire sur les comptes de campagne.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "d": "2022-10-21",
+   "t": "Information judiciaire sur des soupçons de favoritisme.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "d": "2026-09-04",
+   "t": "Saisie de 65 millions d’euros annoncée.",
+   "s": [
+    3
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "siren-344738976",
+   "nom": "McKinsey",
+   "role": "Visé par l’enquête préliminaire pour blanchiment aggravé de fraude fiscale.",
+   "etape": "enquête",
+   "type": "organisation"
+  },
+  {
+   "id": "an-PA702992",
+   "nom": "Emmanuel Macron",
+   "role": "Candidat dont les comptes de campagne sont examinés. Aucune mise en examen n’est signalée dans les sources lues.",
+   "etape": "information judiciaire",
+   "type": "personne"
+  }
+ ],
+ "reponses": [],
+ "limites": [
+  "Aucune des trois enquêtes n’a conduit à un procès dans les sources lues.",
+  "La réponse de McKinsey et celle d’Emmanuel Macron n’ont pas été retrouvées dans ces sources.",
+  "L’article 67 de la Constitution protège un président de toute poursuite pendant son mandat : cela ne dit rien du fond.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Présidentielles 2017 et 2022 : des juges d’instruction enquêtent sur le rôle des cabinets de conseil",
+   "editeur": "Europe 1 avec AFP",
+   "url": "https://www.europe1.fr/node/75190",
+   "date": "2022-11-24",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 2,
+   "titre": "Affaire McKinsey : « Toute la lumière doit être faite », demandent les sénateurs",
+   "editeur": "Public Sénat",
+   "url": "https://www.publicsenat.fr/actualites/politique/affaire-mckinsey-toute-la-lumiere-doit-etre-faite-demandent-les-senateurs-de",
+   "date": "2022-11-25",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 3,
+   "titre": "Le parquet national financier annonce une saisie de 65 millions d’euros",
+   "editeur": "Public Sénat",
+   "url": "https://www.publicsenat.fr/actualites/politique/cabinet-de-conseils-le-parquet-national-financier-annonce-une-saisie-de-65-millions-deuros-dans-lenquete-pour-fraude-fiscale-autour-de-mckinsey",
+   "date": "2026-09-04",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

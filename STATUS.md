@@ -40,7 +40,7 @@
 ## Prochaines actions
 
 1. Revérifier le dossier MoDem début janvier (délai de pourvoi) et le dossier FN-RN après le 4 mars 2027. Vérifier le caractère définitif de la condamnation de Jérôme Cahuzac, les pourvois d'Olivier Dussopt et de Gaël Perdriau, la décision du juge pour Alexis Kohler, l'état de l'enquête sur Fabien Roussel, le jugement de Rachida Dati (21 janvier 2027), la suite de l'information judiciaire sur Édouard Philippe.
-2. Présidentielle : passer à la liste officielle le 26 mars 2027, programmes, soutiens.
+2. Présidentielle : passer à la liste officielle le 19 mars 2027 (à confirmer : le vote a été avancé d'une semaine le 23 décembre 2026), programmes, soutiens.
 3. Surveillance et libertés : résumer les décisions 2015-713 et 2023-850, et finir la lecture de la 2025-885.
 4. Avis de la HATVP sur les passages du public au privé : la recherche du site refuse la lecture automatique (403).
 5. DGCCRF : le site refuse la lecture automatique (403). Demander un accès ou un jeu de données ouvert.

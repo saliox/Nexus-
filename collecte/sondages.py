@@ -10,7 +10,7 @@ BASE = 'https://www.commission-des-sondages.fr'
 SOURCE = {'titre': 'Notices des sondages électoraux', 'editeur': 'Commission des sondages', 'licence': 'Documents publics, citation de la source', 'url': BASE + '/notices/', 'frequence': 'quotidienne, sauf veille et jour de scrutin'}
 VERSION, PAR_PASSAGE = 2, 260
 # Veille et jour de chaque tour, du samedi 0 h au dimanche 20 h (loi du 19 juillet 1977)
-SILENCES = [('2027-04-17T00:00', '2027-04-18T20:00'), ('2027-05-01T00:00', '2027-05-02T20:00')]
+SILENCES = [('2027-04-10T00:00', '2027-04-11T20:00'), ('2027-04-24T00:00', '2027-04-25T20:00')]
 INSTITUTS = [('Toluna Harris Interactive', r'toluna harris interactive|toluna harris|harris interactive|harris|\bhi\b|\bphi\b'), ('Ipsos BVA', r'ipsos bva'), ('Ipsos', r'ipsos'), ('BVA', r'\bbva\b'), ('Ifop', r'\bifop\b'), ('Elabe', r'\belabe\b'), ('Verian', r'\bverian\b'),
              ('Kantar', r'kantar(?: public| sofres)?|tns sofres|sofres|\bksp?\b'), ('OpinionWay', r'opinion ?way|\bow\b'), ('Odoxa', r'\bodoxa\b'), ('Cluster17', r'cluster ?17'), ('CSA', r'\bcsa\b'), ('YouGov', r'you ?gov'), ('Viavoice', r'viavoice'), ('PollingVox', r'polling ?vox'),
              ('Le Terrain', r'le terrain'), ('Flashs', r'\bflashs\b'), ('MIS Group', r'mis group'), ('Qomon', r'qomon'), ('IDDEM', r'\biddem\b'), ('Qualistat', r'qualistat'), ('Louis Harris', r'louis harris')]

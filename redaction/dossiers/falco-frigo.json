@@ -1,0 +1,72 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "UMP et Les Républicains"
+ ],
+ "titre": "Hubert Falco condamné dans l’affaire dite du « frigo »",
+ "domaine": "Corruption et probité",
+ "date": "2025-05-28",
+ "accroche": "Cinq ans d’inéligibilité, confirmés par la Cour de cassation.",
+ "procedure": "Condamnation définitive",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "La Cour de cassation a confirmé le 28 mai 2025 la condamnation d’Hubert Falco, ancien maire de Toulon, pour détournement de fonds publics, avec cinq ans d’inéligibilité.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "La Cour a en revanche annulé l’application immédiate de l’inéligibilité, que les juges avaient mal motivée. La peine s’applique depuis que la condamnation est définitive.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Il avait perdu ses mandats locaux avant la fin des recours, à cause de cette application immédiate.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2025-05-28",
+   "t": "La Cour de cassation rend la condamnation définitive.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA1275",
+   "nom": "Hubert Falco",
+   "role": "Ancien maire de Toulon. Cinq ans d’inéligibilité.",
+   "etape": "condamnation définitive",
+   "type": "personne"
+  }
+ ],
+ "reponses": [],
+ "limites": [
+  "Ce dossier repose sur une seule source, l’analyse d’une professeure de droit.",
+  "Les faits, le reste de la peine et la position d’Hubert Falco ne sont pas détaillés dans la source lue.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Affaire Hubert Falco : quelles conséquences pour Marine Le Pen ?",
+   "editeur": "Le Club des juristes",
+   "url": "https://www.leclubdesjuristes.com/?p=10859",
+   "date": "2025-05-30",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

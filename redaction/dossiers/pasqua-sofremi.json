@@ -1,0 +1,144 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "RPR"
+ ],
+ "titre": "Affaire Sofremi : Charles Pasqua condamné, relaxé dans deux autres affaires",
+ "domaine": "Corruption et probité",
+ "date": "2010-07-23",
+ "accroche": "Un an de prison avec sursis. Deux relaxes le même jour.",
+ "procedure": "Condamnation définitive",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "La Cour de justice de la République a condamné Charles Pasqua à un an de prison avec sursis en avril 2010, pour l’affaire Sofremi.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Elle l’a relaxé pour le casino d’Annemasse et pour le groupe GEC-Alsthom.",
+   "s": [
+    1,
+    3
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "La Sofremi exportait du matériel de police et dépendait du ministère de l’Intérieur, que Charles Pasqua dirigeait de 1993 à 1995.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Il a été condamné pour complicité et recel d’abus de biens sociaux.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "L’avocat général avait demandé quatre ans de prison, dont deux ferme, et 200 000 € d’amende pour les trois affaires.",
+   "s": [
+    4
+   ]
+  },
+  {
+   "t": "Dans un autre dossier, sa condamnation à dix-huit mois de prison avec sursis pour le financement de sa campagne européenne de 1999 est devenue définitive le 8 avril 2010.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2010-04-08",
+   "t": "Condamnation définitive dans le dossier de la campagne européenne de 1999.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2010-04-30",
+   "t": "Condamnation dans l’affaire Sofremi, relaxe dans les deux autres.",
+   "s": [
+    2,
+    3
+   ]
+  },
+  {
+   "d": "2010-07-23",
+   "t": "La Cour de cassation rejette les pourvois.",
+   "s": [
+    3
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "senat-77053G",
+   "nom": "Charles Pasqua",
+   "role": "Condamné à un an de prison avec sursis dans l’affaire Sofremi. Relaxé dans deux autres affaires.",
+   "etape": "condamnation définitive",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Charles Pasqua",
+   "t": "Il disait n’être au courant de rien et voyait dans ces affaires un montage politique contre lui.",
+   "s": [
+    4
+   ]
+  }
+ ],
+ "limites": [
+  "Le texte des arrêts n’a pas été lu.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Cour de justice de la République : dix ministres mis en cause dans le passé",
+   "editeur": "Le Club des juristes",
+   "url": "https://www.leclubdesjuristes.com/justice/cour-de-justice-de-la-republique-dix-ministres-mis-en-cause-dans-le-passe-1430/",
+   "date": "2023-11-07",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 2,
+   "titre": "Condamnation de Charles Pasqua par la Cour de justice de la République",
+   "editeur": "Encyclopædia Universalis",
+   "url": "https://www.universalis.fr/evenement/8-avril-6-mai-2010-condamnation-de-charles-pasqua-par-la-cour-de-justice-de-la-republique/",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 3,
+   "titre": "La Cour de justice de la République : assemblée de juges ou tribunal de parlementaires ?",
+   "editeur": "Le Petit Juriste",
+   "url": "https://www.lepetitjuriste.fr/la-cour-de-justice-de-la-republique-assemblee-de-juges-ou-tribunal-de-parlementaires/",
+   "date": "2010-08-19",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 4,
+   "titre": "Charles Pasqua, condamné à la réclusion intime",
+   "editeur": "Slate",
+   "url": "https://www.slate.fr/story/20671/charles-pasqua-justice-corruption-prisonnier-personnage",
+   "date": "2010-05-01",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-24"
+  }
+ ],
+ "collection": "cjr"
+}

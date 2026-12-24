@@ -123,7 +123,9 @@ NSP = 3 %'''
 
     def test_silence(self):
         from datetime import datetime
-        self.assertTrue(sondages.silence(datetime(2027, 4, 17, 9))); self.assertTrue(sondages.silence(datetime(2027, 4, 18, 19, 59))); self.assertFalse(sondages.silence(datetime(2027, 4, 18, 20, 1))); self.assertFalse(sondages.silence(datetime(2027, 4, 16, 23)))
+        self.assertTrue(sondages.silence(datetime(2027, 4, 10, 9))); self.assertTrue(sondages.silence(datetime(2027, 4, 11, 19, 59))); self.assertFalse(sondages.silence(datetime(2027, 4, 11, 20, 1))); self.assertFalse(sondages.silence(datetime(2027, 4, 9, 23)))
+        # le silence suit le calendrier affiché : les dates ont déjà changé une fois
+        tours = json.loads((Path(__file__).parent.parent / 'redaction' / 'presidentielle.json').read_text(encoding='utf-8'))['calendrier']['tours']; self.assertEqual([b[:10] for _, b in sondages.SILENCES], tours)
 
 
 class Deuxieme(unittest.TestCase):

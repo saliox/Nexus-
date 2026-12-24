@@ -1,0 +1,183 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "UMP et Les Républicains"
+ ],
+ "titre": "Arbitrage Tapie : Christine Lagarde coupable de négligence, sans peine",
+ "domaine": "Corruption et probité",
+ "date": "2016-12-19",
+ "accroche": "Déclarée coupable, dispensée de peine.",
+ "procedure": "Jugé le 19 décembre 2016, sans recours de sa part",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "Christine Lagarde a été déclarée coupable de négligence le 19 décembre 2016. Elle a été dispensée de peine et la décision n’est pas inscrite à son casier judiciaire.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "La cour ne lui reproche pas d’avoir accepté l’arbitrage, mais de ne pas avoir attaqué son résultat.",
+   "s": [
+    2,
+    3
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "En 2008, trois arbitres ont accordé 285 millions d’euros à Bernard Tapie, soit 404 millions avec les intérêts, dans son conflit avec le Crédit lyonnais.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Pour la cour, cette négligence a rendu inévitable le versement de 45 millions d’euros au titre du préjudice moral.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "t": "L’arbitrage a ensuite été annulé pour fraude.",
+   "s": [
+    2,
+    4
+   ]
+  },
+  {
+   "t": "Le parquet avait demandé la relaxe.",
+   "s": [
+    3
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2007",
+   "t": "La ministre de l’Économie autorise le recours à l’arbitrage.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2008-07-11",
+   "t": "Les arbitres rendent leur décision.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2011-08-04",
+   "t": "La Cour de justice de la République ouvre une enquête.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2014-08",
+   "t": "Mise en examen pour négligence.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2015-02-17",
+   "t": "La cour d’appel de Paris annule l’arbitrage pour fraude.",
+   "s": [
+    4
+   ]
+  },
+  {
+   "d": "2016-12-19",
+   "t": "Coupable de négligence, dispensée de peine.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA312981",
+   "nom": "Christine Lagarde",
+   "role": "Ministre de l’Économie de 2007 à 2011. Coupable de négligence, dispensée de peine.",
+   "etape": "condamnation définitive",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Son avocat",
+   "t": "Il s’est dit « assez déçu » : la défense demandait la relaxe. Il a relevé qu’elle n’était condamnée à rien.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "de": "Christine Lagarde",
+   "t": "Elle soutient avoir agi dans l’intérêt général.",
+   "s": [
+    5
+   ]
+  }
+ ],
+ "limites": [
+  "Le procès des autres personnes mises en cause dans l’arbitrage est distinct et n’est pas traité ici.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Procès Lagarde : les grandes dates de l’arbitrage Tapie",
+   "editeur": "Public Sénat",
+   "url": "https://www.publicsenat.fr/actualites/politique/proces-lagarde-les-grandes-dates-de-l-arbitrage-tapie-52092",
+   "date": "2016-12-20",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 2,
+   "titre": "Christine Lagarde coupable mais dispensée de peine",
+   "editeur": "MoneyVox avec AFP",
+   "url": "https://www.moneyvox.fr/actu/61164/affaire-tapie-christine-lagarde-coupable-mais-dispensee-de-peine",
+   "date": "2016-12-19",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 3,
+   "titre": "Christine Lagarde a bien commis une négligence dans l’affaire Tapie, mais elle est dispensée de peine",
+   "editeur": "Le Temps",
+   "url": "https://www.letemps.ch/economie/christine-lagarde-bien-commis-une-negligence-laffaire-tapie-dispensee-peine",
+   "date": "2016-12-19",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 4,
+   "titre": "Arbitrage Tapie - Crédit lyonnais : relaxes et relaps",
+   "editeur": "Dalloz actualité",
+   "url": "https://www.dalloz-actualite.fr/flash/arbitrage-tapie-credit-lyonnais-relaxes-et-relaps",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 5,
+   "titre": "Christine Lagarde responsable mais pas coupable ?",
+   "editeur": "Politis",
+   "url": "https://www.politis.fr/articles/2016/12/christine-lagarde-responsable-mais-pas-coupable-35995",
+   "date": "2016-12",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-24"
+  }
+ ],
+ "collection": "cjr"
+}

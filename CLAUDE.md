@@ -197,7 +197,7 @@ SVG par défaut. WebGL seulement si une mesure montre que le SVG ne suffit pas, 
 
 ## 11. PRÉSIDENTIELLE 2027 ET SONDAGES
 
-Calendrier officiel : liste des candidats le 26 mars 2027, premier tour le 18 avril, second tour le 2 mai. Ce module est donc prioritaire (section 16).
+Calendrier officiel, avancé d’une semaine le 23 décembre 2026 : premier tour le 11 avril 2027, second tour le 25 avril (Service Public). Liste des candidats vers le 19 mars, à confirmer. Ce module est donc prioritaire (section 16).
 
 Trois catégories visibles : personnalité testée dans un sondage, candidat déclaré, candidat officiel.
 
@@ -362,7 +362,7 @@ Lot 2, registres officiels. Vague 1 de collecte et fiches acteurs. Terminé avec
 
 Lot 3, réseau. Relations issues des registres, exploration, chemins, tableau équivalent. Terminé avec 5 000 relations sourcées et un parcours complet au clavier.
 
-Lot 4, présidentielle. Fiches et sondages. En ligne avant le 15 mars 2027, à jour le 26 mars. Si les lots 2 ou 3 prennent du retard, le lot 4 passe devant.
+Lot 4, présidentielle. Fiches et sondages. En ligne avant le 8 mars 2027, à jour dès la publication de la liste officielle, vers le 19 mars. Si les lots 2 ou 3 prennent du retard, le lot 4 passe devant.
 
 Lot 5, dossiers. 25 dossiers complets, répartis entre domaines, périodes et sensibilités politiques, puis progression continue.
 

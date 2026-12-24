@@ -1,0 +1,142 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "UMP et Les Républicains"
+ ],
+ "titre": "Affaire Clearstream : Dominique de Villepin relaxé",
+ "domaine": "Vie politique",
+ "date": "2011-09-14",
+ "accroche": "Relaxé en première instance et en appel.",
+ "procedure": "Relaxe définitive",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "Dominique de Villepin a été relaxé le 28 janvier 2010, puis en appel le 14 septembre 2011. Le parquet général n’a pas formé de pourvoi.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "De faux listings bancaires attribuaient des comptes cachés à plusieurs personnalités, dont Nicolas Sarkozy.",
+   "s": [
+    1,
+    3
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Le parquet lui reprochait d’avoir su que les listings étaient faux et de n’avoir rien dit. Il avait demandé dix-huit mois de prison avec sursis et 45 000 € d’amende.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Trois autres prévenus ont été condamnés en première instance. Un journaliste a été relaxé.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2004",
+   "t": "Un juge reçoit des courriers anonymes et les faux listings.",
+   "s": [
+    3
+   ]
+  },
+  {
+   "d": "2006-01",
+   "t": "Nicolas Sarkozy se constitue partie civile.",
+   "s": [
+    3
+   ]
+  },
+  {
+   "d": "2010-01-28",
+   "t": "Relaxe en première instance.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2011-09-14",
+   "t": "La cour d’appel de Paris confirme la relaxe.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2011-09-19",
+   "t": "Le parquet général annonce qu’il ne forme pas de pourvoi.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "min-dominique-de-villepin",
+   "nom": "Dominique de Villepin",
+   "role": "Ancien Premier ministre. Relaxé deux fois.",
+   "etape": "relaxe",
+   "type": "personne"
+  },
+  {
+   "id": "pe-4339",
+   "nom": "Nicolas Sarkozy",
+   "role": "Partie civile : son nom figurait dans les faux listings.",
+   "etape": "partie plaignante",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Dominique de Villepin",
+   "t": "Il a dénoncé un procès politique.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Les condamnations des autres prévenus ne sont pas détaillées ici.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Clearstream : Villepin relaxé, Gergorin jugé coupable",
+   "editeur": "MoneyVox avec AFP",
+   "url": "https://www.moneyvox.fr/actu/14701/clearstream-villepin-relaxe-gergorin-juge-coupable",
+   "date": "2010-01-28",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 2,
+   "titre": "Pourquoi vous entendrez encore parler de l’affaire Clearstream",
+   "editeur": "Slate",
+   "url": "https://www.slate.fr/story/43743/affaire-clearstream-villepin-djouhri-chirac-sarkozy",
+   "date": "2011-09-15",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 3,
+   "titre": "Les dates clés de l’affaire Clearstream",
+   "editeur": "Europe 1",
+   "url": "https://www.europe1.fr/societe/Les-dates-cles-de-l-affaire-Clearstream-314546",
+   "date": "2011-04-29",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

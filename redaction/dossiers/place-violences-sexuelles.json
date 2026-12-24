@@ -1,0 +1,107 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "Gouvernements de François Hollande"
+ ],
+ "titre": "Jean-Vincent Placé condamné en première instance pour harcèlement et agressions sexuelles",
+ "domaine": "Vie politique",
+ "date": "2026-12-10",
+ "accroche": "Deux ans de prison, dont seize mois avec sursis.",
+ "procedure": "Condamnation en première instance",
+ "preuve": "Source primaire consultée",
+ "resume": [
+  {
+   "t": "Le 10 décembre 2026, le tribunal de Paris a condamné Jean-Vincent Placé, ancien secrétaire d’État, pour harcèlement sexuel et deux agressions sexuelles.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "La peine est de deux ans de prison, dont seize mois avec sursis. Le reste s’effectue à domicile, sous bracelet électronique.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Le harcèlement visait une collaboratrice devenue sa cheffe de cabinet.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Les deux agressions ont eu lieu à Séoul, en mai 2016 et en mars 2017. La seconde concerne une autre femme.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Le tribunal a retenu un abus manifeste de l’autorité liée à ses fonctions.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2016-05-17",
+   "t": "Première agression, à Séoul.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2017-03-20",
+   "t": "Seconde agression, à Séoul.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-12-10",
+   "t": "Condamnation.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA429885",
+   "nom": "Jean-Vincent Placé",
+   "role": "Secrétaire d’État en 2016 et 2017. Coupable de l’ensemble des faits reprochés.",
+   "etape": "condamnation non définitive",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Jean-Vincent Placé",
+   "t": "A nié la première agression et dit ne pas se souvenir de la seconde.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Un appel éventuel n’a pas été vérifié.",
+  "Les plaignantes ne sont pas nommées.",
+  "Les déclarations de ses avocats après le jugement n’ont pas été retrouvées.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Communiqué sur le jugement du 10 décembre 2026",
+   "editeur": "Tribunal judiciaire de Paris",
+   "url": "https://www.tribunal-de-paris.justice.fr/sites/default/files/2026-12/CP2026.12.10%2014%C3%A8me%20chambre.pdf",
+   "date": "2026-12-10",
+   "primaire": true,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

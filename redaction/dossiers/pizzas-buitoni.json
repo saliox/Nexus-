@@ -1,0 +1,140 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "titre": "Pizzas Buitoni contaminées : Nestlé France et sa filiale mises en examen",
+ "domaine": "Consommation",
+ "date": "2024-07-04",
+ "accroche": "Deux enfants morts et des dizaines de malades en 2022.",
+ "procedure": "Information judiciaire en cours",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "La filiale de Nestlé qui fabriquait les pizzas Fraîch’Up et Nestlé France ont été mises en examen les 2 et 4 juillet 2024 pour homicide involontaire, blessures involontaires et tromperie.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "En 2022, une bactérie E. coli présente dans ces pizzas a rendu des dizaines de personnes malades. Deux enfants sont morts.",
+   "s": [
+    2,
+    3
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Santé publique France a recensé 56 cas confirmés et deux cas probables. L’âge médian était de six ans.",
+   "s": [
+    3
+   ]
+  },
+  {
+   "t": "La bactérie a été retrouvée dans des pizzas prélevées chez des malades et dans l’usine de Caudry, dans le Nord.",
+   "s": [
+    3
+   ]
+  },
+  {
+   "t": "Nestlé a fermé l’usine en 2023.",
+   "s": [
+    3
+   ]
+  },
+  {
+   "t": "Une soixantaine de familles ont accepté une indemnisation à l’amiable.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2022-03",
+   "t": "Rappel des pizzas et ouverture d’une enquête.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2024-07-02",
+   "t": "Mise en examen de la filiale.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "d": "2024-07-04",
+   "t": "Mise en examen de Nestlé France.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "siren-542014428",
+   "nom": "Nestlé France",
+   "role": "Homicide involontaire, blessures involontaires et tromperie reprochés.",
+   "etape": "mise en examen",
+   "type": "organisation"
+  },
+  {
+   "id": "nom-spac-caudry",
+   "nom": "Société des produits alimentaires de Caudry",
+   "role": "Filiale qui exploitait l’usine. Mêmes accusations.",
+   "etape": "mise en examen",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Nestlé France",
+   "t": "Dit vouloir assumer pleinement ses responsabilités et continuer à coopérer avec les juges.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Aucune décision postérieure à juillet 2024 n’a été retrouvée.",
+  "Les familles et les victimes ne sont pas nommées.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Nestlé France annonce sa mise en examen dans l’enquête sur les pizzas Buitoni",
+   "editeur": "Le Temps",
+   "url": "https://www.letemps.ch/economie/nestle-france-annonce-sa-mise-en-examen-dans-l-enquete-sur-le-scandale-des-pizzas-buitoni",
+   "date": "2024-07-05",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 2,
+   "titre": "Pizzas contaminées : Nestlé France mis en examen",
+   "editeur": "ABC Bourse (AFP)",
+   "url": "https://www.abcbourse.com/marches/scandale-des-pizzas-contaminees-nestle-france-mis-en-examen_636265",
+   "date": "2024-07-05",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 3,
+   "titre": "Nestlé France faces charges in Buitoni case",
+   "editeur": "Food Safety News",
+   "url": "https://www.foodsafetynews.com/2024/07/nestle-france-faces-charges-in-buitoni-case/",
+   "date": "2024-07-09",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

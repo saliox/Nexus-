@@ -1,0 +1,106 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "Divers droite"
+ ],
+ "titre": "Béziers : Robert Ménard condamné en première instance pour avoir refusé un mariage",
+ "domaine": "Vie politique",
+ "date": "2026-12-01",
+ "accroche": "10 000 € d’amende et un an d’inéligibilité. Appel annoncé.",
+ "procedure": "Condamnation en première instance, appel annoncé",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "Le 1er décembre 2026, le tribunal de Montpellier a condamné Robert Ménard, maire de Béziers, à 10 000 € d’amende et un an d’inéligibilité.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "En 2023, il avait refusé de marier un couple dont l’un des membres devait quitter la France. Il fait appel et reste maire.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Le procureur, consulté avant la cérémonie, avait autorisé ce mariage.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Seul le procureur peut s’opposer à un mariage. Le tribunal a jugé que le maire avait fait obstacle à l’application de la loi.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Le parquet demandait 7 500 € d’amende, sans inéligibilité.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Le maire doit aussi verser des dommages et intérêts au couple.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2023-07",
+   "t": "Refus de célébrer le mariage.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-12-01",
+   "t": "Condamnation.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-robert-menard",
+   "nom": "Robert Ménard",
+   "role": "Maire de Béziers. Coupable d’avoir fait obstacle à l’application de la loi.",
+   "etape": "condamnation non définitive",
+   "type": "personne",
+   "montant": 10000
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Robert Ménard",
+   "t": "Dénonce une décision politique et dit qu’il referait la même chose.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Une seule source a été lue.",
+  "Le couple n’est pas nommé.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Le maire de Béziers condamné à une amende et une peine d’inéligibilité",
+   "editeur": "Maire-info",
+   "url": "https://www.maire-info.com/imprimer2.php?param=31348",
+   "date": "2026-12-02",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

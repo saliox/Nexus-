@@ -1,0 +1,119 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "Gouvernements de François Hollande"
+ ],
+ "titre": "Yamina Benguigui condamnée pour des oublis dans ses déclarations",
+ "domaine": "Fiscalité",
+ "date": "2017-11-22",
+ "accroche": "Un an d’inéligibilité. Première condamnation de ce type.",
+ "procedure": "Condamnation définitive",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "La Cour de cassation a rejeté le 22 novembre 2017 le recours de Yamina Benguigui, ancienne ministre de la Francophonie. Sa condamnation est définitive.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Elle avait omis de déclarer des parts dans une société belge.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "La peine : deux mois de prison avec sursis, 5 000 € d’amende et un an d’inéligibilité.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Ces parts, achetées un euro, représentaient 20 % de la société. Elles ont été vendues 430 000 € en 2014.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "C’est le premier jugement rendu grâce à la loi de 2013 sur la transparence de la vie publique.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "En première instance, le tribunal l’avait dispensée de peine.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2014-01",
+   "t": "Déclaration de patrimoine mise en cause.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2016-09-27",
+   "t": "Condamnation en appel.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2017-11-22",
+   "t": "La condamnation devient définitive. Elle quitte le Conseil de Paris.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA590036",
+   "nom": "Yamina Benguigui",
+   "role": "Ministre déléguée de 2012 à 2014. Coupable d’omissions dans ses déclarations.",
+   "etape": "condamnation définitive",
+   "type": "personne",
+   "montant": 5000
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Yamina Benguigui",
+   "t": "S’était dite « totalement innocente » devant la cour d’appel.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "de": "Ses avocats",
+   "t": "Ont dénoncé une sanction inédite pour un manquement purement formel.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Une seule source a été lue.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Déclaration de patrimoine : Yamina Benguigui définitivement condamnée",
+   "editeur": "Public Sénat (AFP)",
+   "url": "https://www.publicsenat.fr/actualites/politique/declaration-de-patrimoine-yamina-benguigui-definitivement-condamnee-80064",
+   "date": "2017-11-22",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

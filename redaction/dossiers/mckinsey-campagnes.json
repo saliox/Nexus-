@@ -53,6 +53,12 @@
    "s": [
     1
    ]
+  },
+  {
+   "t": "Selon le parquet, cette saisie couvre 96 % du préjudice fiscal estimé. L’enquête se poursuit.",
+   "s": [
+    4
+   ]
   }
  ],
  "chronologie": [
@@ -140,6 +146,16 @@
    "date": "2026-09-04",
    "primaire": false,
    "lecture": "extrait consulté",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 4,
+   "titre": "Communiqué conjoint avec le parquet de Bruxelles",
+   "editeur": "Parquet national financier",
+   "url": "https://www.tribunal-de-paris.justice.fr/sites/default/files/2026-09/260904_CP%20McKINSEY.pdf",
+   "date": "2026-09-04",
+   "primaire": true,
+   "lecture": "lu en entier",
    "consulte_le": "2026-12-24"
   }
  ]

@@ -1,0 +1,105 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "formations": [
+  "Présidence d’Emmanuel Macron"
+ ],
+ "titre": "Cérémonies au Panthéon : les juges n’ont pas pu entrer à l’Élysée",
+ "domaine": "Marchés et aides publics",
+ "date": "2026-04-14",
+ "accroche": "Information judiciaire sur des marchés publics.",
+ "procedure": "Information judiciaire en cours",
+ "preuve": "Source primaire consultée",
+ "resume": [
+  {
+   "t": "Des juges enquêtent depuis octobre 2025 sur l’attribution de marchés pour des cérémonies d’entrée au Panthéon.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Le 14 avril 2026, l’accès aux services de l’Élysée ne leur a pas été autorisé pendant une perquisition.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Les marchés étaient passés par le Centre des monuments nationaux.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "L’enquête porte sur des soupçons de favoritisme, de prise illégale d’intérêts, de corruption et de trafic d’influence.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "L’Élysée a opposé l’article 67 de la Constitution, qui rendrait selon lui ses locaux inviolables.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2023-12-07",
+   "t": "Ouverture d’une enquête préliminaire.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2025-10-02",
+   "t": "Ouverture d’une information judiciaire.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-04-14",
+   "t": "Perquisitions, sans accès à l’Élysée.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "siren-180046013",
+   "nom": "Centre des monuments nationaux",
+   "role": "Établissement public qui a passé les marchés visés.",
+   "etape": "information judiciaire",
+   "type": "organisation"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "La présidence de la République",
+   "t": "Invoque l’article 67 de la Constitution, sur la protection du chef de l’État.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Le communiqué ne cite aucune personne ni entreprise.",
+  "Aucune mise en examen n’est signalée. La suite n’a pas été vérifiée.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Communiqué du 14 avril 2026",
+   "editeur": "Parquet national financier",
+   "url": "https://www.tribunal-de-paris.justice.fr/sites/default/files/2026-04/260414%20-%20CP%20perquisitions%20panth%C3%A9onisation.pdf",
+   "date": "2026-04-14",
+   "primaire": true,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

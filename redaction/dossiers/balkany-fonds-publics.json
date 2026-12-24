@@ -1,0 +1,120 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "UMP et Les Républicains"
+ ],
+ "titre": "Levallois-Perret : Patrick Balkany condamné en première instance pour détournement de fonds publics",
+ "domaine": "Corruption et probité",
+ "date": "2026-05-28",
+ "accroche": "Deux peines de prison ferme. Il fait appel.",
+ "procedure": "Condamnation en première instance, appel annoncé",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "Le 28 mai 2026, le tribunal de Nanterre a condamné Patrick Balkany à deux peines de prison ferme, quinze mois et trois ans, dans deux affaires de détournement de fonds publics.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Son avocat a annoncé un appel : la condamnation n’est pas définitive.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Dans la première affaire, l’argent d’une association aidée par la ville a complété les revenus d’un ancien cadre de la mairie.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "t": "Dans la seconde, des policiers municipaux ont été affectés à des tâches personnelles entre 2010 et 2015, notamment comme chauffeurs.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "t": "Il doit aussi payer 350 000 € et 500 000 € d’amende. Il est inéligible pendant dix ans.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Le tribunal ne l’a pas envoyé en prison tout de suite, en raison de son âge.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2026-04-07",
+   "t": "Ouverture du procès.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2026-05-28",
+   "t": "Jugement.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA346",
+   "nom": "Patrick Balkany",
+   "role": "Maire de Levallois-Perret à l’époque des faits. Deux peines de prison ferme.",
+   "etape": "condamnation non définitive",
+   "type": "personne",
+   "montant": 850000
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Son avocat",
+   "t": "Avait demandé la relaxe et dénoncé « une purge ». Il fait appel.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "limites": [
+  "La date du procès en appel n’a pas été retrouvée.",
+  "Une autre affaire, sur la fraude fiscale, a son propre dossier.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Patrick Balkany condamné à de la prison ferme",
+   "editeur": "Le Club des juristes",
+   "url": "https://www.leclubdesjuristes.com/en-bref/patrick-balkany-condamne-a-de-la-prison-ferme-pour-detournement-de-fonds-publics-16071/",
+   "date": "2026-05-28",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 2,
+   "titre": "Prison ferme pour Patrick Balkany, qui n’ira pas immédiatement en détention",
+   "editeur": "Blick (AFP)",
+   "url": "https://www.blick.ch/fr/monde/france/france-prison-ferme-pour-balkany-sans-mandat-de-depot-id21984731.html",
+   "date": "2026-05-28",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

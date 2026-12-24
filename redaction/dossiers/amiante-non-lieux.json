@@ -1,0 +1,164 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "titre": "Amiante : les grandes enquêtes pénales se terminent sans procès",
+ "domaine": "Travail",
+ "date": "2025-11-12",
+ "accroche": "Non-lieux définitifs pour Eternit, la Normed et le campus de Jussieu.",
+ "procedure": "Non-lieux définitifs",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "La Cour de cassation a validé les non-lieux dans les enquêtes sur Eternit en 2024 et sur le campus de Jussieu en 2025. Personne n’a été renvoyé devant un tribunal.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "L’enquête sur les chantiers navals de la Normed, à Dunkerque, s’est terminée de la même façon.",
+   "s": [
+    3
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "L’amiante est interdit en France depuis 1997.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "t": "En 2012, les autorités sanitaires estimaient qu’il pourrait causer 3 000 décès par an jusqu’en 2025.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "t": "Pour Jussieu, les juges ont estimé en 2022 qu’il n’y avait pas de charges suffisantes.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "t": "En mai 2023, le tribunal de Paris a rejeté une demande directe de procès visant quatorze personnes.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "t": "Fin septembre 2024, 33 enquêtes sur l’amiante étaient encore en cours à Paris et à Marseille.",
+   "s": [
+    3
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "1996",
+   "t": "Premières plaintes sur le campus de Jussieu.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2019-07",
+   "t": "Non-lieu dans le dossier Eternit.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2024-09-03",
+   "t": "Le non-lieu Eternit devient définitif.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2025-11-12",
+   "t": "Le non-lieu de Jussieu devient définitif.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-eternit",
+   "nom": "Eternit",
+   "role": "Fabricant d’amiante-ciment. Aucun procès.",
+   "etape": "non-lieu",
+   "type": "personne"
+  },
+  {
+   "id": "siren-130023385",
+   "nom": "Sorbonne Université",
+   "role": "Héritière de l’université Paris VI, sur le campus de Jussieu.",
+   "etape": "non-lieu",
+   "type": "organisation"
+  },
+  {
+   "id": "siren-130025737",
+   "nom": "Université Paris Cité",
+   "role": "Héritière de l’université Paris VII, sur le campus de Jussieu.",
+   "etape": "non-lieu",
+   "type": "organisation"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Le président de l’Andeva, association de victimes",
+   "t": "Parle d’une « injustice ».",
+   "s": [
+    1
+   ]
+  },
+  {
+   "de": "Le ministre de la Justice",
+   "t": "Rappelle que les victimes peuvent demander une indemnisation à un fonds public, le Fiva.",
+   "s": [
+    3
+   ]
+  }
+ ],
+ "limites": [
+  "Un non-lieu pénal ne dit rien des indemnisations obtenues devant d’autres juges.",
+  "Les anciens responsables publics et industriels mis en cause ne sont pas nommés.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Amiante : non-lieu définitif dans le dossier Eternit",
+   "editeur": "Le Quotidien du médecin",
+   "url": "https://www.lequotidiendumedecin.fr/sante-societe/democratie-sanitaire/amiante-non-lieu-definitif-dans-le-dossier-eternit",
+   "date": "2024-09",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 2,
+   "titre": "Amiante sur le campus de Jussieu : la Cour de cassation valide le non-lieu",
+   "editeur": "La Gazette France (AFP)",
+   "url": "https://www.lagazettefrance.fr/article/amiante-sur-le-campus-parisien-de-jussieu-la-cour-de-cassation-valide-definitivement-le-non-lieu",
+   "date": "2025-11-12",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 3,
+   "titre": "Question écrite n° 926 et réponse du ministre de la Justice",
+   "editeur": "Assemblée nationale",
+   "url": "https://www.assemblee-nationale.fr/dyn/17/questions/QANR5L17QE926.pdf",
+   "date": "2025-04-08",
+   "primaire": true,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

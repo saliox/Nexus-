@@ -1,0 +1,149 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "titre": "Lait infantile contaminé en 2017 : Lactalis et sa filiale mis en examen",
+ "domaine": "Consommation",
+ "date": "2023-02-16",
+ "accroche": "Des dizaines de nourrissons malades. Enquête toujours en cours.",
+ "procedure": "Information judiciaire en cours",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "Le groupe Lactalis et sa filiale de Craon, en Mayenne, sont mis en examen depuis le 16 février 2023, notamment pour tromperie aggravée et blessures involontaires.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Fin 2017, des dizaines de nourrissons ont eu une salmonellose après avoir bu du lait en poudre sorti de cette usine.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Les juges leur reprochent aussi de ne pas avoir retiré et rappelé les produits comme il le fallait.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Selon l’Institut Pasteur, la bactérie était restée dans l’usine entre 2005 et 2017.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Chaque société a dû verser une caution de 300 000 €.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "En 2023, Lactalis a demandé plus d’un milliard d’euros au laboratoire d’analyses Eurofins, qui rejette la faute sur le groupe.",
+   "s": [
+    3,
+    4
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2018-01",
+   "t": "Le groupe retire du marché tous les laits infantiles de l’usine.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2018-10-09",
+   "t": "Ouverture d’une information judiciaire contre X.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2023-02-16",
+   "t": "Mise en examen du groupe et de sa filiale.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "siren-331142554",
+   "nom": "Groupe Lactalis",
+   "role": "Groupe laitier. Tromperie aggravée, blessures involontaires et défaut de rappel reprochés.",
+   "etape": "mise en examen",
+   "type": "organisation"
+  },
+  {
+   "id": "nom-celia-laiterie-de-craon",
+   "nom": "Celia Laiterie de Craon",
+   "role": "Filiale qui exploitait l’usine. Mêmes accusations.",
+   "etape": "mise en examen",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Lactalis",
+   "t": "Dit vouloir participer à l’enquête en toute transparence, dans un dossier industriel complexe.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Aucune décision postérieure à 2023 n’a été retrouvée.",
+  "Le nombre de malades varie selon les sources : 36 ou 53 nourrissons.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Salmonelles : Lactalis mis en examen après le scandale du lait contaminé",
+   "editeur": "La France agricole",
+   "url": "https://www.lafranceagricole.fr/lactalis/article/837448/lactalis-mis-en-examen-apres-le-scandale-du-lait-contamine",
+   "date": "2023-02-17",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 2,
+   "titre": "Affaire Lactalis : l’enquête transmise à un juge d’instruction",
+   "editeur": "Le Quotidien du médecin",
+   "url": "https://www.lequotidiendumedecin.fr/archives/affaire-lactalis-lenquete-transmise-un-juge-dinstruction",
+   "date": "2018-10",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 3,
+   "titre": "Lactalis réclame un milliard d’euros à Eurofins",
+   "editeur": "Le Journal des entreprises",
+   "url": "https://www.lejournaldesentreprises.com/article/lactalis-reclame-un-milliard-deuros-eurofins-dans-laffaire-du-lait-infantile-contamine-aux-2074904",
+   "date": "2023",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 4,
+   "titre": "Salmonelles à Craon : que répond Eurofins à Lactalis",
+   "editeur": "Réussir Les Marchés",
+   "url": "https://www.reussir.fr/lesmarches/salmonelles-craon-lactalis-assigne-eurofins",
+   "date": "2023-11-22",
+   "primaire": false,
+   "lecture": "extrait consulté",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

@@ -24,7 +24,7 @@ for p in sorted((D / 'fiches').glob('*.json')):
 exige(n == len(ids), f'{n} fiches pour {len(ids)} lignes d’index')
 exige(not orphelines, f'{orphelines} relations orphelines')
 etapes = {'enquête', 'information judiciaire', 'témoin assisté', 'mise en examen', 'renvoi devant un tribunal', 'condamnation non définitive', 'condamnation définitive', 'relaxe', 'non-lieu', 'classement sans suite', 'prescription',
-          'convention judiciaire d’intérêt public', 'sanction administrative', 'sanction administrative contestée', 'sanction administrative définitive', 'sanction annulée', 'irrégularité constatée', 'suite inconnue', 'aucune procédure', 'partie plaignante', 'autorité'}
+          'convention judiciaire d’intérêt public', 'sanction administrative', 'sanction administrative contestée', 'sanction administrative définitive', 'sanction annulée', 'irrégularité constatée', 'suite inconnue', 'aucune procédure', 'partie plaignante', 'autorité', 'responsabilité retenue, recours possible', 'accord homologué par un juge'}
 for p in sorted((D / 'fiches').glob('*.json')):
     for id, f in json.loads(p.read_text(encoding='utf-8')).items():
         # chaque information vient d'un registre nommé ou d'un lien : une fiche sans relation ni lien ni source est refusée
@@ -67,6 +67,7 @@ for p in sorted((R / 'redaction' / 'dossiers').glob('*.json')):
     for k in ('titre', 'domaine', 'date', 'accroche', 'resume', 'procedure', 'chronologie', 'acteurs', 'sources', 'limites', 'verifie_le'): exige(d.get(k), f'{p.name} : champ {k} manquant')
     for bloc in d['resume'] + d['chronologie'] + d.get('faits', []) + d.get('reponses', []):
         exige(bloc.get('s') and set(bloc['s']) <= S, f"{p.name} : affirmation sans source : {bloc['t'][:60]}")
+    if any('non définitive' in a['etape'] for a in d['acteurs']) and re.search(r'condamn|coupable', d['titre'], re.I): exige(re.search(r'première instance|en appel', d['titre']), f"{p.name} : le titre annonce une condamnation qui n’est pas définitive sans le dire")
     for a in d['acteurs']:
         exige(a['etape'] in etapes, f"{p.name} : étape inconnue {a['etape']}")
         exige(a.get('type') != 'personne' or d.get('accord_editeur'), f"{p.name} : {a['nom']} est une personne physique, accord de l’éditeur requis")
@@ -108,6 +109,16 @@ exige(sans < 200, f'{sans} amendements sans adresse officielle')
 if (D / 'constitution.json').exists():
     x = json.loads((D / 'constitution.json').read_text(encoding='utf-8'))
     for l in x['elus']: exige(l[0] in ids and re.match(r'https://www\.conseil-constitutionnel\.fr/', l[6]), f'Décision du Conseil constitutionnel sans élu ou sans adresse : {l[1]} {l[6]}')
+# argent public, émissions, communes : identifiants connus, aucune coordonnée, valeurs plausibles
+for nom, rang in (('argent-ue', 1), ('climat', 1), ('operateurs', 6)):
+    if (D / f'{nom}.json').exists():
+        t = (D / f'{nom}.json').read_text(encoding='utf-8'); x = json.loads(t); L = x if isinstance(x, list) else x['L']; exige(L and all(not l[rang] or l[rang] in ids for l in L), f'{nom}.json : vide ou lié à une fiche inconnue')
+        exige(not re.search(r'[\w.+-]+@[\w-]+\.[a-z]{2,}|(?<![\d-])0[1-9](?:[ .]\d\d){4}(?!\d)', t), f'{nom}.json : coordonnées dans un texte recopié')
+if (D / 'climat.json').exists(): exige(all((l[5] or 0) + (l[6] or 0) <= 4.5e7 for l in json.loads((D / 'climat.json').read_text(encoding='utf-8'))['L']), 'Émissions impossibles : erreur d’unité non écartée')
+if (D / 'communes.json').exists():
+    x = json.loads((D / 'communes.json').read_text(encoding='utf-8')); exige(x['n'] > 33000, f"Budgets de communes : {x['n']}")
+if (D / 'votes' / 'accords.json').exists():
+    for leg, x in json.loads((D / 'votes' / 'accords.json').read_text(encoding='utf-8')).items(): exige(all(0 <= m[2] <= m[3] <= x['n'] and 0 <= m[4] <= m[5] <= x['ne'] for m in x['M']) and all(g[0] in ids for g in x['g']), f'Accord entre groupes incohérent : {leg}')
 # programmes et votes : mêmes sujets et mêmes champs pour les quatre programmes, une page citée pour chaque mesure, un vrai scrutin pour chaque vote
 J = json.loads((R / 'redaction' / 'programmes.json').read_text(encoding='utf-8')); cles = {p['id'] for p in J['programmes']}
 for p in J['programmes']: exige(p['url'].startswith('https://') and p['groupes'], f"Programme sans adresse ou sans groupe : {p['id']}")

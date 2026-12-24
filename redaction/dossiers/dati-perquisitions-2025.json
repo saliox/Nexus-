@@ -1,0 +1,94 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "UMP et Les Républicains",
+  "Gouvernements d’Emmanuel Macron"
+ ],
+ "titre": "Mandat européen de Rachida Dati : une seconde information judiciaire",
+ "domaine": "Corruption et probité",
+ "date": "2025-12-18",
+ "accroche": "Perquisitions en décembre 2025, après un signalement de Tracfin.",
+ "procedure": "Information judiciaire en cours",
+ "preuve": "Source primaire consultée",
+ "resume": [
+  {
+   "t": "Une information judiciaire est ouverte depuis le 14 octobre 2025 sur des soupçons liés au mandat de députée européenne de Rachida Dati.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Le 18 décembre 2025, des perquisitions ont eu lieu à la mairie du 7e arrondissement de Paris et au ministère de la Culture.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Elle porte notamment sur de la corruption, du trafic d’influence et un détournement de fonds publics.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "L’enquête est partie d’un signalement de Tracfin, le service de renseignement financier.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2025-04-16",
+   "t": "Ouverture d’une enquête préliminaire.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2025-10-14",
+   "t": "Deux juges d’instruction sont saisis.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2025-12-18",
+   "t": "Perquisitions.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA387829",
+   "nom": "Rachida Dati",
+   "role": "Députée européenne au moment des faits visés. Aucune mise en examen n’est signalée dans ce dossier.",
+   "etape": "information judiciaire",
+   "type": "personne"
+  }
+ ],
+ "reponses": [],
+ "limites": [
+  "Sa réponse sur ce dossier n’a pas été retrouvée.",
+  "Aucune information postérieure à décembre 2025 n’a été vérifiée.",
+  "L’affaire des honoraires versés par Renault-Nissan a son propre dossier.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Communiqué du 18 décembre 2025",
+   "editeur": "Parquet national financier",
+   "url": "https://www.tribunal-de-paris.justice.fr/sites/default/files/2025-12/CP%20PERQUISITION%20ALPHAONE%20VD.pdf",
+   "date": "2025-12-18",
+   "primaire": true,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

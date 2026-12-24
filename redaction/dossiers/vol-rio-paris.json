@@ -1,0 +1,171 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "titre": "Vol Rio-Paris : Airbus et Air France condamnés en appel après une relaxe",
+ "domaine": "Sécurité des transports",
+ "date": "2026-05-21",
+ "accroche": "228 morts en 2009. Pourvois en cassation annoncés.",
+ "procedure": "Condamnation en appel, pourvois annoncés",
+ "preuve": "Source primaire consultée",
+ "resume": [
+  {
+   "t": "Le 21 mai 2026, la cour d’appel de Paris a déclaré Airbus et Air France coupables d’homicides involontaires pour l’accident du 1er juin 2009.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Les deux sociétés avaient obtenu un non-lieu en 2019, puis une relaxe en 2023. Elles ont annoncé un pourvoi en cassation.",
+   "s": [
+    1,
+    3,
+    4
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "L’accident du vol AF447 a tué 228 personnes.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "t": "Chaque société doit payer 225 000 €, l’amende maximale prévue par la loi.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "La cour reproche à Airbus d’avoir sous-évalué la gravité des pannes de sondes de vitesse et mal informé les compagnies.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "t": "Elle reproche à Air France de ne pas avoir formé ses pilotes à cette panne et d’avoir mal pris en compte des incidents de 2008 et 2009.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2009-06-01",
+   "t": "L’avion disparaît entre Rio de Janeiro et Paris.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2019-08-29",
+   "t": "Non-lieu des juges d’instruction.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2021-05-12",
+   "t": "La cour d’appel renvoie les deux sociétés devant le tribunal.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2023-04-17",
+   "t": "Relaxe en première instance.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-05-21",
+   "t": "Condamnation en appel.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-airbus",
+   "nom": "Airbus",
+   "role": "Constructeur de l’avion. Amende maximale.",
+   "etape": "condamnation non définitive",
+   "type": "personne",
+   "montant": 225000
+  },
+  {
+   "id": "siren-420495178",
+   "nom": "Société Air France",
+   "role": "Compagnie aérienne. Amende maximale.",
+   "etape": "condamnation non définitive",
+   "type": "organisation",
+   "montant": 225000
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Airbus",
+   "t": "A annoncé un pourvoi. L’entreprise rappelle que le parquet, le non-lieu de 2019 et la relaxe de 2023 allaient dans l’autre sens.",
+   "s": [
+    3
+   ]
+  },
+  {
+   "de": "Air France",
+   "t": "A rappelé le non-lieu et la relaxe obtenus auparavant.",
+   "s": [
+    4
+   ]
+  }
+ ],
+ "limites": [
+  "Le dépôt effectif des pourvois n’a pas été vérifié.",
+  "L’arrêt complet n’a pas été lu : le dossier s’appuie sur les fiches publiées par la cour.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Arrêt Rio-Paris : points clés",
+   "editeur": "Cour d’appel de Paris",
+   "url": "https://www.cours-appel.justice.fr/sites/default/files/2026-05/20260521%20Rio%20Paris%20Notions%20cl%C3%A9s.pdf",
+   "date": "2026-05-21",
+   "primaire": true,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 2,
+   "titre": "Arrêt Rio-Paris : les fautes retenues",
+   "editeur": "Cour d’appel de Paris",
+   "url": "https://www.cours-appel.justice.fr/sites/default/files/2026-05/20260521%20Rio%20Paris%20Fautes%20retenues.pdf",
+   "date": "2026-05-21",
+   "primaire": true,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 3,
+   "titre": "AF447 flight: Airbus to lodge appeal with the Court of Cassation",
+   "editeur": "Airbus",
+   "url": "https://www.airbus.com/en/newsroom/press-releases/2026-05-af447-flight-airbus-to-lodge-appeal-with-the-court-of-cassation-following-paris-court-of-appeal",
+   "date": "2026-05-21",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 4,
+   "titre": "Vol Rio-Paris : Airbus et Air France condamnés pour homicides involontaires",
+   "editeur": "Économie Matin",
+   "url": "https://www.economiematin.fr/vol-rio-paris-airbus-air",
+   "date": "2026-05-21",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

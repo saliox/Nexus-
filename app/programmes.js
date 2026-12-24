@@ -38,7 +38,7 @@ export async function libertes(o, p) {
   const phrases = L => { const une = new Set(L.map(x => x.s.join())).size === 1; return `<ul class="phrases">${L.map(x => `<li>${esc(x.t)}${une ? '' : ` ${liens(x.s)}`}</li>`).join('')}</ul>${une ? `<p class="src">Source : ${liens(L[0].s)}</p>` : ''}`; };
   const effet = c => /^Non conformité totale/.test(c) ? 'Censurée entièrement' : /^Non conformité/.test(c) ? 'Censurée en partie' : /^Conformité.*réserve/.test(c) ? 'Validée, avec des limites' : /^Conformité/.test(c) ? 'Validée' : 'Le Conseil ne s’est pas prononcé sur le fond';
   o.poser(`<h1 tabindex="-1">Surveillance et libertés</h1><p class="intro">${D.lois.length} lois sur la surveillance, la police et les libertés depuis 2015 : ce qu’elles permettent, ce que le Conseil constitutionnel a retiré, et qui les a votées.</p>
-    <p class="avert">Ces lois répondent souvent à un attentat, à des violences ou à un trafic. Nexus ne dit pas si elles sont bonnes ou mauvaises. Il résume l’essentiel, pas tout le texte.</p>
+    <p class="avert">Nexus ne dit pas si ces lois sont bonnes ou mauvaises. Il résume l’essentiel, pas tout le texte. Le choix des lois est fait à la main.</p>
     <nav class="sommaire" aria-label="Les lois"><ul>${D.lois.map(l => `<li><a href="#/libertes?l=${l.id}">${esc(l.nom.split(', dite')[0])}, ${l.date.slice(0, 4)}</a></li>`).join('')}</ul></nav>
     ${D.lois.map(l => { const v = l.vote, c = l.cc; return `<section class="promesse" id="l-${l.id}"><h2 tabindex="-1">${esc(l.nom)}</h2><p class="etiq">${l.statut ? `${esc(l.titre)}. ${esc(l.statut)}` : `Loi du ${jour(l.date)} ${esc(l.titre.replace(/^Loi /, ''))}.`}</p>
       <h3>Ce que le texte permet</h3>${phrases(l.permet)}

@@ -9,10 +9,18 @@ from commun import Recolte, norm, propre, telecharger
 
 URL = 'https://data.senat.fr/data/ameli/ameli.zip'
 SOURCE = {'titre': 'Amendements déposés au Sénat (base Ameli)', 'editeur': 'Sénat', 'licence': 'Licence Ouverte', 'url': 'https://data.senat.fr/ameli/', 'frequence': 'hebdomadaire'}
-DEBUT, FRAICHEUR, VERSION = '2022-06-22', 6, 1
+DEBUT, FRAICHEUR, VERSION = '2022-06-22', 6, 2
 ATTENDU = {'amd': 'id subid sorid irrid txtid num dis obj datdep', 'amdsen': 'amdid senid rng grpid', 'sen_ameli': 'entid mat', 'grppol_ameli': 'entid lilcou', 'ses': 'id ann', 'txt_ameli': 'id natid sesinsid sesdepid num inl', 'sor': 'id lib', 'sub': 'id lic', 'nat': 'id lib'}
 ECHAP = {'n': '\n', 'r': '\r', 't': '\t', 'b': '\b', 'f': '\f', 'v': '\v'}
 champ = lambda s: None if s == '\\N' else re.sub(r'\\(.)', lambda m: ECHAP.get(m[1], m[1]), s) if '\\' in s else s
+
+
+# même groupe, nom changé en cours de période
+NOMS = {'Union Centriste et Indépendants': 'Union Centriste', 'Communiste républicain citoyen et écologiste': 'Communiste Républicain Citoyen et Écologiste - Kanaky', "Réunion administrative des Sénateurs ne figurant sur la liste d'aucun groupe": 'Non inscrits'}
+
+
+def resultat(s):
+    s = re.sub(r' - vote unique$', '', propre(s) or ''); return 'Adopté' if s.startswith('Adopté') else s or None
 
 
 def lignes(f):
@@ -38,8 +46,8 @@ def lignes(f):
 def adresse(num, ses, texte):
     """L'adresse publique, sans son début. La commission et la séance ont chacune leur dossier."""
     if not (num and ses and texte): return None
-    n = re.sub(r'\s*rect\..*$', '', num.strip()).replace(' ', '_')
-    return f"s/{'commissions/' if n.startswith('COM') else ''}{ses}-{int(ses) + 1}/{texte}/Amdt_{n}.html" if re.fullmatch(r'[\w-]+', n) else None
+    n, texte = re.sub(r'\s*rect\..*$', '', num.strip()).replace(' ', '_'), texte.split()[0]
+    return f"s/{'commissions/' if n.startswith('COM') else ''}{ses}-{int(ses) + 1}/{texte}/Amdt_{n}.html" if re.fullmatch(r'[\w-]+', n) and re.fullmatch(r'[\w-]+', texte) else None
 
 
 def lire(f):
@@ -51,15 +59,16 @@ def lire(f):
         elif t == 'amdsen':
             if x['amdid'] in A and (x['amdid'] not in S or int(x['rng'] or 0) < S[x['amdid']][0]): S[x['amdid']] = (int(x['rng'] or 0), x['senid'], x['grpid'])
         else: T[t][x['entid' if 'entid' in x else 'id']] = x
-    groupe = lambda g: (lambda n: 'Sénat : ' + n[:1].upper() + n[1:] if n else None)(re.sub(r'^groupe (?:du |des |de la )?', '', propre((T['grppol_ameli'].get(g) or {}).get('lilcou')), flags=re.I))
+    G = {k: (lambda n: n[:1].upper() + n[1:])(re.sub(r'^groupe (?:du |des |de la )?', '', propre(g['lilcou']), flags=re.I)) for k, g in T['grppol_ameli'].items()}
+    groupe = lambda g: 'Sénat : ' + NOMS.get(G[g], G[g]) if G.get(g) else None
     D, L, I, dos = defaultdict(lambda: [0, 0, 0]), [], defaultdict(list), {}
     for id, (sub, sor, txt, num, quand, h, O, irr) in A.items():
         if id not in S: continue  # amendement du gouvernement ou d'une commission
         qui = (T['sen_ameli'].get(S[id][1]) or {}).get('mat')
         if not qui: continue
-        g, x = groupe(S[id][2]), T['txt_ameli'].get(txt) or {}; ses = (T['ses'].get(x.get('sesinsid') or x.get('sesdepid')) or {}).get('ann'); sort = propre((T['sor'].get(sor) or {}).get('lib')) or ('Irrecevable' if irr else None)
+        g, x = groupe(S[id][2]), T['txt_ameli'].get(txt) or {}; ses = (T['ses'].get(x.get('sesinsid') or x.get('sesdepid')) or {}).get('ann'); sort = resultat((T['sor'].get(sor) or {}).get('lib')) or ('Irrecevable' if irr else None)
         art, u = propre((T['sub'].get(sub) or {}).get('lic'))[:40], adresse(num, ses, x.get('num')); d = D[qui]; d[0] += 1; d[1] += sort == 'Adopté'
-        nat = propre((T['nat'].get(x.get('natid')) or {}).get('lib')); titre = propre(f"{nat} {propre(x.get('inl'))}")[:200] if x else ''
+        nat = propre((T['nat'].get(x.get('natid')) or {}).get('lib')); titre = re.sub(r'^(Projet|Proposition) de loi (?=pro(?:jet|position) de )', '', propre(f"{nat} {propre(x.get('inl'))}"), flags=re.I)[:200] if x else ''
         if h: I[h].append([qui, g, sort, txt, art, u, quand])
         if O: d[2] += 1; L.append([id, quand, qui, g, txt, art, sort, u, O[0][0], [o[1] for o in O]]); dos[txt] = titre
         T['titres'][txt] = titre

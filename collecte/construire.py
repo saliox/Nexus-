@@ -4,7 +4,7 @@ from collections import Counter, defaultdict
 from datetime import date
 from pathlib import Path
 
-import agenda, amendements, amendements_senat, amf, arcom, art49, assemblee, associations, cadeaux, campagnes, carte, cjip, cnil, concurrence, conseil, constit, declarations, elus_locaux, entreprises, europe, europe_votes, exception, gouvernement, influence, interets, lisible, lobbying, marches, medias, mises_au_point, parole, parrainages, particuliers, partis, presidentielle, presse, questions, recours, relier, relier_elus, relier_textes, reserve, senat, senat_votes, sondages, verifications, votes
+import agenda, amendements, amendements_senat, amf, arcom, art49, assemblee, associations, cadeaux, campagnes, carte, cjip, cnil, concurrence, conseil, constit, declarations, elus_locaux, entreprises, europe, europe_votes, exception, gouvernement, influence, interets, lisible, lobbying, marches, medias, mises_au_point, parole, parrainages, particuliers, partis, presidentielle, presse, questions, recours, relier, relier_elus, relier_programmes, relier_textes, reserve, senat, senat_votes, sondages, verifications, votes
 from commun import iso, maintenant, norm, propre, slug, titre_nom
 
 RACINE = Path(__file__).resolve().parents[1]
@@ -764,7 +764,7 @@ def principal():
     _, feuilles = voisinage(F, rel, poids)
     for id, f in F.items():  # peu de relations : on joint aussi celles des voisins, pour montrer la chaîne entière
         if f['t'] in ('proprietaire', 'media', 'dossier') and len(rel[id]) < 13: f['v2'] = {r[2]: L for r in rel[id] if (L := [x for x in feuilles(r[2], 7) if x[0] != id])}
-    groupes_des_partis(F, V); votes_europe(F, alias, rec)
+    groupes_des_partis(F, V); relier_programmes.programmes(F, V, lambda c, x: ecrire(SORTIE / c, x)); votes_europe(F, alias, rec)
     parts, gros = defaultdict(dict), 0
     for id, f in F.items():
         L = sorted(rel[id], key=lambda r: (r[0], r[5] or '', r[3]), reverse=True)

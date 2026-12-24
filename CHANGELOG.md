@@ -1,5 +1,12 @@
 # Versions
 
+## 24 décembre 2026
+
+- Correction : la position de chaque groupe à l'Assemblée est calculée d'après ses votes. Le fichier officiel se trompait dans environ 3 500 cas depuis 2024.
+- Programmes et votes : douze sujets, quatre programmes de 2024 avec la page, et le vote de chaque groupe ou de chaque député.
+- Amendements des sénateurs depuis juin 2022, avec les organisations qu'ils citent eux-mêmes.
+- McKinsey ajouté aux cabinets de conseil suivis. Dossier Claude Guéant recoupé avec trois sources de plus.
+
 ## 23 décembre 2026
 
 - Origine des amendements : les organisations que les députés citent eux-mêmes comme auteurs ou partenaires du texte, par organisation, par groupe et par député. Amendements identiques déposés par plusieurs groupes.

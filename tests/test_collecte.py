@@ -134,6 +134,29 @@ class Deuxieme(unittest.TestCase):
             'ventilationVotes': {'organe': {'groupes': {'groupe': [g('PO1', 'pour', pours=[{'acteurRef': 'PA1'}, {'acteurRef': 'PA2'}], contres={'acteurRef': 'PA3'})]}}}}}))
         v = votes.depouiller(b.getvalue()); self.assertEqual(v['scrutins'][0][:7], [1, '2025-01-02', 'essai', 1, 2, 1, 0]); self.assertEqual(v['votes'], {'an-PA1': 'p', 'an-PA2': 'p', 'an-PA3': 'C'})
 
+    def test_programmes_et_votes(self):
+        import relier_programmes
+        J = json.loads(relier_programmes.FICHIER.read_text(encoding='utf-8')); V = [v for s in J['sujets'] for v in s['votes']]; out = {}
+        S = [[v['num'], v['date'], 'texte', 1, 2, 1, 0, None] for v in V]; G = [[['an-PO845401', 'p', 2, 0, 0, 0], ['an-X', 'c', 0, 1, 0, 0]] for _ in V]
+        F = {'an-PO845401': {'t': 'institution', 'n': 'RN', 'gpv': [['an-PO845401', 'RN', '']]}, 'an-X': {'t': 'institution', 'n': 'Non inscrit'}}
+        relier_programmes.programmes(F, {'17': {'scrutins': S, 'groupes': G}}, out.__setitem__); x = out['programmes.json']
+        self.assertEqual([len(x['sujets']), F['an-PO845401']['prg']], [len(J['sujets']), 'rn']); self.assertEqual(x['sujets'][0]['votes'][0]['G'], [['an-PO845401', 'RN', 2, 0, 0, 'rn']])
+        S[0][1] = '2000-01-01'
+        with self.assertRaises(ValueError): relier_programmes.programmes(F, {'17': {'scrutins': S, 'groupes': G}}, out.__setitem__)
+
+    def test_amendements_du_senat(self):
+        import amendements_senat as A
+        t = lambda n, cols, L: f'COPY {n} ({cols}) FROM stdin;\n' + ''.join('\t'.join(l) + '\n' for l in L) + '\\.\n'
+        corps = '<body><p>' + 'Le deuxi&#232;me alin&#233;a est ainsi r&#233;dig&#233; mot pour mot ' * 6 + '</p></body>\\r\\n'
+        sql = (t('amd', 'id, subid, sorid, irrid, txtid, num, dis, obj, datdep', [['1', '9', 'A', '\\N', '7', 'I-12 rect. bis', corps, '<p>Bla.</p>\\n<p>Cet amendement a &#233;t&#233; travaill&#233; avec la FNSEA.</p>', '2024-11-20 00:00:00'], ['2', '9', '\\N', '\\N', '7', 'COM-3', corps, 'x', '2024-11-21'], ['3', '9', 'R', '\\N', '7', '14', corps, 'x', '2024-11-22'], ['4', '9', 'R', '\\N', '7', '14', 'x', 'x', '2019-11-22'], ['5', '9', 'R', '\\N', '7', '15', 'x', 'x', '\\N']])
+               + t('amdsen', 'amdid, senid, rng, qua, nomuse, prenomuse, hom, grpid', [['1', '5', '1', 'M.', 'A', 'B', 'N', '60'], ['1', '6', '0', 'M.', 'A', 'B', 'N', '61'], ['2', '5', '1', 'M.', 'A', 'B', 'N', '60'], ['3', '8', '1', 'M.', 'A', 'B', 'N', '62']])
+               + t('sen_ameli', 'entid, grpid, mat', [['5', '1', '1A'], ['6', '1', '2B'], ['8', '1', '3C']]) + t('grppol_ameli', 'entid, lilcou', [['60', 'groupe Un'], ['61', 'groupe Deux'], ['62', 'groupe Trois']])
+               + t('ses', 'id, ann', [['3', '2024']]) + t('txt_ameli', 'id, natid, sesinsid, sesdepid, num, inl', [['7', '1', '3', '3', '143', 'de finances pour 2025']]) + t('sor', 'id, lib', [['A', 'Adopté'], ['R', 'Retiré']]) + t('sub', 'id, lic', [['9', 'Article 12']]) + t('nat', 'id, lib', [['1', 'Projet de loi']]))
+        x = A.lire(io.BytesIO(sql.encode('cp1252'))); self.assertEqual([x['n'], x['deputes']], [3, {'1A': [1, 0, 0], '2B': [1, 1, 1], '3C': [1, 0, 0]}])  # premier signataire seulement
+        o = x['origines'][0]; self.assertEqual(o[2:8], ['2B', 'Sénat : Deux', '7', 'Article 12', 'Adopté', 's/2024-2025/143/Amdt_I-12.html']); self.assertEqual(o[9], ['la FNSEA']); self.assertEqual(x['identiques'][0][1], 3)
+        self.assertEqual(A.adresse('COM-3', '2024', '143'), 's/commissions/2024-2025/143/Amdt_COM-3.html')
+        with self.assertRaises(ValueError): A.lire(io.BytesIO(sql.replace('datdep', 'autre').encode('cp1252')))
+
     def test_position_du_groupe_recalculee(self):
         # l'Assemblée note parfois « abstention » un groupe qui a voté pour : le décompte fait foi
         X = {'groupes': [[['an-G', 'a', 2, 0, 1, 0]], [['an-G', 'p', 0, 0, 0, 3]], [['an-G', 'p', 1, 1, 0, 0]]], 'votes': {'an-A': 'Pnp', 'an-B': 'Pnc', 'an-C': 'an.'}, 'appart': {i: [[0, 'an-G']] for i in ('an-A', 'an-B', 'an-C')}}

@@ -75,6 +75,19 @@ exige(sans < 200, f'{sans} amendements sans adresse officielle')
 if (D / 'constitution.json').exists():
     x = json.loads((D / 'constitution.json').read_text(encoding='utf-8'))
     for l in x['elus']: exige(l[0] in ids and re.match(r'https://www\.conseil-constitutionnel\.fr/', l[6]), f'Décision du Conseil constitutionnel sans élu ou sans adresse : {l[1]} {l[6]}')
+# programmes et votes : mêmes sujets et mêmes champs pour les quatre programmes, une page citée pour chaque mesure, un vrai scrutin pour chaque vote
+J = json.loads((R / 'redaction' / 'programmes.json').read_text(encoding='utf-8')); cles = {p['id'] for p in J['programmes']}
+for p in J['programmes']: exige(p['url'].startswith('https://') and p['groupes'], f"Programme sans adresse ou sans groupe : {p['id']}")
+for s in J['sujets']:
+    exige(set(s['positions']) == cles and any(s['positions'].values()) and s['votes'], f"Sujet qui ne traite pas tous les programmes : {s['id']}")
+    for k, x in s['positions'].items(): exige(x is None or x.get('page') and len(x['dit']) > 10, f"Mesure sans page : {s['id']} {k}")
+    exige(not re.search(r'trahi|menti|renié|contredit|parole tenue|promesse non', json.dumps(s, ensure_ascii=False), re.I), f"Verdict interdit : {s['id']}")
+if (D / 'programmes.json').exists():
+    x = json.loads((D / 'programmes.json').read_text(encoding='utf-8')); exige(len(x['sujets']) == len(J['sujets']) and sum(len(s['votes']) for s in x['sujets']) == sum(len(s['votes']) for s in J['sujets']), 'Un vote du tableau « programmes et votes » a disparu')
+# la position affichée d'un groupe suit toujours son décompte
+if (D / 'votes' / 'groupes.json').exists():
+    for g, V in json.loads((D / 'votes' / 'groupes.json').read_text(encoding='utf-8'))['groupes'].items():
+        for v in V: exige(v[1] == '.' or v['.pca'.index(v[1]) + 1] == max(v[2:5]), f'Position de groupe contraire au décompte : {g} {v}')
 P = D / 'presidentielle.json'
 if P.exists():
     for c in json.loads(P.read_text(encoding='utf-8'))['candidats']: exige(c[4].startswith('https://') and c[0] in ids, f'Candidature sans source ou sans fiche : {c[1]}')

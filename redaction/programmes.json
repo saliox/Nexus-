@@ -1,0 +1,398 @@
+{
+ "lu_le": "2026-12-24",
+ "programmes": [
+  {
+   "id": "ens",
+   "nom": "Ensemble pour la République",
+   "titre": "Notre projet",
+   "date": "juin 2024",
+   "url": "https://doc.ensemble-2024.fr/programme-legislatives-24.pdf",
+   "groupes": [
+    "an-PO845407",
+    "an-PO845454",
+    "an-PO845470"
+   ],
+   "note": "Alliance de Renaissance, du MoDem et d’Horizons aux législatives de 2024."
+  },
+  {
+   "id": "lr",
+   "nom": "Les Républicains",
+   "titre": "Pacte législatif d’urgence",
+   "date": "juillet 2024",
+   "url": "https://www.micheletabarot.fr/images/Legislatives2024/240724PLU_VPresse.pdf",
+   "groupes": [
+    "an-PO845425"
+   ],
+   "note": "Texte présenté par les groupes de la droite à l’Assemblée et au Sénat, juste après les législatives de 2024.",
+   "src": "https://lcp.fr/actualites/laurent-wauquiez-et-bruno-retailleau-presentent-le-pacte-legislatif-de-la-droite-pour"
+  },
+  {
+   "id": "nfp",
+   "nom": "Nouveau Front populaire",
+   "titre": "Contrat de législature",
+   "date": "juin 2024",
+   "url": "https://lafranceinsoumise.fr/wp-content/uploads/2024/06/PROGRAMME-FRONT-POPULAIRE.pdf",
+   "groupes": [
+    "an-PO845413",
+    "an-PO845419",
+    "an-PO845439",
+    "an-PO845514"
+   ],
+   "note": "Alliance de La France insoumise, du Parti socialiste, des Écologistes et du Parti communiste aux législatives de 2024."
+  },
+  {
+   "id": "rn",
+   "nom": "Rassemblement national",
+   "titre": "Un projet, une méthode",
+   "date": "juin 2024",
+   "url": "https://www.lagazettedescommunes.com/wp-content/uploads/2024/07/programme-rn-legislatives2024.pdf",
+   "groupes": [
+    "an-PO845401"
+   ],
+   "note": "Programme présenté par Jordan Bardella pour les législatives de 2024."
+  }
+ ],
+ "sujets": [
+  {
+   "id": "retraites",
+   "titre": "Âge de la retraite",
+   "votes": [
+    {
+     "num": 217,
+     "date": "2024-10-31",
+     "texte": "Annuler les dernières réformes de l’âge de départ et de la durée de cotisation.",
+     "de": "Thomas Ménagé, Rassemblement National",
+     "src": "https://www.assemblee-nationale.fr/dyn/17/dossiers/restaurer_systeme_retraite_juste_annulation_dernieres_reformes"
+    },
+    {
+     "num": 2257,
+     "date": "2025-06-05",
+     "texte": "Demander l’abrogation de la réforme de 2023. C’est une résolution : elle exprime un avis et ne change pas la loi.",
+     "de": "Stéphane Peu, Gauche Démocrate et Républicaine",
+     "src": "https://www.assemblee-nationale.fr/dyn/17/dossiers/abroger_reforme_retraites17"
+    }
+   ],
+   "positions": {
+    "ens": {
+     "dit": "Augmenter les pensions au rythme des prix. Rien sur l’âge de départ.",
+     "page": "3"
+    },
+    "lr": {
+     "dit": "Aucune baisse des pensions, revalorisées selon les prix. Rien sur l’âge de départ.",
+     "page": "6"
+    },
+    "nfp": {
+     "dit": "Abroger les décrets qui portent l’âge à 64 ans. Objectif commun : 60 ans.",
+     "page": "4 et 16"
+    },
+    "rn": {
+     "dit": "Abroger la réforme de 2023 et passer à un système progressif, selon la pénibilité.",
+     "page": "14-15"
+    }
+   }
+  },
+  {
+   "id": "fortune",
+   "titre": "Impôt sur les grandes fortunes",
+   "votes": [
+    {
+     "num": 881,
+     "date": "2025-02-20",
+     "texte": "Faire payer chaque année au moins 2 % de leur patrimoine aux personnes les plus riches.",
+     "de": "Eva Sas, Écologiste et Social",
+     "src": "https://www.assemblee-nationale.fr/dyn/17/dossiers/impot_plancher_2_pour_cent_patrimoine_ultra_riches"
+    }
+   ],
+   "positions": {
+    "ens": {
+     "dit": "Inscrire dans la loi une règle contre les hausses d’impôt.",
+     "page": "6"
+    },
+    "lr": {
+     "dit": "Aucune hausse d’impôt.",
+     "page": "6"
+    },
+    "nfp": {
+     "dit": "Rétablir un impôt sur la fortune renforcé, avec un volet climatique.",
+     "page": "13"
+    },
+    "rn": {
+     "dit": "Remplacer l’impôt sur la fortune immobilière par un impôt sur la fortune financière.",
+     "page": "21"
+    }
+   }
+  },
+  {
+   "id": "mineurs",
+   "titre": "Justice des mineurs",
+   "votes": [
+    {
+     "num": 1624,
+     "date": "2025-05-13",
+     "texte": "Renforcer l’autorité de la justice envers les mineurs délinquants et leurs parents.",
+     "de": "Gabriel Attal, Ensemble pour la République",
+     "src": "https://www.assemblee-nationale.fr/dyn/17/dossiers/restaurer_autorite_justice_mineurs_delinquants_et_parents"
+    }
+   ],
+   "positions": {
+    "ens": {
+     "dit": "Revoir l’excuse de minorité et créer une comparution immédiate pour des mineurs.",
+     "page": "7"
+    },
+    "lr": {
+     "dit": "Une loi sur la justice des mineurs : comparution immédiate, fin des allocations familiales en cas de condamnation.",
+     "page": "7"
+    },
+    "nfp": null,
+    "rn": {
+     "dit": "Majorité pénale à 16 ans, comparution immédiate, allocations suspendues pour les parents de mineurs récidivistes.",
+     "page": "7 et 11"
+    }
+   }
+  },
+  {
+   "id": "nationalite",
+   "titre": "Droit du sol et nationalité",
+   "votes": [
+    {
+     "num": 1308,
+     "date": "2025-04-08",
+     "texte": "Durcir les conditions pour devenir français par la naissance à Mayotte.",
+     "de": "Philippe Gosselin, Droite Républicaine",
+     "src": "https://www.assemblee-nationale.fr/dyn/17/dossiers/renforcer_conditions_acces_nationalite_francaise_mayotte"
+    }
+   ],
+   "positions": {
+    "ens": null,
+    "lr": null,
+    "nfp": {
+     "dit": "Garantir le droit du sol complet et faciliter l’accès à la nationalité.",
+     "page": "25"
+    },
+    "rn": {
+     "dit": "Supprimer le droit du sol.",
+     "page": "7"
+    }
+   }
+  },
+  {
+   "id": "etrangers",
+   "titre": "Expulsion et rétention des étrangers",
+   "votes": [
+    {
+     "num": 7405,
+     "date": "2026-06-16",
+     "texte": "Renforcer la rétention administrative et la prévention des attentats.",
+     "de": "Charles Rodwell, Ensemble pour la République",
+     "src": "https://www.assemblee-nationale.fr/dyn/17/dossiers/retention_admin_prevention_attentats_17e"
+    }
+   ],
+   "positions": {
+    "ens": {
+     "dit": "Continuer à expulser les étrangers délinquants ou radicalisés, et ouvrir des centres de rétention aux frontières de l’Europe.",
+     "page": "7"
+    },
+    "lr": {
+     "dit": "Rétablir le délit de séjour irrégulier et rendre systématique l’obligation de quitter le territoire pour les déboutés de l’asile.",
+     "page": "3 et 7"
+    },
+    "nfp": null,
+    "rn": {
+     "dit": "Supprimer les dérogations qui empêchent des expulsions et rétablir le délit de séjour irrégulier.",
+     "page": "7"
+    }
+   }
+  },
+  {
+   "id": "drogue",
+   "titre": "Trafic de drogue",
+   "votes": [
+    {
+     "num": 1473,
+     "date": "2025-04-29",
+     "texte": "Mieux lutter contre le narcotrafic.",
+     "de": "Étienne Blanc et Jérôme Durain, sénateurs",
+     "src": "https://www.senat.fr/dossier-legislatif/ppl23-735.html"
+    }
+   ],
+   "positions": {
+    "ens": null,
+    "lr": {
+     "dit": "Une loi contre le narcotrafic : statut des repentis, confiscation des patrimoines.",
+     "page": "3 et 7"
+    },
+    "nfp": {
+     "dit": "Renforcer les effectifs de police spécialisés, dont ceux du narcotrafic.",
+     "page": "17"
+    },
+    "rn": {
+     "dit": "Peines planchers pour le trafic, lutte plus dure contre la vente et la consommation.",
+     "page": "7 et 11"
+    }
+   }
+  },
+  {
+   "id": "pesticides",
+   "titre": "Pesticides",
+   "votes": [
+    {
+     "num": 2957,
+     "date": "2025-07-08",
+     "texte": "Alléger des règles de l’agriculture. Le texte voté permettait, par dérogation, le retour d’un pesticide interdit, l’acétamipride. Le Conseil constitutionnel a annulé cette mesure le 7 août 2025.",
+     "de": "Laurent Duplomb et Franck Menonville, sénateurs",
+     "src": "https://lcp.fr/actualites/loi-agricole-duplomb-le-conseil-constitutionnel-censure-la-reintroduction-de-l"
+    }
+   ],
+   "positions": {
+    "ens": {
+     "dit": "Réduire de moitié l’usage des pesticides d’ici 2030.",
+     "page": "10"
+    },
+    "lr": {
+     "dit": "Un nouveau plan Écophyto et une pause sur les nouvelles normes.",
+     "page": "4 et 8"
+    },
+    "nfp": {
+     "dit": "Interdire le glyphosate et les néonicotinoïdes, avec une aide aux agriculteurs concernés.",
+     "page": "21"
+    },
+    "rn": {
+     "dit": "Rien sur les pesticides. Contrôler davantage les produits importés qui ne respectent pas les normes françaises.",
+     "page": "17"
+    }
+   }
+  },
+  {
+   "id": "pfas",
+   "titre": "Polluants éternels (PFAS)",
+   "votes": [
+    {
+     "num": 852,
+     "date": "2025-02-20",
+     "texte": "Limiter les PFAS dans des produits du quotidien et mieux protéger la population.",
+     "de": null
+    }
+   ],
+   "positions": {
+    "ens": null,
+    "lr": null,
+    "nfp": {
+     "dit": "Interdire tous les PFAS, y compris dans les ustensiles de cuisine.",
+     "page": "9"
+    },
+    "rn": null
+   }
+  },
+  {
+   "id": "medecins",
+   "titre": "Déserts médicaux",
+   "votes": [
+    {
+     "num": 1607,
+     "date": "2025-05-07",
+     "texte": "Soumettre l’installation des médecins à une autorisation, pour mieux les répartir.",
+     "de": "Guillaume Garot, Socialistes et apparentés",
+     "src": "https://vie-publique.fr/loi/298457-deserts-medicaux-regulation-installation-medecins-proposition-loi-garot"
+    }
+   ],
+   "positions": {
+    "ens": {
+     "dit": "Doubler le nombre de médecins formés chaque année. Rien sur la liberté d’installation.",
+     "page": "4"
+    },
+    "lr": {
+     "dit": "Une quatrième année d’internat obligatoire dans les zones qui manquent de médecins.",
+     "page": "8"
+    },
+    "nfp": {
+     "dit": "Encadrer l’installation des médecins dans les déserts médicaux.",
+     "page": "9"
+    },
+    "rn": {
+     "dit": "Former plus de médecins. Rien sur la liberté d’installation.",
+     "page": "12 et 13"
+    }
+   }
+  },
+  {
+   "id": "fin-de-vie",
+   "titre": "Aide à mourir",
+   "votes": [
+    {
+     "num": 8280,
+     "date": "2026-07-15",
+     "texte": "Créer un droit à l’aide à mourir.",
+     "de": null
+    }
+   ],
+   "positions": {
+    "ens": {
+     "dit": "Examiner le projet de loi sur la fin de vie.",
+     "page": "12"
+    },
+    "lr": null,
+    "nfp": {
+     "dit": "Reprendre le projet de loi sur la fin de vie pour créer un droit à mourir dans la dignité.",
+     "page": "17"
+    },
+    "rn": null
+   }
+  },
+  {
+   "id": "audiovisuel",
+   "titre": "Audiovisuel public",
+   "votes": [
+    {
+     "num": 451,
+     "date": "2024-11-20",
+     "texte": "Garder un financement par une part de la TVA, qui devait s’arrêter fin 2024.",
+     "de": "Cédric Vial et d’autres sénateurs",
+     "src": "https://www.vie-publique.fr/loi/295883-reforme-financement-de-laudiovisuel-public-loi-organique"
+    }
+   ],
+   "positions": {
+    "ens": null,
+    "lr": null,
+    "nfp": {
+     "dit": "Un financement durable et lisible, avec une garantie d’indépendance.",
+     "page": "22"
+    },
+    "rn": {
+     "dit": "Privatiser l’audiovisuel public.",
+     "page": "18-19"
+    }
+   }
+  },
+  {
+   "id": "energie",
+   "titre": "Énergie : nucléaire, éolien, solaire",
+   "votes": [
+    {
+     "num": 2653,
+     "date": "2025-06-24",
+     "texte": "Fixer les objectifs d’énergie jusqu’en 2035. Avant le vote, les députés avaient ajouté une suspension des nouveaux projets éoliens et solaires.",
+     "de": "Daniel Gremillet, sénateur",
+     "src": "https://www.banquedesterritoires.fr/programmation-energetique-la-proposition-de-loi-gremillet-largement-rejetee-par-les-deputes"
+    }
+   ],
+   "positions": {
+    "ens": {
+     "dit": "Construire 14 nouveaux réacteurs nucléaires.",
+     "page": "10"
+    },
+    "lr": {
+     "dit": "Au moins 60 % de nucléaire, avec 14 nouveaux réacteurs.",
+     "page": "9"
+    },
+    "nfp": {
+     "dit": "Développer les renouvelables, dont l’éolien en mer. Rien sur de nouveaux réacteurs.",
+     "page": "11"
+    },
+    "rn": {
+     "dit": "Relancer le nucléaire. Rien sur l’éolien.",
+     "page": "14-15"
+    }
+   }
+  }
+ ]
+}

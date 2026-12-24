@@ -1,0 +1,103 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "titre": "« Epstein Files » : la banque Edmond de Rothschild perquisitionnée à Paris",
+ "domaine": "Corruption et probité",
+ "date": "2026-03-24",
+ "accroche": "Un signalement du ministère des Affaires étrangères a lancé l’enquête.",
+ "procedure": "Enquête préliminaire en cours",
+ "preuve": "Source primaire consultée",
+ "resume": [
+  {
+   "t": "Le 20 mars 2026, le siège parisien de la banque Edmond de Rothschild a été perquisitionné.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "L’enquête du parquet financier porte sur des soupçons de corruption et vise notamment Fabrice Aidan.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Elle a été ouverte le 17 février 2026, après un signalement du ministère des Affaires étrangères.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Elle fait suite aux « Epstein Files », des documents américains sur l’entourage de Jeffrey Epstein, et à des articles de presse.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Les soupçons portent sur la corruption d’un agent public étranger.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2026-02-16",
+   "t": "Signalement du ministère.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-02-17",
+   "t": "Ouverture de l’enquête.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-03-20",
+   "t": "Perquisitions.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-fabrice-aidan",
+   "nom": "Fabrice Aidan",
+   "role": "Visé par l’enquête selon le parquet financier. Présumé innocent.",
+   "etape": "enquête",
+   "type": "personne"
+  },
+  {
+   "id": "siren-572037026",
+   "nom": "Edmond de Rothschild (France)",
+   "role": "Banque dont le siège a été perquisitionné. Le communiqué ne dit pas qu’elle est mise en cause.",
+   "etape": "aucune procédure",
+   "type": "organisation"
+  }
+ ],
+ "reponses": [],
+ "limites": [
+  "Une enquête ne dit pas que les faits sont établis.",
+  "La réponse des personnes citées n’a pas été retrouvée.",
+  "La suite depuis mars 2026 n’a pas été vérifiée.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Perquisitions du 20 mars 2026",
+   "editeur": "Parquet national financier",
+   "url": "https://www.tribunal-de-paris.justice.fr/sites/default/files/2026-03/260324-%20CP%20perquisitions%20dossier%20AIDAN.pdf",
+   "date": "2026-03-24",
+   "primaire": true,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

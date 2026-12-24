@@ -1,0 +1,94 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "titre": "Shein : l’État n’obtient pas le blocage du site",
+ "domaine": "Consommation",
+ "date": "2026-03-19",
+ "accroche": "Poupées pédopornographiques, armes, médicaments : les produits avaient été retirés vite.",
+ "procedure": "Arrêt de cour d’appel, recours possible",
+ "preuve": "Source primaire consultée",
+ "resume": [
+  {
+   "t": "Le 19 mars 2026, la cour d’appel de Paris a refusé de bloquer le site de vente Shein, comme le demandait l’État.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "t": "Des poupées pédopornographiques, des armes et des médicaments interdits y avaient été vendus.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Pour les juges, bloquer tout le site serait disproportionné : les produits avaient été retirés rapidement.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Shein ne peut pas remettre en vente des produits pornographiques sans vérifier vraiment l’âge des clients.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2025-12-19",
+   "t": "Le tribunal refuse le blocage.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-03-19",
+   "t": "La cour d’appel confirme.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-infinite-styles-services-shein",
+   "nom": "Infinite Styles Services (Shein)",
+   "role": "Société qui gère le site. Le blocage est refusé, une interdiction limitée est maintenue.",
+   "etape": "responsabilité retenue, recours possible",
+   "type": "organisation"
+  }
+ ],
+ "reponses": [],
+ "limites": [
+  "Un pourvoi éventuel n’a pas été vérifié.",
+  "C’est une décision civile. Une enquête pénale éventuelle n’est pas traitée ici.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Affaires Kick et Shein, 19 décembre 2025",
+   "editeur": "Tribunal judiciaire de Paris",
+   "url": "https://www.tribunal-de-paris.justice.fr/sites/default/files/2026-04/CP%202025.12.19%20-%20R%C3%A9f%C3%A9r%C3%A9s%20Affaires%20Kick%20et%20Shein.pdf",
+   "date": "2025-12-19",
+   "primaire": true,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 2,
+   "titre": "Dossier opposant l’État et le site Shein",
+   "editeur": "Cour d’appel de Paris",
+   "url": "https://www.cours-appel.justice.fr/sites/default/files/2026-03/CP_chambre%204_10_%20Etat_Shein.pdf",
+   "date": "2026-03-19",
+   "primaire": true,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

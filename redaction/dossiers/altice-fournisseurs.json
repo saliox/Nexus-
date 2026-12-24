@@ -1,0 +1,87 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "titre": "Altice : une enquête sur des fournisseurs qui auraient trop facturé",
+ "domaine": "Corruption et probité",
+ "date": "2025-11-18",
+ "accroche": "Le groupe serait victime. 14 millions d’euros saisis.",
+ "procedure": "Enquête préliminaire en cours",
+ "preuve": "Source primaire consultée",
+ "resume": [
+  {
+   "t": "Le 18 novembre 2025, plus de 70 enquêteurs ont fouillé 15 domiciles et 14 sociétés en France.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Ils soupçonnent un système de corruption monté au détriment du groupe de télécoms Altice, propriétaire de SFR.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Des sociétés écrans se seraient placées entre Altice et ses fournisseurs pour gonfler les factures.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "L’argent aurait ensuite été blanchi en France et à l’étranger.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Plus de 14 millions d’euros ont été saisis sur des comptes. L’enquête est menée avec le Portugal.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2023-09",
+   "t": "Début des investigations.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2025-11-18",
+   "t": "Perquisitions.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "siren-794661470",
+   "nom": "Altice France",
+   "role": "Groupe au détriment duquel les faits auraient été commis.",
+   "etape": "aucune procédure",
+   "type": "organisation"
+  }
+ ],
+ "reponses": [],
+ "limites": [
+  "Le communiqué ne nomme personne : Nexus non plus.",
+  "La suite depuis novembre 2025 n’a pas été vérifiée.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Enquête sur un système corruptif au détriment d’Altice",
+   "editeur": "Parquet national financier",
+   "url": "https://www.tribunal-de-paris.justice.fr/sites/default/files/2025-11/CP%20ALTICE-18.11.2025.pdf",
+   "date": "2025-11-18",
+   "primaire": true,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

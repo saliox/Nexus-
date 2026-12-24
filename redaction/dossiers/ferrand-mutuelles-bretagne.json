@@ -1,0 +1,144 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "La République en marche et Renaissance"
+ ],
+ "titre": "Mutuelles de Bretagne : poursuites éteintes contre Richard Ferrand",
+ "domaine": "Corruption et probité",
+ "date": "2022-10-05",
+ "accroche": "Les faits étaient trop anciens pour être jugés.",
+ "procedure": "Prescription confirmée en cassation",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "Le 5 octobre 2022, la Cour de cassation a confirmé que les faits reprochés à Richard Ferrand, ancien président de l’Assemblée nationale, étaient prescrits.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Il était mis en examen depuis 2019 pour prise illégale d’intérêts. Il n’y aura pas de procès, et la justice ne dit pas s’il était coupable.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "En 2011, les Mutuelles de Bretagne, qu’il dirigeait, avaient loué des locaux qui appartenaient à sa compagne.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Une première enquête avait été classée en octobre 2017. L’association Anticor avait alors porté plainte.",
+   "s": [
+    2,
+    3
+   ]
+  },
+  {
+   "t": "L’affaire l’avait conduit à quitter le gouvernement en juin 2017.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2011",
+   "t": "Location des locaux.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2017-10-13",
+   "t": "Premier classement.",
+   "s": [
+    3
+   ]
+  },
+  {
+   "d": "2019-09",
+   "t": "Mise en examen.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "d": "2022-10-05",
+   "t": "La prescription est confirmée.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA606171",
+   "nom": "Richard Ferrand",
+   "role": "Ancien président de l’Assemblée nationale et ancien ministre.",
+   "etape": "prescription",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Richard Ferrand",
+   "t": "A toujours contesté toute irrégularité. Son avocat dit que les faits n’étaient pas établis.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "de": "L’avocat d’Anticor",
+   "t": "Estime que les faits étaient réels et qu’il échappe au procès pour une raison de procédure.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Le non-lieu formel, attendu après cette décision, n’a pas été vérifié.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Mutuelles de Bretagne : la prescription confirmée",
+   "editeur": "Morandini (AFP)",
+   "url": "https://www.jeanmarcmorandini.com/article-513985-affaire-des-mutuelles-de-bretagne-la-prescription-confirmee-par-la-cour-de-cassation-pas-de-nouveau-proces-pour-l-ex-president-de-l-assemblee-nationale-richard-ferrand.html",
+   "date": "2022-10-05",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 2,
+   "titre": "Richard Ferrand, mis en examen, entend rester à son poste",
+   "editeur": "Public Sénat (AFP)",
+   "url": "https://www.publicsenat.fr/actualites/politique/mutuelles-de-bretagne-ferrand-mis-en-examen-entend-rester-a-son-poste-145289",
+   "date": "2019-09-12",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 3,
+   "titre": "Richard Ferrand sauvé par la prescription",
+   "editeur": "Politis",
+   "url": "https://www.politis.fr/articles/2017/10/richard-ferrand-sauve-par-la-prescription-37753/",
+   "date": "2017-10-13",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

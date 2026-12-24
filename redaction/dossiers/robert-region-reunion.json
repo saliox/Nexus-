@@ -1,0 +1,122 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "Divers droite"
+ ],
+ "titre": "Région Réunion : Didier Robert condamné en appel pour des emplois fictifs",
+ "domaine": "Corruption et probité",
+ "date": "2026-12-17",
+ "accroche": "Sept ans d’inéligibilité, suspendus en cas de pourvoi.",
+ "procedure": "Condamnation en appel, pourvoi annoncé",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "Le 17 décembre 2026, la cour d’appel de Saint-Denis a condamné Didier Robert, ancien président de la Région Réunion, à deux ans de prison avec sursis et sept ans d’inéligibilité.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Elle le juge coupable de détournement de fonds publics et de prise illégale d’intérêts, pour des recrutements à son cabinet entre 2015 et 2020.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Il doit aussi payer 15 000 € d’amende, dont 7 000 avec sursis.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "L’ancien sénateur Jean-Louis Lagourgue est condamné à 8 000 € d’amende, dont 3 000 avec sursis, et un an d’inéligibilité. Il est relaxé sur un point.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Trois autres personnes ont été condamnées. D’autres ont été relaxées.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "L’inéligibilité ne s’applique pas tout de suite : un pourvoi la suspend.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2015",
+   "t": "Début des recrutements en cause.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-10",
+   "t": "Procès en appel.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-12-17",
+   "t": "Arrêt de la cour d’appel.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA337544",
+   "nom": "Didier Robert",
+   "role": "Ancien président de la Région Réunion. Condamné en appel.",
+   "etape": "condamnation non définitive",
+   "type": "personne",
+   "montant": 15000
+  },
+  {
+   "id": "senat-19583F",
+   "nom": "Jean-Louis Lagourgue",
+   "role": "Ancien sénateur. Condamné en appel, relaxé sur un point.",
+   "etape": "condamnation non définitive",
+   "type": "personne",
+   "montant": 8000
+  }
+ ],
+ "reponses": [
+  {
+   "de": "La défense",
+   "t": "Annonce un pourvoi en cassation. Affirme que ces postes n’étaient pas des emplois de cabinet.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Une seule source a été lue en entier.",
+  "Les trois autres personnes condamnées ne sont pas nommées ici.",
+  "Le pourvoi n’est pas encore jugé.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Emplois fictifs : Didier Robert condamné à deux ans avec sursis",
+   "editeur": "Réunion La 1ère",
+   "url": "https://la1ere.franceinfo.fr/reunion/emplois-fictifs-didier-robert-condamne-a-deux-ans-de-prison-avec-sursis-et-sept-ans-d-ineligibilite-1768238.html",
+   "date": "2026-12-17",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

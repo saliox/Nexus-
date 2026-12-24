@@ -1,0 +1,107 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "UDI"
+ ],
+ "titre": "Jean-Christophe Lagarde condamné en première instance pour l’emploi de sa belle-mère",
+ "domaine": "Corruption et probité",
+ "date": "2022-12-07",
+ "accroche": "Dix mois de prison avec sursis. La décision en appel n’a pas été retrouvée.",
+ "procedure": "Condamnation en première instance, appel annoncé",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "Le 7 décembre 2022, le tribunal de Paris a condamné Jean-Christophe Lagarde à dix mois de prison avec sursis, 60 000 € d’amende et deux ans d’inéligibilité.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Il avait payé près de 40 000 € à sa belle-mère comme assistante parlementaire, de mai 2009 à août 2010. Les enquêteurs n’ont trouvé aucune trace de son travail.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Avec elle, il doit aussi verser près de 75 000 € à l’Assemblée nationale.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Sa belle-mère a été condamnée à quatre mois de prison avec sursis et 20 000 € d’amende.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "L’enquête a commencé en 2017, après la plainte d’un élu d’opposition de Drancy.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2009-05",
+   "t": "Début du contrat.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2017-10",
+   "t": "Ouverture de l’enquête.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2022-12-07",
+   "t": "Jugement.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA268019",
+   "nom": "Jean-Christophe Lagarde",
+   "role": "Maire de Drancy, ancien député et ancien président de l’UDI.",
+   "etape": "condamnation non définitive",
+   "type": "personne",
+   "montant": 60000
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Son avocat",
+   "t": "Dénonce une injustice : aucun enrichissement personnel selon lui. A annoncé un appel.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "L’issue de l’appel n’a pas été retrouvée : la décision a pu changer depuis.",
+  "Une seule source a été lue en entier.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Emploi fictif à l’Assemblée : Jean-Christophe Lagarde condamné",
+   "editeur": "Europe 1 (AFP)",
+   "url": "https://www.europe1.fr/politique/emploi-fictif-a-lassemblee-jean-christophe-lagarde-condamne-a-dix-mois-de-prison-avec-sursis-4152787",
+   "date": "2022-12-07",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

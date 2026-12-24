@@ -1,0 +1,114 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "Gouvernements d’Emmanuel Macron"
+ ],
+ "titre": "Damien Abad, ancien ministre, mis en examen pour tentative de viol",
+ "domaine": "Vie politique",
+ "date": "2024-05-16",
+ "accroche": "Il nie. Témoin assisté pour deux autres accusations.",
+ "procedure": "Information judiciaire en cours",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "Le 16 mai 2024, Damien Abad, ministre des Solidarités de mai à juillet 2022, a été mis en examen pour une tentative de viol qui aurait eu lieu en 2010.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Il est témoin assisté pour deux autres femmes, qui l’accusent de viol en 2010 et en 2011. Il n’a pas été jugé.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Mediapart avait publié les premiers témoignages au lendemain de sa nomination, en mai 2022.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Une des plaintes avait été classée par le parquet de Paris en 2017.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Deux juges d’instruction enquêtent depuis juin 2023.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2022-05",
+   "t": "Nomination au gouvernement et premiers témoignages.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2023-06",
+   "t": "Des juges sont saisis.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2024-05-16",
+   "t": "Mise en examen.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA605036",
+   "nom": "Damien Abad",
+   "role": "Ancien ministre et ancien député. Présumé innocent.",
+   "etape": "mise en examen",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Damien Abad",
+   "t": "Dément. Affirme que son handicap rend les faits physiquement impossibles.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "de": "L’avocat de la plaignante",
+   "t": "Juge ses accusations cohérentes et appuyées par d’autres témoignages.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "La suite depuis mai 2024 n’a pas été vérifiée.",
+  "Les plaignantes ne sont pas nommées.",
+  "Une seule source a été lue en entier.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "L’ex-ministre Damien Abad mis en examen pour tentative de viol",
+   "editeur": "Handicap.fr (AFP)",
+   "url": "https://informations.handicap.fr/a-l-ex-ministre-d-abad-mis-en-examen-pour-tentative-de-viol-36709.php",
+   "date": "2024-05-21",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

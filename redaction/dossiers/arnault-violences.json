@@ -1,0 +1,122 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "La France insoumise"
+ ],
+ "titre": "Violences à Lyon en 2021 : Raphaël Arnault condamné définitivement",
+ "domaine": "Vie politique",
+ "date": "2025-03-10",
+ "accroche": "Quatre mois de prison avec sursis. Il a renoncé à son appel.",
+ "procedure": "Condamnation définitive",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "Raphaël Arnault est condamné à quatre mois de prison avec sursis pour violences en réunion sur un jeune homme de 18 ans, à Lyon, en avril 2021.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Il avait fait appel, puis y a renoncé. La cour d’appel de Lyon l’a constaté le 10 mars 2025 : la condamnation est définitive.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Les faits datent d’une manifestation. Six personnes s’en étaient prises au jeune homme pour vérifier s’il avait un tatouage nazi.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Il n’était pas encore député. Il est le fondateur de la Jeune Garde, un groupe antifasciste.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Il doit aussi verser 1 600 € à la victime.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2021-04-24",
+   "t": "Les faits.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2022-02",
+   "t": "Condamnation en première instance.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "d": "2025-03-10",
+   "t": "La cour d’appel constate qu’il renonce à son appel.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA842105",
+   "nom": "Raphaël Arnault",
+   "role": "Député LFI depuis 2024. Condamné pour violences volontaires en réunion.",
+   "etape": "condamnation définitive",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Raphaël Arnault",
+   "t": "A nié les faits, puis a reconnu au procès de 2022 s’en être pris à un militant qu’il disait d’extrême droite.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "limites": [
+  "La décision de la cour d’appel est connue par la presse, pas par un document officiel lu.",
+  "La mort d’un militant à Lyon en 2026, dont parle la presse, est une autre affaire : elle n’est pas traitée ici.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "La condamnation pour violences du député LFI Raphaël Arnault confirmée",
+   "editeur": "Lyon Capitale",
+   "url": "https://www.lyoncapitale.fr/actualite/lyon-la-condamnation-pour-violences-du-depute-lfi-raphael-arnault-confirmee",
+   "date": "2025-12-05",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 2,
+   "titre": "Raphaël Arnault définitivement condamné pour violences",
+   "editeur": "LyonMag",
+   "url": "https://www.lyonmag.com/article/148734/le-depute-lfi-raphael-arnault-definitivement-condamne-pour-violences-volontaires-en-reunion-a-lyon",
+   "date": "2025-12-06",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

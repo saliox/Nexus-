@@ -1,0 +1,88 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "titre": "Saint-Quentin : une enfant morte et 32 personnes intoxiquées par une bactérie",
+ "domaine": "Santé",
+ "date": "2025-08-07",
+ "accroche": "Deux juges cherchent l’origine de la contamination.",
+ "procedure": "Information judiciaire en cours",
+ "preuve": "Source primaire consultée",
+ "resume": [
+  {
+   "t": "En juin 2025, 32 personnes ont été intoxiquées dans la région de Saint-Quentin, dans l’Aisne. Une fillette de 11 ans est morte.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Le 7 août 2025, le parquet de Paris a confié l’enquête à deux juges, notamment pour homicide involontaire et tromperie aggravée.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Les enfants malades avaient entre 11 mois et 12 ans. Ils étaient infectés par la bactérie E. coli.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Les analyses doivent trouver la source de la contamination et les responsabilités éventuelles.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2025-06-12",
+   "t": "Premiers enfants hospitalisés.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2025-06-16",
+   "t": "Mort d’une fillette.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2025-08-07",
+   "t": "Des juges sont saisis.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-parquet-de-paris",
+   "nom": "Parquet de Paris",
+   "role": "Son pôle de santé publique dirige l’enquête.",
+   "etape": "autorité",
+   "type": "organisation"
+  }
+ ],
+ "reponses": [],
+ "limites": [
+  "Le communiqué ne nomme aucun magasin ni aucun producteur.",
+  "La suite depuis août 2025 n’a pas été vérifiée.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Intoxication alimentaire à Saint-Quentin",
+   "editeur": "Parquet de Paris",
+   "url": "https://www.tribunal-de-paris.justice.fr/sites/default/files/2025-10/2025-08-07%20-%20CP%20Intoxication%20alimentaire%20Saint-Quentin.pdf",
+   "date": "2025-08-07",
+   "primaire": true,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

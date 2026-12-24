@@ -58,48 +58,37 @@ def liens(h, motif):
     L = [[u, propre(html.unescape(re.sub('<[^>]+>', ' ', x)))[:140]] for u, x in re.findall(r'(?s)<a\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>', t)]
     return [x for x in L if re.search(motif, x[0] + ' ' + x[1], re.I) and len(x[1]) > 25][:7]
 
-PAGES = ['https://la1ere.franceinfo.fr/reunion/emplois-fictifs-didier-robert-condamne-a-deux-ans-de-prison-avec-sursis-et-sept-ans-d-ineligibilite-1768238.html', 'https://www.linfo.re/la-reunion/faits-divers/justice-didier-robert-condamne-a-2-ans-de-prison-avec-sursis-et-7-ans-d-ineligibilite', 'https://www.koafe.info/index.php/2026/12/17/emplois-fictifs-a-la-region-didier-robert-condamne-a-sept-ans-dineligibilite/',
-    'https://www.francemag.fr/article/4401/sebastien-delogu-condamne-deux-ans-de-prison-avec-sursis-et-un-an-d-ineligibilite-pour-le-depute-lfi', 'https://entrevue.fr/politique/sebastien-delogu-condamne-a-deux-ans-de-prison-avec-sursis-et-un-an/', 'https://jss.fr/post/etampes-franck-marlin-et-son-adjoint-relaxes-au-benefice-du-doute', 'https://kohenavocats.com/franck-marlin-etampes-detournement-fonds-publics-ineligibilite-jugement-17-novembre/',
-    'https://kohenavocats.com/damien-abad-mis-en-examen-tentative-viol-president-agglomeration-instruction-2026/', 'https://www.universalis.fr/evenement/14-novembre-2001-relaxe-de-robert-hue-dans-l-affaire-du-financement-du-p-c-f/', 'https://france3-regions.franceinfo.fr/hauts-de-france/2015/06/12/carlton-dsk-le-jugement-pour-les-13-prevenus-745601.html', 'https://www.france24.com/fr/20150612-affaire-proces-carlton-lille-dsk-relaxe-accusation-proxenetisme-aggrave', 'https://jss.fr/post/tag/franck-marlin']
-
-
 @essai
 def pages():
-    with ThreadPoolExecutor(5) as X: return dict(X.map(lambda h: (h, lu(h)), PAGES))
-
-
-def fichiers(i): return [[r['title'], r['format'], r['url']] for r in j(f'https://www.data.gouv.fr/api/1/datasets/{i}/')['resources']]
+    L = ['https://www.leclubdesjuristes.com/en-bref/eric-ciotti-le-parquet-de-nice-ouvre-une-enquete-pour-detournement-de-fonds-publics-lors-de-sa-campagne-pour-pour-les-legislatives-de-2022-6277/']; return {h: lu(h) for h in L}
 
 
 @essai
-def votes():
-    out = {}
-    for i, m in (('62581fdf02e05e365ea227a1', r'subcom.*txt'), ('626a86215fb310e32b48b137', r'subcom.*txt'), ('6682d0c255dcda5df20b1d90', r'communes?\.csv'), ('668b4092826ddcf70e9e62cd', r'communes?\.csv')):
-        L = fichiers(i); out[i] = [x[0] for x in L]; u = next((x[2] for x in L if re.search(m, x[0])), None)
-        if u: b = telecharger(u, delai=200); t = b.decode('latin-1' if b'\xe9' in b[:4000] else 'utf-8', 'replace').split('\n'); out[i] = [u, t[0][:900], t[1][:900], next((l[:1500] for l in t if 'Falaise' in l), ''), len(t)]
-    return out
+def voisins_():
+    import voisins; c = voisins.collecter(None); X = c.annexes['cache']; return [c.notes, {k: [x['an'], x['V'].get('FR'), x['V'].get('DE'), x['V'].get('EU27_2020')] for k, x in X['X'].items()}, [l for l in X['depenses']['L'] if len(l[0]) == 4]]
 
 
 @essai
-def europeennes():
-    x = j('https://www.data.gouv.fr/api/1/datasets/?page_size=20&organization=534fff91a3a7292c64a77f02&q=' + Q('élections européennes')); return [[d['title'], d['id'], [r['title'] for r in d['resources']][:9]] for d in x['data']]
+def delits():
+    import delinquance; c = delinquance.collecter(None); X = c.annexes['cache']; return [c.notes, X['I'], X['ans'], X['A'].get('14258'), X['A'].get('76540'), {k: v.get('2025') for k, v in X['D']['14'].items()}, len(json.dumps(X))]
 
 
 @essai
-def depenses():
-    x = j('https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_exp?format=JSON&lang=fr&geo=FR&sector=S13&na_item=TE&unit=MIO_EUR&sinceTimePeriod=2024'); return [x['label'], x['id'], x['size'], x['dimension']['cofog99']['category']['label'], x['dimension']['time']['category']['index'], x['value']]
+def eau_():
+    import eau; c = eau.collecter(None); X = c.annexes['cache']; return [c.notes, {a: [x['A'].get('14258'), x['A'].get('76540'), x['A'].get('75056'), sum(v[2] > 0 for v in x['A'].values()), sum(v[1] > 0 for v in x['A'].values()), Counter(p for v in x['A'].values() for p, _ in v[3]).most_common(25)] for a, x in X['X'].items()}, len(json.dumps(X))]
 
 
 @essai
-def prisons():
-    return tenter({'ej': lambda: liens('https://www.justice.gouv.fr/documentation/etudes-et-statistiques', 'écrou|détenu|prison'), 'dg': lambda: dg('écrou', 5), 'dg2': lambda: dg('population détenue', 5)})
+def votes_():
+    import vote_commune; c = vote_commune.collecter(None); X = c.annexes['cache']; return [c.notes, X['N1'], X['N2'], X['P1'].get('14258'), X['P2'].get('14258'), X['G'].get('14258'), X['G'].get('14118'), X['G'].get('97411'), len(json.dumps(X))]
 
 
 def lancer(g):
     t = time.time()
     try: S[g.__name__] = g()
-    except Exception as e: S[g.__name__] = f'{type(e).__name__} {e}'
-    print(g.__name__, round(time.time() - t), 's', file=sys.stderr)
+    except Exception as e:
+        import traceback; S[g.__name__] = f'{type(e).__name__} {e}' + traceback.format_exc()[-900:]
+    print(g.__name__, round(time.time() - t), 's', file=sys.stderr); S[g.__name__ + '_s'] = round(time.time() - t)
 
 
 with ThreadPoolExecutor(7) as x: list(x.map(lancer, P))

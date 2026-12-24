@@ -477,5 +477,46 @@ class Deuxieme(unittest.TestCase):
         F = {'p': {'t': 'proprietaire', 'n': 'P'}, 's': {'t': 'organisation', 'n': 'S'}, 'm': {'t': 'media', 'n': 'M'}, 'n': {'t': 'media', 'n': 'N'}}
         self.assertEqual(relier_registres.medias_possedes(F, [['p', 'propriete', 's'], ['s', 'propriete', 'm'], ['m', 'propriete', 's'], ['p', 'client', 'n']]), {'p': [['m', 'M']]})
 
+    def test_argent_europeen(self):
+        import argent_ue
+        self.assertTrue(argent_ue.luhn('542051180')); self.assertFalse(argent_ue.luhn('542051181'))
+        self.assertEqual(argent_ue.siren('FR43775685019', ''), '775685019'); self.assertEqual(argent_ue.siren('', '775685019'), '775685019'); self.assertIsNone(argent_ue.siren('BE0672423992', '123456789'))
+        T = ['Name of beneficiary', 'Main registration number of beneficiary', 'VAT number of beneficiary', 'Beneficiary country', 'Beneficiary’s contracted amount (EUR)', 'Subject of grant or contract', 'Responsible department', 'Programme name', 'Beneficiary type']
+        L = [T, ['LABO FICTIF', '775685019', 'FR43775685019', 'France', '1000.4', '101218811 - PROJET TEST', 'X - Service', '1.0.11 - Horizon Europe', 'Private Companies'], ['LABO FICTIF', '775685019', '', 'France', '500', 'AUTRE', '', '1.0.11 - Horizon Europe', 'Private Companies'],
+             ['ZOE FICTIVE', '', '', 'France', '90000', 'EXPERT', '', '', 'Natural persons'], ['AILLEURS', '775685019', '', 'Belgium', '7', '', '', '', '']]
+        x = argent_ue.annee(iter(L)); self.assertEqual((x['tot'], x['sans'], x['n']), (91500, 90000, 3)); self.assertEqual(list(x['S']), ['775685019'])  # une personne physique compte dans le total, jamais dans la liste
+        self.assertEqual(x['S']['775685019'][2:4], [1500, 2]); self.assertEqual(x['S']['775685019'][4][0][1], 'PROJET TEST')
+        import relier_argent; self.assertEqual(relier_argent.PROG('1.0.11 - Horizon Europe'), 'Horizon Europe')
+
+    def test_emissions(self):
+        import climat, relier_argent
+        l = {'siren_principal': 542051180, 'raison_sociale': 'Fictive', 'annee_de_reporting': 2024, 'date_de_publication': '2025-01-02', 'emissions_publication_p11': 10, 'emissions_publication_p12': 5, 'emissions_publication_p21': 3}
+        A = climat.ranger([l, {**l, 'date_de_publication': '2025-06-01', 'emissions_publication_p11': 20}, {**l, 'annee_de_reporting': 2020, 'emissions_publication_p11': None, 'emissions_publication_p12': None, 'emissions_publication_p21': None}])
+        self.assertEqual(A['542051180'][3], [[2024, 25, 3, None, '2025-06-01']])  # le dernier bilan publié d'une année remplace les autres
+        self.assertEqual([b[0] for b in relier_argent.bilans('X', 'Logiciels', [[2024, 910346734, 1, 1, ''], [2021, 0, 264, 11298, '']])], [2021])  # kilos au lieu de tonnes
+        self.assertEqual(relier_argent.bilans('X', 'Logiciels', [[2024, 2e6, 1, 1, '']])[0][4], 1); self.assertEqual(relier_argent.bilans('X', 'Production de ciment', [[2024, 2e6, 1, 1, '']])[0][4], 0)
+
+    def test_communes(self):
+        import communes, relier_argent
+        self.assertEqual(communes.insee('014', '258'), ('14', '14258')); self.assertEqual(communes.insee('02A', '001'), ('2A', '2A001')); self.assertEqual(communes.insee('101', '101'), ('971', '97101'))
+        champs = ['an', 'dep', 'icom', 'inom', 'pop1', 'nomsst1', 'nomsst2', 'dette'] + [x + p for p in communes.POSTES for x in 'fm']
+        t = ';'.join(champs) + '\n' + ';'.join(['2025', '014', '258', 'FALAISE', '7976', 'communes test', 'groupe', '1858.2'] + ['10.4', '20.6'] * 8) + '\n'; A = communes.lire(t)
+        self.assertEqual(A['2025']['14']['14258'][3:], [1858, [[10, 21]] * 8]); S = {}
+        rec = {'communes': {'annexes': {'cache': {'A': A}}}, 'ccomptes': {'annexes': {'cache': {'L': {'/fr/publications/a': ['2026-01-01', 'Chambre', 'Commune de Falaise (Calvados)', '/fr/publications/a', ''], '/fr/publications/b': ['2026-01-01', 'Chambre', 'Commune de Falaise (Ardennes)', '/fr/publications/b', '']}}}}}
+        relier_argent.rapports_et_communes({}, rec, {'locaux.json': {'deps': [['14', 'Calvados'], ['08', 'Ardennes']]}}, S.__setitem__)
+        self.assertEqual(S['communes/14.json']['14258'][6], [['2026-01-01', 'Commune de Falaise (Calvados)', 'a']])  # même nom dans un autre département : non rattaché
+
+    def test_rapports(self):
+        import ccomptes
+        t = '<ul><li class="search-result">\n<a href="/fr/publications/essai">\n<h2 class="title"> L&#039;essai (Jura) </h2></a><div class="result-date"><p><span class="title-hover w" > CRC BRETAGNE </span></p><span class="text-thematic"><a href="/publications?f%5B1%5D=thematic%3A17181"><div>Environnement</div></a></span><time class="d" datetime="2026-12-22">22.12</time></div></li></ul>'
+        self.assertEqual(ccomptes.lire(t), [['2026-12-22', 'Chambre régionale Bretagne', "L'essai (Jura)", '/fr/publications/essai', 'Environnement']])
+
+    def test_accords(self):
+        import relier_argent
+        F = {'g1': {'n': 'Un'}, 'g2': {'n': 'Deux'}, 'g3': {'n': 'Non inscrit'}}; S = {}
+        V = {'17': {'scrutins': [[1, '2025-01-01', 'l’ensemble du projet'], [2, '2025-01-02', 'un amendement'], [3, '2025-01-03', 'la motion de censure déposée']], 'groupes': [[['g1', 'p', 1], ['g2', 'c', 1], ['g3', 'p', 1]], [['g1', 'p', 1], ['g2', 'p', 1], ['g3', '.', 0]], [['g1', 'p', 1], ['g2', 'p', 1], ['g3', '.', 0]]]}}
+        relier_argent.accords(F, V, [[17, 'Texte', 0, '2025-01-01', [[1, '2025-01-01', 1, 1, 1, 0]]]], S.__setitem__); X = S['votes/accords.json']['17']
+        self.assertEqual([g[1] for g in X['g']], ['Deux', 'Un']); self.assertEqual(X['n'], 2); self.assertEqual(len(X['M']), 1); self.assertEqual(sorted(X['M'][0][2:4]), [1, 2]); self.assertEqual(X['M'][0][4:6], [0, 1])  # la motion de censure n'est pas comptée
+
 
 if __name__ == '__main__': unittest.main()

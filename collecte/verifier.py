@@ -108,6 +108,16 @@ exige(sans < 200, f'{sans} amendements sans adresse officielle')
 if (D / 'constitution.json').exists():
     x = json.loads((D / 'constitution.json').read_text(encoding='utf-8'))
     for l in x['elus']: exige(l[0] in ids and re.match(r'https://www\.conseil-constitutionnel\.fr/', l[6]), f'Décision du Conseil constitutionnel sans élu ou sans adresse : {l[1]} {l[6]}')
+# argent public, émissions, communes : identifiants connus, aucune coordonnée, valeurs plausibles
+for nom, rang in (('argent-ue', 1), ('climat', 1), ('operateurs', 6)):
+    if (D / f'{nom}.json').exists():
+        t = (D / f'{nom}.json').read_text(encoding='utf-8'); x = json.loads(t); L = x if isinstance(x, list) else x['L']; exige(L and all(not l[rang] or l[rang] in ids for l in L), f'{nom}.json : vide ou lié à une fiche inconnue')
+        exige(not re.search(r'[\w.+-]+@[\w-]+\.[a-z]{2,}|(?<![\d-])0[1-9](?:[ .]\d\d){4}(?!\d)', t), f'{nom}.json : coordonnées dans un texte recopié')
+if (D / 'climat.json').exists(): exige(all((l[5] or 0) + (l[6] or 0) <= 4.5e7 for l in json.loads((D / 'climat.json').read_text(encoding='utf-8'))['L']), 'Émissions impossibles : erreur d’unité non écartée')
+if (D / 'communes.json').exists():
+    x = json.loads((D / 'communes.json').read_text(encoding='utf-8')); exige(x['n'] > 33000, f"Budgets de communes : {x['n']}")
+if (D / 'votes' / 'accords.json').exists():
+    for leg, x in json.loads((D / 'votes' / 'accords.json').read_text(encoding='utf-8')).items(): exige(all(0 <= m[2] <= m[3] <= x['n'] and 0 <= m[4] <= m[5] <= x['ne'] for m in x['M']) and all(g[0] in ids for g in x['g']), f'Accord entre groupes incohérent : {leg}')
 # programmes et votes : mêmes sujets et mêmes champs pour les quatre programmes, une page citée pour chaque mesure, un vrai scrutin pour chaque vote
 J = json.loads((R / 'redaction' / 'programmes.json').read_text(encoding='utf-8')); cles = {p['id'] for p in J['programmes']}
 for p in J['programmes']: exige(p['url'].startswith('https://') and p['groupes'], f"Programme sans adresse ou sans groupe : {p['id']}")

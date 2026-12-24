@@ -134,6 +134,11 @@ class Deuxieme(unittest.TestCase):
             'ventilationVotes': {'organe': {'groupes': {'groupe': [g('PO1', 'pour', pours=[{'acteurRef': 'PA1'}, {'acteurRef': 'PA2'}], contres={'acteurRef': 'PA3'})]}}}}}))
         v = votes.depouiller(b.getvalue()); self.assertEqual(v['scrutins'][0][:7], [1, '2025-01-02', 'essai', 1, 2, 1, 0]); self.assertEqual(v['votes'], {'an-PA1': 'p', 'an-PA2': 'p', 'an-PA3': 'C'})
 
+    def test_resume_d_un_ancien_elu(self):
+        f = lambda **k: {'x': {'t': 'personne', 'n': 'Zoé Fictive', **k}}; M = [['Députée', 'Vienne', '2002-06-19', '2007-06-19', None, None], ['Sénatrice', 'Vienne', '2008-10-01', '2017-09-30', None, None]]
+        F = f(mandats=M); construire.resumer(F, []); self.assertEqual(F['x']['s'], 'Ancienne sénatrice et députée (2002–2017)')
+        F = f(mandats=M[:1], deces='2010-01-01'); construire.resumer(F, []); self.assertEqual(F['x']['s'], 'Députée (2002–2007)')
+
     def test_programmes_et_votes(self):
         import relier_programmes
         J = json.loads(relier_programmes.FICHIER.read_text(encoding='utf-8')); V = [v for s in J['sujets'] for v in s['votes']]; out = {}

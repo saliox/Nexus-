@@ -25,14 +25,22 @@ def tenter(d):
 
 
 @essai
-def tribunaux():
-    out = {}
-    def page(u): return texte(telecharger(u, essais=2, delai=40))
-    for nom, u in (('tj', 'https://www.tribunal-de-paris.justice.fr/'), ('ca', 'https://www.cours-appel.justice.fr/paris'), ('pnf', 'https://www.tribunal-de-paris.justice.fr/75/parquet-national-financier'), ('tjcp', 'https://www.tribunal-de-paris.justice.fr/75/communiques-de-presse'), ('cacp', 'https://www.cours-appel.justice.fr/paris/communiques-de-presse')):
+def communiques():
+    import subprocess, os
+    out = {}; T = []
+    for nom, u in (('tj', 'https://www.tribunal-de-paris.justice.fr/75/communiques-de-presse'), ('pr', 'https://www.tribunal-de-paris.justice.fr/75/communiques-de-presse-et-discours'), ('pnf', 'https://www.tribunal-de-paris.justice.fr/75/communiques-de-presse-0'), ('ca', 'https://www.cours-appel.justice.fr/paris/communiques-de-presse'), ('ver', 'https://www.cours-appel.justice.fr/versailles/communiques-de-presse')):
         try:
-            t = page(u); L = re.findall(r'(?s)<a[^>]*href="([^"]+)"[^>]*>(.*?)</a>', t); L = [[h, re.sub(r'\s+', ' ', re.sub('<[^>]+>', '', x)).strip()[:110]] for h, x in L]
-            out[nom] = [len(t), [x for x in L if re.search(r'communiqu|presse|\.pdf|actualit', x[0] + x[1], re.I)][:60]]
-        except Exception as e: out[nom] = repr(e)[:200]
+            t = texte(telecharger(u, essais=2, delai=40)); L = []
+            for h, x in re.findall(r'(?s)<a[^>]*href="([^"]+)"[^>]*>(.*?)</a>', t):
+                if '.pdf' in h.lower(): L.append([urllib.parse.urljoin(u, h), re.sub(r'\s+', ' ', re.sub('<[^>]+>', '', x)).strip()[:140]])
+            out[nom + '-liste'] = L[:80]; T += [(nom, h) for h, x in L if re.search(r'202[56]-', h)][:45]
+        except Exception as e: out[nom + '-liste'] = repr(e)[:200]
+    def un(z):
+        n, h = z; f = f'/tmp/c{abs(hash(h))}.pdf'
+        try:
+            open(f, 'wb').write(telecharger(h, essais=1, delai=40)); return h, re.sub(r'\s+', ' ', subprocess.run(['pdftotext', f, '-'], capture_output=True, text=True).stdout)[:5200]
+        except Exception as e: return h, repr(e)[:100]
+    with ThreadPoolExecutor(5) as X: out['textes'] = dict(X.map(un, T))
     return out
 
 

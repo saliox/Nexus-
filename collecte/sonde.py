@@ -39,30 +39,14 @@ def ligne_csv(b, sep=',', n=3):
 @essai
 def articles():
     """Relit les pages citées dans les dossiers en préparation : titre, date, premier texte."""
-    U = """https://www.publicsenat.fr/actualites/politique/cabinet-de-conseils-le-parquet-national-financier-annonce-une-saisie-de-65-millions-deuros-dans-lenquete-pour-fraude-fiscale-autour-de-mckinsey
-https://www.leclubdesjuristes.com/en-bref/quatre-mises-en-examen-dans-laffaire-des-comptes-de-campagnes-de-lfi-de-2017-16141/
-https://www.lagazettefrance.fr/article/comptes-de-campagne-2017-de-lfi-fin-des-investigations-a-paris
-https://www.actu-juridique.fr/penal/sophia-chikirou-condamnee-pour-vol-relaxee-pour-tentative-descroquerie/
-https://www.leclubdesjuristes.com/en-bref/la-deputee-sophia-chikirou-relaxee-pour-tentative-descroquerie-condamnee-pour-vol-16225/
-https://www.leclubdesjuristes.com/en-bref/gestion-du-covid-19-la-cjr-prononce-un-non-lieu-a-lencontre-de-edouard-philippe-agnes-buzyn-et-olivier-veran-11443/
-https://h24info.ma/monde/france-edouard-philippe-covid-19/
-https://www.leclubdesjuristes.com/en-bref/affaire-karachi-lex-directeur-de-campagne-dedouard-balladur-relaxe-en-appel-8891/
-https://www.dalloz-actualite.fr/flash/affaire-karachi-condamnation-definitive-de-l-ancien-ministre-de-defense
-https://www.actu-juridique.fr/droit-penal/volet-financier-de-karachi-edouard-balladur-relaxe-francois-leotard-condamne/
-https://www.publicsenat.fr/actualites/politique/fraude-fiscale-condamnation-definitive-de-l-ex-ministre-thomas-thevenoud-145302
-https://www.europe1.fr/node/82045
-https://www.publicsenat.fr/actualites/politique/alain-griset-le-ministre-des-pme-demissionne-apres-une-condamnation-191531
-https://www.lagazettefrance.fr/article/accusations-de-viol-gerald-darmanin-definitivement-mis-hors-de-cause-par-la-justice
-https://www.letemps.ch/monde/proces-sang-contamine-sacheve-un-jugement-salomon
-https://www.publicsenat.fr/actualites/politique/proces-lagarde-les-grandes-dates-de-l-arbitrage-tapie-52092
-https://www.publicsenat.fr/actualites/non-classe/violation-du-secret-l-ex-garde-des-sceaux-urvoas-condamne-par-la-cour-de-justice
-https://www.slate.fr/story/43743/affaire-clearstream-villepin-djouhri-chirac-sarkozy
-https://www.publicsenat.fr/actualites/politique/woerth-parlementaire-respecte-deja-trois-fois-relaxe-et-a-nouveau-mis-en-examen
-https://www.lepetitjuriste.fr/la-cour-de-justice-de-la-republique-assemblee-de-juges-ou-tribunal-de-parlementaires/
-https://www.universalis.fr/evenement/2-20-septembre-2011-proces-de-l-affaire-des-emplois-fictifs-de-la-ville-de-paris/
-https://www.franceinfo.fr/politique/front-national/photos-de-l-ei-publiees-par-marine-le-pen/
-https://www.lecourrierdelatlas.com/marine-le-pen-relaxee-dans-l-affaire-des-images-de-daech/
-https://www.slate.fr/story/47577/chirac-condamne-fin-republique-gaullienne""".split()
+    acc = texte(telecharger('https://www.leclubdesjuristes.com/en-bref/', essais=1, delai=40)); U = list(dict.fromkeys(re.findall(r'https://www\.leclubdesjuristes\.com/en-bref/[^"\' ]*presidentielle-2027[^"\' ]*', acc + texte(telecharger('https://www.leclubdesjuristes.com/en-bref/quatre-mises-en-examen-dans-laffaire-des-comptes-de-campagnes-de-lfi-de-2017-16141/', essais=1, delai=40)))))[:4]
+    U += """https://www.publicsenat.fr/actualites/politique/giacobbi-defintivement-condamne-pour-detournement-de-fonds-publics-140322
+https://www.publicsenat.fr/article/politique/dans-la-douleur-le-ps-marseillais-tente-de-tourner-la-page-andrieux-avant-les
+https://www.leclubdesjuristes.com/?p=10859
+https://www.service-public.fr/particuliers/vosdroits/F1939
+https://www.service-public.gouv.fr/particuliers/vosdroits/F1939
+https://www.elysee.fr/toutes-les-actualites
+https://www.info.gouv.fr/actualite/quelles-sont-les-dates-de-l-election-presidentielle-2027""".split()
     def un(u):
         t = texte(telecharger(u, essais=1, delai=40)); d = re.search(r'"datePublished"\s*:\s*"([^"]{10,25})|article:published_time" content="([^"]{10,25})', t); ti = re.search(r'(?s)<title[^>]*>(.*?)</title>', t)
         P = [propre(__import__('html').unescape(re.sub('<[^>]+>', ' ', x))) for x in re.findall(r'(?s)<p[^>]*>(.*?)</p>', re.sub(r'(?s)<(script|style|nav|footer|header|aside).*?</\\1>', '', t))]; P = [x for x in P if len(x) > 70]

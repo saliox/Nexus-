@@ -1,0 +1,109 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "titre": "« Axe de la résistance » : Alain Soral condamné en première instance, relaxé sur un point",
+ "domaine": "Vie politique",
+ "date": "2026-02-26",
+ "accroche": "Cinq condamnations. Le tribunal relève des liens forts avec l’Iran.",
+ "procedure": "Condamnation en première instance",
+ "preuve": "Source primaire consultée",
+ "resume": [
+  {
+   "t": "Le 26 février 2026, le tribunal de Paris a condamné Alain Soral à deux ans de prison et 15 000 € d’amende pour association de malfaiteurs.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Il est relaxé de l’accusation d’apologie du terrorisme. Quatre autres personnes ont été condamnées.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Le dossier porte sur des chaînes en ligne appelées « Axe de la résistance », qui célébraient l’attaque du Hamas du 7 octobre 2023.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Selon le tribunal, le site d’Alain Soral a servi de relais et a fourni une aide matérielle à ces chaînes.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Le tribunal relève des liens forts entre les personnes jugées et l’Iran, à partir de perquisitions et de messages.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Alain Soral perd ses droits civiques pendant cinq ans. Un mandat d’arrêt est lancé : ses condamnations précédentes n’ont pas pu être exécutées en son absence.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "L’administratrice principale des chaînes a été condamnée à quatre ans de prison, dont trois avec sursis.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2023-10-07",
+   "t": "Attaque du Hamas en Israël.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2025-10-08",
+   "t": "Un juge renvoie les personnes mises en cause devant le tribunal.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-02-26",
+   "t": "Jugement.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-alain-soral",
+   "nom": "Alain Soral",
+   "role": "Directeur du site « Égalité et réconciliation ». Coupable d’association de malfaiteurs, relaxé pour apologie du terrorisme.",
+   "etape": "condamnation non définitive",
+   "type": "personne",
+   "montant": 15000
+  }
+ ],
+ "reponses": [],
+ "limites": [
+  "Les quatre autres personnes condamnées ne sont pas nommées ici.",
+  "Un appel éventuel n’a pas été vérifié.",
+  "La défense d’Alain Soral n’est pas exposée dans le communiqué.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Jugement du 26 février 2026",
+   "editeur": "Tribunal judiciaire de Paris",
+   "url": "https://www.tribunal-de-paris.justice.fr/sites/default/files/2026-04/CP2026.02.2616%C3%A8mechambre_0.pdf",
+   "date": "2026-02-26",
+   "primaire": true,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

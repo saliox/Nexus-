@@ -1,7 +1,6 @@
 {
  "verifie_le": "2026-12-24",
  "relu": false,
- "accord_editeur": "2026-12-23",
  "titre": "Lait infantile contaminé en 2017 : Lactalis et sa filiale mis en examen",
  "domaine": "Consommation",
  "date": "2023-02-16",
@@ -87,7 +86,7 @@
    "nom": "Celia Laiterie de Craon",
    "role": "Filiale qui exploitait l’usine. Mêmes accusations.",
    "etape": "mise en examen",
-   "type": "personne"
+   "type": "organisation"
   }
  ],
  "reponses": [

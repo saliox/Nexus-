@@ -3,6 +3,13 @@
 ## 24 décembre 2026, troisième version
 
 - Comparer deux partis depuis 2012 : part des votes identiques année par année et par sujet, textes où l'un vote pour et l'autre contre. Un député se compare aussi à chaque parti.
+- Page « Par où commencer ? » : le site rangé par questions simples. Page « Le sens des mots » : la justice, le Parlement et l'argent public en une phrase.
+- Textes relus sur toutes les pages : même titre dans le menu et sur la page, notes raccourcies, « votes publics » au lieu de « scrutins », montants écrits en millions et milliards.
+- 19 nouveaux dossiers, soit 124 au total, dont trois relaxes ou relaxes en première instance (AP-HP, André Santini, David Rachline). Nouveau domaine : services publics.
+- Dette, chômage et croissance depuis 1950, avec les dates de chaque président. Corruption en chiffres : affaires jugées et peines. Budgets des départements et des régions. Logements sociaux de chaque commune soumise à la loi SRU.
+- Correction : treize organisations étaient enregistrées comme des personnes dans les dossiers (Bolloré SE, Lafarge SA, Anticor, l'État…). Un contrôle bloque maintenant cette erreur.
+- Correction : une fonction et un fichier de collecte portaient le même nom, ce qui a arrêté la collecte du 24 décembre à 18 h UTC. La version précédente est restée en ligne. Un test l'empêche.
+- Fiche d'un sondage deux fois plus légère (525 à 225 Ko).
 
 ## 24 décembre 2026, seconde version
 

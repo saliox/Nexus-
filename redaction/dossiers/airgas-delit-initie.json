@@ -1,0 +1,108 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "titre": "Achat d’Airgas par Air Liquide : des millions gagnés avec une information secrète",
+ "domaine": "Banque et finance",
+ "date": "2026-04-13",
+ "accroche": "Trois condamnations et jusqu’à 30 millions d’euros d’amende.",
+ "procedure": "Condamnation en première instance",
+ "preuve": "Source primaire consultée",
+ "resume": [
+  {
+   "t": "Le 13 avril 2026, le tribunal de Paris a condamné trois personnes pour délit d’initié ou complicité.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "En novembre 2015, elles savaient avant tout le monde qu’Air Liquide allait acheter l’entreprise américaine Airgas.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Un employé de banque avait transmis l’information, qui a circulé jusqu’à des spéculateurs.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "L’action Airgas a pris près de 40 % à l’annonce. Les gains ont été de 4,3 et 9,9 millions d’euros en quelques jours.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Les deux spéculateurs sont condamnés à trois ans et un an de prison, avec 30 et 13 millions d’euros d’amende. Leur complice, à dix mois de prison.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Quatre autres personnes, dont l’employé de banque, avaient déjà plaidé coupable.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2015-11",
+   "t": "Achats juste avant l’annonce.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-04-13",
+   "t": "Jugement.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "siren-552096281",
+   "nom": "Air Liquide",
+   "role": "Société dont le projet d’achat a servi à spéculer. Elle n’était pas jugée.",
+   "etape": "aucune procédure",
+   "type": "organisation"
+  },
+  {
+   "id": "nom-autorite-des-marches-financiers",
+   "nom": "Autorité des marchés financiers",
+   "role": "Gendarme de la Bourse, partie au procès. Ses demandes d’argent ont été rejetées.",
+   "etape": "partie plaignante",
+   "type": "institution"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Les trois personnes condamnées",
+   "t": "Contestaient les faits.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Le communiqué ne nomme pas les personnes condamnées : Nexus ne cherche pas à les identifier.",
+  "Un appel éventuel n’a pas été vérifié.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Jugement du 13 avril 2026",
+   "editeur": "Tribunal judiciaire de Paris",
+   "url": "https://www.tribunal-de-paris.justice.fr/sites/default/files/2026-04/CP2026.04.13%2032%C3%A8me%20chambre_1_0.pdf",
+   "date": "2026-04-13",
+   "primaire": true,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

@@ -5,14 +5,14 @@ from difflib import SequenceMatcher
 from datetime import date
 from pathlib import Path
 
-import ademe, agenda, argent_ue, cada, ccomptes, climat, communes, egapro, enquetes, finances, municipales, operateurs, presidentielles as presidentielles_passees, rappels, relier_argent, relier_partis, relier_public, sante, amendements, amendements_senat, amf, arcom, art49, assemblee, associations, bruxelles, cadeaux, campagnes, carte, cjip, cnil, concurrence, conseil, constit, declarations, elections, elus_locaux, entreprises, europe, europe_votes, exception, gouvernement, influence, initiatives, interets, lisible, lobbying, marches, medias, mises_au_point, parole, parrainages, particuliers, partis, petitions, presidentielle, presse, questions, recours, relier, relier_elus, relier_programmes, relier_referendums, relier_registres, relier_textes, reserve, senat, senat_votes, sondages, verifications, votes
+import ademe, agenda, argent_ue, cada, ccomptes, climat, collectivites, communes, egapro, enquetes, finances, insee, logement_social, municipales, operateurs, presidentielles as presidentielles_passees, probite, rappels, relier_argent, relier_france, relier_partis, relier_public, sante, amendements, amendements_senat, amf, arcom, art49, assemblee, associations, bruxelles, cadeaux, campagnes, carte, cjip, cnil, concurrence, conseil, constit, declarations, elections, elus_locaux, entreprises, europe, europe_votes, exception, gouvernement, influence, initiatives, interets, lisible, lobbying, marches, medias, mises_au_point, parole, parrainages, particuliers, partis, petitions, presidentielle, presse, questions, recours, relier, relier_elus, relier_programmes, relier_referendums, relier_registres, relier_textes, reserve, senat, senat_votes, sondages, verifications, votes
 from commun import iso, maintenant, norm, propre, slug, titre_nom
 
 RACINE = Path(__file__).resolve().parents[1]
 SORTIE, CACHE = RACINE / 'donnees', RACINE / '.cache-collecte'
 SOURCES = {'assemblee': assemblee, 'senat': senat, 'gouvernement': gouvernement, 'europe': europe, 'lobbying': lobbying, 'concurrence': concurrence, 'parrainages': parrainages, 'declarations': declarations,
-           'medias': medias, 'sondages': sondages, 'partis': partis, 'votes': votes, 'presidentielle': presidentielle, 'verifications': verifications, 'entreprises': entreprises, 'conseil': conseil, 'marches': marches, 'carte': carte, 'campagnes': campagnes, 'cjip': cjip, 'amf': amf, 'cnil': cnil, 'parole': parole, 'europe_votes': europe_votes, 'senat_votes': senat_votes, 'art49': art49, 'cadeaux': cadeaux, 'arcom': arcom, 'agenda': agenda, 'influence': influence, 'mises_au_point': mises_au_point, 'recours': recours, 'interets': interets, 'elus_locaux': elus_locaux, 'reserve': reserve, 'questions': questions, 'amendements': amendements, 'amendements_senat': amendements_senat, 'constit': constit, 'presse': presse, 'associations': associations, 'exception': exception, 'elections': elections, 'initiatives': initiatives, 'petitions': petitions, 'ademe': ademe, 'bruxelles': bruxelles, 'cada': cada, 'sante': sante, 'egapro': egapro, 'rappels': rappels, 'enquetes': enquetes, 'presidentielles': presidentielles_passees, 'municipales': municipales, 'finances': finances, 'argent_ue': argent_ue, 'climat': climat, 'operateurs': operateurs, 'communes': communes, 'ccomptes': ccomptes, 'particuliers': particuliers}
-AVEC_CACHE, AVEC_RECOLTES = {'europe', 'sondages', 'votes', 'verifications', 'campagnes', 'cjip', 'amf', 'europe_votes', 'senat_votes', 'arcom', 'agenda', 'mises_au_point', 'reserve', 'questions', 'amendements', 'amendements_senat', 'constit', 'associations', 'elections', 'initiatives', 'cada', 'sante', 'egapro', 'enquetes', 'presidentielles', 'municipales', 'argent_ue', 'climat', 'operateurs', 'communes', 'ccomptes'}, {'entreprises', 'marches', 'recours', 'finances', 'particuliers'}  # ceux-là partent d'acteurs ou de décisions déjà récoltés
+           'medias': medias, 'sondages': sondages, 'partis': partis, 'votes': votes, 'presidentielle': presidentielle, 'verifications': verifications, 'entreprises': entreprises, 'conseil': conseil, 'marches': marches, 'carte': carte, 'campagnes': campagnes, 'cjip': cjip, 'amf': amf, 'cnil': cnil, 'parole': parole, 'europe_votes': europe_votes, 'senat_votes': senat_votes, 'art49': art49, 'cadeaux': cadeaux, 'arcom': arcom, 'agenda': agenda, 'influence': influence, 'mises_au_point': mises_au_point, 'recours': recours, 'interets': interets, 'elus_locaux': elus_locaux, 'reserve': reserve, 'questions': questions, 'amendements': amendements, 'amendements_senat': amendements_senat, 'constit': constit, 'presse': presse, 'associations': associations, 'exception': exception, 'elections': elections, 'initiatives': initiatives, 'petitions': petitions, 'ademe': ademe, 'bruxelles': bruxelles, 'cada': cada, 'sante': sante, 'egapro': egapro, 'rappels': rappels, 'enquetes': enquetes, 'presidentielles': presidentielles_passees, 'municipales': municipales, 'finances': finances, 'argent_ue': argent_ue, 'climat': climat, 'operateurs': operateurs, 'communes': communes, 'ccomptes': ccomptes, 'particuliers': particuliers, 'insee': insee, 'probite': probite, 'collectivites': collectivites, 'logement_social': logement_social}
+AVEC_CACHE, AVEC_RECOLTES = {'europe', 'sondages', 'votes', 'verifications', 'campagnes', 'cjip', 'amf', 'europe_votes', 'senat_votes', 'arcom', 'agenda', 'mises_au_point', 'reserve', 'questions', 'amendements', 'amendements_senat', 'constit', 'associations', 'elections', 'initiatives', 'cada', 'sante', 'egapro', 'enquetes', 'presidentielles', 'municipales', 'argent_ue', 'climat', 'operateurs', 'communes', 'ccomptes', 'insee', 'probite', 'collectivites', 'logement_social'}, {'entreprises', 'marches', 'recours', 'finances', 'particuliers'}  # ceux-là partent d'acteurs ou de décisions déjà récoltés
 TYPES = ['personne', 'representant', 'organisation', 'parti', 'institution', 'decision', 'dossier', 'proprietaire', 'media', 'sondage']
 AUJ = date.today().isoformat()
 PARTS = 256
@@ -253,7 +253,7 @@ def relier_sondages(F, R, rec):
     return {'noms': noms_c, 'lignes': sorted(table, key=lambda t: (t[1], int(t[0])), reverse=True)}
 
 
-def relier_partis(F, rec):
+def comptes_partis(F, rec):
     p = rec.get('partis')
     if not p: return
     par_nom = {norm(f['n']): i for i, f in F.items() if f['t'] == 'parti'}
@@ -749,7 +749,7 @@ def principal():
         R += r['relations']
     alias = fusionner_personnes(F, R)
     gouvernements(F, R, rec); totaux = presidentielles(F, R, rec); declarations_interets(F, rec)
-    tab_sondages = relier_sondages(F, R, rec); relier_partis(F, rec); V, par_elu = relier_votes(F, rec)
+    tab_sondages = relier_sondages(F, R, rec); comptes_partis(F, rec); V, par_elu = relier_votes(F, rec)
     P27 = presidentielle_2027(F, rec, tab_sondages); verifs = relier_verifications(F, rec); relier_marches(F, R, rec); print('comptes de campagne rattachés :', relier_campagnes(F, rec))
     testes(F, tab_sondages); relier.vagues(tab_sondages, F)
     relier_elus.retirer_particuliers(F, R, rec); D = dossiers(F, R)
@@ -765,7 +765,7 @@ def principal():
     refs = relier_referendums.referendums(F, alias, rec, poser)
     relier_registres.elections(F, rec, poser); relier_registres.initiatives(F, alias, rec, poser, part); relier_registres.deports(F, alias, rec, poser); relier_registres.ademe(F, rec, nommer, poser); relier_registres.bruxelles(F, rec, poser, nommer); relier_registres.petitions(rec, poser)
     relier_public.entreprises(F, R, rec, poser); relier_public.rappels(F, rec, poser, part); relier_public.laboratoires(F, rec, nommer, poser); relier_public.refus(F, rec, poser, part); relier_public.enquetes(F, alias, rec, poser); passees = relier_public.presidentielles(F, alias, rec, poser); relier_public.municipales(rec, attente.get)
-    relier_argent.argent_ue(F, rec, nommer, poser); relier_argent.climat(F, rec, nommer, poser); relier_argent.operateurs(F, rec, nommer, poser); relier_argent.rapports_et_communes(F, rec, attente, poser); relier_argent.accords(F, V, lois(V), poser); relier_partis.partis(F, R, V, poser)
+    relier_argent.argent_ue(F, rec, nommer, poser); relier_argent.climat(F, rec, nommer, poser); relier_argent.operateurs(F, rec, nommer, poser); relier_argent.rapports_et_communes(F, rec, attente, poser); relier_argent.accords(F, V, lois(V), poser); relier_partis.partis(F, R, V, poser); relier_france.france(rec, poser)
     R = consolider([r for r in R if r[0] in F and r[2] in F])
     for x in json.loads((RACINE / 'redaction' / 'fuites.json').read_text(encoding='utf-8'))['lignes']:
         for i, role in x['acteurs']:
@@ -820,6 +820,7 @@ def principal():
     ecrire(SORTIE / 'autorites.json', {'cnil': (rec.get('cnil') or {'annexes': {}})['annexes'].get('cnil'), 'decisions': sorted(([id, f['n'], f.get('genre') or 'adlc', f.get('date'), f.get('total') or 0, f.get('recours', 0), [[r[2], r[3]] for r in rel[id] if r[0] in ('sanction', 'convention')], f['liens']] for id, f in F.items() if f['t'] == 'decision'), key=lambda x: (x[3] or '', x[0]), reverse=True)})
     ecrire(SORTIE / 'sondages.json', tab_sondages)
     possedes = relier_registres.medias_possedes(F, R); ecrire(SORTIE / 'proprietaires.json', [[id, f['n'], f['s'], f.get('milliardaire', 0), possedes[id]] for id, f in sorted(F.items(), key=lambda x: x[1]['n']) if f['t'] == 'proprietaire'])
+    ecrire(SORTIE / 'capital.json', {id: P for id in sorted(rel) if (P := [[r[2], r[3], r[7]] for r in sorted(rel[id], key=lambda r: (r[5] or '', r[3]), reverse=True) if r[0] == 'propriete' and r[1]])})  # propriétaires directs, pour ne pas charger toute la chaîne
     if rec.get('partis'): ecrire(SORTIE / 'comptes-libelles.json', rec['partis']['annexes']['libelles'])
     pv = defaultdict(dict)
     for id, x in par_elu.items(): pv[part(id)][id] = x

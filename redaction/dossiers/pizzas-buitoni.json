@@ -1,7 +1,6 @@
 {
  "verifie_le": "2026-12-24",
  "relu": false,
- "accord_editeur": "2026-12-23",
  "titre": "Pizzas Buitoni contaminées : Nestlé France et sa filiale mises en examen",
  "domaine": "Consommation",
  "date": "2024-07-04",
@@ -88,7 +87,7 @@
    "nom": "Société des produits alimentaires de Caudry",
    "role": "Filiale qui exploitait l’usine. Mêmes accusations.",
    "etape": "mise en examen",
-   "type": "personne"
+   "type": "organisation"
   }
  ],
  "reponses": [

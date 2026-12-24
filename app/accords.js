@@ -53,7 +53,7 @@ export async function partis(o, p) {
     <form class="filtres" data-filtres>${choix('a', 'Premier parti', opt, a)}${choix('b', 'Second parti', opt, b)}${choix('l', 'Période', [['tout', 'Depuis 2012'], ...LS.map(x => [x, LEG[x]])], l)}</form>
     <p class="avert">Voter pareil ne veut pas dire être alliés. Deux partis peuvent rejeter un texte pour des raisons opposées.</p>${corps}
     ${G.length ? `<details><summary><b>Quels députés sont comptés ?</b></summary><ul>${G.join('')}</ul></details>` : ''}
-    <p class="note">Un parti n’est pas un groupe. Nexus prend la position majoritaire du groupe où siègent ses députés, et ce groupe peut accueillir des élus d’autres partis. Quand ses députés n’avaient pas de groupe, Nexus prend la position majoritaire de ceux qui lui étaient rattachés, s’ils étaient au moins cinq. Les motions de censure sont exclues. Un parti sans groupe propre n’apparaît pas.</p><p class="src">Source : ${src}. Calcul fait par Nexus.</p>`);
+    <p class="note">La position d’un parti est celle que la majorité de son groupe a votée. Sans groupe, c’est celle de ses députés, s’ils étaient au moins cinq. Les motions de censure ne comptent pas.</p><p class="src">Source : ${src}. Calcul fait par Nexus.</p>`);
 }
 
 export async function duel(o, p) {

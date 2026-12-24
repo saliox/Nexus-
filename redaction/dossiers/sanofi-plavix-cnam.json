@@ -1,0 +1,140 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "titre": "Plavix : Sanofi doit 150 millions d’euros à l’Assurance maladie",
+ "domaine": "Santé",
+ "date": "2025-09-24",
+ "accroche": "Le laboratoire avait dénigré les génériques de son médicament.",
+ "procedure": "Arrêt de cour d’appel, recours possible",
+ "preuve": "Source primaire consultée",
+ "resume": [
+  {
+   "t": "Le 24 septembre 2025, la cour d’appel de Paris a condamné deux sociétés du groupe Sanofi à verser 150,7 millions d’euros à l’Assurance maladie.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Entre septembre 2009 et janvier 2010, le laboratoire avait dénigré les copies moins chères de son médicament Plavix.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Le laboratoire poussait les médecins à écrire « non substituable » sur l’ordonnance, et les pharmaciens à choisir son propre générique.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Le Plavix a coûté 625 millions d’euros à l’Assurance maladie en 2008 : c’était son premier poste de remboursement.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "La cour estime que cinq mois de dénigrement ont pesé sur les ordonnances jusqu’en 2021.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "L’Autorité de la concurrence avait déjà infligé 40,6 millions d’euros d’amende en 2013, confirmés en 2014.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2013-05-14",
+   "t": "Amende de l’Autorité de la concurrence.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2019-10-01",
+   "t": "Le tribunal de commerce juge la demande trop tardive.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2022-02-19",
+   "t": "La cour d’appel dit le contraire.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2025-09-24",
+   "t": "La cour fixe la somme à payer.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-sanofi",
+   "nom": "Sanofi",
+   "role": "Laboratoire. Doit réparer le préjudice de l’Assurance maladie.",
+   "etape": "responsabilité retenue, recours possible",
+   "type": "organisation",
+   "montant": 150748005
+  },
+  {
+   "id": "siren-775662257",
+   "nom": "Sanofi Winthrop Industrie",
+   "role": "Société du groupe Sanofi, condamnée avec elle.",
+   "etape": "responsabilité retenue, recours possible",
+   "type": "organisation"
+  },
+  {
+   "id": "nom-assurance-maladie",
+   "nom": "Assurance maladie",
+   "role": "Caisse nationale qui réclamait réparation.",
+   "etape": "partie plaignante",
+   "type": "institution"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Sanofi",
+   "t": "A pris acte de la décision et s’est réservé le droit d’aller devant la Cour de cassation.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "limites": [
+  "Un pourvoi éventuel de Sanofi n’a pas été vérifié.",
+  "C’est une décision civile, pas une condamnation pénale.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Décision fixant les préjudices de la CNAM, génériques du Plavix",
+   "editeur": "Cour d’appel de Paris",
+   "url": "https://www.cours-appel.justice.fr/sites/default/files/2025-09/CP_CA_PARIS_CNAM_SANOFI.pdf",
+   "date": "2025-09-24",
+   "primaire": true,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 2,
+   "titre": "Sanofi condamné à verser 150,7 millions d’euros à la Cnam",
+   "editeur": "Reuters, sur Tradingsat",
+   "url": "https://www.tradingsat.com/sanofi-FR0000120578/actualites/sanofi-sanofi-condamne-a-verser-1507-mlns-a-la-cnam-pour-pratiques-anticoncurrentielles-1147057.html",
+   "date": "2025-09-24",
+   "primaire": false,
+   "lecture": "lu par extrait",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

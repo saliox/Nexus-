@@ -1,7 +1,6 @@
 {
  "verifie_le": "2026-12-24",
  "relu": false,
- "accord_editeur": "2026-12-23",
  "titre": "Eau à Mayotte : l’ancien président du syndicat condamné en première instance pour favoritisme",
  "domaine": "Marchés et aides publics",
  "date": "2026-04-16",
@@ -90,7 +89,7 @@
    "nom": "Anticor",
    "role": "Association partie au procès.",
    "etape": "partie plaignante",
-   "type": "personne"
+   "type": "organisation"
   }
  ],
  "reponses": [],

@@ -52,6 +52,12 @@
    "s": [
     3
    ]
+  },
+  {
+   "t": "Son ancien directeur de cabinet, Stéphane Richard, a été condamné le 30 juin 2025 en appel à six mois de prison avec sursis et 15 000 € d’amende, pour négligence. Un premier arrêt, plus sévère, avait été annulé en partie.",
+   "s": [
+    6
+   ]
   }
  ],
  "chronologie": [
@@ -176,6 +182,16 @@
    "date": "2016-12",
    "primaire": false,
    "lecture": "extrait consulté",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 6,
+   "titre": "Affaire Tapie – Crédit Lyonnais : Stéphane Richard condamné",
+   "editeur": "Le Club des juristes",
+   "url": "https://www.leclubdesjuristes.com/en-bref/affaire-tapie-credit-lyonnais-stephane-richard-condamne-a-six-mois-de-prison-avec-sursis-11314/",
+   "date": "2025-06-30",
+   "primaire": false,
+   "lecture": "lu en entier",
    "consulte_le": "2026-12-24"
   }
  ],

@@ -1,0 +1,94 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "titre": "Morte aux urgences de Lariboisière : les hôpitaux de Paris relaxés, une faute relevée",
+ "domaine": "Services publics",
+ "date": "2026-02-09",
+ "accroche": "Une négligence reconnue, mais pas de lien certain avec le décès.",
+ "procedure": "Relaxe",
+ "preuve": "Source primaire consultée",
+ "resume": [
+  {
+   "t": "Le 9 février 2026, le tribunal de Paris a relaxé l’Assistance publique – Hôpitaux de Paris après la mort d’une patiente aux urgences de Lariboisière en 2018.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Il relève pourtant une négligence : la direction connaissait le manque de personnel et n’avait pas pris les mesures nécessaires.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "La patiente était restée sans soins ni surveillance de 19 heures à 6 heures du matin, sur un brancard de la salle d’attente.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Les médecins entendus ont conclu à une infection grave, difficile à repérer à l’arrivée.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Même soignée vite, cette infection tue dans 10 à 20 % des cas. Le tribunal ne peut donc pas affirmer que l’attente a causé la mort.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2018-12-18",
+   "t": "La patiente est retrouvée morte au matin.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2024-10-30",
+   "t": "L’hôpital est renvoyé devant le tribunal.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-02-09",
+   "t": "Relaxe.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "siren-267500452",
+   "nom": "Assistance publique – Hôpitaux de Paris",
+   "role": "Gère l’hôpital Lariboisière. Relaxée d’homicide involontaire.",
+   "etape": "relaxe",
+   "type": "organisation"
+  }
+ ],
+ "reponses": [],
+ "limites": [
+  "Un appel éventuel n’a pas été vérifié.",
+  "La patiente n’est pas nommée.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Jugement du 9 février 2026",
+   "editeur": "Tribunal judiciaire de Paris",
+   "url": "https://www.tribunal-de-paris.justice.fr/sites/default/files/2026-04/CP2026.02.09%2031%C3%A8me%20chambre%20APHP_1.pdf",
+   "date": "2026-02-09",
+   "primaire": true,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

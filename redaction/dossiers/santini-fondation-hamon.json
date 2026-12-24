@@ -1,0 +1,106 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "UDI"
+ ],
+ "titre": "Fondation Hamon : André Santini relaxé après quinze ans de procédure",
+ "domaine": "Corruption et probité",
+ "date": "2018-03-20",
+ "accroche": "Condamné en première instance, relaxé deux fois en appel.",
+ "procedure": "Relaxe",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "Le 20 mars 2018, la cour d’appel de Paris a relaxé André Santini, maire d’Issy-les-Moulineaux et ancien ministre, de la dernière accusation qui restait contre lui.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Il avait d’abord été condamné à deux ans de prison avec sursis, 200 000 € d’amende et cinq ans d’inéligibilité.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "L’affaire venait d’un projet de musée d’art contemporain, né en 2001 autour de 192 œuvres données par un mécène.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "En 2015, la cour d’appel de Versailles l’avait relaxé de presque tout, dont le détournement de fonds publics.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "La Cour de cassation avait demandé un nouveau procès sur un seul point, l’embauche d’un ami.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2001",
+   "t": "Don des œuvres.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2015",
+   "t": "Relaxe presque totale en appel.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2018-03-20",
+   "t": "Relaxe sur le dernier point.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA2675",
+   "nom": "André Santini",
+   "role": "Maire d’Issy-les-Moulineaux. Relaxé de toutes les accusations.",
+   "etape": "relaxe",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Son avocat",
+   "t": "Salue une décision courageuse, qui l’innocente définitivement selon lui.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Une seule source a été lue.",
+  "Aucun nouveau pourvoi n’a été recherché après mars 2018.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Fondation Hamon : l’ex-député André Santini relaxé",
+   "editeur": "Public Sénat",
+   "url": "https://www.publicsenat.fr/actualites/politique/fondation-hamon-rejuge-pour-prise-illegale-d-interets-l-ex-depute-andre-santini",
+   "date": "2018-03-20",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

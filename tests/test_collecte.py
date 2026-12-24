@@ -26,6 +26,10 @@ MANDATS = "% commentaire\nMatricule,Date de début de mandat,Date de fin de mand
 GROUPES = "Matricule,Code du groupe politique,Nom court du groupe politique,Date de début d'appartenance,Date de fin d'appartenance,Nom court fonction\n01001A,GT,Groupe Test,2011-10-01 00:00:00.0,2017-09-30 00:00:00.0,Membre\n".encode('cp1252')
 
 
+import pathlib
+RACINE_COLLECTE = pathlib.Path(__file__).resolve().parent.parent / 'collecte'
+
+
 class Outils(unittest.TestCase):
     def test_dates(self):
         for a, b in {'jeudi 8 janvier 1959': '1959-01-08', '30/06/2024': '2024-06-30', '2024/06/30 00:00:00': '2024-06-30', '01-10-2023': '2023-10-01', 'inconnu': None, '': None}.items():
@@ -533,6 +537,37 @@ class Deuxieme(unittest.TestCase):
         x = M.rubans(F, R, {'15': {'scrutins': S, 'groupes': [[g for g in L if g[0] != 'g1'] for L in G], 'votes': V}})['15']; self.assertEqual((x['P']['rn'][:3], x['s']), ('-pp', {'rn': 6}))  # sans groupe : majorité des députés rattachés
         self.assertNotIn('rn', M.rubans(F, R[:3], {'15': {'scrutins': S, 'groupes': [[g for g in L if g[0] != 'g1'] for L in G], 'votes': V}})['15']['P'])  # trois députés ne suffisent pas
         self.assertEqual(M.majorite(__import__('collections').Counter({'p': 2, 'c': 2})), '.')
+
+    def test_logement_social(self):
+        import logement_social as M
+        e = 'code_insee;commune;nombre_LLS;taux_SRU;taux_cible;deficitaire;carencee;exemptee;prelevement_net'
+        A = M.lire(e + '\n1004;Un;1 250;18,42%;25%;1;0;0;12 500,40 €\n01005;Deux;;NC;25%;;;;\n')
+        self.assertEqual(A, {'01004': [18.42, 25.0, 1250, 1, 0, 0, 12500]})  # sans taux, la commune est écartée
+        self.assertRaises(ValueError, M.lire, 'code_insee;autre\n1;2')  # une colonne disparue arrête la collecte
+
+    def test_probite(self):
+        import probite as M
+        l = lambda vue, **k: {'vue': vue, 'periode_reference': '2021-2025', 'annee_reference': '2025', **k}
+        J = M.decisions([l('total_annee', nombre_affaires=10), l('total_periode', nombre_affaires=50), l('infractions_annee_libelle', libelle_afa='Corruption', nombre_affaires=None)])
+        self.assertEqual((J['ans'], J['total'], J['types']), ({'2025': 10}, 50, [['Corruption', '2025', None]]))  # un nombre masqué par la source reste masqué
+        self.assertEqual(M.police([{'famille_natinf': 'Corruption', 'annee': '2024', 'nombre_infraction': 3}, {'famille_natinf': 'Corruption', 'annee': '2023', 'nombre_infraction': None}]), {'Corruption': {'2024': 3}})
+
+    def test_collectivites(self):
+        import collectivites as M, relier_france
+        l = lambda a, m, x=2025: {'exer': str(x), 'dep_code': '14', 'dep_name': 'Calvados', 'siren': '1', 'agregat': a, 'montant': m, 'ptot': 100}
+        X = M.ranger([l('Encours de dette', 500.4), l('Encours de dette', 100, 2024), l('Allocations RSA', 50)], 'dep'); self.assertEqual(X['14'][2]['2025'], [100, {'4': 500, '5': 50}]); S = {}
+        relier_france.france({'collectivites': {'annexes': {'cache': {'X': {'dep': X}}}}}, S.__setitem__); L = S['collectivites.json']['dep']
+        self.assertEqual((L['an'], L['L'][0][3][4], L['L'][0][4], L['moy'][0]), ('2025', 5, [['2024', 1], ['2025', 5]], None))
+
+    def test_insee(self):
+        import insee
+        b = '<Series IDBANK="010777608" TITLE_FR="Dette"><Obs TIME_PERIOD="2026-Q1" OBS_VALUE="115.1"/><Obs TIME_PERIOD="2025-Q4" OBS_VALUE="114.0"/><Obs TIME_PERIOD="1950-Q1" OBS_VALUE="NaN"/></Series>'
+        self.assertEqual(insee.lire(b), {'dette': ['Dette', [['2025-Q4', 114.0], ['2026-Q1', 115.1]]]})
+
+    def test_noms_uniques(self):
+        import construire, types as T
+        texte = (RACINE_COLLECTE / 'construire.py').read_text(encoding='utf-8'); mods = {n.split(' as ')[-1].strip() for l in texte.split('\n') if l.startswith('import ') for n in l[7:].split(',') if '.' not in n}
+        self.assertEqual([m for m in mods if not isinstance(getattr(construire, m), T.ModuleType)], [])  # une fonction qui porte le nom d'un module l'efface
 
 
 if __name__ == '__main__': unittest.main()

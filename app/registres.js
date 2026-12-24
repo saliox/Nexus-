@@ -15,7 +15,7 @@ const reunion = m => `<li class="act"><p>${esc(m[2] || 'Sujet non précisé')}</
 const ANGLAIS = 'La Commission écrit souvent le sujet en anglais : il est recopié tel quel.';
 const doss = u => `https://www.assemblee-nationale.fr/dyn/${u[1]}/dossiers/${encodeURIComponent(u[0])}`;
 const aide = x => `<li class="act"><p class="gp"><span>${esc(maj(x[2] || 'Objet non précisé'))}</span><b>${euros(x[0])}</b></p><p class="etiq">${[jour(x[1]), x[3] && esc(x[3])].filter(Boolean).join('. ')}</p></li>`;
-const SENS = 'Un déport est une précaution : l’élu dit qu’un intérêt personnel ou professionnel pourrait se mêler à son travail, et se met en retrait. Le faire est un geste de transparence, pas un aveu.';
+const SENS = 'Se retirer est une précaution, pas un aveu.';
 const deport = (x, qui = '') => `<li class="act">${qui}<p>${esc(maj(x[1]))}</p><p class="etiq">${jour(x[0])}. ${esc(x[2])}${x[3] ? ` (${esc(x[3].toLowerCase())})` : ''}</p>${x[4] ? `<p>« ${esc(x[4])} »</p>` : `<p class="note">${x[5] ? 'Motif lié à la vie privée : Nexus ne le reprend pas.' : 'Motif non publié.'}</p>`}</li>`;
 
 /* ---------- blocs d'une fiche ---------- */
@@ -55,11 +55,11 @@ export async function petitions(o, p) {
   const encore = debut(o, 'Pétitions à l’Assemblée'), D = await o.lire('petitions.json'), src = await o.releve(['petitions']); if (!encore()) return;
   const q = p.get('q') || '', s = p.get('s') || '', n = Math.max(1, +p.get('p') || 1), PAR = 25, m = mots(q), L = D.L.filter(x => (!s || x[3] === s) && tient(m, `${x[0]} ${x[4]}`)), url = x => '#/petitions?' + new URLSearchParams({ q, s, ...x }), P = Object.fromEntries(D.paliers);
   o.poser(`<h1 tabindex="-1">Pétitions à l’Assemblée</h1><p class="intro">${nb(D.n)} pétitions déposées sur le site de l’Assemblée nationale, ${nb(D.signatures)} signatures.</p>
-    <p class="avert">À partir de 100 000 signatures, une pétition est mise en avant sur le site de l’Assemblée. À partir de 500 000, venues d’au moins 30 départements ou territoires, elle peut être débattue dans l’hémicycle, si la Conférence des présidents le décide : <a href="https://www.vie-publique.fr/questions-reponses/288941-le-droit-de-petition-en-huit-questions" rel="noopener">règle expliquée par Vie publique</a>. ${o.plusieurs(P[100000], 'pétition a dépassé', 'pétitions ont dépassé')} 100 000 signatures, ${nb(P[500000])} les 500 000.</p>
+    <p class="avert">À partir de 100 000 signatures, une pétition est mise en avant sur le site de l’Assemblée. À partir de 500 000, elle peut être débattue par les députés, sans que ce soit automatique : <a href="https://www.vie-publique.fr/questions-reponses/288941-le-droit-de-petition-en-huit-questions" rel="noopener">règle expliquée par Vie publique</a>. ${o.plusieurs(P[100000], 'pétition a dépassé', 'pétitions ont dépassé')} 100 000 signatures, ${nb(P[500000])} les 500 000.</p>
     ${barres(D.statuts.map(x => [ST[x[0]] || x[0], x[1]]), nb, 'Situation')}
     <h2>Les plus signées</h2><form class="filtres" data-filtres>${choix('s', 'Situation', [['', 'Toutes'], ...D.statuts.map(x => [x[0], ST[x[0]] || x[0]])], s)}<label>Mot<input class="texte" name="q" value="${esc(q)}" autocomplete="off"></label></form>${compte(o, L, n, PAR, 'pétition', 'pétitions')}
     <ul class="liste">${L.slice((n - 1) * PAR, n * PAR).map(x => `<li class="act"><p class="gp"><a href="${lien(x[6])}" rel="noopener"><b>${esc(x[0])}</b></a><b>${nb(x[2])}</b></p><p class="etiq">${jour(x[1])}. <b>${esc(ST[x[3]] || x[3])}</b>${x[4] ? `. Commission : ${esc(x[4].replace(/^Commission (des |de la |de l’|de l'|du )?/i, '').split(',')[0].replace(/^lois constitutionnelles$/, 'lois'))}` : ''}</p>${x[5] ? `<details><summary><b>Décision de la commission</b></summary><p>${esc(x[5])}</p></details>` : ''}</li>`).join('')}</ul>${pages(L, n, PAR, url)}
-    <p class="note">« Acceptée, pas classée » veut dire que la commission n’a pas publié de décision de classement. La collecte des signatures peut être finie. Seules les pétitions d’au moins 5 000 signatures sont listées. Le titre est celui de l’auteur : Nexus ne le reprend pas à son compte.</p><p class="src">Source : ${src}</p>`);
+    <p class="note">« Acceptée, pas classée » : aucune décision n’a encore été publiée. Seules les pétitions d’au moins 5 000 signatures sont listées. Les titres sont ceux des auteurs, pas de Nexus.</p><p class="src">Source : ${src}</p>`);
 }
 
 export async function deports(o, p) {

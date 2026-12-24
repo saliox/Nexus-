@@ -4,7 +4,7 @@ export const lien = u => /^https?:\/\//i.test(u || '') ? esc(u) : '#';
 export const nb = n => Number(n).toLocaleString('fr-FR');
 const M = 'janvier février mars avril mai juin juillet août septembre octobre novembre décembre'.split(' ');
 export const jour = d => { if (!d) return ''; const [a, m, j] = d.slice(0, 10).split('-'); return !m ? a : !j ? `${M[m - 1]} ${a}` : `${+j === 1 ? '1er' : +j} ${M[m - 1]} ${a}`; };
-export const euros = v => { const f = (x, u) => x.toLocaleString('fr-FR', { maximumFractionDigits: 2 }) + '\u00a0' + u; return v >= 1e9 ? f(v / 1e9, 'Md€') : v >= 1e6 ? f(v / 1e6, 'M€') : f(v, '€'); };
+export const euros = v => { const f = (x, u) => x.toLocaleString('fr-FR', { maximumFractionDigits: x < 10 ? 2 : x < 100 ? 1 : 0 }) + '\u00a0' + u, s = x => x < 2 ? '' : 's'; return v >= 1e9 ? f(v / 1e9, `milliard${s(v / 1e9)}\u00a0€`) : v >= 1e6 ? f(v / 1e6, `million${s(v / 1e6)}\u00a0€`) : v.toLocaleString('fr-FR', { maximumFractionDigits: 2 }) + '\u00a0€'; };
 export const periode = (a, b) => a && b ? (a.slice(0, 4) === b.slice(0, 4) ? a.slice(0, 4) : `${a.slice(0, 4)}–${b.slice(0, 4)}`) : a ? `depuis ${a.slice(0, 4)}` : b ? `jusqu’en ${b.slice(0, 4)}` : '';
 export const TYPES = { personne: ['pe', 'Responsable public'], representant: ['ri', 'Représentant d’intérêts'], organisation: ['or', 'Organisation'], parti: ['or', 'Parti politique'], institution: ['in', 'Institution'], decision: ['do', 'Décision'], dossier: ['do', 'Dossier'], proprietaire: ['mp', 'Propriétaire de médias'], media: ['me', 'Média'], sondage: ['so', 'Sondage'] };
 export const NOMS = Object.keys(TYPES);

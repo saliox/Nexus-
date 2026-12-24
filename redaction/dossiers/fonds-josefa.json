@@ -1,0 +1,110 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "titre": "Fonds Josefa : des essais de médicaments illégaux, quatre condamnations en première instance",
+ "domaine": "Santé",
+ "date": "2026-10-01",
+ "accroche": "Des patchs testés sur des malades sans autorisation.",
+ "procedure": "Condamnation en première instance",
+ "preuve": "Source primaire consultée",
+ "resume": [
+  {
+   "t": "Le 1er octobre 2026, le tribunal de Paris a condamné Jean-Bernard Fourtillan à quatre ans de prison, notamment pour des essais médicaux illégaux et une escroquerie.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Henri Joyeux, vice-président du même fonds, est condamné à un an de prison avec sursis et 10 000 € d’amende. Il est relaxé sur deux points.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Le fonds testait des patchs présentés comme utiles contre l’insomnie, la dépression, Parkinson et Alzheimer, sans l’autorisation obligatoire.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "L’agence du médicament avait donné l’alerte le 28 juin 2019.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Les malades devaient verser des « dons » pour être traités. Selon le tribunal, une partie de l’argent a servi ses intérêts personnels, dont l’achat de lingots d’or.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Jean-Bernard Fourtillan avait conseillé à des malades d’arrêter leur traitement au profit des patchs.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Selon le tribunal, Henri Joyeux a apporté sa notoriété au projet et y a pris une part active.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2019-06-28",
+   "t": "Signalement de l’agence du médicament.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-10-01",
+   "t": "Jugement.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-jean-bernard-fourtillan",
+   "nom": "Jean-Bernard Fourtillan",
+   "role": "Président du fonds. Coupable de tous les faits reprochés. Un mandat d’arrêt est lancé.",
+   "etape": "condamnation non définitive",
+   "type": "personne"
+  },
+  {
+   "id": "nom-henri-joyeux",
+   "nom": "Henri Joyeux",
+   "role": "Vice-président du fonds. Coupable de complicité d’essai sans autorisation, relaxé sur deux autres points.",
+   "etape": "condamnation non définitive",
+   "type": "personne",
+   "montant": 10000
+  }
+ ],
+ "reponses": [],
+ "limites": [
+  "Les deux autres personnes condamnées ne sont pas nommées ici.",
+  "Un appel éventuel n’a pas été vérifié.",
+  "La défense n’est pas exposée dans le communiqué.",
+  "N’arrête jamais un traitement sans en parler à ton médecin.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Jugement du 1er octobre 2026",
+   "editeur": "Tribunal judiciaire de Paris",
+   "url": "https://www.tribunal-de-paris.justice.fr/sites/default/files/2026-10/CP%202026.10.01%2031%C3%A8me%20chambre.pdf",
+   "date": "2026-10-01",
+   "primaire": true,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

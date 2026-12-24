@@ -1,0 +1,101 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "titre": "Propos sur Gaza : Barbara Lefebvre condamnée en première instance, relaxée sur un point",
+ "domaine": "Vie politique",
+ "date": "2026-11-13",
+ "accroche": "Quatre mois de prison avec sursis pour une phrase dite à la télévision.",
+ "procedure": "Condamnation en première instance",
+ "preuve": "Source primaire consultée",
+ "resume": [
+  {
+   "t": "Le 13 novembre 2026, le tribunal de Paris a condamné la chroniqueuse Barbara Lefebvre à quatre mois de prison avec sursis pour provocation à la haine en raison de l’origine.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Elle est relaxée de l’accusation d’apologie de crime contre l’humanité.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Le 20 février 2025, sur i24News, elle avait appelé à vider la bande de Gaza après la libération des otages.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Le tribunal y voit un appel à chasser une population entière, présentée comme coupable des attaques du 7 octobre 2023.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Pour la relaxe, il explique que le déplacement de population dont elle faisait l’éloge n’a pas eu lieu : il manque un élément du délit.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Elle doit aussi verser 1 000 € à chacune des six associations admises au procès.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2025-02-20",
+   "t": "Diffusion de l’émission.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-11-13",
+   "t": "Jugement.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-barbara-lefebvre",
+   "nom": "Barbara Lefebvre",
+   "role": "Chroniqueuse. Coupable de provocation à la haine, relaxée pour apologie de crime contre l’humanité.",
+   "etape": "condamnation non définitive",
+   "type": "personne"
+  },
+  {
+   "id": "media-i24-news",
+   "nom": "i24 News",
+   "role": "Chaîne qui a diffusé l’émission. Elle n’était pas jugée.",
+   "etape": "aucune procédure",
+   "type": "media"
+  }
+ ],
+ "reponses": [],
+ "limites": [
+  "Elle avait dix jours pour faire appel. La suite n’a pas été vérifiée.",
+  "Sa défense n’est pas exposée dans le communiqué.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Jugement du 13 novembre 2026",
+   "editeur": "Tribunal judiciaire de Paris",
+   "url": "https://www.tribunal-de-paris.justice.fr/sites/default/files/2026-11/CP%202026.11.13%2017%C3%A8me%20chambre.pdf",
+   "date": "2026-11-13",
+   "primaire": true,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

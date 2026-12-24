@@ -18,7 +18,7 @@
 - Enquêtes et fuites de documents : `redaction/fuites.json`, six fiches.
 - Autorités : concurrence avec les recours, AMF, CNIL, conventions judiciaires. Comptes de campagne par élu.
 - Sondages : commanditaire, noms ajoutés ou retirés entre deux vagues, mises au point officielles.
-- 105 dossiers rédigés, dont tous les ministres jugés par la Cour de justice de la République (`collection: cjr`). Les affaires sont en haut de la fiche de chaque personne, parti ou entreprise, avec l'étape exacte et la réponse.
+- 124 dossiers rédigés, dont tous les ministres jugés par la Cour de justice de la République (`collection: cjr`). Les affaires sont en haut de la fiche de chaque personne, parti ou entreprise, avec l'étape exacte et la réponse.
 - Contenu des déclarations d'intérêts (892 élus et ministres reconnus), actions déclarées dans 36 grandes sociétés.
 - Élus locaux : 34 845 maires, 4 049 conseillers départementaux, 1 749 conseillers régionaux, 1 224 responsables d'intercommunalité.
 - Réserve parlementaire de 2013 à 2017, bénéficiaire par bénéficiaire. Questions des députés depuis 2022 (43 455) et textes identiques. Présence en commission depuis 2022.
@@ -33,11 +33,12 @@
 - Comptes et égalité (`finances.py`, `egapro.py`), Transparence Santé (`sante.py`), rappels de produits (`rappels.py`), CADA (`cada.py`), commissions d'enquête (`enquetes.py`), présidentielles depuis 1965 (`presidentielles.py`), municipales 2026 (`municipales.py`), reliés par `relier_public.py`.
 
 - Argent public (`argent_ue.py`, `operateurs.py`, `ccomptes.py`, `communes.py`) et émissions (`climat.py`), reliés par `relier_argent.py`, qui calcule aussi l'accord entre groupes (`votes/accords.json`). Pages dans `app/budget.js` et `app/accords.js`.
+- Chiffres nationaux : dette, chômage et croissance (`insee.py`), corruption jugée (`probite.py`), départements et régions (`collectivites.py`), logements sociaux (`logement_social.py`), reliés par `relier_france.py`. Pages dans `app/france.js`. Aide dans `app/guide.js` : guide et lexique.
 - Communiqués officiels de justice : `tribunal-de-paris.justice.fr/75/communiques-de-presse` (tribunal), `-0` (parquet financier), `-et-discours` (parquet), `cours-appel.justice.fr/paris/communiques-de-presse`. À relire à chaque séance : première source des nouveaux dossiers.
 
 ## En cours
 
-- Affaires visant des responsables politiques : 71 dossiers publiés avec l'accord du propriétaire. Le 23 décembre 2026, il a aussi donné un accord général pour les suivantes, « du moment que c'est sourcé et vérifié ». Chaque nouvelle affaire lui est signalée. L'accord au cas par cas reste nécessaire pour un policier ou un gendarme.
+- Affaires visant des responsables politiques : 81 dossiers citant une personne, publiés avec l'accord du propriétaire. Le 23 décembre 2026, il a aussi donné un accord général pour les suivantes, « du moment que c'est sourcé et vérifié ». Chaque nouvelle affaire lui est signalée. L'accord au cas par cas reste nécessaire pour un policier ou un gendarme.
 - Programmes et votes : ajouter les programmes de 2027 quand ils seront publiés, avec les mêmes sujets pour tous.
 - Mise à jour planifiée : première exécution « schedule » de GitHub constatée le 24 décembre 2026 à 16 h 39 UTC. Elle s'arrête en quelques secondes quand la collecte du jour est déjà faite. Vérifier le 25 qu'une collecte complète est partie seule (`gh run list --event schedule`).
 - AMF : le site répond « 503 » depuis le 23 décembre. La dernière version valide reste en ligne.

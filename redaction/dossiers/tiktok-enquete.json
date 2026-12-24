@@ -1,0 +1,88 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "titre": "TikTok : une enquête sur l’algorithme et les contenus qui poussent au suicide",
+ "domaine": "Santé",
+ "date": "2025-11-04",
+ "accroche": "Un député a saisi la justice après une commission d’enquête.",
+ "procedure": "Enquête préliminaire en cours",
+ "preuve": "Source primaire consultée",
+ "resume": [
+  {
+   "t": "Le parquet de Paris a annoncé le 4 novembre 2025 une enquête sur TikTok.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Un député, Arthur Delaporte, l’avait saisi le 11 septembre, après la commission d’enquête de l’Assemblée sur les effets psychologiques de TikTok.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Il dénonçait une modération insuffisante, un accès trop facile pour les mineurs et un algorithme qui peut enfermer des personnes fragiles dans des contenus dangereux.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "L’enquête porte sur trois infractions, dont la promotion de moyens de se donner la mort.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "En février 2025, le service de l’État Viginum avait aussi signalé un risque de manipulation de l’opinion pendant une élection.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2025-09-11",
+   "t": "Le député saisit la justice.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2025-11-04",
+   "t": "Le parquet annonce l’enquête.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "siren-882530603",
+   "nom": "TikTok",
+   "role": "Plateforme visée par l’enquête.",
+   "etape": "enquête",
+   "type": "organisation"
+  }
+ ],
+ "reponses": [],
+ "limites": [
+  "La réponse de TikTok n’a pas été retrouvée.",
+  "La suite depuis novembre 2025 n’a pas été vérifiée.",
+  "Si tu as des idées noires, le 3114 répond gratuitement à toute heure.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Communiqué sur l’ouverture d’une enquête visant TikTok",
+   "editeur": "Parquet de Paris",
+   "url": "https://www.tribunal-de-paris.justice.fr/sites/default/files/2025-11/2025-11-04%20-%20CP%20enqu%C3%AAte%20sur%20TikTok.pdf",
+   "date": "2025-11-04",
+   "primaire": true,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

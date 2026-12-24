@@ -1,0 +1,145 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "Reconquête",
+  "Rassemblement national"
+ ],
+ "titre": "Marseille : Stéphane Ravier condamné deux fois en 2026, en appel et en première instance",
+ "domaine": "Corruption et probité",
+ "date": "2026-02-17",
+ "accroche": "L’embauche de son fils, puis un marché coupé en deux.",
+ "procedure": "Condamnation en appel, pourvoi annoncé ; condamnation en première instance",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "Le 10 février 2026, le sénateur Stéphane Ravier a été condamné en appel à six mois de prison avec sursis et un an d’inéligibilité, pour l’embauche de son fils dans la mairie qu’il dirigeait.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "t": "Le 17 février, le tribunal de Marseille l’a aussi condamné pour favoritisme : trois mois avec sursis, 5 000 € d’amende et un an d’inéligibilité.",
+   "s": [
+    3
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Les faits remontent à l’époque où il était maire des 13e et 14e arrondissements de Marseille.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Dans la seconde affaire, un marché pour refaire un site internet avait été partagé entre deux sociétés liées à la même personne.",
+   "s": [
+    1,
+    3
+   ]
+  },
+  {
+   "t": "Sous 25 000 €, il n’était pas obligatoire de mettre des entreprises en concurrence.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Sandrine d’Angio, qui lui a succédé à la mairie, a été condamnée dans cette seconde affaire à 5 000 € d’amende, dont 2 000 avec sursis, et un an d’inéligibilité.",
+   "s": [
+    3
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2016-09",
+   "t": "Début des faits de favoritisme.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-02-10",
+   "t": "Condamnation en appel pour prise illégale d’intérêts.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2026-02-17",
+   "t": "Condamnation en première instance pour favoritisme.",
+   "s": [
+    3
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "senat-14055N",
+   "nom": "Stéphane Ravier",
+   "role": "Sénateur, ancien maire de secteur, passé par le Rassemblement national puis Reconquête.",
+   "etape": "condamnation non définitive",
+   "type": "personne",
+   "montant": 5000
+  },
+  {
+   "id": "nom-sandrine-d-angio",
+   "nom": "Sandrine d’Angio",
+   "role": "Ancienne maire de secteur. Condamnée pour favoritisme seulement.",
+   "etape": "condamnation non définitive",
+   "type": "personne",
+   "montant": 5000
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Stéphane Ravier",
+   "t": "Annonce un pourvoi en cassation dans la première affaire. Dans la seconde, dit avoir signé des documents mécaniquement et met en cause le directeur financier.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "limites": [
+  "L’issue du pourvoi et un appel éventuel dans la seconde affaire n’ont pas été vérifiés.",
+  "Une loi de décembre 2025 a adouci le délit de prise illégale d’intérêts : elle peut changer la suite.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Le sénateur Stéphane Ravier condamné dans un dossier, jugé dans un autre",
+   "editeur": "La Gazette France (AFP)",
+   "url": "https://www.lagazettefrance.fr/article/le-senateur-d-extreme-droite-stephane-ravier-condamne-dans-un-dossier-juge-dans-un-autre",
+   "date": "2026-02-10",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 2,
+   "titre": "Stéphane Ravier condamné en appel pour l’embauche de son fils",
+   "editeur": "Made in Marseille",
+   "url": "https://madeinmarseille.net/actualite/196354-stephane-ravier-condamne-en-appel-pour-lembauche-de-son-fils-a-la-mairie-des-13-14/",
+   "date": "2026-02-10",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 3,
+   "titre": "Stéphane Ravier et Sandrine d’Angio condamnés à un an d’inéligibilité",
+   "editeur": "Made in Marseille",
+   "url": "https://madeinmarseille.net/politique/municipales-2026/196708-candidate-sur-la-liste-rn-sandrine-dangio-est-condamne-par-la-justice/",
+   "date": "2026-02-17",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

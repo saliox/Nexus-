@@ -1,7 +1,7 @@
 // Affaires et enquêtes, en tête de fiche. Même présentation pour une personne, un parti ou une entreprise.
 import { esc, lien, jour, nb, euros, symbole } from './outils.js';
 
-const SENS = { // ce que chaque étape veut dire, en une phrase
+export const SENS = { // ce que chaque étape veut dire, en une phrase
   'enquête': 'Des enquêteurs vérifient des faits. Personne n’est jugé.',
   'information judiciaire': 'Un juge enquête. Personne n’est encore jugé.',
   'témoin assisté': 'Entendu par le juge avec un avocat, sans être mis en examen.',

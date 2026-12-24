@@ -1,0 +1,145 @@
+{
+ "verifie_le": "2026-12-24",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "Rassemblement national"
+ ],
+ "titre": "Messages de 2013 attribués à Jordan Bardella : une enquête ouverte pour faux",
+ "domaine": "Vie politique",
+ "date": "2026-12-02",
+ "accroche": "Mediapart dit les avoir authentifiés. Il nie les avoir écrits.",
+ "procedure": "Enquête ouverte après sa plainte",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "Le 28 septembre 2026, Mediapart a publié des messages antisémites de 2013 et les a attribués à Jordan Bardella, président du Rassemblement national.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Il nie en être l’auteur et a porté plainte. Le parquet de Paris a annoncé le 2 décembre une enquête pour faux et usage de faux.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Les messages viennent d’une conversation sur Facebook. Jordan Bardella était alors un jeune militant du Front national.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Mediapart dit avoir obtenu de Meta, propriétaire de Facebook, une copie de la conversation, certifiée par un huissier.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Le Monde dit avoir consulté la même conversation, auprès de la même source, et l’avoir aussi fait certifier.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Ouvrir une enquête ne veut pas dire que les messages sont faux, ni qu’ils sont vrais : elle doit l’établir.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2013",
+   "t": "Date des messages.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-09-28",
+   "t": "Première publication.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-11-10",
+   "t": "Le parquet reçoit la plainte.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-12-02",
+   "t": "L’enquête est annoncée.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "pe-131580",
+   "nom": "Jordan Bardella",
+   "role": "Président du Rassemblement national. A porté plainte et nie être l’auteur des messages.",
+   "etape": "partie plaignante",
+   "type": "personne"
+  },
+  {
+   "id": "nom-mediapart",
+   "nom": "Mediapart",
+   "role": "Média qui a publié les messages. Il les dit authentiques.",
+   "etape": "aucune procédure",
+   "type": "organisation"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Jordan Bardella",
+   "t": "Dénonce des faux grossiers et une manipulation. Dit ne pas craindre que l’enquête se retourne contre lui.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "de": "Mediapart",
+   "t": "Se félicite de l’enquête, qui permettra selon lui de constater que les documents sont authentiques.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Nexus n’a pas vu les documents et ne reproduit pas les messages.",
+  "L’article original de Mediapart n’a pas été consulté intégralement.",
+  "Une plainte pour diffamation a aussi été déposée. Dans ce type de procédure, la mise en examen du journal est automatique.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Écrits antisémites attribués à Bardella : enquête ouverte pour faux",
+   "editeur": "La Gazette France (AFP)",
+   "url": "https://www.lagazettefrance.fr/article/ecrits-antisemites-attribues-a-bardella-enquete-ouverte-pour-faux-apres-une-plainte-du-president-du-rn",
+   "date": "2026-12-02",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 2,
+   "titre": "Mediapart exhume des écrits antisémites, Jordan Bardella conteste",
+   "editeur": "LCP",
+   "url": "https://lcp.fr/index%2Ephp/actualites/mediapart-exhume-des-ecrits-antisemites-de-jordan-bardella-qui-conteste-et-denonce-des",
+   "date": "2026-09-28",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-24"
+  }
+ ]
+}

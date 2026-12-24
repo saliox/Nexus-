@@ -1,7 +1,6 @@
 {
  "verifie_le": "2026-12-24",
  "relu": false,
- "accord_editeur": "2026-12-23",
  "formations": [
   "Rassemblement national"
  ],
@@ -99,7 +98,7 @@
    "nom": "Rassemblement national",
    "role": "Ses campagnes sont visées par l’enquête. Les sources lues ne signalent pas de mise en examen du parti.",
    "etape": "information judiciaire",
-   "type": "personne"
+   "type": "parti"
   }
  ],
  "reponses": [

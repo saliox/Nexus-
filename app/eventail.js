@@ -76,7 +76,7 @@ export function monter(boite, { lire, fiche, ouvrir, montrerFiche, informer }) {
   /* contenu */
   const items = (v, c) => v.B[c.b].groupes[c.g === 'branche' ? 0 : c.k]?.items?.[c.n];
   async function plante(id) {
-    if (id === 'racine') { structure ||= await lire('eventail.json'); const B = structure.branches.map(([cle, nom, type, lien, G]) => ({ id: cle, nom, type, lien, q: G.reduce((s, x) => s + x[2], 0), groupes: G.map(([n, l, k], j) => ({ nom: n, lien: l, n: k, items: noms?.[cle]?.[j] })) })); return { id, nom: 'Qui est lié à qui ?', B, sous: `${nb(B.reduce((s, b) => s + b.q, 0))} fiches, une case chacune. Touche une couleur, ou zoome pour lire les noms.` }; }
+    if (id === 'racine') { structure ||= await lire('eventail.json'); const B = structure.branches.map(([cle, nom, type, lien, G]) => ({ id: cle, nom, type, lien, q: G.reduce((s, x) => s + x[2], 0), groupes: G.map(([n, l, k], j) => ({ nom: n, lien: l, n: k, items: noms?.[cle]?.[j] })) })); return { id, nom: 'Qui est lié à qui ?', B, sous: `${nb(B.reduce((s, b) => s + b.q, 0))} fiches sur les élus, les partis, les entreprises et les médias. Touche une couleur pour entrer.` }; }
     const f = await fiche(id); if (!f) return null; const F = familles(f), lien = '#/fiche/' + encodeURIComponent(id);
     return { id, f, nom: f.t === 'dossier' ? f.n.split(' : ')[0] : joli(f.n), sous: f.s, B: F.map(x => ({ id: x.nom, nom: x.nom, type: x.type, q: x.q, vide: !x.q, lien, groupes: [{ nom: x.nom, n: x.items.length, items: x.items.map(n => [n.id || n.h || null, n.nom, n.sous || '', n.type]) }] })) };
   }
@@ -88,7 +88,7 @@ export function monter(boite, { lire, fiche, ouvrir, montrerFiche, informer }) {
   }
   function titrer(P) {
     const f = P.f, h = i => '#/?de=' + encodeURIComponent(i), aller = x => !x ? null : x.startsWith('#') || x.startsWith('http') ? x : h(x);
-    $('.tete').innerHTML = `${f ? '<a class="pil retour" href="#/">‹ Réseau</a>' : ''}${f ? '' : '<p class="marque">Nexus</p>'}<h1 tabindex="-1">${e(P.nom)}</h1><p>${e(P.sous)}</p>${f ? `<p class="actions"><button type="button" class="bouton" data-fiche>Ouvrir la fiche</button><a class="bouton creux" href="#/reseau?de=${encodeURIComponent(P.id)}">Liste et chemins</a></p>` : ''}`;
+    $('.tete').innerHTML = `${f ? '<a class="pil retour" href="#/">‹ Réseau</a>' : ''}${f ? '' : '<p class="marque">Nexus</p>'}<h1 tabindex="-1">${e(P.nom)}</h1><p>${e(P.sous)}</p>${f ? '' : '<p class="actions"><a class="bouton creux" href="#/guide">Par où commencer ?</a></p>'}${f ? `<p class="actions"><button type="button" class="bouton" data-fiche>Ouvrir la fiche</button><a class="bouton creux" href="#/reseau?de=${encodeURIComponent(P.id)}">Liste et chemins</a></p>` : ''}`;
     $('.lecteur').innerHTML = `<ul>${P.B.map(b => `<li>${b.vide ? `${e(b.nom)} : aucune donnée` : `<a href="${e(b.lien)}">${e(b.nom)}</a> : ${nb(b.q)}`}${f && b.groupes[0]?.items ? `<ul>${b.groupes[0].items.slice(0, 40).map(x => `<li>${aller(x[0]) ? `<a href="${e(aller(x[0]))}">${e(x[1])}</a>` : e(x[1])}${x[2] ? ', ' + e(x[2]) : ''}</li>`).join('')}</ul>` : b.groupes.length > 1 ? `<ul>${b.groupes.map(g => `<li>${g.lien ? `<a href="${e(g.lien)}">${e(g.nom)}</a>` : e(g.nom)} : ${nb(g.n)}</li>`).join('')}</ul>` : ''}</li>`).join('')}</ul>`;
   }
 

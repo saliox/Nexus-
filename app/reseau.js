@@ -8,9 +8,9 @@ export async function vue(page, p, o) {
   const de = p.get('de'), vers = p.get('vers');
   if (de && vers) return chemin(page, de, vers, o);
   if (de) return voisinage(page, de, o);
-  page.innerHTML = `<h1 tabindex="-1">Réseau</h1><p class="intro">Pars d’un acteur pour voir ses relations documentées, ou cherche ce qui relie deux acteurs.</p>
+  page.innerHTML = `<h1 tabindex="-1">Chemins entre deux acteurs</h1><p class="intro">Choisis une personne ou une organisation pour voir ses liens. Ou choisis-en deux, pour voir ce qui les relie.</p>
     <h2>Explorer autour d’un acteur</h2>${choix('de', 'Acteur de départ')}
-    <h2>Relier deux acteurs</h2><p class="note">Trois relations au plus. Les groupes politiques, gouvernements et commissions sont écartés : ils relient presque tout le monde et n’apprennent rien.</p>
+    <h2>Relier deux acteurs</h2><p class="note">Trois relations au plus. Les groupes politiques, les gouvernements et les commissions ne comptent pas : ils relient presque tout le monde.</p>
     <div class="colonnes">${choix('a', 'Premier acteur')}${choix('b', 'Second acteur')}</div><p class="actions"><button class="bouton" type="button" id="relier" disabled>Chercher un chemin</button></p>`;
   const C = {};
   brancherChoix(page, 'de', l => { location.hash = '#/reseau?de=' + encodeURIComponent(l[0]); }, o);

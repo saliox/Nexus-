@@ -39,7 +39,7 @@
 
 - Affaires visant des responsables politiques : 71 dossiers publiés avec l'accord du propriétaire. Le 23 décembre 2026, il a aussi donné un accord général pour les suivantes, « du moment que c'est sourcé et vérifié ». Chaque nouvelle affaire lui est signalée. L'accord au cas par cas reste nécessaire pour un policier ou un gendarme.
 - Programmes et votes : ajouter les programmes de 2027 quand ils seront publiés, avec les mêmes sujets pour tous.
-- Mise à jour planifiée : aucune exécution « schedule » de GitHub constatée au 24 décembre, 10 h 33 UTC, alors que les workflows sont actifs. Onze créneaux par jour depuis ce matin. À vérifier le 25 (`gh run list --event schedule`). Si rien ne part, chercher un autre déclencheur. En attendant, chaque envoi de code relance la collecte.
+- Mise à jour planifiée : première exécution « schedule » de GitHub constatée le 24 décembre 2026 à 16 h 39 UTC. Elle s'arrête en quelques secondes quand la collecte du jour est déjà faite. Vérifier le 25 qu'une collecte complète est partie seule (`gh run list --event schedule`).
 - AMF : le site répond « 503 » depuis le 23 décembre. La dernière version valide reste en ligne.
 
 ## Prochaines actions

@@ -57,84 +57,83 @@ def liens(h, motif):
     except Exception as e: return repr(e)[:100]
     L = [[u, propre(html.unescape(re.sub('<[^>]+>', ' ', x)))[:140]] for u, x in re.findall(r'(?s)<a\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>', t)]
     return [x for x in L if re.search(motif, x[0] + ' ' + x[1], re.I) and len(x[1]) > 25][:7]
-def dep(u): return telecharger(u, essais=1, delai=240)
-def champs(b, enc='utf-8', sep=None):
-    t = b[:200000].decode(enc, 'replace'); L = t.splitlines()[:4]; return [x[:900] for x in L]
+import tarfile
+def dep(u, d=240): return telecharger(u, essais=1, delai=d)
+def lu_long(h, f='/tmp/x%d.pdf'):
+    f = f % (abs(hash(h)) % 9999); open(f, 'wb').write(dep(h)); return re.sub(r'[ ]{3,}', '   ', subprocess.run(['pdftotext', '-layout', f, '-'], capture_output=True, text=True).stdout)
+def feuilles(b, n=4, lignes=8):
+    import openpyxl
+    w = openpyxl.load_workbook(io.BytesIO(b), read_only=True, data_only=True); return {s.title: [s.max_row, [[str(c)[:38] for c in r[:14] if c is not None] for r in s.iter_rows(min_row=1, max_row=lignes, values_only=True)]] for s in w.worksheets[:n]}
+DR = 'https://data.drees.solidarites-sante.gouv.fr/api/explore/v2.1/catalog/datasets/'
 
 
 @essai
-def gaspar():
-    b = dep('https://files.georisques.fr/GASPAR/gaspar.zip'); z = zipfile.ZipFile(io.BytesIO(b)); return [len(b), [[n.filename, n.file_size, champs(z.open(n).read(3000))[:3]] for n in z.infolist()]]
-
-
-@essai
-def irep():
-    b = dep('https://files.georisques.fr/irep/2024.zip'); z = zipfile.ZipFile(io.BytesIO(b)); return [len(b), [[n.filename, n.file_size, champs(z.open(n).read(3000))[:3]] for n in z.infolist()]]
-
-
-@essai
-def drees():
-    B = 'https://data.drees.solidarites-sante.gouv.fr/api/explore/v2.1/catalog/datasets/'
-    def f(i):
-        d = j(B + i); a = j(B + i + '/attachments'); return [d['has_records'], d['metas']['default'].get('records_count'), [x['name'] for x in d['fields']][:40], [[x['metas'].get('title') or x['metas'].get('id'), x['href'], x['metas'].get('mime-type')] for x in a.get('attachments', [])][:14]]
-    return tenter({i: (lambda i=i: f(i)) for i in ['530_l-accessibilite-potentielle-localisee-apl', 'fichier_maternites_112021', 'graphique-1-evolution-du-nombre-de-lits-et-de-places-au-31-decembre-depuis-fin-2013', 'la-demographie-des-professionnels-de-sante-depuis-2012', '708_bases-statistiques-sae', 'dd_effectifs_medecins_en_activite_2012-a-2026']})
-
-
-@essai
-def taxe():
-    d = j(EC + 'fiscalite-locale-des-particuliers'); r = j(EC + 'fiscalite-locale-des-particuliers/records?limit=1&order_by=exercice%20desc'); y = j(EC + 'fiscalite-locale-des-particuliers/records?select=exercice,count(*)%20as%20n&group_by=exercice&limit=20'); return [[[x['name'], x['label']] for x in d['fields']], r['results'], y['results']]
-
-
-@essai
-def prison():
-    d = j('https://www.data.gouv.fr/api/1/datasets/6af08dbbd098ad5b525346cb/'); L = liens('https://www.justice.gouv.fr/documentation/etudes-et-statistiques/au-1er-octobre-2026-7-personnes-detenues', 'pdf|xls|csv|ods|statist'); t = texte(telecharger('https://www.justice.gouv.fr/documentation/etudes-et-statistiques/au-1er-octobre-2026-7-personnes-detenues')); return [[[r['title'], r['format'], r['url']] for r in d['resources']], L, re.findall(r'href="([^"]+\.(?:pdf|xlsx?|csv|ods|zip))"', t)[:12]]
-
-
-@essai
-def pm():
-    d = j('https://www.data.gouv.fr/api/1/datasets/5369986ba3a729239d204f55/'); return [[r['title'], r['format'], r['url']] for r in d['resources']][:8]
-
-
-@essai
-def fs():
-    d = j('https://www.data.gouv.fr/api/1/datasets/62503e25bc0f6370f4a651ce/'); o = [[r['title'], r['format'], r['url']] for r in d['resources']]; return [o, champs(dep(o[1][2]))[:2]]
-
-
-@essai
-def bnvd():
-    d = j('https://www.data.gouv.fr/api/1/datasets/5d834121634f414ba39e92d2/'); o = [[r['title'][:60], r['format'], (r.get('filesize') or 0) // 1000, r['url'][-60:]] for r in d['resources']]; b = gzip.decompress(dep(d['resources'][0]['url'])); return [len(o), o[:14], len(b), champs(b)]
-
-
-@essai
-def acpr():
-    B = 'https://acpr.banque-france.fr'; return tenter({'liste': lambda: liens(B + '/fr/nos-missions/sanctionner-les-manquements', 'décision|sanction'), 'pub': lambda: liens(B + '/fr/publications-et-statistiques/publications?category%5B%5D=sanctions', 'sanction'), 'rech': lambda: liens(B + '/fr/publications-et-statistiques/publications?search_api_fulltext=commission+des+sanctions', 'sanction'), 'une': lambda: lu(B + '/fr/publications-et-statistiques/publications/decision-de-la-commission-des-sanctions-ndeg-2025-04-du-22-decembre-2026-legard-de-la-banque-postale')[:2500]})
+def geo():
+    def z(u):
+        b = dep(u, 90); z = zipfile.ZipFile(io.BytesIO(b)); return [len(b), [[n.filename, n.file_size, z.open(n).read(700).decode('utf-8', 'replace')] for n in z.infolist()]]
+    return tenter({'gaspar': lambda: z('https://files.georisques.fr/GASPAR/gaspar.zip'), 'gaspar0': lambda: z('http://files.georisques.fr/GASPAR/gaspar.zip'), 'irep': lambda: z('https://files.georisques.fr/irep/2024.zip')})
 
 
 @essai
 def cc():
-    B = 'https://www.conseil-constitutionnel.fr'; t = texte(telecharger(B + '/les-membres')); L = re.findall(r'href="(/[^"]*(?:membre|president|liste)[^"]*)"', t); return [list(dict.fromkeys(L))[:40], tenter({'l': lambda: lu(B + '/les-membres/liste-des-membres')[:800], 'l2': lambda: lu(B + '/les-membres/liste-des-membres-depuis-1959')[:800], 'a': lambda: liens(B + '/les-membres/anciens-membres', 'nommé|membre')})]
+    t = texte(dep('https://www.conseil-constitutionnel.fr/les-membres-depuis-1959')); i = t.find('Nommé'); s = re.sub(r'\s+', ' ', re.sub('<[^>]+>', '|', t)); s = re.sub(r'(\| ?)+', '|', s); k = s.find('Nommé'); return [len(t), t[max(0, i - 900):i + 500], s[k - 300:k + 1500], s.count('Nommé')]
 
 
 @essai
-def jorf():
-    t = texte(telecharger('https://echanges.dila.gouv.fr/OPENDATA/JORF/', delai=60)); L = re.findall(r'href="([^"]+\.tar\.gz)"[^\n]*?(\d[\d.]*[KMG])', t); import tarfile; out = [len(L), L[:3], L[-2:]]
-    b = dep('https://echanges.dila.gouv.fr/OPENDATA/JORF/JORF_20261223-220122.tar.gz'); z = tarfile.open(fileobj=io.BytesIO(b)); N = z.getnames(); X = []
-    for m in z.getmembers():
-        if '/texte/version/' in m.name and m.name.endswith('.xml'):
-            s = z.extractfile(m).read().decode('utf-8', 'replace'); ti = re.search(r'(?s)<TITREFULL>(.*?)</TITREFULL>', s); X.append([m.name[-24:], (ti.group(1) if ti else '')[:160]])
-    c = [x for x in X if re.search('cabinet|nomination', x[1], re.I)]; s = ''
-    for m in z.getmembers():
-        if c and c[0][0][:20] in m.name: s += m.name + '\n' + z.extractfile(m).read().decode('utf-8', 'replace')[:1800]
-    return [out, len(N), len(X), c[:14], s[:3600]]
+def prison():
+    B = 'https://www.justice.gouv.fr'; t = texte(dep(B + '/documentation/etudes-et-statistiques/statistiques-trimestrielles-milieu-ferme')); L = re.findall(r'href="([^"]+)"[^>]*>\s*(?:<[^>]+>\s*)*([^<]{8,140})', t); L = [x for x in L if re.search('xls|ods|csv|pdf|2026|mensuel|densit', x[0] + x[1], re.I)][:16]
+    return [L, tenter({'mens': lambda: liens(B + '/documentation/etudes-et-statistiques', 'mensuel|densit|occupation'), 'etab': lambda: liens(B + '/recherche?search_api_fulltext=densité+carcérale+établissement', 'densit|établissement|mensuel')})]
 
 
 @essai
-def agfpn():
-    t = lu_long('https://www.agfpn.fr/pdfs/rapport-agfpn-2025-vf.pdf'); return [len(t), [t[max(0, m.start() - 300):m.start() + 900] for m in list(re.finditer(r'CFDT', t))[3:40:8]]]
+def apl():
+    a = j(DR + '530_l-accessibilite-potentielle-localisee-apl/attachments')['attachments']; L = [[x['metas'].get('title'), x['href'][-70:]] for x in a]; g = [x['href'] for x in a if 'generalist' in x['href']]; return [L, feuilles(dep(g[0]), 5, 12) if g else None]
 
 
-def lu_long(h):
-    f = '/tmp/x.pdf'; open(f, 'wb').write(telecharger(h, essais=1, delai=90)); return re.sub(r'[ ]+', ' ', subprocess.run(['pdftotext', '-layout', f, '-'], capture_output=True, text=True).stdout)
+@essai
+def mater():
+    return [j(DR + 'fichier_maternites_112021/records?limit=2&order_by=annee%20desc')['results'], j(DR + 'fichier_maternites_112021/records?select=annee,count(*)%20as%20n,sum(acctot)%20as%20a&group_by=annee&limit=40')['results'], j(DR + 'graphique-1-evolution-du-nombre-de-lits-et-de-places-au-31-decembre-depuis-fin-2013/records?limit=20&order_by=annee')['results'][-3:], j(DR + 'dd_effectifs_medecins_en_activite_2012-a-2026/records?limit=20&order_by=annees')['results'][-3:]]
+
+
+@essai
+def elec():
+    r = urlopen(Request('https://data-pipeline-open.s3.sbg.io.cloud.ovh.net/elections/candidats_results.csv', headers=UA), timeout=60); h = r.readline().decode(); L = [r.readline().decode()[:260] for _ in range(3)]; n, t, V = 0, time.time(), {}
+    for l in r:
+        n += 1; k = l[:14].split(b';')[0]; V[k] = V.get(k, 0) + 1
+        if time.time() - t > 60: break
+    return [h, L, n, {k.decode(): v for k, v in V.items()}]
+
+
+@essai
+def pm():
+    b = dep('https://static.data.gouv.fr/resources/police-municipale-effectifs-par-commune/20260212-085753/enquete-stats-pm-2024.ods'); x = zipfile.ZipFile(io.BytesIO(b)).read('content.xml').decode(); R = re.findall(r'(?s)<table:table-row.*?</table:table-row>', x); return [len(R), [[propre(re.sub('<[^>]+>', ' ', c))[:60] for c in re.findall(r'(?s)<table:table-cell.*?(?:</table:table-cell>|/>)', r)][:16] for r in R[:9]]]
+
+
+@essai
+def jo():
+    z = tarfile.open(fileobj=io.BytesIO(dep('https://echanges.dila.gouv.fr/OPENDATA/JORF/JORF_20261223-220122.tar.gz'))); o = []
+    for m in z.getmembers():
+        if '/article/' in m.name and m.name.endswith('.xml'):
+            s = z.extractfile(m).read().decode('utf-8', 'replace')
+            if re.search(r'au cabinet d|portant nomination[^<]{0,90} - M', s): o.append(s[:3800])
+    return [len(o), o[:3]]
+
+
+@essai
+def acpr():
+    B = 'https://acpr.banque-france.fr'; return tenter({'sm': lambda: [len(x := texte(dep(B + '/sitemap.xml'))), x[:600]], 'sm1': lambda: [u for u in re.findall(r'<loc>([^<]+)', texte(dep(B + '/fr/sitemap.xml'))) if 'sanction' in u][:20], 'pg': lambda: re.findall(r'href="(/fr/[^"]*(?:sanction|jurisprud|recueil)[^"]*)"', texte(dep(B + '/fr/nos-missions/sanctionner-les-manquements')))[:20]})
+
+
+@essai
+def paie():
+    a = lu('https://www.assemblee-nationale.fr/dyn/synthese/deputes-groupes-parlementaires/la-situation-materielle-du-depute'); D = {'vp1': 'https://www.vie-publique.fr/fiches/19431-quel-est-le-salaire-du-president-de-la-republique', 'vp2': 'https://www.vie-publique.fr/fiches/20179-combien-gagne-un-ministre', 'vp3': 'https://www.vie-publique.fr/fiches/19492-quelles-sont-les-indemnites-dun-parlementaire', 'vp4': 'https://www.vie-publique.fr/fiches/20180-les-elus-locaux-sont-ils-remuneres', 'cl': 'https://www.collectivites-locales.gouv.fr/collectivites-locales-elus/indemnites-des-elus', 'sen': 'https://www.senat.fr/connaitre-le-senat/role-et-fonctionnement/lindemnite-parlementaire.html', 'sen2': 'https://www.senat.fr/role/senateurs_info/statut.html', 'elysee': 'https://www.elysee.fr/la-presidence/le-budget-de-la-presidence', 'vpr': 'https://www.vie-publique.fr/recherche?search_api_fulltext=indemnit%C3%A9+parlementaire'}
+    return [[a[m.start() - 160:m.start() + 60] for m in list(re.finditer(r'\d €|\d euros', a))[:16]], {k: lu(u)[:1300] for k, u in D.items()}]
+
+
+@essai
+def agf():
+    t = lu_long('https://www.agfpn.fr/pdfs/rapport-agfpn-2025-vf.pdf'); L = t.splitlines(); return [l[:190] for l in L if re.search(r'^\s*(CFDT|CGT|CGT.FO|CFTC|CFE.CGC|UNSA|SOLIDAIRES|MEDEF|LES ENTREPRENEURS|U2P|FNSEA|UDES|FESAC|TOTAL)\b.*\d', l)][:70]
+
 
 def lancer(g):
     t = time.time()

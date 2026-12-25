@@ -57,6 +57,7 @@ def liens(h, motif):
     except Exception as e: return repr(e)[:100]
     L = [[u, propre(html.unescape(re.sub('<[^>]+>', ' ', x)))[:140]] for u, x in re.findall(r'(?s)<a\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>', t)]
     return [x for x in L if re.search(motif, x[0] + ' ' + x[1], re.I) and len(x[1]) > 25][:7]
+
 def wiki(page, motif, n=5, large=900):
     """Paragraphes d'un article qui parlent de l'affaire, avec les adresses citées : sert seulement à trouver les sources à lire."""
     x = j('https://fr.wikipedia.org/w/api.php?action=parse&prop=wikitext&redirects=1&format=json&page=' + Q(page)); t = x['parse']['wikitext']['*']; out = []
@@ -66,33 +67,14 @@ def wiki(page, motif, n=5, large=900):
     return out[:n]
 
 
-U = {'aub_app': 'https://www.franceinfo.fr/faits-divers/effondrement-d-immeubles-a-marseille/effondrements-de-la-rue-d-aubagne-le-parquet-de-marseille-fait-appel-vers-un-nouveau-proces-pour-15-des-16-prevenus_7391008.html', 'aub_jug': 'https://www.franceinfo.fr/faits-divers/effondrement-d-immeubles-a-marseille/proces-de-la-rue-d-aubagne-prison-ferme-pour-trois-proprietaires_7362750.html', 'aub_req': 'https://www.franceinfo.fr/faits-divers/effondrement-d-immeubles-a-marseille/proces-des-effondrements-de-la-rue-d-aubagne-trois-ans-de-prison-ferme-requis-contre-un-ex-adjoint-du-maire-de-marseille_6951083.html', 'arc': 'https://lcp.fr/actualites/insultes-menaces-et-camera-discrete-le-derapage-filme-du-maire-d-arcachon-une-enquete', 'faux': 'https://www.franceinfo.fr/politique/jordan-bardella/ecrits-antisemites-attribues-a-jordan-bardella-le-parquet-de-paris-ouvre-une-enquete-pour-faux-et-usage-de-faux-apres-une-plainte-du-president-du-rn_8310981.html', 'bard': 'https://www.franceinfo.fr/politique/jordan-bardella/propos-antisemites-attribues-a-jordan-bardella/jordan-bardella-continue-de-contester-formellement-les-accusations-de-mediapart-sur-des-ecrits-antisemites-et-assure-n-avoir-jamais-doute-de-sa-strategie-de-defense_8307975.html'}
-
-
-def art(h):
-    try:
-        b = telecharger(h, essais=1, delai=60)
-        if b[:4] == b'%PDF' or b'%PDF' in b[:20]: return lu(h)
-        if b[:2] == b'\x1f\x8b': b = gzip.decompress(b)
-        t = re.sub(r'(?s)<(script|style|nav|footer|aside|svg)\b.*?</\1>', ' ', texte(b)); i = t.find('<h1'); t = t[max(i, 0):]; x = ' | '.join(x for x in (propre(html.unescape(re.sub('<[^>]+>', ' ', x))) for x in re.findall(r'(?s)<(?:p|h1|h2|li|time)\b[^>]*>(.*?)</(?:p|h1|h2|li|time)>', t)) if len(x) > 9)
-        d = re.search(r'"datePublished"\s*:\s*"([^"]+)', texte(b)); return (d.group(1) if d else '?') + ' ' + (x[:4600] if 'conseil-etat' not in h else x[-7000:])
-    except Exception as e: return repr(e)[:120]
-
+W = {'tiberi': ('Affaire des faux électeurs du 5e arrondissement de Paris', 'condamn|cassation|appel'), 'tiberi2': ('Jean Tiberi', 'faux .lecteurs|cassation'), 'flosse': ('Gaston Flosse', 'condamn|cassation|relax'), 'joissains': ('Maryse Joissains-Masini', 'condamn|cassation|appel|in.ligib'), 'grenon': ('Daniel Grenon', 'condamn|injure|tribunal'), 'jacobelli': ('Laurent Jacobelli', 'condamn|injure|tribunal|proc.s'), 'odoul': ('Julien Odoul', 'condamn|relax|tribunal'), 'gollnisch': ('Bruno Gollnisch', 'cassation|relax|condamn'), 'vanneste': ('Christian Vanneste', 'cassation|condamn'), 'obono': ('Danièle Obono', 'Valeurs actuelles'), 'helvet': ('Helvet Immo', 'condamn|cassation|appel'), 'erika': ('Erika (pétrolier)', 'cassation|condamn'), 'wild': ('Guy Wildenstein', 'cassation|condamn|appel'), 'lubrizol': ("Incendie de l'usine Lubrizol à Rouen", 'mise en examen|mis en examen|proc.s|tribunal'), 'azf': ("Explosion de l'usine AZF de Toulouse", 'cassation|condamn'), 'pip': ('Poly Implant Prothèse', 'cassation|condamn|TÜV'), 'arif': ('Kader Arif', 'condamn|Cour de justice'), 'mercier': ('Michel Mercier', 'condamn|appel|cassation'), 'huchon': ('Jean-Paul Huchon', 'condamn|cassation'), 'solere': ('Thierry Solère', 'mis en examen|proc.s|tribunal|renvoy'), 'boyard': ('Louis Boyard', 'condamn|plainte|tribunal|relax'), 'caron': ('Aymeric Caron', 'condamn|tribunal|relax'), 'vardon': ('Philippe Vardon', 'condamn|relax'), 'plenel': ('Nathalie Kosciusko-Morizet', 'tribunal|condamn'), 'bouillon': ('Dominique Bussereau', 'tribunal|condamn|enqu.te'), 'tapie': ('Alstom', 'corruption|condamn'), 'beur': ('Beurgate', 'condamn|relax'), 'guedj': ('Jean-Marie Le Pen', 'détail.*condamn|condamn.*détail'), 'dieu': ('Louis Aliot', 'condamn|tribunal|relax'), 'pen': ('Florian Philippot', 'condamn|relax|tribunal'), 'lassalle': ('Jean Lassalle', 'tribunal|condamn|enqu.te'), 'dupont': ('Nicolas Dupont-Aignan', 'condamn|relax|tribunal'), 'poutou': ('Philippe Poutou', 'relax|condamn|tribunal|plainte'), 'arthaud': ('Nathalie Arthaud', 'tribunal|condamn'), 'jadot': ('Yannick Jadot', 'tribunal|condamn|relax'), 'bove': ('José Bové', 'condamn|cassation|relax'), 'mamere': ('Noël Mamère', 'condamn|cour europ'), 'rousseau': ('Sandrine Rousseau', 'tribunal|condamn|relax'), 'voynet': ('Dominique Voynet', 'tribunal|condamn')}
 
 
 @essai
-def textes():
-    with ThreadPoolExecutor(6) as x: return dict(zip(U, x.map(art, U.values())))
+def wikis():
+    def f(k):
+        try: return wiki(W[k][0], W[k][1], 6, 1000)
+        except Exception as e: return repr(e)[:150]
+    with ThreadPoolExecutor(5) as x: return dict(zip(W, x.map(f, W)))
 
 
-def lancer(g):
-    t = time.time()
-    try: S[g.__name__] = g()
-    except Exception as e:
-        import traceback; S[g.__name__] = f'{type(e).__name__} {e}' + traceback.format_exc()[-900:]
-    print(g.__name__, round(time.time() - t), 's', file=sys.stderr); S[g.__name__ + '_s'] = round(time.time() - t)
-
-
-with ThreadPoolExecutor(7) as x: list(x.map(lancer, P))
-open('sonde.json', 'w').write('{}'); print(json.dumps(S, ensure_ascii=False, indent=1, default=str))
-#

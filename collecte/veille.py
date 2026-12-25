@@ -34,6 +34,6 @@ def decider(etat, maintenant, evenement, echecs=0):
 
 if __name__ == '__main__':
     f = Path('donnees/etat.json'); E = json.loads(f.read_text(encoding='utf-8')) if f.exists() else None; m = datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%MZ')
-    oui, raison = decider(E, m, os.environ.get('GITHUB_EVENT_NAME', 'schedule'), int(os.environ.get('ECHECS') or 0))
+    oui, raison = decider(E, m, os.environ.get('EVENEMENT') or os.environ.get('GITHUB_EVENT_NAME', 'schedule'), int(os.environ.get('ECHECS') or 0))
     print(f"Il est {m}. Créneau : {os.environ.get('CRENEAU') or 'aucun'}. Dernier relevé : {E['construit'] if E else 'jamais'}. Collecte : {'oui' if oui else 'non'} ({raison})")
     if (s := os.environ.get('GITHUB_OUTPUT')): open(s, 'a').write(f"faire={'oui' if oui else 'non'}\n")

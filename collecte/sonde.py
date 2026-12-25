@@ -74,8 +74,8 @@ def art(h):
     try:
         b = telecharger(h, essais=1, delai=60)
         if b[:4] == b'%PDF' or b'%PDF' in b[:20]: return lu(h)
-        if b[:2] == b'\\x1f\\x8b': b = gzip.decompress(b)
-        t = re.sub(r'(?s)<(script|style|nav|footer|aside|svg)\\b.*?</\\1>', ' ', texte(b)); i = t.find('<h1'); t = t[max(i, 0):]; x = ' | '.join(x for x in (propre(html.unescape(re.sub('<[^>]+>', ' ', x))) for x in re.findall(r'(?s)<(?:p|h1|h2|li|time)\\b[^>]*>(.*?)</(?:p|h1|h2|li|time)>', t)) if len(x) > 9)
+        if b[:2] == b'\x1f\x8b': b = gzip.decompress(b)
+        t = re.sub(r'(?s)<(script|style|nav|footer|aside|svg)\b.*?</\1>', ' ', texte(b)); i = t.find('<h1'); t = t[max(i, 0):]; x = ' | '.join(x for x in (propre(html.unescape(re.sub('<[^>]+>', ' ', x))) for x in re.findall(r'(?s)<(?:p|h1|h2|li|time)\b[^>]*>(.*?)</(?:p|h1|h2|li|time)>', t)) if len(x) > 9)
         d = re.search(r'"datePublished"\s*:\s*"([^"]+)', texte(b)); return (d.group(1) if d else '?') + ' ' + (x[:4600] if 'conseil-etat' not in h else x[-7000:])
     except Exception as e: return repr(e)[:120]
 
@@ -89,7 +89,7 @@ def listes():
         try: t = texte(telecharger(h, essais=1, delai=40))
         except Exception as e: return repr(e)[:100]
         o, vu = [], set()
-        for u, x in re.findall(r'(?s)<a\\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>', t):
+        for u, x in re.findall(r'(?s)<a\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>', t):
             x = propre(html.unescape(re.sub('<[^>]+>', ' ', x)))[:170]
             if len(x) > 34 and re.search(MOT, x, re.I) and u not in vu: vu.add(u); o.append([u, x])
         return o[:45]

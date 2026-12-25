@@ -18,13 +18,19 @@ def montant(p):
     return round(n * {'million': 1e6, 'milliard': 1e9}.get((m[2] or '').lower(), 1))
 
 
+def coupe(t, n=420):
+    """Garde des phrases entières."""
+    if len(t) <= n: return t
+    k = max(t.rfind('. ', 0, n), t.rfind(' ; ', 0, n)); return t[:k].rstrip(' ;') + '.' if k > 80 else t[:t.rfind(' ', 0, n)] + '…'
+
+
 def lire(h):
     """[date, organisme, type de sanction, montant, résumé] d'un communiqué, ou None s'il ne nomme pas un organisme."""
     P = [propre(unescape(re.sub('<[^>]+>', ' ', x))) for x in re.findall(r'(?s)<(?:p|h1)\b[^>]*>(.*?)</(?:p|h1)>', h)]; p = next((x for x in P if re.search(r'Par une décision du .{5,25}, la Commission des sanctions', x)), None)
     if not p: return None
     d = re.search(r'décision du (\d{1,2}(?:er)? [a-zéûô]+ \d{4})', p); n = re.search(r"(?:à l.encontre|à l.égard) (?:de la société |du |de la |de l.|des |de |d.)([^,.;(]+(?:\([A-Z]{2,8}\))?)", p)
     if not (d and n) or CIVIL.search(n[1]): return None
-    i = P.index(p); return [iso(d[1]), propre(n[1]), ' et '.join(x for x in ('un avertissement', 'un blâme') if x in p), montant(p), (P[i + 1] if i + 1 < len(P) else '')[:420]]
+    i = P.index(p); return [iso(d[1]), propre(n[1]), ' et '.join(x for x in ('un avertissement', 'un blâme') if x in p), montant(p), coupe(next((x for x in P[i + 1:i + 6] if re.search(r'Cette décision|sanctionn|manquement', x)), ''))]
 
 
 def collecter(cache=None):

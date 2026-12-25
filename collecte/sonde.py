@@ -57,57 +57,31 @@ def liens(h, motif):
     except Exception as e: return repr(e)[:100]
     L = [[u, propre(html.unescape(re.sub('<[^>]+>', ' ', x)))[:140]] for u, x in re.findall(r'(?s)<a\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>', t)]
     return [x for x in L if re.search(motif, x[0] + ' ' + x[1], re.I) and len(x[1]) > 25][:7]
-import zlib, base64, nominations as NN
-import urllib.request
+def art(h):
+    time.sleep(1.2)
+    try:
+        b = telecharger(h, essais=1, delai=60)
+        if b[:4] == b'%PDF' or b'%PDF' in b[:20]: return lu(h)
+        if b[:2] == b'\x1f\x8b': b = gzip.decompress(b)
+        t = re.sub(r'(?s)<(script|style|nav|footer|aside|svg)\b.*?</\1>', ' ', texte(b)); i = t.find('<h1'); t = t[max(i, 0):]; x = ' | '.join(x for x in (propre(html.unescape(re.sub('<[^>]+>', ' ', x))) for x in re.findall(r'(?s)<(?:p|h1|h2|li|time)\b[^>]*>(.*?)</(?:p|h1|h2|li|time)>', t)) if len(x) > 9)
+        d = re.search(r'"datePublished"\s*:\s*"([^"]+)', texte(b)); return (d.group(1) if d else '?') + ' ' + (x[:4600] if 'conseil-etat' not in h else x[-7000:])
+    except Exception as e: return repr(e)[:120]
 
 
-def flux_repris(u):
-    """Lecture au fil de l'eau, avec reprise si la connexion est coupée."""
-    pos, vide = 0, 0
-    while True:
-        try:
-            with urlopen(Request(u, headers={**UA, 'Range': 'bytes=%d-' % pos}), timeout=120) as f:
-                tot = int((f.headers.get('Content-Range') or '/0').split('/')[1])
-                while b := f.read(1 << 20): pos += len(b); vide = 0; yield b
-            if pos >= tot: return
-        except Exception as e:
-            vide += 1; print('reprise', pos, repr(e)[:80], file=sys.stderr); time.sleep(5)
-            if vide > 6: raise
-
-
-class F:
-    def __init__(self, u): self.g, self.b = flux_repris(u), b''
-    def read(self, n):
-        while len(self.b) < n:
-            x = next(self.g, None)
-            if x is None: break
-            self.b += x
-        r, self.b = self.b[:n], self.b[n:]; return r
 
 
 @essai
-def brut():
-    t = time.time(); X = {}; n = 0
-    for a in NN.articles(F('https://echanges.dila.gouv.fr/OPENDATA/JORF/Freemium_jorf_global_20261108-140000.tar.gz')):
-        n += 1; k = a.find(b'<CONTEXTE>'); tete = a[k:k + 1500]
-        if not (b'nomination' in tete or b'cessation de fonctions' in tete or b'fin de fonctions' in tete or b'renouvellement' in tete): continue
-        s = a.decode('utf-8', 'replace'); jour, ti, cid = NN.cles(s)
-        if jour < '2012-05-15' or jour > '2100' or not cid: continue
-        cab = bool(NN.CABINET.search(ti)); dec = not cab and bool(NN.DECRET.match(ti))
-        if not (cab or dec): continue
-        b = re.search(r'(?s)<BLOC_TEXTUEL>(.*?)</BLOC_TEXTUEL>', s); c = NN.clair(b[1]) if b else ''
-        if len(c) > 40: X.setdefault(cid, [jour, ti[:400], 1 if cab else 0, []])[3].append(c[:3500 if cab else 420])
-    z = base64.b64encode(zlib.compress(json.dumps(X, ensure_ascii=False).encode(), 9)).decode(); print('SEMENCE', len(z))
-    for i in range(0, len(z), 3000): print('SEM%06d:%s' % (i // 3000, z[i:i + 3000]))
-    return [n, len(X), round(time.time() - t), Counter(('C' if v[2] else 'D') + v[0][:4] for v in X.values())]
+def paie():
+    U = ['https://www.assemblee-nationale.fr/dyn/synthese/deputes-groupes-parlementaires/la-situation-materielle-du-depute', 'https://www.service-public.gouv.fr/particuliers/actualites/A17917', 'https://www.service-public.fr/particuliers/vosdroits/F34877', 'https://www.info.gouv.fr/actualite/quelle-est-la-remuneration-des-ministres', 'https://www.amf.asso.fr/documents-indemnites-fonction-elus-locaux/7828', 'https://www.maire-info.com/indemnites-des-elus', 'https://www.collectivites-locales.gouv.fr/indemnites-de-fonction', 'https://www.hatvp.fr/', 'https://www.ccomptes.fr/fr/publications/les-comptes-et-la-gestion-des-services-de-la-presidence-de-la-republique-exercice-2025', 'https://www.ccomptes.fr/fr/publications/les-comptes-et-la-gestion-des-services-de-la-presidence-de-la-republique-exercice-2024', 'https://www.europarl.europa.eu/news/fr/faq/14/quel-est-le-salaire-des-deputes']
+    out = {}
+    for u in U:
+        x = art(u); out[u] = [len(x), [x[max(0, m.start() - 170):m.end() + 70] for m in list(re.finditer(r'\d[\d  ,.]*\s?(?:€|euros)', x))[:12]]]
+    return out
 
 
 @essai
-def sages():
-    o = {}
-    for p in ('/les-membres-depuis-1959', '/les-membres'):
-        t = texte(telecharger('https://www.conseil-constitutionnel.fr' + p)); o[p] = [t.count('data-date-prise-fonction'), len(set(re.findall(r'href="(/membres/[^"]+)"', t))), re.findall(r'data-nom="([^"]*)"', t)]
-    return o
+def an7():
+    t = texte(telecharger('https://www.assemblee-nationale.fr/dyn/synthese/deputes-groupes-parlementaires/la-situation-materielle-du-depute')); t = re.sub(r'\s+', ' ', html.unescape(re.sub('<[^>]+>', ' ', t))); i = t.find('indemnité parlementaire de base'); return [t[i - 200:i + 2600], [u for u in re.findall(r'href="([^"]+\.pdf[^"]*)"', texte(telecharger('https://www.assemblee-nationale.fr/dyn/synthese/deputes-groupes-parlementaires/la-situation-materielle-du-depute')))][:4]]
 
 
 def lancer(g):
@@ -121,4 +95,4 @@ def lancer(g):
 with ThreadPoolExecutor(7) as x: list(x.map(lancer, P))
 open('sonde.json', 'w').write('{}'); print(json.dumps(S, ensure_ascii=False, indent=1, default=str))
 #
-# envoi 95 1798225793
+# envoi 96 1798226058

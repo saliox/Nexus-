@@ -66,6 +66,8 @@ def wiki(page, motif, n=5, large=900):
     return out[:n]
 
 
+U = {'chenu': 'https://www.franceinfo.fr/politique/front-national/deux-enquetes-ouvertes-concernant-le-depute-rn-sebastien-chenu-notamment-pour-detournement-de-fonds-publics_8313609.html', 'rancourt': 'https://www.franceinfo.fr/politique/front-national/dans-l-affaire-des-fuites-au-profit-du-rn-le-bureau-et-le-domicile-d-ambroise-de-rancourt-coordinateur-du-programme-presidentiel-du-parti-ont-ete-perquisitionnes_8304285.html', 'procureur': 'https://www.franceinfo.fr/politique/front-national/liens-avec-rn-enquete-ouverte-sur-un-magistrat_8300337.html', 'prefet_fin': 'https://www.franceinfo.fr/politique/front-national/enquete-sur-des-soupcons-de-fuites-vers-le-rn-hugues-moutouh-a-ete-officiellement-demis-de-ses-fonctions-remplace-par-le-prefet-pierre-ory_8299428.html', 'prefet_quoi': 'https://www.franceinfo.fr/politique/front-national/perquisition-enquete-ouverte-prefet-mis-en-cause-ce-que-l-on-sait-des-soupcons-de-fuites-d-informations-dont-aurait-beneficie-le-rassemblement-national_8291804.html', 'siege': 'https://www.franceinfo.fr/politique/front-national/le-siege-du-rn-perquisitionne-dans-le-cadre-d-une-information-judiciaire-notamment-pour-violation-du-secret-de-l-enquete_8290280.html', 'moutouh_dem': 'https://www.franceinfo.fr/politique/front-national/le-prefet-hugues-moutouh-soupconne-d-avoir-transmis-au-rn-des-informations-confidentielles-sur-des-enquetes-visant-le-parti-demande-a-etre-releve-de-ses-fonctions_8294069.html', 'beaurain': 'https://www.franceinfo.fr/politique/front-national/info-radio-france-le-depute-rn-jose-beaurain-vise-par-une-enquete-pour-detournement-de-fonds-publics_8254816.html', 'id': 'https://www.franceinfo.fr/politique/front-national/quatre-questions-sur-la-nouvelle-affaire-qui-eclabousse-le-rn-au-parlement-europeen-autour-de-soupcons-de-detournement-de-fonds-par-un-groupe-de-partis-d-extreme-droite_8087879.html', 'penicaud': 'https://www.franceinfo.fr/politique/affaire/deplacement-de-macron-a-las-vegas/affaire-business-france-mise-en-examen-l-ex-ministre-du-travail-muriel-penicaud-dit-n-avoir-rien-a-se-reprocher_6262305.html', 'avia': 'https://www.franceinfo.fr/politique/l-ex-deputee-lrem-laetitia-avia-voit-sa-condamnation-pour-harcelement-moral-confirmee-en-appel_7355475.html', 'benbassa': 'https://www.franceinfo.fr/societe/affaire/info-france-2-l-ex-senatrice-ecologiste-esther-benbassa-condamnee-pour-harcelement-moral-sur-une-ancienne-collaboratrice_7264035.html', 'brun': 'https://www.franceinfo.fr/elections/presidentielle/les-avocats-de-philippe-brun-annoncent-leur-intention-de-porter-plainte-pour-denonciation-calomnieuse_8200673.html', 'lemaire': 'https://www.franceinfo.fr/politique/bruno-le-maire/l-ex-ministre-de-l-economie-bruno-le-maire-vise-par-une-plainte-pour-faux-et-usage-de-faux-concernant-l-ampleur-du-deficit-public_8312418.html', 'barcares': 'https://www.franceinfo.fr/politique/affaire/le-maire-du-barcares-alain-ferrand-a-nouveau-autorise-a-se-rendre-sur-la-commune-des-pyrenees-orientales_7220346.html', 'foulon': 'https://www.franceinfo.fr/elections/le-maire-lr-d-arcachon-yves-foulon-insulte-et-menace-son-rival-de-gauche-une-enquete-est-ouverte_7875518.html', 'delogu': 'https://www.franceinfo.fr/politique/la-france-insoumise/le-depute-insoumis-sebastien-delogu-place-en-garde-a-vue-dans-l-enquete-sur-son-altercation-avec-des-policiers-a-marseille_8165207.html', 'bagayoko': 'https://www.franceinfo.fr/societe/education/blocages-de-lycees-le-prefet-de-police-saisit-la-justice-contre-bally-bagayoko-pour-provocation-a-commettre-un-delit_8216851.html', 'colonna_etat': 'https://www.franceinfo.fr/politique/affaire/agression-d-yvan-colonna-en-prison/mort-d-yvan-colonna-l-etat-condamne-par-la-justice-a-verser-75-000-euros-a-sa-femme-et-ses-enfants_7081860.html', 'colonna_proces': 'https://www.franceinfo.fr/politique/affaire/agression-d-yvan-colonna-en-prison/mort-d-yvan-colonna-les-juges-d-instruction-ordonnent-un-proces-pour-assassinat-en-relation-avec-une-entreprise-terroriste_7965989.html', 'colonna_class': 'https://www.franceinfo.fr/politique/affaire/agression-d-yvan-colonna-en-prison/mort-d-yvan-colonna-classement-sans-suite-d-une-enquete-visant-l-administration-penitentiaire_7551025.html', 'rnproc': 'https://www.franceinfo.fr/politique/l-elu-rn-qui-a-recu-un-procureur-au-siege-du-parti-evoque-une-discussion-entre-professionnels-qui-se-connaissent-depuis-pres-de-trente-ans_8292344.html', 'bardella_reac': 'https://www.franceinfo.fr/politique/front-national/jordan-bardella-affirme-qu-a-sa-connaissance-personne-au-rn-n-a-beneficie-de-fuites-et-juge-etrange-le-timing-de-la-perquisition-du-siege-de-son-parti_8296713.html', 'bardella_plainte': 'https://www.franceinfo.fr/politique/jordan-bardella/le-president-du-rassemblement-national-jordan-bardella-porte-plainte-pour-faux-et-usage-de-faux-apres-les-accusations-d-antisemitisme-portees-par-mediapart_8279252.html', 'nitrates': 'https://www.franceinfo.fr/environnement/pollution/qualite-de-l-eau/la-france-condamnee-par-la-cour-de-justice-europeenne-pour-des-concentrations-trop-elevees-de-nitrates-dans-l-eau-potable_8333793.html', 'campagnes': 'https://www.franceinfo.fr/politique/front-national/ce-que-l-on-sait-de-l-enquete-sur-les-frais-de-campagne-du-rn-en-2022-et-2024-apres-la-mise-en-examen-de-deux-ex-proches-de-marine-le-pen_8315916.html', 'policiers': 'https://www.franceinfo.fr/faits-divers/justice-proces/sept-policiers-municipaux-de-villeneuve-saint-georges-juges-pour-violences-aggravees_8322999.html'}
+
 
 def art(h):
     try:
@@ -77,30 +79,10 @@ def art(h):
     except Exception as e: return repr(e)[:120]
 
 
-MOT = r'condamn|relax|enqu[êe]te|class[ée]e? sans|garde à vue|mis(?:e)? en examen|proc[èe]s|perquisition|d[ée]tournement|jug[ée]|corruption|scandale|non-lieu|appel|in[ée]ligib|plainte|cassation'
-
-
-R = {'fn': 14, 'affaire': 12, 'la-france-insoumise': 10, 'les-republicains': 10, 'ps': 10, 'eelv': 8, 'la-republique-en-marche': 10, 'gouvernement-de-sebastien-lecornu': 6}
-M2 = r'Chenu|d.tournement|soup[çc]on|vis[ée]e? par|enqu[êe]te|mis(?:e)? en examen|garde à vue|condamn|relax|class[ée]e? sans|perquisition|proc[èe]s|ing[ée]rence|conflit d|pr[ée]fet|HATVP|plainte'
-NON = r'Sarkozy|Marine Le Pen|assistants|Magnanville|attentat|Kolinka|Complément|Bolloré'
-
 
 @essai
-def listes():
-    def f(a):
-        s, n = a; h = 'https://www.franceinfo.fr/politique/%s/%s' % ('front-national' if s == 'fn' else s, f'{n}.html' if n > 1 else '')
-        try: t = texte(telecharger(h, essais=1, delai=40))
-        except Exception as e: return []
-        o = []
-        for u, x in re.findall(r'(?s)<a\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>', t):
-            x = propre(html.unescape(re.sub('<[^>]+>', ' ', x)))[:190]
-            if len(x) > 34 and re.search(M2, x) and not re.search(NON, x): o.append((s, u, x))
-        return o
-    with ThreadPoolExecutor(8) as x: L = [y for l in x.map(f, [(s, n) for s, k in R.items() for n in range(1, k + 1)]) for y in l]
-    vu, o = set(), []
-    for s, u, x in L:
-        if u not in vu: vu.add(u); o.append([s, u, x])
-    return o
+def textes():
+    with ThreadPoolExecutor(6) as x: return dict(zip(U, x.map(art, U.values())))
 
 
 def lancer(g):

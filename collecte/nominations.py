@@ -1,6 +1,6 @@
 """Nominations publiées au Journal officiel : membres des cabinets ministériels et personnes nommées par décret à un poste public. Tout vient du texte publié, avec son lien.
 Premier passage : la base complète (1,6 Go) est lue au fil de l'eau, sans être enregistrée. Ensuite, seuls les fichiers du jour sont lus."""
-import io, re, tarfile, time
+import io, re, time, zlib
 from collections import Counter
 from datetime import date
 from html import unescape
@@ -52,7 +52,7 @@ def decret(titre, corps):
     return [nom_simple(m[2]), p[k.start():][:330] if k else p[m.end() - m.start():][:330].strip(' ,')]
 
 
-def trier(nom, octets, C, D):
+def trier(octets, C, D):
     s = octets.decode('utf-8', 'replace'); jour, t, cid = cles(s)
     if jour < DEPUIS or jour > '2100' or not cid: return
     estc = bool(CABINET.search(t)); estd = not estc and bool(DECRET.match(t)) and not ECARTES.search(t)
@@ -65,13 +65,24 @@ def trier(nom, octets, C, D):
     elif cid not in D and (L := decret(t, c)): D[cid] = [jour, t, *L]
 
 
-def lire(flux, C, D, mode):
+def articles(flux):
+    """Articles d'une archive lue au fil de l'eau. Le format .tar garde les fichiers tels quels : il suffit de découper sur les balises, bien plus vite qu'en ouvrant chaque fichier."""
+    d, reste = zlib.decompressobj(31), b''
+    while bloc := flux.read(1 << 22):
+        while bloc:
+            t = reste + d.decompress(bloc); bloc = d.unused_data
+            if d.eof: d = zlib.decompressobj(31)
+            i = t.rfind(b'</ARTICLE>')
+            if i < 0: reste = t[-8_000_000:]; continue
+            for a in t[:i].split(b'</ARTICLE>'): yield a[max(a.rfind(b'<ARTICLE>'), 0):]
+            reste = t[i + 10:]
+
+
+def lire(flux, C, D):
     n = 0
-    with tarfile.open(fileobj=flux, mode=mode) as z:
-        for m in z:
-            if m.isfile() and '/article/' in m.name and m.name.endswith('.xml'):
-                n += 1; b = z.extractfile(m).read()
-                if b'abinet' in b[:6000] or b'>D\xc3\xa9cret' in b[:6000]: trier(m.name, b, C, D)
+    for a in articles(flux):
+        n += 1; k = a.find(b'<CONTEXTE>'); tete = a[k:k + 1500]
+        if b'nomination' in tete or b'cessation de fonctions' in tete or b'fin de fonctions' in tete or b'renouvellement' in tete: trier(a, C, D)
     return n
 
 
@@ -81,10 +92,10 @@ def collecter(cache=None):
     if neuf:
         if not grands: raise ValueError('Base complète introuvable')
         t = time.time(); C, D = {}, {}; g = grands[-1]
-        with urlopen(Request(BASE + g, headers=UA), timeout=180) as f: n = lire(f, C, D, 'r|gz')
+        with urlopen(Request(BASE + g, headers=UA), timeout=180) as f: n = lire(f, C, D)
         if len(D) < MINI or len(C) < 300: raise ValueError(f'Volume anormal : {n} articles, {len(C)} arrêtés de cabinet, {len(D)} décrets')
         cache = {'version': VERSION, 'base': g, 'vus': [], 'C': C, 'D': D}; r.notes.append(f'Base complète : {n} articles lus en {time.time() - t:.0f} s')
     vus = set(cache['vus']); apres = re.search(r'\d{8}', cache['base'])[0]; faire = [x for x in jours if x not in vus and x[5:13] >= apres][:200]
-    for x in faire: lire(io.BytesIO(telecharger(BASE + x, delai=180)), cache['C'], cache['D'], 'r:gz'); vus.add(x)
+    for x in faire: lire(io.BytesIO(telecharger(BASE + x, delai=180)), cache['C'], cache['D']); vus.add(x)
     cache['vus'] = sorted(vus & set(jours)); cache['le'] = date.today().isoformat(); r.annexes['cache'] = cache
     r.notes.append(f"{len(cache['D'])} nominations par décret, {sum(len(x[2]) for x in cache['C'].values())} mouvements dans les cabinets, {len(faire)} fichiers lus"); return r

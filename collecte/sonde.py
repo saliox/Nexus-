@@ -57,44 +57,50 @@ def liens(h, motif):
     except Exception as e: return repr(e)[:100]
     L = [[u, propre(html.unescape(re.sub('<[^>]+>', ' ', x)))[:140]] for u, x in re.findall(r'(?s)<a\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>', t)]
     return [x for x in L if re.search(motif, x[0] + ' ' + x[1], re.I) and len(x[1]) > 25][:7]
-def art(h):
-    time.sleep(1.2)
-    try:
-        b = telecharger(h, essais=1, delai=60)
-        if b[:4] == b'%PDF' or b'%PDF' in b[:20]: return lu(h)
-        if b[:2] == b'\x1f\x8b': b = gzip.decompress(b)
-        t = re.sub(r'(?s)<(script|style|nav|footer|aside|svg)\b.*?</\1>', ' ', texte(b)); i = t.find('<h1'); t = t[max(i, 0):]; x = ' | '.join(x for x in (propre(html.unescape(re.sub('<[^>]+>', ' ', x))) for x in re.findall(r'(?s)<(?:p|h1|h2|li|time)\b[^>]*>(.*?)</(?:p|h1|h2|li|time)>', t)) if len(x) > 9)
-        d = re.search(r'"datePublished"\s*:\s*"([^"]+)', texte(b)); return (d.group(1) if d else '?') + ' ' + (x[:4600] if 'conseil-etat' not in h else x[-7000:])
-    except Exception as e: return repr(e)[:120]
-
-
+def dep(u, d=240): return telecharger(u, essais=1, delai=d)
+def court(x, n=5): return {k: (list(v.items())[:n] if isinstance(v, dict) else v[:n] if isinstance(v, list) else v) for k, v in x.items()}
 
 
 @essai
-def lus():
-    U = ['https://www.europe1.fr/node/269162', 'https://fr.timesofisrael.com/apologie-du-terrorisme-la-procedure-visant-mathilde-panot-classee-sans-suite/', 'https://www.sportbusiness.club/?p=196212', 'https://www.rfi.fr/fr/am%C3%A9riques/20250710-le-p%C3%A9trolier-franco-britannique-perenco-accus%C3%A9-d-avoir-financ%C3%A9-des-paramilitaires-en-colombie', 'https://www.leclubdesjuristes.com/en-bref/jean-marc-morandini-definitivement-condamne-pour-corruption-de-mineurs-13678/', 'https://www.assemblee-nationale.fr/dyn/17/organes/autres-commissions/commissions-enquete/ce-violences-etablissements-scolaires', 'https://www.quechoisir.org/actualite-lasso-de-monsanto-paul-francois-gagne-definitivement-n84187/', 'https://ground.news/article/bernard-laporte-and-mohed-altrad-were-tried-on-appeal-10-years-after-the-case-was-opened', 'https://www.sudradio.fr/societe/betharram-entre-700-et-1-500-eleves-potentiellement-victimes-selon-les-projections-dune-ong', 'https://france3-regions.franceinfo.fr/faits-divers/accident/affaire-notre-dame-de-betharram', 'https://www.humanite.fr/politique/noisy-le-sec/', 'https://www.lefigaro.fr/flash-eco/bouygues-definitivement-condamne-pour-le-chantier-de-l-epr-flamanville-20210112', 'https://www.lefigaro.fr/flash-actu/bretigny-la-sncf-condamnee-a-300-000-euros-d-amende-20221026', 'https://www.lefigaro.fr/conjoncture/helvet-immo-la-condamnation-de-bnp-paribas-personal-finance-confirmee-en-appel-20231128', 'https://www.publicsenat.fr/actualites/politique/agnes-pannier-runacher']
-    return {u: art(u)[:3300] for u in U}
+def c_medecins():
+    import medecins; r = medecins.collecter(None); c = r.annexes['cache']; return [r.notes, str(court(c))[:2600], c['C'].get('61006'), c['C'].get('75056')]
 
 
 @essai
-def listes():
-    R = {'lyon200': ('environnement/pollution/pfas/', 'Lyon|Arkema|Pierre-B'), 'waq': ('politique/les-republicains/laurent-wauquiez/', '.'), 'lub': ('faits-divers/incendie/incendie-d-un-site-seveso-a-rouen/', 'mise en examen|examen'), 'pan': ('politique/agnes-pannier-runacher/', 'Perenco|HATVP|Disclose|pétrol|conflit'), 'apr': ('politique/gouvernement-d-elisabeth-borne/', 'Pannier'), 'lep2': ('politique/jean-marie-le-pen/', 'condamn'), 'zec': ('faits-divers/producteur-passe-a-tabac-par-des-policiers/', 'condamn|verdict|peine'), 'sncf': ('economie/transports/sncf/', 'Brétigny|condamn'), 'lvmh': ('economie/entreprises/lvmh/', 'Ruffin|Squarcini|espionn'), 'bet': ('societe/education/', 'Bétharram'), 'tel': ('internet/telegram/', 'Durov|enqu')}; out = {}
-    for k, (r, mo) in R.items():
-        time.sleep(1.2)
-        try: t = texte(telecharger('https://www.franceinfo.fr/' + r, essais=1, delai=50))
-        except Exception as e: out[k] = repr(e)[:50]; continue
-        L, vu = [], set()
-        for u, x in re.findall(r'(?s)<a\b[^>]*href="([^"]+_\d{6,8}\.html)"[^>]*>(.*?)</a>', t):
-            x = propre(html.unescape(re.sub('<[^>]+>', ' ', x)))
-            if u not in vu and len(x) > 25 and re.search(mo, x, re.I): vu.add(u); L.append([u, x[:120]])
-        out[k] = [L[:7], art(urllib.parse.urljoin('https://www.franceinfo.fr/', L[0][0]))[:2600] if L else '']
-    return out
+def c_impots():
+    import impots_locaux as m; r = m.collecter(None); c = r.annexes['cache']; return [r.notes, c['M'], c['C'].get('61006'), c['C'].get('14258'), len(json.dumps(c))]
 
 
 @essai
-def off():
-    def pdf(u): return lu(u)[:3600]
-    return tenter({'cjip': lambda: liens('https://www.justice.gouv.fr/documentation/bulletin-officiel?', 'LVMH'), 'tel': lambda: liens('https://www.tribunal-de-paris.justice.fr/75/communiques-de-presse-et-discours?page=3', '08-2024|28-08|26-08|Telegram|Durov'), 'siecle': lambda: art('https://paris.tribunal-administratif.fr/decisions-de-justice/dernieres-decisions/l-affaire-du-siecle-l-etat-devra-reparer-le-prejudice-ecologique-dont-il-est-responsable')[:2600], 'ce_gi': lambda: art('https://www.conseil-etat.fr/actualites/generation-identitaire-le-conseil-d-etat-ne-suspend-pas-la-dissolution')[:2600]})
+def c_pest():
+    import pesticides as m; r = m.collecter(None); c = r.annexes['cache']; return [r.notes, c['total'], c['classes'][c['ans'][-1]], c['classes'][c['ans'][0]], c['fonctions'], c['substances'][:12], c['deps'].get('61'), len(json.dumps(c))]
+
+
+@essai
+def c_prox():
+    import proximite as m; r = m.collecter(None); c = r.annexes['cache']; return [r.notes, list(c['P'].items())[:4], sum(v[0] for v in c['P'].values()), c['G'].get('61006'), c['P'].get('61|argentan')]
+
+
+@essai
+def c_votes():
+    import votes_passes as m; r = m.collecter(None); c = r.annexes['cache']; return [r.notes, {s: [x['N'][:5], x['fr'][:5], x['C'].get('61006')] for s, x in c['X'].items()}, len(json.dumps(c))]
+
+
+@essai
+def c_sages():
+    import sages as m; r = m.collecter(); return [r.notes, [x[:6] for x in r.annexes['membres']][:14], [x[:6] for x in r.annexes['membres'] if not x[4]][:8], Counter(x[4] for x in r.annexes['membres'])]
+
+
+@essai
+def c_voisins():
+    import voisins as m; r = m.collecter(None); c = r.annexes['cache']; return [r.notes, {k: [x['an'], x['V']['FR'].get(x['an']), x['V'].get('EU27_2020', {}).get(x['an']), len(x['V'])] for k, x in c['X'].items()}]
+
+
+@essai
+def prison():
+    from tableur import Classeur; w = Classeur(dep('https://www.justice.gouv.fr/sites/default/files/2026-10/STMF_2026_10_1.xlsx')); return {n: [[str(c)[:44] for c in l[:11] if c] for l in list(w.lignes(n))[:7]] for n in w.noms() if n.startswith('t_') or n == 'Sommaire'}
+
+
 
 
 def lancer(g):
@@ -108,4 +114,4 @@ def lancer(g):
 with ThreadPoolExecutor(7) as x: list(x.map(lancer, P))
 open('sonde.json', 'w').write('{}'); print(json.dumps(S, ensure_ascii=False, indent=1, default=str))
 #
-# envoi 90 1798224740
+# envoi 91 1798224863

@@ -57,53 +57,84 @@ def liens(h, motif):
     except Exception as e: return repr(e)[:100]
     L = [[u, propre(html.unescape(re.sub('<[^>]+>', ' ', x)))[:140]] for u, x in re.findall(r'(?s)<a\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>', t)]
     return [x for x in L if re.search(motif, x[0] + ' ' + x[1], re.I) and len(x[1]) > 25][:7]
-def dgc(q, n=5, r=4):
-    return [[d[0][:90], d[1], d[2], d[3], [[x[0][:45], x[1], x[2], x[3]] for x in d[4][:r]]] for d in dg(q, n)]
+def dep(u): return telecharger(u, essais=1, delai=240)
+def champs(b, enc='utf-8', sep=None):
+    t = b[:200000].decode(enc, 'replace'); L = t.splitlines()[:4]; return [x[:900] for x in L]
 
 
 @essai
-def jeux():
-    Q2 = ['accessibilité médecins', 'médecins généralistes communes', 'maternités', 'prisons', 'établissements pénitentiaires', 'personnes détenues', 'catastrophes naturelles', 'GASPAR', 'émissions polluantes', 'taxe foncière taux', 'fiscalité locale particuliers', 'représentativité syndicale', 'cabinets ministériels', 'asile', 'titres de séjour', "aides d'Etat", 'France 2030', 'plan de relance', 'jeux argent opérateurs', 'nucléaire', 'urgences', 'magistrats', 'justice délais', 'dépenses communication gouvernement', 'publicité', 'logements vacants', 'passoires DPE communes', 'autoroutes', 'participations État', 'salaires fonction publique', 'hauts fonctionnaires', 'rémunération dirigeants', 'logement ministres', 'véhicules', 'gens du voyage', 'SDF hébergement', 'expulsions locatives', 'surendettement', 'pauvreté communes', 'RSA', 'fraude fiscale', 'fraude sociale', 'contrôle fiscal', 'amendes', 'radars', 'vidéoprotection', 'police municipale effectifs', 'armes']
-    with ThreadPoolExecutor(6) as x: return dict(zip(Q2, x.map(lambda q: tenter({'x': lambda: dgc(q, 5, 2)})['x'], Q2)))
+def gaspar():
+    b = dep('https://files.georisques.fr/GASPAR/gaspar.zip'); z = zipfile.ZipFile(io.BytesIO(b)); return [len(b), [[n.filename, n.file_size, champs(z.open(n).read(3000))[:3]] for n in z.infolist()]]
+
+
+@essai
+def irep():
+    b = dep('https://files.georisques.fr/irep/2024.zip'); z = zipfile.ZipFile(io.BytesIO(b)); return [len(b), [[n.filename, n.file_size, champs(z.open(n).read(3000))[:3]] for n in z.infolist()]]
 
 
 @essai
 def drees():
-    B = 'https://data.drees.solidarites-sante.gouv.fr/api/explore/v2.1/catalog/datasets?limit=12&where='
-    return tenter({q: (lambda q=q: [[d['dataset_id'], d['metas']['default']['title'][:90], (d['metas']['default'].get('modified') or '')[:10]] for d in j(B + Q('search("%s")' % q))['results']]) for q in ['accessibilité potentielle', 'urgences', 'maternité', 'lits', 'médecins', 'hospitalière']})
+    B = 'https://data.drees.solidarites-sante.gouv.fr/api/explore/v2.1/catalog/datasets/'
+    def f(i):
+        d = j(B + i); a = j(B + i + '/attachments'); return [d['has_records'], d['metas']['default'].get('records_count'), [x['name'] for x in d['fields']][:40], [[x['metas'].get('title') or x['metas'].get('id'), x['href'], x['metas'].get('mime-type')] for x in a.get('attachments', [])][:14]]
+    return tenter({i: (lambda i=i: f(i)) for i in ['530_l-accessibilite-potentielle-localisee-apl', 'fichier_maternites_112021', 'graphique-1-evolution-du-nombre-de-lits-et-de-places-au-31-decembre-depuis-fin-2013', 'la-demographie-des-professionnels-de-sante-depuis-2012', '708_bases-statistiques-sae', 'dd_effectifs_medecins_en_activite_2012-a-2026']})
 
 
 @essai
-def elec():
-    d = j('https://www.data.gouv.fr/api/1/datasets/6481e741d4cf002ec0efec9d/'); return [[r['title'], r['format'], (r.get('filesize') or 0) // 1000000, r['url'], (r.get('description') or '')[:300]] for r in d['resources']]
+def taxe():
+    d = j(EC + 'fiscalite-locale-des-particuliers'); r = j(EC + 'fiscalite-locale-des-particuliers/records?limit=1&order_by=exercice%20desc'); y = j(EC + 'fiscalite-locale-des-particuliers/records?select=exercice,count(*)%20as%20n&group_by=exercice&limit=20'); return [[[x['name'], x['label']] for x in d['fields']], r['results'], y['results']]
 
 
 @essai
-def eurostat():
-    def e(code, q): 
-        x = j('https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/%s?format=JSON&lang=FR&%s' % (code, q)); return [x['label'][:90], x['size'], x['id'], {k: list(v['category']['label'].items())[:6] for k, v in x['dimension'].items()}, list(x['value'].items())[:4]]
-    return tenter({k: (lambda c=c, q=q: e(c, q)) for k, (c, q) in {'asile': ('migr_asyappctza', 'geo=FR&lastTimePeriod=3'), 'sejour': ('migr_resfirst', 'geo=FR&citizen=TOTAL&duration=TOTAL&lastTimePeriod=3'), 'immi': ('migr_imm8', 'geo=FR&sex=T&age=TOTAL&lastTimePeriod=2'), 'homicide': ('crim_off_cat', 'geo=FR&iccs=ICCS0101&lastTimePeriod=3'), 'prison': ('crim_pris_cap', 'geo=FR&lastTimePeriod=3'), 'juges': ('crim_just_job', 'geo=FR&lastTimePeriod=2'), 'medecins': ('hlth_rs_prs2', 'geo=FR&lastTimePeriod=2'), 'lits': ('hlth_rs_bds1', 'geo=FR&lastTimePeriod=2'), 'gini': ('ilc_di12', 'geo=FR&lastTimePeriod=2'), 'pauvrete': ('ilc_li02', 'geo=FR&sex=T&age=TOTAL&lastTimePeriod=2'), 'femmes': ('earn_gr_gpgr2', 'geo=FR&lastTimePeriod=2'), 'elec': ('nrg_pc_204', 'geo=FR&lastTimePeriod=2')}.items()})
+def prison():
+    d = j('https://www.data.gouv.fr/api/1/datasets/6af08dbbd098ad5b525346cb/'); L = liens('https://www.justice.gouv.fr/documentation/etudes-et-statistiques/au-1er-octobre-2026-7-personnes-detenues', 'pdf|xls|csv|ods|statist'); t = texte(telecharger('https://www.justice.gouv.fr/documentation/etudes-et-statistiques/au-1er-octobre-2026-7-personnes-detenues')); return [[[r['title'], r['format'], r['url']] for r in d['resources']], L, re.findall(r'href="([^"]+\.(?:pdf|xlsx?|csv|ods|zip))"', t)[:12]]
 
 
 @essai
-def divers():
-    def t(u, n=600):
-        b = telecharger(u, essais=1, delai=60); return len(b), texte(b[:n * 3])[:n]
-    return tenter({
-        'justice_det': lambda: liens('https://www.justice.gouv.fr/documentation/etudes-et-statistiques', 'détenu|pénitent|écrou'),
-        'justice_det2': lambda: liens('https://www.justice.gouv.fr/documentation/etudes-et-statistiques/mesure-incarceration', 'incarc|écrou|détenu'),
-        'acpr': lambda: liens('https://acpr.banque-france.fr/fr/reglementation/recueil-de-jurisprudence', 'décision|sanction|procédure'),
-        'acpr2': lambda: liens('https://acpr.banque-france.fr/', 'sanction'),
-        'anj': lambda: liens('https://anj.fr/', 'sanction'),
-        'asnr': lambda: liens('https://www.asnr.fr/controle/installations-nucleaires', 'événement|incident|inspection|centrale'),
-        'armes': lambda: liens('https://www.defense.gouv.fr/dga/actualites', 'export'),
-        'cc_anciens': lambda: liens('https://www.conseil-constitutionnel.fr/les-membres', 'membres|président|nommé|depuis'),
-        'cc_liste': lambda: liens('https://www.conseil-constitutionnel.fr/le-conseil-constitutionnel/les-membres', 'membres|président|nommé|depuis'),
-        'indem': lambda: lu('https://www.assemblee-nationale.fr/dyn/synthese/deputes-groupes-parlementaires/la-situation-materielle-du-depute')[:5000],
-        'indem_s': lambda: liens('https://www.senat.fr/connaitre-le-senat/role-et-fonctionnement.html', 'indemnit|budget|situation'),
-        'elus_ind': lambda: liens('https://www.collectivites-locales.gouv.fr/collectivites-locales-elus/regime-indemnitaire-des-elus', 'indemn|barème|montant'),
-        'telepac': lambda: t('https://www1.telepac.agriculture.gouv.fr/telepac/tbp/feader/afficher.action', 300),
-        'tam': lambda: t('https://webgate.ec.europa.eu/competition/transparency/public/search/home', 300)})
+def pm():
+    d = j('https://www.data.gouv.fr/api/1/datasets/5369986ba3a729239d204f55/'); return [[r['title'], r['format'], r['url']] for r in d['resources']][:8]
+
+
+@essai
+def fs():
+    d = j('https://www.data.gouv.fr/api/1/datasets/62503e25bc0f6370f4a651ce/'); o = [[r['title'], r['format'], r['url']] for r in d['resources']]; return [o, champs(dep(o[1][2]))[:2]]
+
+
+@essai
+def bnvd():
+    d = j('https://www.data.gouv.fr/api/1/datasets/5d834121634f414ba39e92d2/'); o = [[r['title'][:60], r['format'], (r.get('filesize') or 0) // 1000, r['url'][-60:]] for r in d['resources']]; b = gzip.decompress(dep(d['resources'][0]['url'])); return [len(o), o[:14], len(b), champs(b)]
+
+
+@essai
+def acpr():
+    B = 'https://acpr.banque-france.fr'; return tenter({'liste': lambda: liens(B + '/fr/nos-missions/sanctionner-les-manquements', 'décision|sanction'), 'pub': lambda: liens(B + '/fr/publications-et-statistiques/publications?category%5B%5D=sanctions', 'sanction'), 'rech': lambda: liens(B + '/fr/publications-et-statistiques/publications?search_api_fulltext=commission+des+sanctions', 'sanction'), 'une': lambda: lu(B + '/fr/publications-et-statistiques/publications/decision-de-la-commission-des-sanctions-ndeg-2025-04-du-22-decembre-2026-legard-de-la-banque-postale')[:2500]})
+
+
+@essai
+def cc():
+    B = 'https://www.conseil-constitutionnel.fr'; t = texte(telecharger(B + '/les-membres')); L = re.findall(r'href="(/[^"]*(?:membre|president|liste)[^"]*)"', t); return [list(dict.fromkeys(L))[:40], tenter({'l': lambda: lu(B + '/les-membres/liste-des-membres')[:800], 'l2': lambda: lu(B + '/les-membres/liste-des-membres-depuis-1959')[:800], 'a': lambda: liens(B + '/les-membres/anciens-membres', 'nommé|membre')})]
+
+
+@essai
+def jorf():
+    t = texte(telecharger('https://echanges.dila.gouv.fr/OPENDATA/JORF/', delai=60)); L = re.findall(r'href="([^"]+\.tar\.gz)"[^\n]*?(\d[\d.]*[KMG])', t); import tarfile; out = [len(L), L[:3], L[-2:]]
+    b = dep('https://echanges.dila.gouv.fr/OPENDATA/JORF/JORF_20261223-220122.tar.gz'); z = tarfile.open(fileobj=io.BytesIO(b)); N = z.getnames(); X = []
+    for m in z.getmembers():
+        if '/texte/version/' in m.name and m.name.endswith('.xml'):
+            s = z.extractfile(m).read().decode('utf-8', 'replace'); ti = re.search(r'(?s)<TITREFULL>(.*?)</TITREFULL>', s); X.append([m.name[-24:], (ti.group(1) if ti else '')[:160]])
+    c = [x for x in X if re.search('cabinet|nomination', x[1], re.I)]; s = ''
+    for m in z.getmembers():
+        if c and c[0][0][:20] in m.name: s += m.name + '\n' + z.extractfile(m).read().decode('utf-8', 'replace')[:1800]
+    return [out, len(N), len(X), c[:14], s[:3600]]
+
+
+@essai
+def agfpn():
+    t = lu_long('https://www.agfpn.fr/pdfs/rapport-agfpn-2025-vf.pdf'); return [len(t), [t[max(0, m.start() - 300):m.start() + 900] for m in list(re.finditer(r'CFDT', t))[3:40:8]]]
+
+
+def lu_long(h):
+    f = '/tmp/x.pdf'; open(f, 'wb').write(telecharger(h, essais=1, delai=90)); return re.sub(r'[ ]+', ' ', subprocess.run(['pdftotext', '-layout', f, '-'], capture_output=True, text=True).stdout)
 
 def lancer(g):
     t = time.time()

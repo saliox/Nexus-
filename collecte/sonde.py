@@ -57,38 +57,57 @@ def liens(h, motif):
     except Exception as e: return repr(e)[:100]
     L = [[u, propre(html.unescape(re.sub('<[^>]+>', ' ', x)))[:140]] for u, x in re.findall(r'(?s)<a\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>', t)]
     return [x for x in L if re.search(motif, x[0] + ' ' + x[1], re.I) and len(x[1]) > 25][:7]
-@essai
-def c_acpr():
-    import acpr as m; r = m.collecter(None); return [r.notes, [[f['n'], f.get('date'), f.get('total'), f.get('resume', '')[:90]] for f in r.fiches.values() if f['t'] == 'decision'], [u[-70:] for u, x in r.annexes['cache'].items() if not x]]
+import zlib, base64, nominations as NN
+import urllib.request
+
+
+def flux_repris(u):
+    """Lecture au fil de l'eau, avec reprise si la connexion est coupée."""
+    pos, vide = 0, 0
+    while True:
+        try:
+            with urlopen(Request(u, headers={**UA, 'Range': 'bytes=%d-' % pos}), timeout=120) as f:
+                tot = int((f.headers.get('Content-Range') or '/0').split('/')[1])
+                while b := f.read(1 << 20): pos += len(b); vide = 0; yield b
+            if pos >= tot: return
+        except Exception as e:
+            vide += 1; print('reprise', pos, repr(e)[:80], file=sys.stderr); time.sleep(5)
+            if vide > 6: raise
+
+
+class F:
+    def __init__(self, u): self.g, self.b = flux_repris(u), b''
+    def read(self, n):
+        while len(self.b) < n:
+            x = next(self.g, None)
+            if x is None: break
+            self.b += x
+        r, self.b = self.b[:n], self.b[n:]; return r
 
 
 @essai
-def c_prisons():
-    import prisons as m; r = m.collecter(None); c = r.annexes['cache']; return [r.notes, c['total'][:2], c['total'][-2:], c['nations'], c['peines'], c['infractions']]
+def brut():
+    t = time.time(); X = {}; n = 0
+    for a in NN.articles(F('https://echanges.dila.gouv.fr/OPENDATA/JORF/Freemium_jorf_global_20261108-140000.tar.gz')):
+        n += 1; k = a.find(b'<CONTEXTE>'); tete = a[k:k + 1500]
+        if not (b'nomination' in tete or b'cessation de fonctions' in tete or b'fin de fonctions' in tete or b'renouvellement' in tete): continue
+        s = a.decode('utf-8', 'replace'); jour, ti, cid = NN.cles(s)
+        if jour < '2012-05-15' or jour > '2100' or not cid: continue
+        cab = bool(NN.CABINET.search(ti)); dec = not cab and bool(NN.DECRET.match(ti))
+        if not (cab or dec): continue
+        b = re.search(r'(?s)<BLOC_TEXTUEL>(.*?)</BLOC_TEXTUEL>', s); c = NN.clair(b[1]) if b else ''
+        if len(c) > 40: X.setdefault(cid, [jour, ti[:400], 1 if cab else 0, []])[3].append(c[:3500 if cab else 420])
+    z = base64.b64encode(zlib.compress(json.dumps(X, ensure_ascii=False).encode(), 9)).decode(); print('SEMENCE', len(z))
+    for i in range(0, len(z), 3000): print('SEM%06d:%s' % (i // 3000, z[i:i + 3000]))
+    return [n, len(X), round(time.time() - t), Counter(('C' if v[2] else 'D') + v[0][:4] for v in X.values())]
 
 
 @essai
-def c_sages():
-    import sages as m; r = m.collecter(); M = r.annexes['membres']; return [r.notes, [x[:6] for x in M][:16], [x[:6] for x in M if not x[4]][:8], Counter(x[4] for x in M)]
-
-
-@essai
-def c_prox():
-    import proximite as m; r = m.collecter(None); c = r.annexes['cache']; return [r.notes, list(c['P'].items())[:3], sum(v[0] for v in c['P'].values()), c['G'].get('61006'), c['P'].get('61|argentan')]
-
-
-@essai
-def c_votes():
-    import votes_passes as m; r = m.collecter(None); c = r.annexes['cache']; return [r.notes, {s: x['N'][:9] for s, x in c['X'].items()}]
-
-
-@essai
-def debit():
-    t = time.time(); n = 0
-    with urlopen(Request('https://echanges.dila.gouv.fr/OPENDATA/JORF/Freemium_jorf_global_20261108-140000.tar.gz', headers=UA), timeout=60) as f:
-        h = dict(f.headers)
-        while time.time() - t < 40 and (b := f.read(1 << 20)): n += len(b)
-    return [n / 1e6, round(time.time() - t), h.get('Content-Length'), h.get('Accept-Ranges')]
+def sages():
+    o = {}
+    for p in ('/les-membres-depuis-1959', '/les-membres'):
+        t = texte(telecharger('https://www.conseil-constitutionnel.fr' + p)); o[p] = [t.count('data-date-prise-fonction'), len(set(re.findall(r'href="(/membres/[^"]+)"', t))), re.findall(r'data-nom="([^"]*)"', t)]
+    return o
 
 
 def lancer(g):
@@ -102,4 +121,4 @@ def lancer(g):
 with ThreadPoolExecutor(7) as x: list(x.map(lancer, P))
 open('sonde.json', 'w').write('{}'); print(json.dumps(S, ensure_ascii=False, indent=1, default=str))
 #
-# envoi 94 1798225633
+# envoi 95 1798225793

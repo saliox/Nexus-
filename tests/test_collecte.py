@@ -623,11 +623,11 @@ class Deuxieme(unittest.TestCase):
 
     def test_ecoles(self):
         import ecoles as M
-        E = [{'numero_ecole': 'E1', 'code_commune_insee': '14258', 'denomination_principale': 'ECOLE PRIMAIRE', 'patronyme': '-', 'secteur': 'PUBLIC', 'rep': '1', 'rep_plus': '0', 'nombre_total_classes': 4, 'nombre_total_eleves': 90}]
+        E = [{'numero_ecole': 'E1', 'code_commune_insee': '14700', 'denomination_principale': 'ECOLE PRIMAIRE', 'patronyme': '-', 'secteur': 'PUBLIC', 'rep': '1', 'rep_plus': '0', 'nombre_total_classes': 4, 'nombre_total_eleves': 90}]
         C = [{'uai': 'C1', 'nom_de_l_etablissement': 'COLLEGE X', 'secteur': 'PR', 'taux_de_reussite_g': 88, 'va_du_taux_de_reussite_g': '-1'}, {'uai': 'C2', 'nom_de_l_etablissement': 'SANS LIEU', 'secteur': 'PU', 'taux_de_reussite_g': 80, 'va_du_taux_de_reussite_g': 0}]
         L = [{'uai': 'L1', 'libelle_uai': 'LYCEE Y', 'secteur': 'public', 'code_commune': '14258', 'taux_reu_total': 96, 'va_reu_total': 1}]
-        X = M.assembler({'C1': ['Collège X', '14258']}, E, [{'numero_ecole': 'E1', 'nombre_total_eleves': 100}], {'E1': 99.5}, C, {'C1': 110.3}, L, [], {})
-        self.assertEqual(X, {'14258': [[0, 'Ecole primaire', 0, 1, 90, 100, 4, 99.5, None, None], [1, 'Collège X', 1, 0, None, None, None, 110.3, [88.0, -1.0], None], [2, 'LYCEE Y', 0, 0, None, None, None, None, [96.0, 1.0], None]]})  # un collège dont la commune est inconnue n'est pas placé au hasard
+        X = M.assembler({'C1': ['Collège X', '14258'], 'E1': ['École X', '14258']}, E, [{'numero_ecole': 'E1', 'nombre_total_eleves': 100}], {'E1': 99.5}, C, {'C1': 110.3}, L, [], {})
+        self.assertEqual(X, {'14258': [[0, 'École X', 0, 1, 90, 100, 4, 99.5, None, None], [1, 'Collège X', 1, 0, None, None, None, 110.3, [88.0, -1.0], None], [2, 'LYCEE Y', 0, 0, None, None, None, None, [96.0, 1.0], None]]})  # un collège dont la commune est inconnue n'est pas placé au hasard ; le code postal du jeu des écoles n'est pas un code de commune
 
     def test_cedh(self):
         import cedh as M

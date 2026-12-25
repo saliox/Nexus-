@@ -57,71 +57,34 @@ def liens(h, motif):
     except Exception as e: return repr(e)[:100]
     L = [[u, propre(html.unescape(re.sub('<[^>]+>', ' ', x)))[:140]] for u, x in re.findall(r'(?s)<a\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>', t)]
     return [x for x in L if re.search(motif, x[0] + ' ' + x[1], re.I) and len(x[1]) > 25][:7]
-def dep(u, d=240): return telecharger(u, essais=1, delai=d)
-def court(x, n=5): return {k: (list(v.items())[:n] if isinstance(v, dict) else v[:n] if isinstance(v, list) else v) for k, v in x.items()}
+FI = 'https://www.franceinfo.fr/'
+RUB = ['politique/affaire/', 'politique/affaire/2.html', 'politique/affaire/3.html', 'politique/affaire/4.html', 'politique/affaire/5.html', 'faits-divers/justice-proces/', 'faits-divers/justice-proces/2.html', 'faits-divers/justice-proces/3.html', 'faits-divers/justice-proces/4.html', 'faits-divers/justice-proces/5.html', 'faits-divers/justice-proces/6.html', 'societe/justice/', 'societe/justice/2.html', 'societe/justice/3.html', 'economie/entreprises/', 'environnement/pollution/', 'environnement/pesticides/', 'sante/medicament/', 'economie/impots/fraude/', 'politique/la-france-insoumise/', 'politique/front-national/2.html', 'politique/ps/', 'politique/les-republicains/', 'politique/eelv/', 'politique/parti-communiste-francais/', 'politique/horizons/', 'politique/la-republique-en-marche/', 'politique/reconquete/', 'enquetes/', 'replay-radio/le-choix-franceinfo/', 'enquetes-franceinfo/', 'societe/education/bétharram/', 'monde/affaire/']
+MO = r'proc[èe]s|jug|condamn|relax|enqu[êe]te|mis en examen|mise en examen|perquisi|tribunal|cour d|appel|plainte|garde à vue|parquet|non-lieu|class[ée]e? sans|corruption|d[ée]tourn|fraude|favorit|soup[çc]on|sanction|amende|pollu|scandale|r[ée]v[ée]l'
 
 
 @essai
-def c_medecins():
-    import medecins; r = medecins.collecter(None); c = r.annexes['cache']; return [r.notes, str(court(c))[:2600], c['C'].get('61006'), c['C'].get('75056')]
+def titres():
+    def f(r):
+        try: t = texte(telecharger(FI + Q(r), essais=1, delai=50))
+        except Exception as e: return repr(e)[:80]
+        return [[u, propre(html.unescape(re.sub('<[^>]+>', ' ', x)))[:150]] for u, x in re.findall(r'(?s)<a\b[^>]*href="([^"]+_\d{6,8}\.html)"[^>]*>(.*?)</a>', t)]
+    with ThreadPoolExecutor(7) as x: L = dict(zip(RUB, x.map(f, RUB)))
+    vu, out = set(), {}
+    for r, V in L.items():
+        if isinstance(V, str): out[r] = V; continue
+        K = []
+        for u, t in V:
+            if u in vu or len(t) < 30 or not re.search(MO, t, re.I): continue
+            vu.add(u); K.append([u.replace('https://www.franceinfo.fr', ''), t])
+        out[r] = K
+    return out
 
 
 @essai
-def c_impots():
-    import impots_locaux as m; r = m.collecter(None); c = r.annexes['cache']; return [r.notes, c['M'], c['C'].get('61006'), c['C'].get('14258'), len(json.dumps(c))]
-
-
-@essai
-def c_pest():
-    import pesticides as m; r = m.collecter(None); c = r.annexes['cache']; return [r.notes, c['total'], c['classes'][c['ans'][-1]], c['classes'][c['ans'][0]], c['fonctions'], c['substances'][:12], c['deps'].get('61'), len(json.dumps(c))]
-
-
-@essai
-def c_prox():
-    import proximite as m; r = m.collecter(None); c = r.annexes['cache']; return [r.notes, list(c['P'].items())[:4], sum(v[0] for v in c['P'].values()), c['G'].get('61006'), c['P'].get('61|argentan')]
-
-
-@essai
-def c_votes():
-    import votes_passes as m; r = m.collecter(None); c = r.annexes['cache']; return [r.notes, {s: [x['N'][:5], x['fr'][:5], x['C'].get('61006')] for s, x in c['X'].items()}, len(json.dumps(c))]
-
-
-@essai
-def c_nom():
-    import nominations as m; r = m.collecter(None); c = r.annexes['cache']; K = sorted(c['C'].items(), key=lambda x: x[1][0]); return [r.notes, len(c['C']), len(c['D']), Counter(v[0][:4] for v in c['D'].values()), Counter(v[0][:4] for v in c['C'].values()), K[:4], K[-6:], random_(list(c['D'].values()), 45), len(json.dumps(c))]
-def random_(L, n):
-    import random; random.seed(3); return random.sample(L, min(n, len(L)))
-
-
-@essai
-def c_sages():
-    import sages as m; r = m.collecter(); return [r.notes, [x[:6] for x in r.annexes['membres']][:14], [x[:6] for x in r.annexes['membres'] if not x[4]][:8], Counter(x[4] for x in r.annexes['membres'])]
-
-
-@essai
-def c_voisins():
-    import voisins as m; r = m.collecter(None); c = r.annexes['cache']; return [r.notes, {k: [x['an'], x['V']['FR'].get(x['an']), x['V'].get('EU27_2020', {}).get(x['an']), len(x['V'])] for k, x in c['X'].items()}]
-
-
-@essai
-def prison():
-    from tableur import Classeur; w = Classeur(dep('https://www.justice.gouv.fr/sites/default/files/2026-10/STMF_2026_10_1.xlsx')); return {n: [[str(c)[:44] for c in l[:11] if c] for l in list(w.lignes(n))[:7]] for n in w.noms() if n.startswith('t_') or n == 'Sommaire'}
-
-
-@essai
-def acpr():
-    B = 'https://acpr.banque-france.fr'; L = []
-    for p in (1, 2, 3, 4):
-        try: L += re.findall(r'<loc>([^<]+)', texte(dep(B + '/sitemaps/acpr/sitemap.xml?page=%d' % p)))
-        except Exception: break
-    c = sorted({u for u in L if '/fr/communiques-de-presse/' in u and 'sanction' in u}); d = sorted({u for u in L if 'decision-de-la-commission-des-sanctions' in u and '/fr/' in u}); return [len(L), len(c), len(d), [u[-90:] for u in d[-8:]], art0(c[0])[:1500], art0(c[1])[:900]]
-def art0(h):
-    t = re.sub(r'(?s)<(script|style|nav|footer|aside|svg|header)\b.*?</\1>', ' ', texte(dep(h))); return re.sub(r'\s+', ' ', html.unescape(re.sub('<[^>]+>', ' ', t[max(0, t.find('<h1')):])))
-
-
-@essai
-def agf():
-    f = '/tmp/x.pdf'; open(f, 'wb').write(dep('https://www.agfpn.fr/pdfs/rapport-agfpn-2025-vf.pdf')); t = re.sub(r'[ ]{3,}', '   ', subprocess.run(['pdftotext', '-layout', f, '-'], capture_output=True, text=True).stdout); L = t.splitlines(); return [l[:190] for l in L if re.search(r'^\s*(CFDT|CGT|CGT.FO|CFTC|CFE.CGC|UNSA|SOLIDAIRES|MEDEF|LES ENTREPRENEURS|U2P|FNSEA|UDES|FESAC|TOTAL)\b.*\d', l)][:60]
+def officiels():
+    B = 'https://www.tribunal-de-paris.justice.fr/75/communiques-de-presse'; return tenter({k: (lambda u=u: [[x[0][-70:], x[1]] for x in liens2(u)]) for k, u in {'tj': B, 'pnf': B + '-0', 'pr': B + '-et-discours', 'ca': 'https://www.cours-appel.justice.fr/paris/communiques-de-presse', 'pnf2': B + '-0?page=1', 'tj2': B + '?page=1'}.items()})
+def liens2(h):
+    t = texte(telecharger(h, essais=1, delai=40)); L = [[u, propre(html.unescape(re.sub('<[^>]+>', ' ', x)))[:170]] for u, x in re.findall(r'(?s)<a\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>', t)]; return [x for x in L if re.search('pdf|communiqu|/20', x[0]) and len(x[1]) > 30][:22]
 
 
 def lancer(g):
@@ -135,4 +98,4 @@ def lancer(g):
 with ThreadPoolExecutor(7) as x: list(x.map(lancer, P))
 open('sonde.json', 'w').write('{}'); print(json.dumps(S, ensure_ascii=False, indent=1, default=str))
 #
-# envoi 84 1798222957
+# envoi 85 1798223959

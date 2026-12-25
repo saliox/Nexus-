@@ -3,6 +3,7 @@
 ## 25 décembre 2026, mise à jour automatique
 
 - La mise à jour quotidienne a 48 créneaux par jour au lieu d'un ou deux par heure le matin : GitHub en retarde ou en saute beaucoup. Un passage inutile s'arrête en quelques secondes.
+- Un relais indépendant des tâches planifiées de GitHub est prêt. Il démarrera dès que la minuterie sera réglée.
 - Une source en panne est retentée six heures plus tard, sans relire les autres. Les sources déjà lues dans la journée ne le sont pas une seconde fois.
 - Un site officiel fermé pour maintenance est signalé comme tel, avec sa date de réouverture. La collecte repart dès qu'il rouvre.
 - Quoi de neuf prévient le lecteur si la mise à jour a plus de deux jours de retard.

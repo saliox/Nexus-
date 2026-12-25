@@ -147,6 +147,53 @@ NSP = 3 %'''
                 with self.assertRaises(OSError): commun.telecharger('https://muet.example/x')
         self.assertEqual(u.call_count, 5); commun.MUETS.clear()  # trois essais, puis un seul à chaque appel
 
+    def test_maintenance_annoncee(self):
+        import commun, io
+        from unittest.mock import patch
+        page = lambda t: commun.HTTPError('https://x.example/', 503, 'Service Unavailable', {}, io.BytesIO(t.encode()))
+        amf = "<p>Dans le cadre d'une op&eacute;ration de maintenance pr&eacute;ventive planifi&eacute;e, notre site est ferm&eacute; du 23/12 &agrave; 18h au 28/12 &agrave; 9h.</p>"
+        with patch.object(commun, 'aujourdhui', lambda: commun.date(2026, 12, 25)), patch.object(commun.time, 'sleep'):
+            with patch.object(commun, 'urlopen', side_effect=lambda *a, **k: (_ for _ in ()).throw(page(amf))) as u, self.assertRaises(commun.Maintenance) as e: commun.telecharger('https://x.example/a')
+            self.assertEqual((e.exception.fin, e.exception.code, u.call_count), ('2026-12-28T09:00', 503, 1))  # inutile d'insister pendant une maintenance
+            with patch.object(commun, 'urlopen', side_effect=lambda *a, **k: (_ for _ in ()).throw(page('<h1>Service Unavailable</h1>'))) as u, self.assertRaises(commun.HTTPError) as e: commun.telecharger('https://x.example/a')
+            self.assertFalse(isinstance(e.exception, commun.Maintenance)); self.assertEqual(u.call_count, 3)  # une vraie panne reste une panne
+            self.assertEqual([commun.fin_maintenance(t) for t in ('maintenance du 30/12 au 02/01', 'maintenance en cours', 'fermé du 01/12 au 03/12')], ['2027-01-02T23:59', None, '2026-12-03T23:59'])
+
+    def test_reprise(self):
+        import construire, types as T, tempfile, gzip, commun
+        n = {'a': 0, 'b': 0, 'c': 0, 'd': 0}; casse = {'b'}
+        def source(k):
+            def collecter(*_):
+                n[k] += 1
+                if k in casse: raise OSError('en panne')
+                return commun.Recolte()
+            return T.SimpleNamespace(SOURCE={'titre': k, 'editeur': 'X', 'licence': '', 'url': 'https://exemple.fr', 'frequence': ''}, collecter=collecter)
+        avant = construire.SOURCES, construire.CACHE, construire.sceau, construire.AVEC_RECOLTES, dict(construire.REPRISE)
+        with tempfile.TemporaryDirectory() as d:
+            try:
+                construire.SOURCES, construire.CACHE, construire.AVEC_RECOLTES = {k: source(k) for k in 'abcd'}, Path(d), {'c'}; construire.sceau = lambda mod: 'v1'
+                R, E = construire.recolter(); self.assertEqual((n, E['b']['etat']), ({'a': 1, 'b': 1, 'c': 1, 'd': 1}, 'panne'))
+                casse.clear(); R, E = construire.recolter(); self.assertEqual(n, {'a': 1, 'b': 2, 'c': 2, 'd': 1})  # seule la source en panne, et celles qui dépendent des autres, sont relues
+                self.assertEqual(({k: e['etat'] for k, e in E.items()}, sorted(R)), ({k: 'ok' for k in 'abcd'}, list('abcd')))
+                construire.recolter(); self.assertEqual(n, {'a': 1, 'b': 2, 'c': 2, 'd': 1})  # tout est à jour : rien n'est relu
+                construire.sceau = lambda mod: 'v2'; construire.recolter(); self.assertEqual(n, {'a': 2, 'b': 3, 'c': 3, 'd': 2})  # code modifié : tout est relu
+                construire.REPRISE['complet'] = True; construire.recolter(); self.assertEqual(n['a'], 3)
+                f = Path(d) / 'a.json.gz'; x = json.loads(gzip.decompress(f.read_bytes())); x['releve'] = '2020-01-01T00:00Z'; f.write_bytes(gzip.compress(json.dumps(x).encode())); construire.REPRISE['complet'] = False; construire.recolter(); self.assertEqual((n['a'], n['d']), (4, 3))  # relevé de la veille
+            finally: construire.SOURCES, construire.CACHE, construire.sceau, construire.AVEC_RECOLTES = avant[:4]; construire.REPRISE.update(avant[4])
+        import veille; self.assertEqual([veille.jour(t) for t in ('2026-12-26T03:59Z', '2026-12-26T04:00Z')], ['2026-12-25', '2026-12-26'])
+        self.assertNotEqual(construire.sceau(amf), construire.sceau(cnil)); self.assertIsNone(construire.sceau(T.SimpleNamespace()))
+
+    def test_veille(self):
+        import veille as M
+        e = lambda *S, c='2026-12-25T05:26Z': {'construit': c, 'sources': [{'nom': str(i), 'etat': s, **({'fin': f} if f else {})} for i, (s, f) in enumerate(S)]}; ok, panne = ('ok', None), ('panne', None); fermee = ('maintenance', '2026-12-28T09:00')
+        d = lambda E, quand, ev='schedule': M.decider(E, quand, ev)[0]
+        self.assertEqual([d(e(ok), q) for q in ('2026-12-26T02:00Z', '2026-12-26T04:20Z')], [False, True])  # la journée de collecte commence à 4 h UTC, quand les registres ont été mis à jour dans la nuit
+        self.assertTrue(d(e(ok, c='2026-12-24T05:00Z'), '2026-12-26T02:00Z')); self.assertTrue(d(None, '2026-12-26T02:00Z')); self.assertTrue(d(e(ok), '2026-12-25T06:00Z', 'push'))
+        self.assertFalse(d(e(ok, ok), '2026-12-25T23:00Z'))
+        self.assertEqual([d(e(ok, panne), q) for q in ('2026-12-25T07:00Z', '2026-12-25T11:30Z')], [False, True])  # une source en panne est retentée six heures plus tard
+        self.assertFalse(d(e(ok, fermee), '2026-12-25T23:00Z'))  # fermée jusqu'au 28 : on n'insiste pas
+        self.assertEqual([d(e(ok, fermee, c='2026-12-28T04:30Z'), q) for q in ('2026-12-28T07:30Z', '2026-12-28T08:30Z')], [False, True])  # 9 h à Paris, c'est 8 h UTC
+
     def test_enquetes_senat(self):
         import enquetes
         S = enquetes.senat("""<li><h2><a href="/x/commissions-denquete/marges.html">Marges de la grande distribution : consultez le rapport</a></h2><p>Contrôle</p><time datetime="x">7 juil. 2026</time></li><li><a href="/agenda.html">Agenda</a></li>

@@ -1,12 +1,13 @@
-"""Assemble les récoltes en fichiers publiables. Une source en panne garde sa dernière version valide."""
-import gzip, json, random, re, shutil, signal, sys, time, traceback, urllib.parse
+"""Assemble les récoltes en fichiers publiables. Une source en panne garde sa dernière version valide.
+Une source déjà lue aujourd'hui avec le même code n'est pas relue : seules celles qui manquent le sont. `--complet` relit tout."""
+import gzip, hashlib, json, random, re, shutil, signal, sys, time, traceback, urllib.parse
 from collections import Counter, defaultdict
 from difflib import SequenceMatcher
 from datetime import date
 from pathlib import Path
 
-import application_lois, cedh, eau, ecoles, niches, patrimoine, relier_vie, vie_locale, ademe, agenda, argent_ue, cada, ccomptes, climat, collectivites, communes, egapro, enquetes, finances, insee, logement_social, municipales, operateurs, presidentielles as presidentielles_passees, probite, rappels, relier_argent, relier_france, relier_partis, relier_public, sante, amendements, amendements_senat, amf, arcom, art49, assemblee, associations, bruxelles, cadeaux, campagnes, carte, cjip, cnil, concurrence, conseil, constit, declarations, elections, elus_locaux, entreprises, europe, europe_votes, exception, gouvernement, influence, initiatives, interets, lisible, lobbying, marches, medias, mises_au_point, parole, parrainages, particuliers, partis, petitions, presidentielle, presse, questions, recours, relier, relier_elus, relier_programmes, relier_referendums, relier_registres, relier_textes, reserve, senat, senat_votes, sondages, verifications, votes, delinquance, vote_commune, voisins, relier_communes, relier_lobbying
-from commun import iso, maintenant, norm, propre, slug, titre_nom
+import application_lois, cedh, eau, ecoles, niches, patrimoine, relier_vie, veille, vie_locale, ademe, agenda, argent_ue, cada, ccomptes, climat, collectivites, communes, egapro, enquetes, finances, insee, logement_social, municipales, operateurs, presidentielles as presidentielles_passees, probite, rappels, relier_argent, relier_france, relier_partis, relier_public, sante, amendements, amendements_senat, amf, arcom, art49, assemblee, associations, bruxelles, cadeaux, campagnes, carte, cjip, cnil, concurrence, conseil, constit, declarations, elections, elus_locaux, entreprises, europe, europe_votes, exception, gouvernement, influence, initiatives, interets, lisible, lobbying, marches, medias, mises_au_point, parole, parrainages, particuliers, partis, petitions, presidentielle, presse, questions, recours, relier, relier_elus, relier_programmes, relier_referendums, relier_registres, relier_textes, reserve, senat, senat_votes, sondages, verifications, votes, delinquance, vote_commune, voisins, relier_communes, relier_lobbying
+from commun import Maintenance, iso, maintenant, norm, propre, slug, titre_nom
 
 RACINE = Path(__file__).resolve().parents[1]
 SORTIE, CACHE = RACINE / 'donnees', RACINE / '.cache-collecte'
@@ -37,19 +38,40 @@ class Depassement(BaseException): pass  # hors de Exception : aucun « except »
 def sonner(*_): raise Depassement('la source a mis trop de temps à répondre')
 
 
+REPRISE = {'complet': False}
+
+
+def sceau(mod):
+    """Empreinte du code d'un collecteur, des outils communs et des collecteurs qu'il utilise : s'il change, la source est relue."""
+    if not getattr(mod, '__file__', None): return None
+    ici = Path(mod.__file__).parent; F, reste = set(), [Path(mod.__file__), ici / 'commun.py']
+    while reste:
+        f = reste.pop()
+        if f in F: continue
+        F.add(f); noms = {n.split(' as ')[0].strip() for l in re.findall(r'^import (.+)$', f.read_text(encoding='utf-8'), re.M) for n in l.split(',')} | set(re.findall(r'^from (\w+) import', f.read_text(encoding='utf-8'), re.M))
+        reste += [ici / f'{n}.py' for n in noms if (ici / f'{n}.py').exists()]
+    return hashlib.sha1(b''.join(f.read_bytes() for f in sorted(F))).hexdigest()[:12]
+
+
 def recolter():
     signal.signal(signal.SIGALRM, sonner)
     CACHE.mkdir(exist_ok=True)
-    recoltes, etat = {}, {}
+    recoltes, etat, relues = {}, {}, 0
     for nom, mod in SOURCES.items():
         f, t = CACHE / f'{nom}.json.gz', time.time()
         e = {'nom': nom, **mod.SOURCE, 'releve': None, 'etat': 'ok', 'notes': []}
-        ancien = json.loads(gzip.decompress(f.read_bytes())) if f.exists() else None
+        ancien = json.loads(gzip.decompress(f.read_bytes())) if f.exists() else None; marque = sceau(mod)
+        if ancien and marque and not REPRISE['complet'] and ancien.get('sceau') == marque and veille.jour(ancien['releve']) == veille.jour(maintenant()) and not (nom in AVEC_RECOLTES and relues):
+            e.update(releve=ancien['releve'], notes=ancien['notes'][:5], fiches=len(ancien['fiches']), relations=len(ancien['relations'])); recoltes[nom], etat[nom] = ancien, e
+            print(f'{nom:14} déjà lue aujourd’hui à {ancien["releve"][11:16]} UTC'); continue
+        relues += 1
         try:
             memoire = ancien['annexes'].get('cache') if ancien else None; signal.alarm(LIMITES.get(nom, 240))
             r = (mod.collecter(memoire, recoltes) if nom in AVEC_RECOLTES else mod.collecter(memoire) if nom in AVEC_CACHE else mod.collecter()).etat()
-            r['releve'] = maintenant()
+            r['releve'], r['sceau'] = maintenant(), marque
             f.write_bytes(gzip.compress(json.dumps(r, ensure_ascii=False).encode()))
+        except Maintenance as x:
+            print(f'{nom} : {x}'); e.update(etat='maintenance', fin=x.fin, erreur=str(x)[:300]); r = ancien
         except (Exception, Depassement) as x:
             traceback.print_exc()
             e.update(etat='panne', erreur=f'{type(x).__name__}: {x}'[:300])
@@ -885,4 +907,4 @@ def principal():
 
 
 if __name__ == '__main__':
-    principal()
+    REPRISE['complet'] = '--complet' in sys.argv; principal()

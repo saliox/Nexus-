@@ -21,7 +21,7 @@ def collecter(candidats=None, resultats=None):
     r.annexes['candidats'] = C
     T = {}
     for x in lire_csv(resultats or telecharger(RESULTATS), ',', ['num_tour', 'cand_nom', 'cand_prenom', 'cand_nb_voix', 'cand_rapport_exprim']):
-        T.setdefault(f"{propre(x['cand_prenom'])} {titre_nom(x['cand_nom'])}", {})[int(x['num_tour'])] = [int(x['cand_nb_voix']), float(x['cand_rapport_exprim'].replace(',', '.'))]
-    if sum(1 for v in T.values() if 2 in v) != 2: raise ValueError('Le second tour doit compter deux candidats')
+        T.setdefault(f"{propre(x['cand_prenom'])} {titre_nom(x['cand_nom'])}", {})[str(int(x['num_tour']))] = [int(x['cand_nb_voix']), float(x['cand_rapport_exprim'].replace(',', '.'))]
+    if sum(1 for v in T.values() if '2' in v) != 2: raise ValueError('Le second tour doit compter deux candidats')
     r.annexes['resultats'] = {'2022': T}
     return r

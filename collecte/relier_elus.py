@@ -136,7 +136,7 @@ def questions(F, alias, rec, ecrire):
         L.sort(key=lambda q: (q[2], q[0]), reverse=True); QE = [q for q in L if q[1] == 'QE']
         F[id]['qst'] = [len(QE), len(L) - len(QE), sum(q[6] for q in QE), Counter(q[3] for q in L if q[3]).most_common(5), sum(q[7] in multi for q in QE)]
     ranger({id: [[q[0], q[2], q[4], q[3], q[5], q[6], len({x[1] for x in multi[q[7]]}) if q[7] in multi else 0] for q in L] for id, L in P.items()}, 'questions', ecrire)
-    G = sorted(([L[0][2][4], L[0][2][3], len({x[1] for x in L}), min(x[0] for x in L), max(x[0] for x in L), sorted({(x[1], F[x[1]]['n'], x[2][0]) for x in L}, key=lambda y: norm(y[1])), Counter({x[1]: x[2][8] or 'Groupe non indiqué' for x in L}.values()).most_common()] for L in multi.values() if len({x[1] for x in L}) >= 4), key=lambda x: (-x[2], x[4]))
+    G = sorted(([L[0][2][4], L[0][2][3], len({x[1] for x in L}), min(x[0] for x in L), max(x[0] for x in L), sorted({(x[1], F[x[1]]['n'], x[2][0]) for x in L}, key=lambda y: (norm(y[1]), y[2])), Counter({x[1]: x[2][8] or 'Groupe non indiqué' for x in L}.values()).most_common()] for L in multi.values() if len({x[1] for x in L}) >= 4), key=lambda x: (-x[2], x[4]))
     ecrire('questions-identiques.json', G[:400]); print('questions :', sum(map(len, P.values())), 'pour', len(P), 'députés ;', len(multi), 'textes déposés par plusieurs députés,', len(G), 'par quatre ou plus')
 
 

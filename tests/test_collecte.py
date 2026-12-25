@@ -184,6 +184,18 @@ NSP = 3 %'''
         import veille; self.assertEqual([veille.jour(t) for t in ('2026-12-26T03:59Z', '2026-12-26T04:00Z')], ['2026-12-25', '2026-12-26'])
         self.assertNotEqual(construire.sceau(amf), construire.sceau(cnil)); self.assertIsNone(construire.sceau(T.SimpleNamespace()))
 
+    def test_fraiche_ou_relue_meme_forme(self):
+        import construire, types as T, tempfile, commun
+        def collecter():
+            r = commun.Recolte(); r.annexes['resultats'] = {2022: {'A': {1: (5, 1.5), 2: None}}}; return r
+        m = T.SimpleNamespace(SOURCE={'titre': 'm', 'editeur': 'X', 'licence': '', 'url': 'https://exemple.fr', 'frequence': ''}, collecter=collecter); avant = construire.SOURCES, construire.CACHE, construire.sceau
+        with tempfile.TemporaryDirectory() as d:
+            try:
+                construire.SOURCES, construire.CACHE, construire.sceau = {'m': m}, Path(d), lambda mod: 'v'
+                neuf, relu = construire.recolter()[0], construire.recolter()[0]
+            finally: construire.SOURCES, construire.CACHE, construire.sceau = avant
+        self.assertEqual(neuf['m'], relu['m']); self.assertEqual(neuf['m']['annexes'], {'resultats': {'2022': {'A': {'1': [5, 1.5], '2': None}}}})  # la mémoire est en JSON : la lecture directe prend la même forme
+
     def test_memoire_encore_fraiche(self):
         """Une variable créée seulement pendant la lecture d'une source ne doit pas servir quand la mémoire est réutilisée."""
         import ast, ecoles
@@ -207,6 +219,7 @@ NSP = 3 %'''
         self.assertEqual([d(e(ok), q) for q in ('2026-12-26T02:00Z', '2026-12-26T04:20Z')], [False, True])  # la journée de collecte commence à 4 h UTC, quand les registres ont été mis à jour dans la nuit
         self.assertTrue(d(e(ok, c='2026-12-24T05:00Z'), '2026-12-26T02:00Z')); self.assertTrue(d(None, '2026-12-26T02:00Z')); self.assertTrue(d(e(ok), '2026-12-25T06:00Z', 'push'))
         self.assertFalse(d(e(ok, ok), '2026-12-25T23:00Z'))
+        self.assertEqual([M.decider(e(ok), '2026-12-26T09:00Z', 'schedule', n)[0] for n in (2, 3)], [True, False])  # une erreur qui se répète ne tourne pas en boucle
         self.assertEqual([d(e(ok, panne), q) for q in ('2026-12-25T07:00Z', '2026-12-25T11:30Z')], [False, True])  # une source en panne est retentée six heures plus tard
         self.assertFalse(d(e(ok, fermee), '2026-12-25T23:00Z'))  # fermée jusqu'au 28 : on n'insiste pas
         self.assertEqual([d(e(ok, fermee, c='2026-12-28T04:30Z'), q) for q in ('2026-12-28T07:30Z', '2026-12-28T08:30Z')], [False, True])  # 9 h à Paris, c'est 8 h UTC
@@ -291,7 +304,7 @@ class Deuxieme(unittest.TestCase):
         c = 'nom,parti,famille_politique,statut,date_annonce,source,mis_a_jour\n' + ''.join(f'Zoé Fictive{i},Parti {i},X,Candidature déclarée,récit,https://exemple.fr/{i},2026-12-21\n' for i in range(12))
         t = 'num_tour,cand_nom,cand_prenom,cand_nb_voix,cand_rapport_exprim\n1,FICTIVE1,Zoé,100,12.50\n1,FICTIVE2,Zoé,90,11.50\n1,FICTIVE3,Zoé,80,10.50\n2,FICTIVE1,Zoé,200,60\n2,FICTIVE2,Zoé,150,40\n'
         r = presidentielle.collecter(c.encode(), t.encode()); C = r.annexes['candidats']
-        self.assertEqual(C[1], ['Zoé Fictive1', 'Parti 1', 'declaree', 'https://exemple.fr/1', '2026-12-21']); self.assertNotIn('récit', json.dumps(C)); self.assertEqual(r.annexes['resultats']['2022']['Zoé Fictive1'], {1: [100, 12.5], 2: [200, 60.0]}); self.assertNotIn(2, r.annexes['resultats']['2022']['Zoé Fictive3'])
+        self.assertEqual(C[1], ['Zoé Fictive1', 'Parti 1', 'declaree', 'https://exemple.fr/1', '2026-12-21']); self.assertNotIn('récit', json.dumps(C)); self.assertEqual(r.annexes['resultats']['2022']['Zoé Fictive1'], {'1': [100, 12.5], '2': [200, 60.0]}); self.assertNotIn('2', r.annexes['resultats']['2022']['Zoé Fictive3'])
         with self.assertRaises(ValueError): presidentielle.collecter(c.replace('déclarée', 'surprise').encode(), t.encode())
         F = {'an-1': {'id': 'an-1', 't': 'personne', 'n': 'Zoé Fictive1', 'mandats': [1]}}; tab = {'noms': ['Zoé Fictive1', 'Autre Personne'], 'lignes': [['1', construire.AUJ, 'Présidentielle', 'I', None, 1, 1, [[0, 1]], 0, []]]}
         p = construire.presidentielle_2027(F, {'presidentielle': r.etat()}, tab); x = next(c for c in p['candidats'] if c[0] == 'an-1'); self.assertEqual(x[5], 1); self.assertEqual(p['autres'], [[None, 'Autre Personne', 1]]); self.assertEqual([c[1] for c in p['candidats']], sorted(c[1] for c in p['candidats']))

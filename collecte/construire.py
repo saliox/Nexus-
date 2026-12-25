@@ -69,7 +69,7 @@ def recolter():
             memoire = ancien['annexes'].get('cache') if ancien else None; signal.alarm(LIMITES.get(nom, 240))
             r = (mod.collecter(memoire, recoltes) if nom in AVEC_RECOLTES else mod.collecter(memoire) if nom in AVEC_CACHE else mod.collecter()).etat()
             r['releve'], r['sceau'] = maintenant(), marque
-            f.write_bytes(gzip.compress(json.dumps(r, ensure_ascii=False).encode()))
+            r = json.dumps(r, ensure_ascii=False); f.write_bytes(gzip.compress(r.encode())); r = json.loads(r)  # même forme que relue depuis la mémoire : pas de clé numérique ni de tuple
         except Maintenance as x:
             print(f'{nom} : {x}'); e.update(etat='maintenance', fin=x.fin, erreur=str(x)[:300]); r = ancien
         except (Exception, Depassement) as x:
@@ -477,11 +477,11 @@ def presidentielle_2027(F, rec, tab):
     if X:
         ex = sum(v[2] for v in X[1].values()); fin = {norm(n): [sum(v[3 + j] for v in X[1].values()), round(sum(v[3 + j] for v in X[1].values()) / ex * 100, 2)] for j, n in enumerate(X[0])}
     for nom, t in p['annexes']['resultats']['2022'].items():
-        if 2 in t and norm(nom) in fin: t = {**t, 2: fin[norm(nom)]}
+        if '2' in t and norm(nom) in fin: t = {**t, '2': fin[norm(nom)]}
         id = fiche_de(nom); c = next((v for k, v in comptes.items() if norm(k) == norm(nom)), None)
-        F[id]['pr22'] = [t.get(1), t.get(2), c]
+        F[id]['pr22'] = [t['1'], t.get('2'), c]
         F[id].setdefault('liens', [])
-        R.append([id, F[id]['n'], t.get(1), t.get(2), c])
+        R.append([id, F[id]['n'], t['1'], t.get('2'), c])
     return {'maj': max(c[4] or '' for c in p['annexes']['candidats']), 'recents': len(recents), 'candidats': sorted(C, key=cle), 'autres': sorted(autres, key=cle), 'calendrier': red['calendrier'],
             'resultats2022': sorted(R, key=cle), 'colonnes': red['comptes']['2022']['colonnes'], 'source_comptes': red['comptes']['2022']['source']}
 
@@ -570,7 +570,7 @@ def groupes_des_partis(F, V):
     G = {g[0] for x in V.values() for s in x.get('groupes', []) for g in s if g[0] in F}
     for id, f in F.items():
         if f['t'] == 'parti' and (P := FAMILLES.get(nom_national(f['n']))):
-            L = sorted((g for g in G if any(norm(F[g]['n']).removeprefix('groupe ').startswith(p) for p in P)), key=lambda g: F[g].get('s', ''), reverse=True)
+            L = sorted((g for g in G if any(norm(F[g]['n']).removeprefix('groupe ').startswith(p) for p in P)), key=lambda g: (F[g].get('s', ''), g), reverse=True)
             if L: f['gpv'] = [[g, F[g]['n'], F[g].get('s', '')] for g in L]
     for g in G: F[g]['gpv'] = [[g, F[g]['n'], F[g].get('s', '')]]
 

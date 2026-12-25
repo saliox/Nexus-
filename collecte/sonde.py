@@ -57,63 +57,71 @@ def liens(h, motif):
     except Exception as e: return repr(e)[:100]
     L = [[u, propre(html.unescape(re.sub('<[^>]+>', ' ', x)))[:140]] for u, x in re.findall(r'(?s)<a\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>', t)]
     return [x for x in L if re.search(motif, x[0] + ' ' + x[1], re.I) and len(x[1]) > 25][:7]
-import tarfile
 def dep(u, d=240): return telecharger(u, essais=1, delai=d)
-DR = 'https://data.drees.solidarites-sante.gouv.fr/api/explore/v2.1/catalog/datasets/'
-from campagnes import lignes_xlsx
-def feuilles(b, mots=''):
-    z = zipfile.ZipFile(io.BytesIO(b)); n = re.findall(r'<sheet [^>]*name="([^"]+)"', z.read('xl/workbook.xml').decode()); ch = [html.unescape(re.sub('<[^>]+>', '', m)) for m in re.findall(r'(?s)<si>(.*?)</si>', z.read('xl/sharedStrings.xml').decode())]; o = {}
-    for i, t in enumerate(n):
-        if mots and not re.search(mots, t, re.I): continue
-        x = z.read('xl/worksheets/sheet%d.xml' % (i + 1)).decode(); R = re.findall(r'(?s)<row [^>]*>(.*?)</row>', x); o[t] = [len(R), [[(ch[int(v)] if ty == 's' else v)[:60] for ty, v in re.findall(r'<c [^>]*?(?:t="(\w+)")?[^>]*><v>([^<]*)</v>', re.sub(r'<f[^>]*>.*?</f>|<f[^>]*/>', '', r))][:12] for r in R[:14]]]
-    return [n, o]
+def court(x, n=5): return {k: (list(v.items())[:n] if isinstance(v, dict) else v[:n] if isinstance(v, list) else v) for k, v in x.items()}
+
+
+@essai
+def c_medecins():
+    import medecins; r = medecins.collecter(None); c = r.annexes['cache']; return [r.notes, str(court(c))[:2600], c['C'].get('61006'), c['C'].get('75056')]
+
+
+@essai
+def c_impots():
+    import impots_locaux as m; r = m.collecter(None); c = r.annexes['cache']; return [r.notes, c['M'], c['C'].get('61006'), c['C'].get('14258'), len(json.dumps(c))]
+
+
+@essai
+def c_pest():
+    import pesticides as m; r = m.collecter(None); c = r.annexes['cache']; return [r.notes, c['total'], c['classes'][c['ans'][-1]], c['classes'][c['ans'][0]], c['fonctions'], c['substances'][:12], c['deps'].get('61'), len(json.dumps(c))]
+
+
+@essai
+def c_prox():
+    import proximite as m; r = m.collecter(None); c = r.annexes['cache']; return [r.notes, list(c['P'].items())[:4], sum(v[0] for v in c['P'].values()), c['G'].get('61006'), c['P'].get('61|argentan')]
+
+
+@essai
+def c_votes():
+    import votes_passes as m; r = m.collecter(None); c = r.annexes['cache']; return [r.notes, {s: [x['N'][:5], x['fr'][:5], x['C'].get('61006')] for s, x in c['X'].items()}, len(json.dumps(c))]
+
+
+@essai
+def c_nom():
+    import nominations as m; r = m.collecter(None); c = r.annexes['cache']; K = sorted(c['C'].items(), key=lambda x: x[1][0]); return [r.notes, len(c['C']), len(c['D']), Counter(v[0][:4] for v in c['D'].values()), Counter(v[0][:4] for v in c['C'].values()), K[:4], K[-6:], random_(list(c['D'].values()), 45), len(json.dumps(c))]
+def random_(L, n):
+    import random; random.seed(3); return random.sample(L, min(n, len(L)))
+
+
+@essai
+def c_sages():
+    import sages as m; r = m.collecter(); return [r.notes, [x[:6] for x in r.annexes['membres']][:14], [x[:6] for x in r.annexes['membres'] if not x[4]][:8], Counter(x[4] for x in r.annexes['membres'])]
+
+
+@essai
+def c_voisins():
+    import voisins as m; r = m.collecter(None); c = r.annexes['cache']; return [r.notes, {k: [x['an'], x['V']['FR'].get(x['an']), x['V'].get('EU27_2020', {}).get(x['an']), len(x['V'])] for k, x in c['X'].items()}]
 
 
 @essai
 def prison():
-    b = dep('https://www.justice.gouv.fr/sites/default/files/2026-10/STMF_2026_10_1.xlsx'); n, o = feuilles(b, 'xxxxx'); k = [x for x in n]; return [k, feuilles(b, 'etab|densit|occup|établ|_1$|T1$|^1')[1]]
-
-
-@essai
-def mensuel():
-    B = 'https://www.justice.gouv.fr/documentation/etudes-et-statistiques'; return tenter({k: (lambda u=u: [x for x in liens(u, 'détenu|incarc|mensuel|densit|occup')]) for k, u in {'p': B, 'l': B + '/infos-rapides-justice-liste-tous-numeros', 'm': B + '/statistiques-mensuelles-population-detenue-ecrouee', 'm2': B + '/mesure-lincarceration', 'm3': B + '/statistique-mensuelle-personnes-ecrouees-detenues-france'}.items()})
-
-
-@essai
-def apl():
-    a = j(DR + '530_l-accessibilite-potentielle-localisee-apl/attachments')['attachments']; L = [x['href'] for x in a if 'generalist' in x['href']]; b = dep(L[0]); return [L, len(b), feuilles(b, '20|note|lisez|desc')]
-
-
-@essai
-def eurostat():
-    def e(q):
-        code, q = q.split('?'); x = j('https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/%s?format=JSON&lang=FR&geo=FR&geo=EU27_2020&%s&sinceTimePeriod=2014' % (code, q)); return [x['label'][:80], [[i, s, list(x['dimension'][i]['category']['label'].items())[:9]] for i, s in zip(x['id'], x['size']) if s > 1 and i != 'time'], len(x['value']), list(x['value'].values())[-3:], list(x['dimension']['time']['category']['index'])[-1:]]
-    return tenter({k: (lambda q=q: e(q)) for k, q in {'asile': 'migr_asyappctza?citizen=EXT_EU27_2020&applicant=FRST&sex=T&age=TOTAL', 'asile1000': 'tps00191?', 'sejour': 'migr_resfirst?reason=TOTAL&citizen=TOTAL&duration=TOTAL&unit=PER', 'etrangers': 'migr_pop1ctz?citizen=TOTAL&citizen=FOR&sex=T&age=TOTAL&unit=NR', 'nes': 'migr_pop3ctb?c_birth=FOR&c_birth=TOTAL&sex=T&age=TOTAL&unit=NR', 'policiers': 'crim_just_job?isco08=OC5412&sex=T&unit=P_HTHAB', 'juges': 'crim_just_job?isco08=PRISJ&sex=T&unit=P_HTHAB', 'juges2': 'crim_just_job?isco08=OC2612A&sex=T&unit=P_HTHAB', 'medecins': 'hlth_rs_prs2?unit=P_HTHAB&wstatus=PRACT&med_spec=PHYS', 'lits': 'hlth_rs_bds1?unit=P_HTHAB&facility=HBEDT&hlthcare=TOTAL', 'pauvrete': 'ilc_li02?statinfo=MED_EI&unit=PC&rskpovth=A_60&sex=T&age=TOTAL', 'ecart': 'sdg_05_20?nace_r2=B-S_X_O', 'elec': 'nrg_pc_204?siec=E7000&nrg_cons=KWH2500-4999&unit=KWH&tax=I_TAX&currency=EUR', 'ges': 'sdg_13_10?', 'renouv': 'nrg_ind_ren?nrg_bal=REN&unit=PC', 'educ': 'gov_10a_exp?sector=S13&na_item=TE&unit=PC_GDP&cofog99=GF09', 'sante': 'gov_10a_exp?sector=S13&na_item=TE&unit=PC_GDP&cofog99=GF07', 'defense': 'gov_10a_exp?sector=S13&na_item=TE&unit=PC_GDP&cofog99=GF02', 'vieillesse': 'gov_10a_exp?sector=S13&na_item=TE&unit=PC_GDP&cofog99=GF1002', 'smic': 'earn_mw_cur?currency=EUR', 'logement': 'ilc_lvho07a?incgrp=TOTAL&sex=T&age=TOTAL', 'prixlog': 'prc_hpi_a?purchase=TOTAL&unit=I15_A_AVG', 'decrochage': 'edat_lfse_14?sex=T&wstatus=POP&age=Y18-24', 'retraite': 'lfsi_dwl_a?sex=T', 'route': 'sdg_11_40?unit=RT', 'emploi': 'lfsi_emp_a?indic_em=EMP_LFS&sex=T&age=Y20-64&unit=PC_POP', 'jeunes': 'une_rt_a?sex=T&age=Y15-24&unit=PC_ACT', 'femmesv': 'crim_hom_soff?', 'natalite': 'demo_find?indic_de=TOTFERRT', 'bio': 'org_cropar?crops=UAAXK0000&agprdmet=TOTAL&unit=PC_UAA'}.items()})
-
-
-@essai
-def jo():
-    z = tarfile.open(fileobj=io.BytesIO(dep('https://echanges.dila.gouv.fr/OPENDATA/JORF/JORF_20261223-220122.tar.gz'))); o, N = [], Counter()
-    for m in z:
-        if '/article/' in m.name and m.name.endswith('.xml'):
-            s = z.extractfile(m).read().decode('utf-8', 'replace'); t = re.search(r'<TITRE_TXT[^>]*>([^<]*)', s); t = t.group(1) if t else ''; k = 'cab' if re.search(r'(?:nomination|cessation|fin de fonctions)[^<]{0,60}cabinet', t) else 'dec' if re.match('Décret', t) and re.search(r'nomination|cessation|fin de fonctions', t) else ''
-            N[k] += 1
-            if k: c = re.search(r'(?s)<BLOC_TEXTUEL>(.*?)</BLOC_TEXTUEL>', s); o.append([k, t[:200], re.search('cid="([^"]+)"', s).group(1), re.sub(r'\s+', ' ', re.sub('<[^>]+>', ' ', c.group(1) if c else ''))[:420]])
-    return [N, [x for x in o if x[0] == 'cab'][:5], [x for x in o if x[0] == 'dec'][:12]]
+    from tableur import Classeur; w = Classeur(dep('https://www.justice.gouv.fr/sites/default/files/2026-10/STMF_2026_10_1.xlsx')); return {n: [[str(c)[:44] for c in l[:11] if c] for l in list(w.lignes(n))[:7]] for n in w.noms() if n.startswith('t_') or n == 'Sommaire'}
 
 
 @essai
 def acpr():
     B = 'https://acpr.banque-france.fr'; L = []
-    for p in range(1, 9):
-        try: L += [u for u in re.findall(r'<loc>([^<]+)', texte(dep(B + '/sitemaps/acpr/sitemap.xml?page=%d' % p))) if 'sanction' in u and '/fr/' in u]
-        except Exception as e: L.append(repr(e)[:80]); break
-    r = texte(dep(B + '/fr/reglementation/recueil-des-sanctions')); return [len(L), L[:6], L[-6:], liens(B + '/fr/reglementation/recueil-des-sanctions', 'décision|sanction|société'), len(r)]
+    for p in (1, 2, 3, 4):
+        try: L += re.findall(r'<loc>([^<]+)', texte(dep(B + '/sitemaps/acpr/sitemap.xml?page=%d' % p)))
+        except Exception: break
+    c = sorted({u for u in L if '/fr/communiques-de-presse/' in u and 'sanction' in u}); d = sorted({u for u in L if 'decision-de-la-commission-des-sanctions' in u and '/fr/' in u}); return [len(L), len(c), len(d), [u[-90:] for u in d[-8:]], art0(c[0])[:1500], art0(c[1])[:900]]
+def art0(h):
+    t = re.sub(r'(?s)<(script|style|nav|footer|aside|svg|header)\b.*?</\1>', ' ', texte(dep(h))); return re.sub(r'\s+', ' ', html.unescape(re.sub('<[^>]+>', ' ', t[max(0, t.find('<h1')):])))
 
 
 @essai
-def geo():
-    return tenter({'g': lambda: len(dep('https://files.georisques.fr/GASPAR/gaspar.zip', 60)), 'dg': lambda: [[r['title'], r['url']] for r in j('https://www.data.gouv.fr/api/1/datasets/675ccaefca9ad114f7b02f30/')['resources']][:4]})
+def agf():
+    f = '/tmp/x.pdf'; open(f, 'wb').write(dep('https://www.agfpn.fr/pdfs/rapport-agfpn-2025-vf.pdf')); t = re.sub(r'[ ]{3,}', '   ', subprocess.run(['pdftotext', '-layout', f, '-'], capture_output=True, text=True).stdout); L = t.splitlines(); return [l[:190] for l in L if re.search(r'^\s*(CFDT|CGT|CGT.FO|CFTC|CFE.CGC|UNSA|SOLIDAIRES|MEDEF|LES ENTREPRENEURS|U2P|FNSEA|UDES|FESAC|TOTAL)\b.*\d', l)][:60]
 
 
 def lancer(g):

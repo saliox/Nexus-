@@ -18,7 +18,7 @@
 - Enquêtes et fuites de documents : `redaction/fuites.json`, six fiches.
 - Autorités : concurrence avec les recours, AMF, CNIL, conventions judiciaires. Comptes de campagne par élu.
 - Sondages : commanditaire, noms ajoutés ou retirés entre deux vagues, mises au point officielles.
-- 185 dossiers rédigés, dont tous les ministres jugés par la Cour de justice de la République (`collection: cjr`). Les affaires sont en haut de la fiche de chaque personne, parti ou entreprise, avec l'étape exacte et la réponse.
+- 193 dossiers rédigés, dont tous les ministres jugés par la Cour de justice de la République (`collection: cjr`). Les affaires sont en haut de la fiche de chaque personne, parti ou entreprise, avec l'étape exacte et la réponse.
 - Contenu des déclarations d'intérêts (892 élus et ministres reconnus), actions déclarées dans 36 grandes sociétés.
 - Élus locaux : 34 845 maires, 4 049 conseillers départementaux, 1 749 conseillers régionaux, 1 224 responsables d'intercommunalité.
 - Réserve parlementaire de 2013 à 2017, bénéficiaire par bénéficiaire. Questions des députés depuis 2022 (43 455) et textes identiques. Présence en commission depuis 2022.
@@ -41,7 +41,7 @@
 
 ## En cours
 
-- Affaires visant des responsables politiques : 129 dossiers citant une personne, publiés avec l'accord du propriétaire. Le 23 décembre 2026, il a aussi donné un accord général pour les suivantes, « du moment que c'est sourcé et vérifié ». Chaque nouvelle affaire lui est signalée. L'accord au cas par cas reste nécessaire pour un policier ou un gendarme.
+- Affaires visant des responsables politiques : 133 dossiers citant une personne, publiés avec l'accord du propriétaire. Le 23 décembre 2026, il a aussi donné un accord général pour les suivantes, « du moment que c'est sourcé et vérifié ». Chaque nouvelle affaire lui est signalée. L'accord au cas par cas reste nécessaire pour un policier ou un gendarme.
 - Programmes et votes : ajouter les programmes de 2027 quand ils seront publiés, avec les mêmes sujets pour tous.
 - Collecte du 24 décembre : le site du Sénat a mis trop de temps à répondre (votes, cadeaux) et l'AMF aussi. La dernière version valide reste en ligne ; à revoir le 25.
 - Mise à jour planifiée : la première exécution « schedule » de GitHub date du 24 décembre 2026 à 16 h 39 UTC, très en retard sur l'heure prévue. La tâche essaie toutes les heures de 3 h 23 à 13 h 23 UTC et s'arrête si le relevé du jour existe. À vérifier : `gh run list --event schedule`.
@@ -57,7 +57,7 @@
 6. Dossiers du 24 décembre à revérifier d'ici fin janvier : appels éventuels (Hassan, Placé, Guerriau, Chalus, Bridey, Casino, SIEAM, Yves Rocher, TotalEnergies), jugement de Vincent Bolloré, enquêtes Lang, Bagayoko, Szpiner, Dati 2025, panthéonisations, 13-Novembre. Sondages de l'Élysée (jugement du 21 janvier 2022) : chercher l'arrêt d'appel avant d'écrire. Thierry Solère : suite à trouver.
 7. Dossiers de la quatrième version du 24 décembre à revérifier : pourvoi de Didier Robert, appels de Sébastien Delogu et de Jean-Christophe Lagarde, procès de François Asselineau et de l'incendie de Wintzenheim (25 janvier au 10 février 2027), enquêtes sur Christian Estrosi et Éric Ciotti, Damien Abad, Kick, Altice.
 8. Dossiers du 25 décembre à revérifier : enquêtes (fuites vers le RN, groupe Identité et démocratie, Chenu, Beaurain, Vassal, Morano, Fedorova, Moudenc), jugement d'Hubert Falco sur la métropole, arrêt de la rue d'Aubagne, appels de Marie-France Lorho, Karl Olive, Nathalie Elimas, Yves Foulon, Esther Benbassa, pourvois éventuels de Laetitia Avia, Marc-Étienne Lansade, Jean-Pierre Bechter et Jean-Christophe Cambadélis. Vincent Bolloré : jugement le 25 mars 2027. Gaël Perdriau : décision le 30 décembre 2026.
-9. Affaires repérées sans source lisible : Kader Arif (Cour de justice de la République, 2022), Michel Mercier, Jean-Paul Huchon, Jean-Pierre Kucheida, association Dialogue franco-russe, Business France (Muriel Pénicaud), AZF, prothèses PIP, Orpea. À écrire quand une source accessible confirme la dernière étape. Alain Carignon a obtenu une réhabilitation judiciaire : ne pas rédiger.
+9. Affaires repérées sans source lisible : Kader Arif (Cour de justice de la République, 2022), Jean Tiberi (définitif, 2014 ou 2015), Gaston Flosse, Helvet Immo (BNP Paribas), Wildenstein, Valeurs actuelles, Thierry Solère, Jean-Paul Huchon, Jean-Pierre Kucheida, association Dialogue franco-russe, Business France (Muriel Pénicaud), AZF, prothèses PIP, Orpea. À écrire quand une source accessible confirme la dernière étape. Alain Carignon a obtenu une réhabilitation judiciaire : ne pas rédiger.
 4. Avis de la HATVP sur les passages du public au privé : la recherche du site refuse la lecture automatique (403).
 5. DGCCRF : le site refuse la lecture automatique (403). Demander un accès ou un jeu de données ouvert.
 6. Épingler les actions GitHub par empreinte : lecture des dépôts `actions/*` refusée depuis l'espace de travail.

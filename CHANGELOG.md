@@ -9,7 +9,7 @@
 - Niches fiscales : chaque avantage d'impôt, son coût prévu et son effet sur l'environnement selon le gouvernement.
 - La France jugée en Europe : tous les arrêts de la Cour européenne des droits de l'homme, droit par droit, sans nom de particulier.
 - Qui sont nos élus : âge, métier, part des femmes et expérience, assemblée par assemblée et groupe par groupe.
-- 39 nouveaux dossiers, soit 185 au total. Huit se terminent sans condamnation (relaxes, non-lieu, classements, prescription), à droite, à gauche, au centre et au Rassemblement national.
+- 47 nouveaux dossiers, soit 193 au total. Neuf se terminent sans condamnation (relaxes, non-lieu, classements, prescription), à droite, à gauche, au centre et au Rassemblement national.
 - Mises à jour : date du jugement de Vincent Bolloré, nouveaux messages attribués à Jordan Bardella, demande de remise en liberté de Gaël Perdriau, démission d'Ary Chalus, second procès d'Hubert Falco.
 
 ## 24 décembre 2026, quatrième version

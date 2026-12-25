@@ -57,10 +57,16 @@ def liens(h, motif):
     except Exception as e: return repr(e)[:100]
     L = [[u, propre(html.unescape(re.sub('<[^>]+>', ' ', x)))[:140]] for u, x in re.findall(r'(?s)<a\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>', t)]
     return [x for x in L if re.search(motif, x[0] + ' ' + x[1], re.I) and len(x[1]) > 25][:7]
-import html, subprocess
+def wiki(page, motif, n=5, large=900):
+    """Paragraphes d'un article qui parlent de l'affaire, avec les adresses citées : sert seulement à trouver les sources à lire."""
+    x = j('https://fr.wikipedia.org/w/api.php?action=parse&prop=wikitext&redirects=1&format=json&page=' + Q(page)); t = x['parse']['wikitext']['*']; out = []
+    for p in t.split('\n'):
+        if re.search(motif, p, re.I) and len(p) > 80:
+            u = re.findall(r'(?:url|lire en ligne)\s*=\s*(https?://[^\s|}\]]+)', p) + re.findall(r'\[(https?://[^\s\]]+)', p); s = re.sub(r'<ref[^>]*/>|<ref.*?</ref>', '', p); s = re.sub(r'\{\{[^{}]*\}\}', '', s); out.append([propre(re.sub(r"\[\[(?:[^|\]]*\|)?([^\]]*)\]\]|'''?", r'\1', s))[:large], u[:6]])
+    return out[:n]
 
-U = {'jois': 'https://gomet.net/maryse-joissains-condamnee-cassation/', 'jois2': 'https://www.liberation.fr/politique/aix-en-provence-de-maire-en-fille-20210924_3D5TQFZO55ABLOTHXGHCGRP2FY/', 'jois3': 'https://www.francebleu.fr/infos/faits-divers-justice/maryse-joissains-demissionne-de-ses-fonctions-a-la-ville-d-aix-en-provence-et-a-la-metropole-1637159986', 'flo1': 'https://la1ere.francetvinfo.fr/polynesie/affaire-de-la-citerne-5-ans-d-ineligibilite-pour-gaston-flosse-901778.html', 'flo2': 'https://la1ere.francetvinfo.fr/polynesie/tahiti/affaire-haddad-flosse-close-apres-11-ans-procedure-773091.html', 'flo3': 'https://ladepeche.pf/2023/01/06/affaire-haddad-flosse-cest-reparti-pour-un-tour/', 'flo4': 'https://www.liberation.fr/politiques/2014/09/06/grace-refusee-pour-flosse-qui-quitte-le-pouvoir_1094814', 'flo5': 'https://www.lepoint.fr/justice/gaston-flosse-condamne-a-5-ans-d-ineligibilite-11-12-2020-2405239_2386.php', 'va1': 'https://www.liberation.fr/societe/police-justice/valeurs-actuelles-condamne-pour-injure-raciste-pour-son-dessin-de-daniele-obono-en-esclave-20210929_QDJFVWF5S5E4REOSKKBXWMW4ZA', 'va2': 'https://www.mediapart.fr/journal/france/290921/valeurs-actuelles-condamne-pour-injure-raciste-contre-daniele-obono', 'tuv1': 'https://france3-regions.francetvinfo.fr/provence-alpes-cote-d-azur/scandale-des-protheses-pip-la-cour-d-appel-d-aix-en-provence-confirme-la-responsabilite-de-la-societe-tuv-1952095.html', 'tuv2': 'https://www.franceinter.fr/societe/scandale-des-protheses-pip-11-ans-apres-la-cour-d-appel-de-paris-condamne-l-organisme-certificateur-tuv', 'helv': 'https://www.quechoisir.org/actualite-prets-toxiques-en-francs-suisses-helvet-immo-condamnation-record-pour-bnp-paribas-n76327/', 'erika': 'https://www.justice.gouv.fr/actualites/actualite/proces-erika', 'tib': 'https://www.liberation.fr/politiques/2013/03/14/jean-tiberi-a-depose-son-pourvoi-en-cassation_888540', 'eck': 'https://www.francebleu.fr/infos/faits-divers-justice/deraillement-d-un-tgv-a-eckwersheim-en-alsace-le-proces-aura-lieu-au-printemps-2024-4014781', 'jmlp': 'https://www.francetvinfo.fr/politique/jean-marie-le-pen/mort-de-jean-marie-le-pen-on-a-liste-ses-nombreuses-condamnations-par-la-justice_2811103.html', 'perp1': 'https://www.liberation.fr/politique/a-perpignan-louis-aliot-force-par-la-justice-de-debaptiser-son-esplanade-rendant-hommage-a-une-figure-de-loas-20250204_7QJZS6PCHFGUJGD7PZSKVPCFTM/', 'eck2': 'https://www.francetvinfo.fr/faits-divers/accident/deraillement-d-un-tgv-en-alsace/accident-du-tgv-est-en-2015-l-avocat-d-une-quarantaine-de-parties-civiles-satisfait-du-jugement_6830138.html', 'eck3': 'https://www.ici.fr/grand-est/alsace-cea/strasbourg/dix-ans-apres-l-accident-de-tgv-a-eckwersheim-les-lecons-tirees-par-la-sncf-1121600', 'va3': 'https://www.liberation.fr/societe/police-justice/valeurs-actuelles-condamne-pour-injure-raciste-pour-son-dessin-de-daniele-obono-en-esclave-20210929_QDJFVWF5S5E4REOSKKBXWMW4ZA/', 'jois4': 'https://www.huffingtonpost.fr/2018/07/18/maryse-joissains-masini-la-maire-daix-en-provence-condamnee-en-premiere-instance_a_23484345/', 'tibj': 'https://www.lemonde.fr/politique/article/2013/03/12/faux-electeurs-16-ans-d-affaire-pour-le-couple-tiberi_1846735_823448.html', 'sncf': 'https://www.lemonde.fr/police-justice/article/2018/01/31/la-sncf-condamnee-en-appel-pour-discrimination-envers-des-cheminots-marocains_5249818_1653578.html', 'lyon': 'https://france3-regions.francetvinfo.fr/auvergne-rhone-alpes/rhone/lyon/michel-merciere-ex-president-du-departement-rhone-condamne-a-18-mois-de-prison-avec-sursis-et-20-000-euros-d-amende-2918982.html'}
-L = {'t_bret': 'https://www.franceinfo.fr/faits-divers/accident/accident-de-train-a-bretigny-sur-orge/', 't_eck': 'https://www.franceinfo.fr/faits-divers/accident/deraillement-d-un-tgv-en-alsace/', 't_pip': 'https://www.franceinfo.fr/sante/affaires/affaire-des-protheses-mammaires-pip/', 't_azf': 'https://www.franceinfo.fr/faits-divers/justice-proces/proces-azf/', 't_helv': 'https://www.quechoisir.org/recherche-t1/?q=helvet+immo', 't_lub': 'https://www.franceinfo.fr/faits-divers/incendie/incendie-d-un-site-seveso-a-rouen/', 't_flo': 'https://www.franceinfo.fr/politique/gaston-flosse/', 't_mercier': 'https://www.publicsenat.fr/actualites/politique/emplois-fictifs-michel-mercier-condamne', 't_med': 'https://www.franceinfo.fr/economie/medias/', 't_sp': 'https://www.franceinfo.fr/faits-divers/justice-proces/3.html', 't_corr': 'https://www.franceinfo.fr/politique/affaire/3.html', 't_ps': 'https://www.franceinfo.fr/politique/ps/2.html', 't_lfi': 'https://www.franceinfo.fr/politique/la-france-insoumise/2.html', 't_lr': 'https://www.franceinfo.fr/politique/les-republicains/2.html', 't_ens': 'https://www.franceinfo.fr/politique/la-republique-en-marche/', 'jac': 'https://www.franceinfo.fr/politique/front-national/'}
+
+U = {'aub_app': 'https://www.franceinfo.fr/faits-divers/effondrement-d-immeubles-a-marseille/effondrements-de-la-rue-d-aubagne-le-parquet-de-marseille-fait-appel-vers-un-nouveau-proces-pour-15-des-16-prevenus_7391008.html', 'aub_jug': 'https://www.franceinfo.fr/faits-divers/effondrement-d-immeubles-a-marseille/proces-de-la-rue-d-aubagne-prison-ferme-pour-trois-proprietaires_7362750.html', 'aub_req': 'https://www.franceinfo.fr/faits-divers/effondrement-d-immeubles-a-marseille/proces-des-effondrements-de-la-rue-d-aubagne-trois-ans-de-prison-ferme-requis-contre-un-ex-adjoint-du-maire-de-marseille_6951083.html', 'arc': 'https://lcp.fr/actualites/insultes-menaces-et-camera-discrete-le-derapage-filme-du-maire-d-arcachon-une-enquete', 'faux': 'https://www.franceinfo.fr/politique/jordan-bardella/ecrits-antisemites-attribues-a-jordan-bardella-le-parquet-de-paris-ouvre-une-enquete-pour-faux-et-usage-de-faux-apres-une-plainte-du-president-du-rn_8310981.html', 'bard': 'https://www.franceinfo.fr/politique/jordan-bardella/propos-antisemites-attribues-a-jordan-bardella/jordan-bardella-continue-de-contester-formellement-les-accusations-de-mediapart-sur-des-ecrits-antisemites-et-assure-n-avoir-jamais-doute-de-sa-strategie-de-defense_8307975.html'}
 
 
 def art(h):
@@ -74,26 +80,9 @@ def art(h):
 
 
 
-
-def liens(h):
-    try:
-        b = telecharger(h, essais=1, delai=60); b = gzip.decompress(b) if b[:2] == b'\x1f\x8b' else b
-        G = {}
-        for u, t in re.findall(r'(?s)<a [^>]*href="([^"#?]+(?:_\d+\.html|/[^"]*-n\d+/?))"[^>]*>(.*?)</a>', texte(b)):
-            x = propre(html.unescape(re.sub('<[^>]+>', ' ', t)))
-            if len(x) > 25: G.setdefault(u, x[:190])
-        return list(G.items())[:60] or texte(b)[:300]
-    except Exception as e: return repr(e)[:120]
-
-
 @essai
 def textes():
     with ThreadPoolExecutor(6) as x: return dict(zip(U, x.map(art, U.values())))
-
-
-@essai
-def listes():
-    with ThreadPoolExecutor(6) as x: return dict(zip(L, x.map(liens, L.values())))
 
 
 def lancer(g):

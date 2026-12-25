@@ -12,7 +12,7 @@ clair = lambda s: propre(unescape(re.sub('<[^>]+>', ' ', s)))
 def lire(t):
     """[[nom, début, fin, nommé le, par qui, précisions, adresse]…]"""
     out = []
-    for a in re.findall(r'(?s)<article data-date-prise-fonction.*?</article>\s*(?=<article data-date|</div>|$)', t):
+    for a in t.split('<article data-date-prise-fonction')[1:]:
         n = re.search(r'(?s)class="title"[^>]*data-nom="([^"]*)" data-prenom="([^"]*)"', a); h = re.search(r'href="(/membres/[^"]+)"', a)
         if not n: continue
         F = [clair(x) for x in re.findall(r'(?s)<div class="field field--name-field-texte[^>]*>(.*?)</div>', a)]; tout = ' '.join(F); D = [iso(x) for x in re.findall(r'\d{1,2}(?:\s?er)? [a-zéûô]+ \d{4}', re.sub(r'(\d) er', r'\1er', next((x for x in F if x.startswith('En fonction')), '')))]

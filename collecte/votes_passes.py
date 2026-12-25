@@ -1,5 +1,5 @@
 """Présidentielles depuis 2002 et européennes récentes, commune par commune, à partir des résultats par bureau de vote. Scrutins passés : le fichier (2,4 Go) est lu au fil de l'eau, une seule fois."""
-import time
+import re, time
 from collections import defaultdict
 from datetime import date
 from urllib.request import Request, urlopen
@@ -11,7 +11,14 @@ SOURCE = {'titre': 'Données des élections agrégées, par bureau de vote', 'ed
 VERSION, MINI = 1, 30000
 
 
-def voulu(k): return ('_pres_' in k and k[:4] < '2022') or ('_euro_' in k and k[:4] >= '2009')
+ACCENTS = {'Francois': 'François', 'Melenchon': 'Mélenchon', 'Segolene': 'Ségolène', 'Megret': 'Mégret', 'Chevenement': 'Chevènement', 'Besancenot': 'Besancenot', 'Helene': 'Hélène', 'Gerard': 'Gérard', 'Bove': 'Bové', 'Noel': 'Noël', 'Mamere': 'Mamère', 'Frederic': 'Frédéric', 'Philippe': 'Philippe', 'Francois-Xavier': 'François-Xavier'}
+# nom court des principales listes européennes, telles qu'elles étaient présentées aux électeurs
+LISTES = {'2019': {'PRENEZ LE POUVOIR': 'Rassemblement national', 'RENAISSANCE': 'Renaissance (LREM, MoDem)', 'EUROPE ÉCOLOGIE': 'Europe Écologie Les Verts', 'UNION DROITE-CENTRE': 'Les Républicains', 'LA FRANCE INSOUMISE': 'La France insoumise', 'ENVIE D\'EUROPE': 'Parti socialiste, Place publique'},
+          '2024': {'La FRANCE REVIENT': 'Rassemblement national', "BESOIN D'EUROPE": 'Renaissance (Besoin d’Europe)', 'REVEIL EUR': 'Parti socialiste, Place publique', 'LFI - UP': 'La France insoumise', "LA DROITE POUR FAIRE ENTENDRE LA VOIX DE LA FRANCE EN EUROPE": 'Les Républicains', 'EUROPE ÉCOLOGIE': 'Les Écologistes', 'LA FRANCE FIERE': 'Reconquête'}}
+
+
+def voulu(k): return ('_pres_' in k and k[:4] < '2022') or k in ('2019_euro_t1', '2024_euro_t1')
+def nom(prenom, n): return re.sub(r'\b(le|la|de) (?=[A-ZÉ])', lambda m: m[1].capitalize() + ' ' if m[1] != 'de' else 'de ', ' '.join(ACCENTS.get(x, x) for x in f'{propre(prenom).title()} {titre_nom(propre(n))}'.split()))
 
 
 def lire(flux):
@@ -21,7 +28,7 @@ def lire(flux):
         k = l[:l.find(b';')]
         if k not in garde: garde[k] = voulu(k.decode())
         if not garde[k]: continue
-        c = l.decode('utf-8', 'replace').rstrip('\r\n').split(';'); s = k.decode(); n = f'{propre(c[pr]).title()} {titre_nom(propre(c[no]))}'.strip() if '_pres_' in s else propre(c[la] or c[te] or c[nu])
+        c = l.decode('utf-8', 'replace').rstrip('\r\n').split(';'); s = k.decode(); n = nom(c[pr], c[no]) if '_pres_' in s else (lambda x: LISTES.get(s[:4], {}).get(x, x))(propre(c[la] or c[te] or c[nu]))
         try: v = int(float(c[iv] or 0))
         except ValueError: continue
         if n: V.setdefault(s, {}).setdefault(c[ic].zfill(5), defaultdict(int))[n] += v

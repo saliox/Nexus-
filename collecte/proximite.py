@@ -13,15 +13,17 @@ VERSION, JOURS = 1, 7
 
 def police(L):
     """{(département, nom normalisé): [policiers municipaux, agents de surveillance de la voie publique, gardes champêtres]} et total national publié."""
-    out, tot, k = {}, None, None
+    out, tot, k, n = {}, None, None, None
     for l in L:
-        l = [propre(str(x)) for x in l]; j = ' '.join(l).lower()
-        if k is None and 'nom département' in j: k = True; continue
-        if 'TOTAL NATIONAL' in l[:3]: tot = [int(float(x.replace(' ', '').replace(',', '.'))) for x in l[4:7]]; continue
-        if not k or len(l) < 8 or not re.fullmatch(r'\d[\dAB]\d?|\d', l[0]): continue
-        try: v = [int(float(x or 0)) for x in l[5:8]]
+        l = [propre(str(x)) for x in l]
+        if k is None:  # les colonnes sont repérées par leur titre : la mise en page change d'une année à l'autre
+            i = next((i for i, x in enumerate(l) if x.lower().startswith('nombre d’agents de police') or x.lower().startswith("nombre d'agents de police")), None)
+            if i: k, n = i, next(i for i, x in enumerate(l) if x.lower().startswith('nom des communes'))
+            continue
+        try: v = [int(float((x or '0').replace(' ', '').replace(',', '.'))) for x in l[k:k + 3]]
         except ValueError: continue
-        out[l[0].zfill(2), norm(l[2])] = v
+        if l[0] == 'TOTAL NATIONAL': tot = v
+        elif re.fullmatch(r'\d{1,3}|2[AB]', l[0]) and l[n]: out[l[0].zfill(2), norm(re.sub(r'\(.*', '', l[n]))] = v
     return out, tot
 
 

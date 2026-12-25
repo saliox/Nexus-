@@ -1,5 +1,5 @@
 {
- "verifie_le": "2026-12-23",
+ "verifie_le": "2026-12-25",
  "relu": false,
  "accord_editeur": "2026-12-23",
  "formations": [
@@ -43,6 +43,12 @@
    "s": [
     1
    ]
+  },
+  {
+   "t": "Il est en prison depuis septembre 2026. Il a formé un pourvoi devant la Cour de cassation.",
+   "s": [
+    5
+   ]
   }
  ],
  "chronologie": [
@@ -65,6 +71,13 @@
    "t": "La cour d’appel de Lyon confirme la culpabilité.",
    "s": [
     1
+   ]
+  },
+  {
+   "d": "2026-12-30",
+   "t": "Décision attendue sur sa demande de remise en liberté.",
+   "s": [
+    5
    ]
   }
  ],
@@ -133,6 +146,16 @@
    "primaire": false,
    "lecture": "extrait consulté",
    "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 5,
+   "titre": "La demande de remise en liberté de Gaël Perdriau mise en délibéré au 30 décembre",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/faits-divers/justice-proces/chantage-a-la-sextape-a-saint-etienne-la-demande-de-remise-en-liberte-de-gael-perdriau-mise-en-delibere-au-30-decembre_8328891.html",
+   "date": "2026-12-14",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
   }
  ],
  "preuve": "Recoupé par des sources indépendantes"

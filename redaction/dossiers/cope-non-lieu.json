@@ -1,0 +1,129 @@
+{
+ "verifie_le": "2026-12-25",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "UMP et Les Républicains"
+ ],
+ "titre": "Pénalités de campagne payées par l’UMP : non-lieu pour Jean-François Copé et Catherine Vautrin",
+ "domaine": "Financement politique",
+ "date": "2015-09-08",
+ "accroche": "L’enquête sur l’argent versé à la place de Nicolas Sarkozy s’est terminée sans procès.",
+ "procedure": "Non-lieu",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "Les juges ont abandonné les poursuites contre l’ancien président de l’UMP et contre l’ancienne trésorière du parti.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "L’UMP avait payé à la place de Nicolas Sarkozy la pénalité due pour ses dépenses de campagne de 2012.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "La pénalité s’élevait à 363 615 €. Le candidat devait aussi rendre 153 000 € d’avance.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Jean-François Copé et Catherine Vautrin avaient été mis en examen pour abus de confiance. Nicolas Sarkozy était témoin assisté.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Dans l’affaire Bygmalion, qui est différente, Jean-François Copé a été entendu comme témoin assisté en 2016 et n’a pas été mis en examen.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2013-10",
+   "t": "L’UMP règle les sommes.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2015-09-08",
+   "t": "Non-lieu général.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2016-02-08",
+   "t": "Audition dans l’affaire Bygmalion, sans mise en examen.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA917",
+   "nom": "Jean-François Copé",
+   "role": "Ancien président de l’UMP, maire de Meaux.",
+   "etape": "non-lieu",
+   "type": "personne"
+  },
+  {
+   "id": "an-PA267797",
+   "nom": "Catherine Vautrin",
+   "role": "Ancienne trésorière de l’UMP.",
+   "etape": "non-lieu",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "L’avocat de Jean-François Copé",
+   "t": "Juge la décision parfaitement juste.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "de": "Jean-François Copé",
+   "t": "Dit qu’on avait voulu faire de lui un coupable idéal.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "limites": [
+  "La décision des juges est citée d’après la presse. Les sources hésitent entre le 7 et le 8 septembre.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "La justice prononce un non-lieu dans l’affaire des frais de campagne de Sarkozy",
+   "editeur": "Le Figaro (AFP, Reuters)",
+   "url": "https://www.lefigaro.fr/actualite-france/2015/09/09/01016-20150909ARTFIG00125-la-justice-prononce-un-non-lieu-dans-l-affaire-des-frais-de-campagne-de-sarkozy.php",
+   "date": "2015-09-09",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  },
+  {
+   "n": 2,
+   "titre": "Affaire Bygmalion : Copé échappe à la mise en examen",
+   "editeur": "Le Figaro",
+   "url": "https://www.lefigaro.fr/politique/le-scan/coulisses/2016/02/08/25006-20160208ARTFIG00349-affaire-bygmalion-cope-echappe-a-la-mise-en-examen-et-exulte.php",
+   "date": "2016-02-08",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  }
+ ]
+}

@@ -1,0 +1,120 @@
+{
+ "verifie_le": "2026-12-25",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "La France insoumise"
+ ],
+ "titre": "Éric Coquerel : une enquête classée sans suite, une nouvelle plainte en 2024",
+ "domaine": "Vie politique",
+ "date": "2024-06-24",
+ "accroche": "Le parquet n’a pas trouvé assez d’éléments. La plaignante a demandé un juge d’instruction.",
+ "procedure": "Classement sans suite, nouvelle plainte déposée",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "Le parquet de Paris a classé en 2023 l’enquête pour harcèlement et agression sexuels qui visait le député LFI, parce que l’infraction n’était pas assez établie.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "En juin 2024, la plaignante a déposé une nouvelle plainte, pour obtenir la désignation d’un juge.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Les faits dénoncés remontent à une soirée de 2014.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Selon son avocate, le parquet général a confirmé le classement.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2022-07",
+   "t": "Plainte et ouverture de l’enquête.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2023-02-20",
+   "t": "Classement sans suite.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2024-06-21",
+   "t": "Nouvelle plainte, avec constitution de partie civile.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA721202",
+   "nom": "Éric Coquerel",
+   "role": "Député de Seine-Saint-Denis.",
+   "etape": "classement sans suite",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Éric Coquerel",
+   "t": "A toujours contesté les accusations. Son avocate juge la nouvelle plainte sans portée.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "de": "La plaignante",
+   "t": "Veut aller au bout de la procédure et espère une enquête approfondie.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "limites": [
+  "Un classement ne dit pas que la plaignante a menti.",
+  "La suite donnée à la plainte de 2024 n’a pas été retrouvée.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "L’enquête visant Éric Coquerel classée sans suite",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/politique/la-france-insoumise/l-enquete-visant-le-depute-lfi-eric-coquerel-pour-harcelement-et-agression-sexuels-classee-sans-suite-annonce-le-parquet-de-paris_5669843.html",
+   "date": "2023-02-20",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  },
+  {
+   "n": 2,
+   "titre": "Une militante porte plainte avec constitution de partie civile contre Éric Coquerel",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/faits-divers/justice-proces/la-militante-sophie-tisser-porte-plainte-avec-constitution-de-partie-civile-pour-agression-et-harcelement-sexuels-contre-eric-coquerel_6623364.html",
+   "date": "2024-06-24",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  }
+ ]
+}

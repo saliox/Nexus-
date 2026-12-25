@@ -1,0 +1,134 @@
+{
+ "verifie_le": "2026-12-25",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "titre": "Effondrements de la rue d’Aubagne à Marseille : huit morts, dix condamnations en première instance",
+ "domaine": "Sécurité des bâtiments",
+ "date": "2026-12-11",
+ "accroche": "Le procès en appel s’est tenu fin 2026. L’arrêt est attendu.",
+ "procedure": "Procès en appel, arrêt attendu",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "Des immeubles se sont effondrés le 5 novembre 2018 dans le centre de Marseille. Huit habitants sont morts.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "En juillet 2025, le tribunal a condamné dix personnes et en a relaxé six. Un second procès s’est ouvert fin 2026, après l’appel du parquet.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Julien Ruas, adjoint au maire chargé des immeubles dangereux, a été condamné à deux ans de prison avec sursis et cinq ans d’interdiction d’exercer une fonction publique. En appel, l’avocat général demande deux ans de prison ferme.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Un expert, qui avait visité l’immeuble peu avant le drame, a été condamné à la même peine de prison avec sursis.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Trois propriétaires ont été condamnés à de la prison, dont une partie ferme sous bracelet.",
+   "s": [
+    1,
+    3
+   ]
+  },
+  {
+   "t": "Le bailleur social Marseille Habitat a été relaxé. Le parquet a aussi fait appel sur ce point.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2018-11-05",
+   "t": "Effondrement des immeubles.",
+   "s": [
+    2,
+    3
+   ]
+  },
+  {
+   "d": "2025-07-07",
+   "t": "Jugement du tribunal de Marseille.",
+   "s": [
+    1,
+    3
+   ]
+  },
+  {
+   "d": "2025-07-21",
+   "t": "Le parquet fait appel.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-12-11",
+   "t": "Peines demandées en appel.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-julien-ruas",
+   "nom": "Julien Ruas",
+   "role": "Ancien adjoint au maire de Marseille. Rejugé en appel.",
+   "etape": "condamnation non définitive",
+   "type": "personne"
+  }
+ ],
+ "reponses": [],
+ "limites": [
+  "La date de l’arrêt d’appel n’a pas été retrouvée.",
+  "Les propriétaires et l’expert ne sont pas nommés ici : ils n’exercent pas de fonction publique.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Le parquet de Marseille fait appel, vers un nouveau procès",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/faits-divers/effondrement-d-immeubles-a-marseille/effondrements-de-la-rue-d-aubagne-le-parquet-de-marseille-fait-appel-vers-un-nouveau-proces-pour-15-des-16-prevenus_7391008.html",
+   "date": "2025-07-21",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  },
+  {
+   "n": 2,
+   "titre": "Procès en appel : jusqu’à trois ans de prison ferme requis",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/faits-divers/immeubles-effondres-a-marseille/proces-en-appel-des-effondrements-de-la-rue-d-aubagne-jusqu-a-trois-ans-de-prison-ferme-requis-contre-les-prevenus_8325363.html",
+   "date": "2026-12-11",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  },
+  {
+   "n": 3,
+   "titre": "Procès de la rue d’Aubagne : prison ferme pour trois propriétaires",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/faits-divers/effondrement-d-immeubles-a-marseille/proces-de-la-rue-d-aubagne-prison-ferme-pour-trois-proprietaires_7362750.html",
+   "date": "2025-07-07",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  }
+ ]
+}

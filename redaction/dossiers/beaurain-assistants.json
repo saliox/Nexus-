@@ -1,0 +1,99 @@
+{
+ "verifie_le": "2026-12-25",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "Rassemblement national"
+ ],
+ "titre": "José Beaurain : une enquête sur l’argent de ses assistants parlementaires",
+ "domaine": "Corruption et probité",
+ "date": "2026-10-27",
+ "accroche": "Il est soupçonné d’avoir réclamé une partie de leurs primes. Il nie.",
+ "procedure": "Enquête en cours",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "Le procureur de Laon a ouvert une enquête pour détournement de fonds publics qui vise José Beaurain, député RN de l’Aisne.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Il n’est pas mis en examen.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Il est soupçonné d’avoir demandé à ses assistants de lui rendre en espèces la moitié de leurs primes, et d’avoir fait des achats personnels avec son enveloppe de député.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "La présidente de l’Assemblée a aussi saisi le déontologue, après un article du Canard enchaîné.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Selon Radio France, le parti l’a investi en 2024 et en 2026 malgré des alertes internes.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2026-08",
+   "t": "Un signalement parvient au parquet.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-10-27",
+   "t": "Radio France révèle l’enquête.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA793158",
+   "nom": "José Beaurain",
+   "role": "Député de l’Aisne. Présumé innocent.",
+   "etape": "enquête",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "José Beaurain",
+   "t": "Nie les accusations. Il a porté plainte en diffamation contre Le Canard enchaîné.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Une enquête ne dit pas que les faits sont établis.",
+  "Les conclusions du déontologue n’ont pas été retrouvées.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Le député RN José Beaurain visé par une enquête pour détournement de fonds publics",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/politique/front-national/info-radio-france-le-depute-rn-jose-beaurain-vise-par-une-enquete-pour-detournement-de-fonds-publics_8254816.html",
+   "date": "2026-10-27",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  }
+ ]
+}

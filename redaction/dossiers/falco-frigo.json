@@ -1,5 +1,5 @@
 {
- "verifie_le": "2026-12-24",
+ "verifie_le": "2026-12-25",
  "relu": false,
  "accord_editeur": "2026-12-23",
  "formations": [
@@ -30,6 +30,12 @@
    "t": "Il avait perdu ses mandats locaux avant la fin des recours, à cause de cette application immédiate.",
    "s": [
     1
+   ]
+  },
+  {
+   "t": "Il a été jugé en décembre 2026 dans une autre affaire, sur l’embauche d’un proche à la métropole de Toulon. Le jugement est attendu.",
+   "s": [
+    2
    ]
   }
  ],
@@ -67,6 +73,16 @@
    "primaire": false,
    "lecture": "extrait consulté",
    "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 2,
+   "titre": "15 mois de prison avec sursis requis contre Hubert Falco",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/faits-divers/justice-proces/detournement-de-fonds-publics-15-mois-de-prison-avec-sursis-et-trois-ans-de-peine-d-ineligibilite-requis-contre-l-ancien-maire-de-toulon-hubert-falco_8335212.html",
+   "date": "2026-12-18",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
   }
  ]
 }

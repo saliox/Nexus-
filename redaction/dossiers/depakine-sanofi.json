@@ -1,0 +1,208 @@
+{
+ "verifie_le": "2026-12-25",
+ "relu": false,
+ "titre": "Dépakine : Sanofi et l’État jugés responsables d’un défaut d’information",
+ "domaine": "Santé",
+ "date": "2026-05-07",
+ "accroche": "Des milliers d’enfants atteints. Plusieurs décisions civiles, une enquête pénale toujours ouverte.",
+ "procedure": "Mises en examen en 2020 ; condamnations civiles et administratives, recours en cours",
+ "preuve": "Source primaire consultée",
+ "resume": [
+  {
+   "t": "Ce médicament contre l’épilepsie peut provoquer des malformations et des troubles du développement chez l’enfant, quand la mère le prend enceinte. Plusieurs juges ont estimé que Sanofi et l’État n’avaient pas assez prévenu.",
+   "s": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "t": "Sanofi et l’Agence du médicament sont mis en examen depuis 2020, notamment pour homicides involontaires.",
+   "s": [
+    4,
+    5
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Selon les autorités de santé, entre 2 150 et 4 100 enfants auraient des malformations, et entre 16 600 et 30 400 des troubles du développement.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "t": "En 2022, le tribunal de Nanterre a condamné Sanofi à verser 450 000 € à une famille.",
+   "s": [
+    6
+   ]
+  },
+  {
+   "t": "La même année, le tribunal de Paris a accepté l’action de groupe des victimes et retenu une faute de Sanofi, qui a fait appel.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "t": "En 2024, le tribunal de Paris a condamné Sanofi à verser près de 285 000 € à une mère et à ses deux enfants.",
+   "s": [
+    7
+   ]
+  },
+  {
+   "t": "En janvier 2025, la cour administrative d’appel de Paris a condamné l’État dans quatre dossiers. En mai 2026, le Conseil d’État a confirmé que l’agence publique avait commis une faute : la notice ne donnait pas aux patientes les risques connus.",
+   "s": [
+    1,
+    3
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "1967",
+   "t": "Mise en vente du médicament.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2020-11-09",
+   "t": "L’Agence du médicament annonce sa mise en examen.",
+   "s": [
+    5
+   ]
+  },
+  {
+   "d": "2022-01-05",
+   "t": "L’action de groupe est acceptée.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2025-01-14",
+   "t": "L’État est condamné en appel.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-05-07",
+   "t": "Décision du Conseil d’État.",
+   "s": [
+    3
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-sanofi",
+   "nom": "Sanofi",
+   "role": "Fabricant. Présumé innocent sur le plan pénal.",
+   "etape": "mise en examen",
+   "type": "organisation"
+  },
+  {
+   "id": "siren-180036113",
+   "nom": "Agence nationale de sécurité du médicament et des produits de santé",
+   "role": "Agence publique chargée du contrôle. Présumée innocente sur le plan pénal.",
+   "etape": "mise en examen",
+   "type": "institution"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Sanofi",
+   "t": "A fait appel de la décision de 2022 et demandé une nouvelle expertise dans l’enquête pénale.",
+   "s": [
+    2,
+    4
+   ]
+  },
+  {
+   "de": "L’Agence du médicament",
+   "t": "Dit mesurer la souffrance des victimes et vouloir répondre à la justice.",
+   "s": [
+    5
+   ]
+  }
+ ],
+ "limites": [
+  "Seule une partie de la décision du Conseil d’État a pu être lue : le montant final des indemnités n’est pas repris ici.",
+  "L’issue de l’appel sur l’action de groupe n’a pas été retrouvée.",
+  "Il ne faut jamais arrêter ce traitement sans avis médical.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Affaire de la Dépakine : quelle est la responsabilité de l’État ?",
+   "editeur": "Le Club des juristes",
+   "url": "https://www.leclubdesjuristes.com/societe/affaire-de-la-depakine-quelle-est-la-responsabilite-de-letat-8990/",
+   "date": "2025-01-28",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  },
+  {
+   "n": 2,
+   "titre": "Le tribunal de Paris juge Sanofi responsable d’un manque de vigilance et d’information",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/sante/grossesse/depakine/affaire-de-la-depakine-le-tribunal-de-paris-juge-sanofi-responsable-d-un-manque-de-vigilance-et-d-information-sur-les-risques-du-medicament_4905085.html",
+   "date": "2022-01-05",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  },
+  {
+   "n": 3,
+   "titre": "Conseil d’État, 7 mai 2026, n° 502487",
+   "editeur": "Conseil d’État, texte publié par Dalloz",
+   "url": "https://www.dalloz-actualite.fr/document/ce-7-mai-2026-n-502487",
+   "date": "2026-05-07",
+   "primaire": true,
+   "lecture": "extrait lu",
+   "consulte_le": "2026-12-25"
+  },
+  {
+   "n": 4,
+   "titre": "Dépakine : comprendre l’affaire",
+   "editeur": "Handicap.fr (AFP)",
+   "url": "https://informations.handicap.fr/a-sanofi-juge-en-faute-comprendre-affaire-depakine-32131.php",
+   "date": "2022-01-05",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  },
+  {
+   "n": 5,
+   "titre": "L’Agence du médicament annonce sa mise en examen",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/sante/grossesse/depakine/scandale-de-la-depakine-l-agence-nationale-de-securite-du-medicament-annonce-sa-mise-en-examen-pour-homicides-involontaires_4175049.html",
+   "date": "2020-11-09",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  },
+  {
+   "n": 6,
+   "titre": "Sanofi condamné à indemniser une famille à hauteur de 450 000 euros",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/sante/grossesse/depakine/affaire-de-la-depakine-sanofi-condamne-a-indemniser-une-famille-a-hauteur-de-450-000-euros-pour-manque-d-informations-sur-la-notice_5138155.html",
+   "date": "2022-05-14",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  },
+  {
+   "n": 7,
+   "titre": "Sanofi condamné : « Une très grande victoire »",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/sante/grossesse/depakine/sanofi-condamne-dans-l-affaire-depakine-une-tres-grande-victoire-dans-ce-combat-d-une-rudesse-extraordinaire-salue-la-lanceuse-d-alerte-marine-martin_6773560.html",
+   "date": "2024-09-10",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  }
+ ]
+}

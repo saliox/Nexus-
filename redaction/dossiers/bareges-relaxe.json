@@ -1,0 +1,99 @@
+{
+ "verifie_le": "2026-12-25",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "UMP et Les Républicains"
+ ],
+ "titre": "Montauban : Brigitte Barèges relaxée en appel",
+ "domaine": "Corruption et probité",
+ "date": "2021-12-20",
+ "accroche": "Condamnée puis relaxée. Elle a retrouvé sa mairie.",
+ "procedure": "Relaxe définitive",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "La cour d’appel de Toulouse a relaxé Brigitte Barèges, poursuivie pour détournement de fonds publics. Le parquet n’a pas fait de recours : la relaxe est définitive.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "En février 2021, le tribunal l’avait condamnée à cinq ans d’inéligibilité, applicables tout de suite. Elle avait perdu ses mandats.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Elle était accusée d’avoir fait payer sa communication politique par la mairie.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "La cour d’appel a jugé trop fragiles les déclarations de deux anciens collaborateurs.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2021-02-09",
+   "t": "Condamnation en première instance.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2021-12-14",
+   "t": "Relaxe en appel.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2021-12-20",
+   "t": "Le parquet renonce à un recours.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA267561",
+   "nom": "Brigitte Barèges",
+   "role": "Maire de Montauban, ancienne députée.",
+   "etape": "relaxe",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Brigitte Barèges",
+   "t": "Avait gardé une impression favorable de l’audience d’appel.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "L’arrêt n’a pas été lu directement.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Brigitte Barèges relaxée : pas de pourvoi en cassation du parquet",
+   "editeur": "La Dépêche",
+   "url": "https://www.ladepeche.fr/2021/12/20/brigitte-bareges-relaxee-pas-de-pourvoi-en-cassation-du-parquet-10004738.php",
+   "date": "2021-12-20",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  }
+ ]
+}

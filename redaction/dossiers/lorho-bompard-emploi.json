@@ -1,0 +1,157 @@
+{
+ "verifie_le": "2026-12-25",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "Rassemblement national",
+  "Ligue du Sud"
+ ],
+ "titre": "Marie-France Lorho et Yann Bompard condamnés en première instance pour un emploi fictif",
+ "domaine": "Corruption et probité",
+ "date": "2026-01-26",
+ "accroche": "Cinq ans d’inéligibilité pour la députée et pour l’ancien maire d’Orange. Ils font appel.",
+ "procedure": "Condamnation en première instance, appel annoncé",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "Le tribunal de Marseille a condamné la députée RN Marie-France Lorho et Yann Bompard, alors maire d’Orange, à 18 mois de prison avec sursis et cinq ans d’inéligibilité, applicables tout de suite.",
+   "s": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "t": "Ils ont fait appel : la condamnation n’est pas définitive.",
+   "s": [
+    3
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Yann Bompard était payé comme assistant parlementaire de la députée. Le tribunal a jugé qu’il ne faisait plus ce travail depuis qu’il était maire.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "t": "Ils doivent rembourser ensemble près de 75 000 € à l’Assemblée nationale.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "t": "La députée a aussi été condamnée pour avoir fait pression sur un témoin.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Yann Bompard a perdu son mandat de maire. Marie-France Lorho reste députée tant que la condamnation n’est pas définitive.",
+   "s": [
+    4,
+    5
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2025-12",
+   "t": "Procès à Marseille.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-01-26",
+   "t": "Jugement.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "d": "2026-03-13",
+   "t": "Le tribunal administratif confirme que Yann Bompard n’est plus maire.",
+   "s": [
+    4
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA721932",
+   "nom": "Marie-France Lorho",
+   "role": "Députée du Vaucluse. Appel en cours.",
+   "etape": "condamnation non définitive",
+   "type": "personne"
+  },
+  {
+   "id": "nom-yann-bompard",
+   "nom": "Yann Bompard",
+   "role": "Ancien maire d’Orange, Ligue du Sud. Appel en cours.",
+   "etape": "condamnation non définitive",
+   "type": "personne"
+  }
+ ],
+ "reponses": [],
+ "limites": [
+  "Les sources lues donnent des montants différents pour l’amende de Yann Bompard et pour la durée des faits.",
+  "La date du procès en appel n’a pas été retrouvée.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Yann Bompard et Marie-France Lorho condamnés à cinq ans d’inéligibilité",
+   "editeur": "ICI Vaucluse",
+   "url": "https://www.francebleu.fr/infos/faits-divers-justice/le-maire-d-orange-condamne-a-cinq-ans-d-ineligibilite-pour-detournement-de-fonds-publics-1357827",
+   "date": "2026-01-26",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  },
+  {
+   "n": 2,
+   "titre": "Emploi fictif : le maire d’Orange démis de ses fonctions",
+   "editeur": "L’Humanité",
+   "url": "https://www.humanite.fr/politique/rassemblement-national/le-maire-dextreme-droite-dorange-yann-bompard-condamne-a-cinq-ans-dineligibilite",
+   "date": "2026-01-28",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  },
+  {
+   "n": 3,
+   "titre": "Yann Bompard et Marie-France Lorho font appel",
+   "editeur": "Le Dauphiné libéré",
+   "url": "https://www.ledauphine.com/faits-divers-justice/2026/02/04/detournements-de-fonds-publics-yann-bompard-et-marie-france-lorho-font-appel",
+   "date": "2026-02-04",
+   "primaire": false,
+   "lecture": "extrait lu",
+   "consulte_le": "2026-12-25"
+  },
+  {
+   "n": 4,
+   "titre": "Yann Bompard perd à nouveau son siège de maire",
+   "editeur": "France 3 Provence-Alpes",
+   "url": "https://france3-regions.franceinfo.fr/provence-alpes-cote-d-azur/vaucluse/avignon/yann-bompard-perd-a-nouveau-son-siege-de-maire-son-pere-jacques-brigue-un-sixieme-mandat-3315426.html",
+   "date": "2026-03-13",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  },
+  {
+   "n": 5,
+   "titre": "Décision nº 505689, qui rappelle la règle pour les parlementaires",
+   "editeur": "Conseil d’État",
+   "url": "https://conseil-etat.fr/Media/actualites/documents/2025/octobre-2025/505689.pdf",
+   "date": "2025-10-17",
+   "primaire": true,
+   "lecture": "extrait lu",
+   "consulte_le": "2026-12-25"
+  }
+ ]
+}

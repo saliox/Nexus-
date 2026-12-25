@@ -1,0 +1,202 @@
+{
+ "verifie_le": "2026-12-25",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "Rassemblement national"
+ ],
+ "titre": "Fuites du ministère de l’Intérieur : une information judiciaire et une perquisition au siège du RN",
+ "domaine": "Vie politique",
+ "date": "2026-11-28",
+ "accroche": "Un préfet soupçonné, le siège du parti perquisitionné. Personne n’est mis en examen.",
+ "procedure": "Information judiciaire en cours",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "Une information judiciaire cherche à savoir si le Rassemblement national a reçu des informations secrètes sur des enquêtes qui le visent. Elles seraient parties du ministère de l’Intérieur.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Aucune mise en examen n’avait été prononcée fin novembre 2026.",
+   "s": [
+    1,
+    3
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "L’affaire est née d’une autre enquête, menée par le parquet européen. Pendant une perquisition, des éléments ont fait penser à des fuites.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Hugues Moutouh était secrétaire général du ministère de l’Intérieur d’avril 2025 à mai 2026. Il est soupçonné d’avoir participé à ces fuites.",
+   "s": [
+    1,
+    3
+   ]
+  },
+  {
+   "t": "Un courriel confidentiel du ministère a été retrouvé au domicile d’un proche de Marine Le Pen.",
+   "s": [
+    4,
+    5
+   ]
+  },
+  {
+   "t": "Le bureau et le domicile d’Ambroise de Rancourt, coordinateur du programme présidentiel du parti, ont aussi été perquisitionnés.",
+   "s": [
+    4
+   ]
+  },
+  {
+   "t": "Un procureur adjoint de Paris se trouvait au siège du parti pendant la perquisition. L’Inspection générale de la justice doit examiner ses liens éventuels avec le parti.",
+   "s": [
+    6
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2026-07-27",
+   "t": "Ouverture de l’information judiciaire à Paris.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "d": "2026-11-09",
+   "t": "Perquisition au siège du Rassemblement national.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "d": "2026-11-25",
+   "t": "Hugues Moutouh quitte ses fonctions de préfet, à sa demande.",
+   "s": [
+    3
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-hugues-moutouh",
+   "nom": "Hugues Moutouh",
+   "role": "Ancien secrétaire général du ministère de l’Intérieur, puis préfet. Présumé innocent, il n’est pas mis en examen.",
+   "etape": "information judiciaire",
+   "type": "personne"
+  },
+  {
+   "id": "nom-ambroise-de-rancourt",
+   "nom": "Ambroise de Rancourt",
+   "role": "Coordinateur du programme présidentiel du parti. Présumé innocent, il n’est pas mis en examen.",
+   "etape": "information judiciaire",
+   "type": "personne"
+  },
+  {
+   "id": "an-rattachement-rassemblement-national",
+   "nom": "Rassemblement national",
+   "role": "Siège perquisitionné. Aucune mise en examen.",
+   "etape": "information judiciaire",
+   "type": "parti"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Hugues Moutouh",
+   "t": "Nie avoir transmis des informations. Il se dit victime d’une opération politique.",
+   "s": [
+    3
+   ]
+  },
+  {
+   "de": "Jordan Bardella",
+   "t": "Affirme que personne au parti n’a reçu de telles fuites, à sa connaissance. Il juge étrange la date de la perquisition.",
+   "s": [
+    5
+   ]
+  },
+  {
+   "de": "Marine Le Pen",
+   "t": "Estime que la perquisition ne met pas en cause le parti.",
+   "s": [
+    4
+   ]
+  }
+ ],
+ "limites": [
+  "Une perquisition ne prouve pas une faute.",
+  "La suite depuis fin novembre 2026 n’a pas été vérifiée.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Ce que l’on sait des soupçons de fuites d’informations dont aurait bénéficié le RN",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/politique/front-national/perquisition-enquete-ouverte-prefet-mis-en-cause-ce-que-l-on-sait-des-soupcons-de-fuites-d-informations-dont-aurait-beneficie-le-rassemblement-national_8291804.html",
+   "date": "2026-11-20",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  },
+  {
+   "n": 2,
+   "titre": "Le siège du RN a été perquisitionné",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/politique/front-national/le-siege-du-rn-perquisitionne-dans-le-cadre-d-une-information-judiciaire-notamment-pour-violation-du-secret-de-l-enquete_8290280.html",
+   "date": "2026-11-19",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  },
+  {
+   "n": 3,
+   "titre": "Le préfet Hugues Moutouh démis de ses fonctions et remplacé",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/politique/front-national/enquete-sur-des-soupcons-de-fuites-vers-le-rn-hugues-moutouh-a-ete-officiellement-demis-de-ses-fonctions-remplace-par-le-prefet-pierre-ory_8299428.html",
+   "date": "2026-11-25",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  },
+  {
+   "n": 4,
+   "titre": "Le bureau et le domicile d’Ambroise de Rancourt perquisitionnés",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/politique/front-national/dans-l-affaire-des-fuites-au-profit-du-rn-le-bureau-et-le-domicile-d-ambroise-de-rancourt-coordinateur-du-programme-presidentiel-du-parti-ont-ete-perquisitionnes_8304285.html",
+   "date": "2026-11-28",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  },
+  {
+   "n": 5,
+   "titre": "Jordan Bardella affirme que personne au RN n’a bénéficié de fuites",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/politique/front-national/jordan-bardella-affirme-qu-a-sa-connaissance-personne-au-rn-n-a-beneficie-de-fuites-et-juge-etrange-le-timing-de-la-perquisition-du-siege-de-son-parti_8296713.html",
+   "date": "2026-11-23",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  },
+  {
+   "n": 6,
+   "titre": "Liens avec le RN : enquête ouverte sur un magistrat",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/politique/front-national/liens-avec-rn-enquete-ouverte-sur-un-magistrat_8300337.html",
+   "date": "2026-11-25",
+   "primaire": false,
+   "lecture": "extrait lu",
+   "consulte_le": "2026-12-25"
+  }
+ ]
+}

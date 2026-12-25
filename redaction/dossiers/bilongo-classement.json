@@ -1,0 +1,111 @@
+{
+ "verifie_le": "2026-12-25",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "La France insoumise"
+ ],
+ "titre": "Carlos Martens Bilongo : l’enquête pour fraude fiscale classée sans suite",
+ "domaine": "Fiscalité",
+ "date": "2025-01-03",
+ "accroche": "Aucune infraction, selon le parquet. La note à l’origine de l’enquête serait pleine d’erreurs.",
+ "procedure": "Classement sans suite",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "Le parquet de Nanterre a classé l’enquête qui visait le député LFI pour fraude fiscale et blanchiment, faute d’infraction.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Elle avait été ouverte en avril 2023 après un signalement de Tracfin, le service qui surveille l’argent suspect.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Il était soupçonné d’avoir caché un peu moins de 200 000 € entre 2018 et 2022.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "En octobre 2025, le média L’Informé a écrit que la note de Tracfin était truffée d’erreurs, et rédigée juste après un rapport du député critique envers les Émirats arabes unis.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2023-04",
+   "t": "Ouverture de l’enquête.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2025-01-03",
+   "t": "Classement sans suite.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2025-10-20",
+   "t": "L’Informé publie son enquête sur la note de Tracfin.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA795616",
+   "nom": "Carlos Martens Bilongo",
+   "role": "Député du Val-d’Oise.",
+   "etape": "classement sans suite",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Carlos Martens Bilongo",
+   "t": "Dit qu’on a voulu lui nuire en l’accusant à tort. Il parle d’une ingérence étrangère et demande des comptes au gouvernement.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "limites": [
+  "L’origine des erreurs attribuées à Tracfin n’est pas établie.",
+  "L’avis de classement n’a pas été lu directement : il est cité par la presse.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "L’enquête qui visait Carlos Martens Bilongo classée sans suite",
+   "editeur": "Le HuffPost (AFP)",
+   "url": "https://www.huffingtonpost.fr/politique/article/carlos-martens-bilongo-accuse-de-fraude-fiscale-voit-l-enquete-qui-le-visait-etre-classee-sans-suite_247581.html",
+   "date": "2025-03-17",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  },
+  {
+   "n": 2,
+   "titre": "Carlos Martens Bilongo a-t-il été victime d’un faux signalement à Tracfin ?",
+   "editeur": "20 Minutes (AFP)",
+   "url": "https://www.20minutes.fr/politique/4180632-20251021-depute-lfi-carlos-martens-bilongo-victime-cabale-faux-signalement-tracfin",
+   "date": "2025-10-21",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  }
+ ]
+}

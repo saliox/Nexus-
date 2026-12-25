@@ -5,11 +5,17 @@ import { SENS } from './affaires.js';
 
 /* ---------- par où commencer ---------- */
 const QUESTIONS = [
+  ['Aujourd’hui', [
+    ['Que s’est-il passé ces derniers jours ?', '#/nouveau', 'Affaires, votes, lois, sondages et sanctions des quinze derniers jours.']]],
   ['Là où tu habites', [
     ['Qui me représente ?', '#/commune', 'Écris le nom de ta commune : maire, député, sénateurs.'],
     ['L’eau du robinet est-elle conforme ?', '#/commune', 'Les contrôles officiels de l’année, commune par commune.'],
+    ['Combien vaut un logement ici ?', '#/commune', 'Le prix du m² des appartements et des maisons vendus.'],
+    ['Quelles écoles, quels médecins ?', '#/commune', 'Les écoles et leurs résultats, et vingt services comptés par l’Insee.'],
     ['Quels délits sont enregistrés ici ?', '#/commune', 'Les chiffres de la police et de la gendarmerie, avec leurs limites.']]],
   ['Un élu ou un candidat', [
+    ['Que possèdent les ministres ?', '#/ministres', 'Leurs biens et leurs dettes déclarés, et leurs réponses aux députés.'],
+    ['Qui sont nos élus ?', '#/portrait', 'Leur âge, leur métier, la part des femmes, leur expérience.'],
     ['Qui est mon député ? Que vote-t-il ?', '#/carte', 'Touche ton département, puis un nom.'],
     ['De quel parti vote-t-il le plus proche ?', '#/duel', 'Écris son nom : ses votes sont comparés à ceux de chaque parti.'],
     ['Quels intérêts a-t-il déclarés ?', '#/interets', 'Actions, autres métiers, fonctions dans des entreprises.'],
@@ -20,10 +26,12 @@ const QUESTIONS = [
     ['Comment ma commune a-t-elle voté ?', '#/commune', 'Présidentielle de 2022 et législatives de 2024.'],
     ['Qui a voté cette loi ?', '#/votes', 'Cherche un sujet : retraites, immigration, logement…'],
     ['Les votes suivent-ils les programmes ?', '#/programmes', 'Ce qui était écrit en 2024, à côté des votes depuis.'],
+    ['Cette loi est-elle vraiment appliquée ?', '#/application', 'Les décrets publiés, et ceux qui manquent encore.'],
     ['Comment passer une loi sans vote ?', '#/49-3', 'L’article 49.3, expliqué, avec chaque utilisation.'],
     ['Que permettent les lois de surveillance ?', '#/libertes', 'Treize lois depuis 2015, en phrases simples.']]],
   ['L’argent', [
     ['Où vont mes impôts ?', '#/depenses', 'Sur 1 000 € d’argent public, la part des retraites, de la santé, de l’école…'],
+    ['Que coûtent les niches fiscales ?', '#/niches', 'Chaque avantage d’impôt, avec son coût.'],
     ['Combien dépense ma commune ?', '#/commune', 'Budget, dette, impôts et logements sociaux.'],
     ['À quelles associations l’État donne-t-il ?', '#/subventions', 'Les plus aidées, ministère par ministère.'],
     ['Combien gagnent les mieux payés des agences publiques ?', '#/operateurs', 'Le total des dix plus hauts salaires de chaque agence.'],
@@ -33,6 +41,7 @@ const QUESTIONS = [
     ['Quelles entreprises font du lobbying ?', '#/entreprises', 'Leurs comptes, leurs dépenses de lobbying et les aides reçues.']]],
   ['La justice', [
     ['Quelles affaires concernent un parti ?', '#/dossiers', 'Choisis le parti dans la liste. Les relaxes y sont aussi.'],
+    ['La France respecte-t-elle les droits de l’homme ?', '#/cedh', 'Les arrêts de la Cour européenne, droit par droit.'],
     ['La corruption est-elle souvent jugée ?', '#/probite', 'Les chiffres officiels, et les peines.'],
     ['Que montrent les chiffres sur l’usage de la force ?', '#/force', 'Police, gendarmerie, médias et associations, côte à côte.'],
     ['Que veut dire « mise en examen » ?', '#/lexique', 'Les mots de la justice et du Parlement, en une phrase.']]],

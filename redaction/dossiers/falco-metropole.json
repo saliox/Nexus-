@@ -1,0 +1,109 @@
+{
+ "verifie_le": "2026-12-25",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "UMP et Les Républicains"
+ ],
+ "titre": "Toulon : Hubert Falco jugé pour l’embauche et les promotions d’un proche",
+ "domaine": "Corruption et probité",
+ "date": "2026-12-18",
+ "accroche": "Quinze mois de prison avec sursis demandés. Le jugement est attendu.",
+ "procedure": "Procès terminé, jugement attendu",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "L’ancien maire de Toulon a été jugé pour prise illégale d’intérêts et détournement de fonds publics. Le parquet a demandé 15 mois de prison avec sursis, 30 000 € d’amende et trois ans d’inéligibilité.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Il présidait la métropole de Toulon, où le fils de sa compagne avait été embauché comme chauffeur puis promu plusieurs fois.",
+   "s": [
+    2,
+    3
+   ]
+  },
+  {
+   "t": "Le parquet juge ces promotions injustifiées, à cause de nombreuses absences.",
+   "s": [
+    3
+   ]
+  },
+  {
+   "t": "Deux membres de sa famille par alliance ont été jugés avec lui.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2016",
+   "t": "Début des promotions contestées.",
+   "s": [
+    3
+   ]
+  },
+  {
+   "d": "2026-12-18",
+   "t": "Procès à Toulon.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA1275",
+   "nom": "Hubert Falco",
+   "role": "Ancien maire de Toulon et ancien ministre. Présumé innocent dans cette affaire.",
+   "etape": "renvoi devant un tribunal",
+   "type": "personne"
+  }
+ ],
+ "reponses": [],
+ "limites": [
+  "La défense d’Hubert Falco et la date du jugement n’ont pas été retrouvées.",
+  "Une demande du parquet n’est pas une condamnation. Il est déjà inéligible à cause d’une autre affaire, celle dite du « frigo ».",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "15 mois de prison avec sursis requis contre Hubert Falco",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/faits-divers/justice-proces/detournement-de-fonds-publics-15-mois-de-prison-avec-sursis-et-trois-ans-de-peine-d-ineligibilite-requis-contre-l-ancien-maire-de-toulon-hubert-falco_8335212.html",
+   "date": "2026-12-18",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  },
+  {
+   "n": 2,
+   "titre": "15 mois de prison avec sursis et trois ans d’inéligibilité requis contre Hubert Falco",
+   "editeur": "France 3 Côte d’Azur",
+   "url": "https://france3-regions.franceinfo.fr/provence-alpes-cote-d-azur/var/toulon/detournements-de-fonds-publics-15-mois-de-prison-avec-sursis-et-trois-ans-d-ineligibilite-requis-contre-hubert-falco-ex-maire-de-toulon-3468785.html",
+   "date": "2026-12-18",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  },
+  {
+   "n": 3,
+   "titre": "Hubert Falco de nouveau renvoyé devant la justice",
+   "editeur": "France 3 Côte d’Azur",
+   "url": "https://france3-regions.franceinfo.fr/provence-alpes-cote-d-azur/var/toulon/l-ancien-maire-de-toulon-hubert-falco-de-nouveau-renvoye-devant-la-justice-pour-detournements-de-fonds-publics-3446508.html",
+   "date": "2026-11-09",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  }
+ ]
+}

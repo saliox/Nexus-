@@ -1,5 +1,5 @@
 {
- "verifie_le": "2026-12-24",
+ "verifie_le": "2026-12-25",
  "relu": false,
  "accord_editeur": "2026-12-23",
  "formations": [
@@ -48,6 +48,12 @@
    "t": "Le signalement venait de la Haute Autorité pour la transparence de la vie publique.",
    "s": [
     1
+   ]
+  },
+  {
+   "t": "Il a quitté la présidence de la région en décembre 2026 à cause d’une autre condamnation, définitive, sur le financement de sa campagne de 2015.",
+   "s": [
+    2
    ]
   }
  ],
@@ -101,6 +107,16 @@
    "primaire": true,
    "lecture": "lu en entier",
    "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 2,
+   "titre": "Guadeloupe : inéligible, le président de région annonce sa démission",
+   "editeur": "Sud Radio (AFP)",
+   "url": "https://www.sudradio.fr/societe/guadeloupe-definitivement-declare-ineligible-le-president-de-region-contraint-de-quitter-ses-fonctions",
+   "date": "2026-12-16",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
   }
  ]
 }

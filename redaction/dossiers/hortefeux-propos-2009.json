@@ -1,0 +1,93 @@
+{
+ "verifie_le": "2026-12-25",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "UMP et Les Républicains"
+ ],
+ "titre": "Propos de 2009 : Brice Hortefeux relaxé définitivement",
+ "domaine": "Vie politique",
+ "date": "2012-11-27",
+ "accroche": "Condamné, puis relaxé en appel. Les juges ont tout de même parlé de propos méprisants.",
+ "procedure": "Relaxe définitive",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "La Cour de cassation a rendu définitive la relaxe de l’ancien ministre de l’Intérieur, poursuivi pour injure raciale après une vidéo tournée à l’université d’été de l’UMP.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Il plaisantait devant un jeune militant d’origine algérienne. En première instance, il avait été condamné à 750 € d’amende.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "La cour d’appel a estimé que les propos n’étaient pas publics : il ne pouvait donc pas s’agir du délit d’injure publique. Elle les a quand même jugés méprisants et outrageants.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2009-09",
+   "t": "Diffusion de la vidéo par Le Monde.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2011",
+   "t": "Relaxe en appel.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2012-11-27",
+   "t": "La Cour de cassation confirme.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA312975",
+   "nom": "Brice Hortefeux",
+   "role": "Ancien ministre de l’Intérieur, député européen.",
+   "etape": "relaxe",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Brice Hortefeux",
+   "t": "Se défend d’être raciste. Il a parlé de son pire souvenir politique.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "L’arrêt n’a pas été lu directement.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Racisme : Hortefeux définitivement relaxé",
+   "editeur": "Le Figaro (AFP)",
+   "url": "https://www.lefigaro.fr/flash-actu/2012/11/27/97001-20121127FILWWW00580-racisme-hortefeux-definitivement-relaxe.php",
+   "date": "2012-11-27",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  }
+ ]
+}

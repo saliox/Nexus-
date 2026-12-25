@@ -1,0 +1,100 @@
+{
+ "verifie_le": "2026-12-25",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "UMP et Les Républicains"
+ ],
+ "titre": "Message sur la Marche des fiertés : l’enquête sur Nadine Morano relancée",
+ "domaine": "Vie politique",
+ "date": "2026-12-16",
+ "accroche": "La cour d’appel annule un non-lieu et écarte son immunité de députée européenne.",
+ "procedure": "Information judiciaire en cours",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "La cour d’appel de Paris a annulé le non-lieu dont bénéficiait la députée européenne LR. Un juge doit reprendre l’enquête.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Son message, publié en 2018, s’en prenait à la Marche des fiertés avec une photo de deux hommes nus. Deux associations avaient porté plainte.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "L’enquête porte sur une injure publique et une provocation à la haine en raison de l’orientation sexuelle.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Un premier juge avait arrêté l’affaire en 2025, faute de réponse du Parlement européen sur l’immunité. La cour estime que le message n’a aucun lien avec son mandat.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2018-07-01",
+   "t": "Publication du message.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2025-10-01",
+   "t": "Non-lieu.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-12-16",
+   "t": "La cour d’appel annule le non-lieu.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA267553",
+   "nom": "Nadine Morano",
+   "role": "Députée européenne, ancienne ministre. Présumée innocente.",
+   "etape": "information judiciaire",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Stop homophobie, association plaignante",
+   "t": "Se félicite que l’enquête puisse reprendre.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "La réaction de Nadine Morano n’a pas été retrouvée.",
+  "Le contenu de l’arrêt est cité d’après l’association plaignante et une source judiciaire.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "La cour d’appel écarte l’immunité de Nadine Morano et relance l’instruction",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/politique/ump/nadine-morano/la-cour-d-appel-ecarte-l-immunite-parlementaire-de-nadine-morano-et-relance-l-instruction-dans-l-affaire-d-un-tweet-contre-la-marche-des-fiertes_8341178.html",
+   "date": "2026-12-23",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  }
+ ]
+}

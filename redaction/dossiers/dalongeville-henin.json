@@ -1,0 +1,104 @@
+{
+ "verifie_le": "2026-12-25",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "Parti socialiste"
+ ],
+ "titre": "Hénin-Beaumont : l’ancien maire socialiste Gérard Dalongeville condamné définitivement",
+ "domaine": "Corruption et probité",
+ "date": "2014-11-14",
+ "accroche": "Quatre ans de prison, dont trois ferme, pour détournement d’argent public.",
+ "procedure": "Condamnation définitive",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "L’ancien maire d’Hénin-Beaumont a retiré son appel. Sa condamnation à quatre ans de prison, dont trois ferme, à 50 000 € d’amende et à cinq ans d’inéligibilité est devenue définitive.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Il était poursuivi pour détournement de fonds publics, favoritisme et usage de faux, au préjudice de la commune qu’il a dirigée de 2001 à 2009.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Une dizaine d’autres personnes avaient aussi fait appel.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Il avait déjà passé près de neuf mois en détention provisoire.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2013-08-19",
+   "t": "Condamnation par le tribunal de Béthune.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "d": "2014-11-14",
+   "t": "Il renonce à son appel.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-gerard-dalongeville",
+   "nom": "Gérard Dalongeville",
+   "role": "Ancien maire d’Hénin-Beaumont.",
+   "etape": "condamnation définitive",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Gérard Dalongeville",
+   "t": "Affirmait que l’argent avait été détourné par un ancien adjoint au profit du PS. Il n’en a pas apporté la preuve au procès.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "L’issue de l’appel des autres personnes n’a pas été vérifiée.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Gérard Dalongeville, condamné, jette l’éponge",
+   "editeur": "20 Minutes (AFP)",
+   "url": "https://www.20minutes.fr/lille/1480787-20141114-ps-calais-gerard-dalongeville-condamne-jette-eponge",
+   "date": "2014-11-14",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  },
+  {
+   "n": 2,
+   "titre": "Gérard Dalongeville condamné à quatre ans de prison",
+   "editeur": "L’Express",
+   "url": "https://www.lexpress.fr/actualite/politique/gerard-dalongeville-condamne-a-quatre-ans-de-prison_1274317.html",
+   "date": "2013-08-19",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  }
+ ]
+}

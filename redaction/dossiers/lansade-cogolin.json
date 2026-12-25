@@ -1,0 +1,106 @@
+{
+ "verifie_le": "2026-12-25",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "Reconquête"
+ ],
+ "titre": "Cogolin : Marc-Étienne Lansade condamné en appel pour abus de faiblesse",
+ "domaine": "Corruption et probité",
+ "date": "2025-07-01",
+ "accroche": "Il a perdu son mandat de maire. Un malade lui avait signé une procuration à l’hôpital.",
+ "procedure": "Condamnation en appel, suite inconnue",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "La cour d’appel d’Aix-en-Provence a condamné le maire de Cogolin à 18 mois de prison avec sursis, 30 000 € d’amende et trois ans d’inéligibilité, applicables tout de suite.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Le préfet l’a démis de ses mandats le lendemain.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "En 2020, il s’était rendu à l’hôpital auprès d’un homme gravement malade, qui vendait une maison. Il lui avait fait signer une procuration et l’avait certifiée.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "La justice a estimé que l’état de santé du vendeur ne lui permettait pas de signer en connaissance de cause.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Il avait été élu en 2014 sous l’étiquette du Front national, réélu en 2020 sans parti, puis avait rejoint Reconquête en 2022.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2020-09-25",
+   "t": "Signature de la procuration à l’hôpital.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2025-07-01",
+   "t": "Condamnation en appel.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2025-07-02",
+   "t": "Il perd ses mandats.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-marc-etienne-lansade",
+   "nom": "Marc-Étienne Lansade",
+   "role": "Ancien maire de Cogolin.",
+   "etape": "condamnation non définitive",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Marc-Étienne Lansade",
+   "t": "N’a pas souhaité réagir.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Un recours éventuel devant la Cour de cassation n’a pas été retrouvé.",
+  "La source signale d’autres dossiers en cours, qui ne sont pas traités ici.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Démissionné d’office, Marc-Étienne Lansade n’est plus maire de Cogolin",
+   "editeur": "France 3 Côte d’Azur",
+   "url": "https://france3-regions.franceinfo.fr/provence-alpes-cote-d-azur/var/saint-tropez/demissionne-d-office-apres-une-condamnation-pour-abus-de-faiblesse-marc-etienne-lansade-n-est-plus-maire-de-cogolin-3184317.html",
+   "date": "2025-07-03",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  }
+ ]
+}

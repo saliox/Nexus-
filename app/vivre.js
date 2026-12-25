@@ -11,7 +11,7 @@ function habitants(P, N, T, X, d, src) {
     ${T ? `<h3>Pauvreté</h3><p><b>${pc(T)}</b> des habitants vivent sous le seuil de pauvreté.</p>${trio(T, D?.[2], F?.[2], pc, d)}` : ''}${N ? `<p class="note">Chiffres de ${X.ans[1]}. Le niveau de vie tient compte du nombre de personnes dans le logement. Le seuil de pauvreté vaut 60 % du niveau de vie du milieu, dans tout le pays.</p>` : ''}<p class="src">Source : ${src}</p></section>`;
 }
 
-const VENTES = 10; // en dessous, un prix médian ne veut rien dire
+const DVF = '<a href="https://www.data.gouv.fr/datasets/64998de5926530ebcecc7b15/" rel="noopener">Direction générale des finances publiques, statistiques des ventes immobilières</a>', VENTES = 10; // en dessous, un prix médian ne veut rien dire
 function logements(V, X, d, src) {
   const D = X.deps[d]?.[4] || [], F = X.france?.[4] || [], bloc = (t, i) => V[i] >= VENTES && V[i + 1] ? `<h3>${t}</h3><p><b>${eu(V[i + 1])} le m²</b>, d’après ${nb(V[i])} ventes.</p>${trio(V[i + 1], D[i + 1], F[i + 1], eu, d)}` : '';
   const c = bloc('Appartements', 0) + bloc('Maisons', 2); if (!c) return '';
@@ -39,6 +39,6 @@ function services(S, X, pop, src) {
 /** Rend les morceaux de page et les entrées du sommaire pour une commune. */
 export async function vivre(o, c, d) {
   const rien = () => null, [X, L] = await Promise.all([o.lire('communes-vie.json').catch(rien), o.lire(`communes/vie/${d}.json`).catch(rien)]), v = L?.[c]; if (!X || !v) return null;
-  const [sV, sP, sE] = await Promise.all([o.releve(['vie_locale']), o.releve(['ventes']), o.releve(['ecoles'])]), [P, N, T, S, V, E] = v, dd = d === '75' ? '' : d, pop = P?.at(-1);
-  return { vie: P ? habitants(P, N, T, X, dd, sV) : '', prix: V?.length ? logements(V, X, dd, sP || sV) : '', ecoles: ecoles(E || [], X, sE), services: S ? services(S, X, pop, sV) : '' };
+  const [sV, sE] = await Promise.all([o.releve(['vie_locale']), o.releve(['ecoles'])]), [P, N, T, S, V, E] = v, dd = d === '75' ? '' : d, pop = P?.at(-1);
+  return { vie: P ? habitants(P, N, T, X, dd, sV) : '', prix: V?.length ? logements(V, X, dd, DVF) : '', ecoles: ecoles(E || [], X, sE), services: S ? services(S, X, pop, sV) : '' };
 }

@@ -1,0 +1,132 @@
+{
+ "verifie_le": "2026-12-25",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "Parti socialiste"
+ ],
+ "titre": "Jean-Christophe Cambadélis condamné en appel pour ses frais de mandat",
+ "domaine": "Corruption et probité",
+ "date": "2025-05-20",
+ "accroche": "114 057 € d’argent public utilisés pour des dépenses personnelles.",
+ "procedure": "Condamnation en appel, suite inconnue",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "L’ancien premier secrétaire du Parti socialiste a été condamné en appel à huit mois de prison avec sursis pour avoir payé des dépenses personnelles avec ses frais de mandat de député.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "t": "En première instance, il avait aussi été condamné à 60 000 € d’amende, dont la moitié avec sursis, et à cinq ans d’inéligibilité.",
+   "s": [
+    1,
+    3
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "L’argent a servi à payer son loyer, ses impôts, un voyage en famille, sa cotisation au parti et une partie de sa campagne de 2017.",
+   "s": [
+    1,
+    3
+   ]
+  },
+  {
+   "t": "Le tribunal lui demandait de rendre encore un peu plus de 27 000 € à l’Assemblée.",
+   "s": [
+    1,
+    3
+   ]
+  },
+  {
+   "t": "En 2022, un juge avait refusé une peine négociée, qu’il trouvait trop faible.",
+   "s": [
+    1,
+    3
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2018",
+   "t": "Signalement de quinze parlementaires par la Haute Autorité pour la transparence.",
+   "s": [
+    1,
+    3
+   ]
+  },
+  {
+   "d": "2024-09-04",
+   "t": "Condamnation par le tribunal de Paris.",
+   "s": [
+    1,
+    3
+   ]
+  },
+  {
+   "d": "2025-05-20",
+   "t": "Condamnation en appel.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA719",
+   "nom": "Jean-Christophe Cambadélis",
+   "role": "Ancien député de Paris.",
+   "etape": "condamnation non définitive",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Son avocat",
+   "t": "Estimait que son client n’avait pas eu un procès équitable en première instance.",
+   "s": [
+    3
+   ]
+  }
+ ],
+ "limites": [
+  "L’arrêt d’appel n’a été lu qu’à travers un résumé : le montant de l’amende en appel n’est pas confirmé.",
+  "Un recours éventuel devant la Cour de cassation n’a pas été retrouvé.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Jean-Christophe Cambadélis condamné à huit mois de prison avec sursis",
+   "editeur": "Le Figaro (AFP)",
+   "url": "https://www.lefigaro.fr/actualite-france/l-ex-chef-du-ps-jean-christophe-cambadelis-condamne-a-8-mois-de-prison-avec-sursis-pour-detournement-de-frais-de-mandat-20240904",
+   "date": "2024-09-04",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  },
+  {
+   "n": 2,
+   "titre": "Jean-Christophe Cambadélis condamné en appel (résumé d’un article de Mediapart)",
+   "editeur": "Ground News",
+   "url": "https://ground.news/article/former-chief-of-ps-jean-christophe-cambadelis-convicted-for-embezzling-more-than-110-000-euros-of-personal-money-charges",
+   "date": "2025-05-27",
+   "primaire": false,
+   "lecture": "extrait lu",
+   "consulte_le": "2026-12-25"
+  },
+  {
+   "n": 3,
+   "titre": "Suspended jail term and fine for French MP",
+   "editeur": "The Connexion",
+   "url": "https://www.connexionfrance.com/news/suspended-jail-term-and-fine-for-french-mp-in-114000-expenses-fraud/677459",
+   "date": "2024-09-05",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  }
+ ]
+}

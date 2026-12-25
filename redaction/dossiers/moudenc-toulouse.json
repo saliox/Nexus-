@@ -1,0 +1,94 @@
+{
+ "verifie_le": "2026-12-25",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "Divers droite"
+ ],
+ "titre": "Toulouse : deux séries de plaintes visent Jean-Luc Moudenc",
+ "domaine": "Corruption et probité",
+ "date": "2025-10-01",
+ "accroche": "Une première enquête a été classée en 2023. L’association Anticor a relancé la justice.",
+ "procedure": "Plainte à l’examen, suite inconnue",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "L’association Anticor accuse le maire de Toulouse d’avoir fait travailler des employés de la ville pour sa campagne de 2020. Sa plainte a été confiée au parquet d’Auch.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Anticor conteste aussi un poste qu’il occupait au ministère des Finances entre 2014 et 2021, alors qu’il était déjà maire.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Sur ce second point, l’enquête avait été classée sans suite en 2023. L’association a déposé une nouvelle plainte en 2025.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2023",
+   "t": "Classement de la première enquête.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2025-06-06",
+   "t": "Plainte sur la campagne de 2020.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2025-10-01",
+   "t": "Le dossier est confié au parquet d’Auch.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA606299",
+   "nom": "Jean-Luc Moudenc",
+   "role": "Maire de Toulouse. Présumé innocent.",
+   "etape": "suite inconnue",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Jean-Luc Moudenc",
+   "t": "Dénonce une attaque politique.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Une plainte ne prouve rien.",
+  "La suite depuis octobre 2025 n’a pas été retrouvée.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "La plainte d’Anticor contre Jean-Luc Moudenc examinée par le parquet d’Auch",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/societe/justice/la-plainte-d-anticor-pour-detournement-de-fonds-publics-contre-le-maire-de-toulouse-jean-luc-moudenc-sera-examinee-par-le-parquet-d-auch_7525606.html",
+   "date": "2025-10-01",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  }
+ ]
+}

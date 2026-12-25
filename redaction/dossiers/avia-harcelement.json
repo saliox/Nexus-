@@ -1,0 +1,113 @@
+{
+ "verifie_le": "2026-12-25",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "La République en marche et Renaissance"
+ ],
+ "titre": "Laetitia Avia condamnée en appel pour harcèlement moral de ses assistants",
+ "domaine": "Travail",
+ "date": "2025-07-04",
+ "accroche": "Six mois de prison avec sursis et deux ans d’inéligibilité.",
+ "procedure": "Condamnation en appel, suite inconnue",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "La cour d’appel de Paris a confirmé la peine de l’ancienne députée LREM : six mois de prison avec sursis et deux ans d’inéligibilité, pour le harcèlement moral de cinq assistants parlementaires.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "L’affaire part d’un article de Mediapart de mai 2020. Cinq anciens assistants y décrivaient des humiliations et des abus de pouvoir.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Pour un sixième assistant, le tribunal l’avait relaxée. La cour d’appel a retenu une faute civile et augmenté les dommages et intérêts.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Sept anciens salariés ont témoigné au premier procès.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2020-07",
+   "t": "Ouverture de l’enquête.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2025-07-04",
+   "t": "Condamnation confirmée en appel.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA721624",
+   "nom": "Laetitia Avia",
+   "role": "Ancienne députée de Paris.",
+   "etape": "condamnation non définitive",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Laetitia Avia",
+   "t": "Avait dénoncé en 2020 un tableau mensonger, et porté plainte en diffamation.",
+   "s": [
+    3
+   ]
+  }
+ ],
+ "limites": [
+  "Un recours éventuel devant la Cour de cassation n’a pas été retrouvé.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "La condamnation de Laetitia Avia pour harcèlement moral confirmée en appel",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/politique/la-republique-en-marche/l-ex-deputee-lrem-laetitia-avia-voit-sa-condamnation-pour-harcelement-moral-confirmee-en-appel_7355475.html",
+   "date": "2025-07-04",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  },
+  {
+   "n": 2,
+   "titre": "Harcèlement moral : peine confirmée en appel pour Laetitia Avia",
+   "editeur": "Brut (AFP)",
+   "url": "https://www.brut.media/fr/articles/france/justice-faits-divers/harcelement-moral-peine-confirmee-en-appel-pour-lex-deputee-laetitia-avia",
+   "date": "2025-07-04",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  },
+  {
+   "n": 3,
+   "titre": "Laetitia Avia sera jugée en mai 2023",
+   "editeur": "La Dépêche (AFP)",
+   "url": "https://www.ladepeche.fr/2022/07/26/laetitia-avia-accusee-de-harcelement-moral-lex-deputee-lrem-sera-jugee-en-mai-2023-10456627.php",
+   "date": "2022-07-26",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  }
+ ]
+}

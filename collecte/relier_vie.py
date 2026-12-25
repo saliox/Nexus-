@@ -80,7 +80,7 @@ METIERS = [('Retraités', r'retrait|honoraire'), ('Ouvriers et employés', r'ouv
            ('Agriculteurs', r'agricul|exploitant'), ('Chefs d’entreprise, commerçants, artisans', r"chef(?:fe)? d.entreprise|industriel|commercant|artisan|dirigeant d"), ('Enseignants et chercheurs', r'profess(?:eur|ion scient)|enseign|proviseur|d.ecole|educationn?|personnel de direction'),
            ('Professions libérales', r'avocat|liberale|notaire|medecin|pharmac|veterinaire|architecte|expert.comptable|osteopathe'), ('Permanents et collaborateurs politiques', r'parlementaire|permanent politique|collaboratrice politique|agent contractuel au parlement|^ministre$'),
            ('Fonctionnaires', r'fonction publique|fonctionnaire|territorial|magistrat|inspect|policier|pompier|chambre regionale|ville de paris|bibliothecaire|navigation aerienne'), ('Journalistes et artistes', r'journaliste|information|arts'),
-           ('Cadres et ingénieurs du privé', r'cadre|ingenieur|consultant|juriste|direct|economiste|projet|analyste|conseill|communication|charge|responsable|delegue|gestionnaire|comptable|coordonn'), ('Sans profession ou non déclarée', r'sans (?:profession|activite)|etudiant|^$')]
+           ('Cadres et ingénieurs', r'cadre|ingenieur|consultant|juriste|direct|economiste|projet|analyste|conseill|communication|charge|responsable|delegue|gestionnaire|comptable|coordonn'), ('Sans profession ou non déclarée', r'sans (?:profession|activite)|etudiant|^$')]
 CHAMBRES = [('Assemblée nationale', lambda t: t.startswith('Député') and 'europ' not in t), ('Sénat', lambda t: t.startswith('Sénat')), ('Parlement européen', lambda t: t.startswith('Membre du Parlement'))]
 NATIONAL = re.compile(r'Député|Sénat|Membre du Parlement')
 
@@ -106,8 +106,9 @@ def portrait(F, auj, ecrire):
         for id, f in L:
             G[f.get('fac') or 'Sans groupe'].append(f); t, d = annees(f['mandats'], auj); anc.append([t, id, f['n'], d])
         moy = lambda X: round(sum(X) / len(X), 1) if X else None
+        genre = nom != 'Parlement européen'  # le Parlement européen ne publie pas cette information
         tranches = [sum(a <= x < b for x in ages) for a, b in ((18, 30), (30, 40), (40, 50), (50, 60), (60, 70), (70, 120))]
-        out.append({'nom': nom, 'n': len(L), 'femmes': sum(bool(f.get('fem')) for _, f in L), 'age': moy(ages), 'tranches': tranches, 'metiers': Counter(metier(f.get('prof')) for _, f in L).most_common(),
+        out.append({'nom': nom, 'n': len(L), 'femmes': sum(bool(f.get('fem')) for _, f in L) if genre else None, 'age': moy(ages), 'tranches': tranches, 'metiers': Counter(metier(f.get('prof')) for _, f in L).most_common() if genre else [],
                     'groupes': sorted(([g, len(X), sum(bool(f.get('fem')) for f in X), moy([an - int(f['naiss']) for f in X if f.get('naiss')])] for g, X in G.items()), key=lambda x: norm(x[0])), 'anciens': [[i, n, t, d] for t, i, n, d in sorted(anc, key=lambda x: (-x[0], norm(x[2])))[:15]],
                     'mediane': mediane([a[0] for a in anc]), 'nouveaux': sum(a[0] < 3 for a in anc)})
     ecrire('portrait.json', out); print('portrait :', [(x['nom'], x['n'], x['femmes'], x['age']) for x in out])

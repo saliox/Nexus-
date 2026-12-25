@@ -1,0 +1,112 @@
+{
+ "verifie_le": "2026-12-25",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "Horizons",
+  "Gouvernements d’Emmanuel Macron"
+ ],
+ "titre": "Agnès Firmin Le Bodo condamnée pour des cadeaux reçus d’un laboratoire",
+ "domaine": "Santé",
+ "date": "2024-10-14",
+ "accroche": "8 000 € d’amende, en partie avec sursis, après un plaider-coupable.",
+ "procedure": "Condamnation après un plaider-coupable",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "L’ancienne ministre de la Santé a reconnu avoir reçu, quand elle était pharmacienne, des cadeaux des laboratoires Urgo. Elle a été condamnée au Havre à 8 000 € d’amende, en partie avec sursis.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Mediapart évaluait ces cadeaux à 20 000 €. La loi interdit aux soignants de recevoir de tels avantages.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Le laboratoire offrait des objets aux pharmaciens qui renonçaient à des remises. Deux sociétés d’Urgo ont été condamnées en janvier 2023 à 1,125 million d’euros d’amende, dont 625 000 € avec sursis.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "t": "Mediapart a révélé l’affaire quelques heures après sa nomination comme ministre, en décembre 2023.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2023-01-27",
+   "t": "Condamnation de deux sociétés du groupe Urgo à Dijon.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2023-06",
+   "t": "Ouverture de l’enquête au Havre.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2024-10-14",
+   "t": "Condamnation.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA267780",
+   "nom": "Agnès Firmin Le Bodo",
+   "role": "Députée Horizons, ancienne ministre.",
+   "etape": "condamnation définitive",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Agnès Firmin Le Bodo",
+   "t": "Avait confirmé l’enquête en 2023, en précisant qu’elle portait sur son métier de pharmacienne. Elle a ensuite reconnu les faits.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "limites": [
+  "Une peine acceptée après un plaider-coupable est définitive, sauf appel dans les dix jours. Aucun appel n’a été signalé.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Agnès Firmin Le Bodo condamnée pour ses liens avec les laboratoires pharmaceutiques",
+   "editeur": "Le HuffPost",
+   "url": "https://www.huffingtonpost.fr/justice/article/l-ex-ministre-agnes-firmin-le-bodo-condamnee-pour-ses-liens-avec-les-laboratoires-pharmaceutiques_241014.html",
+   "date": "2024-10-17",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  },
+  {
+   "n": 2,
+   "titre": "Une enquête est en cours, confirme Agnès Firmin Le Bodo",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/politique/accusations-visant-agnes-firmin-le-bodo-dans-le-cadre-de-ma-fonction-de-pharmacienne-une-enquete-est-en-cours-confirme-la-ministre_6259953.html",
+   "date": "2023-12-22",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  }
+ ]
+}

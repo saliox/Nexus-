@@ -62,43 +62,10 @@ def court(x, n=5): return {k: (list(v.items())[:n] if isinstance(v, dict) else v
 
 
 @essai
-def c_medecins():
-    import medecins; r = medecins.collecter(None); c = r.annexes['cache']; return [r.notes, str(court(c))[:2600], c['C'].get('61006'), c['C'].get('75056')]
-
-
-@essai
-def c_impots():
-    import impots_locaux as m; r = m.collecter(None); c = r.annexes['cache']; return [r.notes, c['M'], c['C'].get('61006'), c['C'].get('14258'), len(json.dumps(c))]
-
-
-@essai
-def c_pest():
-    import pesticides as m; r = m.collecter(None); c = r.annexes['cache']; return [r.notes, c['total'], c['classes'][c['ans'][-1]], c['classes'][c['ans'][0]], c['fonctions'], c['substances'][:12], c['deps'].get('61'), len(json.dumps(c))]
-
-
-@essai
-def c_prox():
-    import proximite as m; r = m.collecter(None); c = r.annexes['cache']; return [r.notes, list(c['P'].items())[:4], sum(v[0] for v in c['P'].values()), c['G'].get('61006'), c['P'].get('61|argentan')]
-
-
-@essai
-def c_votes():
-    import votes_passes as m; r = m.collecter(None); c = r.annexes['cache']; return [r.notes, {s: [x['N'][:5], x['fr'][:5], x['C'].get('61006')] for s, x in c['X'].items()}, len(json.dumps(c))]
-
-
-@essai
-def c_sages():
-    import sages as m; r = m.collecter(); return [r.notes, [x[:6] for x in r.annexes['membres']][:14], [x[:6] for x in r.annexes['membres'] if not x[4]][:8], Counter(x[4] for x in r.annexes['membres'])]
-
-
-@essai
-def c_voisins():
-    import voisins as m; r = m.collecter(None); c = r.annexes['cache']; return [r.notes, {k: [x['an'], x['V']['FR'].get(x['an']), x['V'].get('EU27_2020', {}).get(x['an']), len(x['V'])] for k, x in c['X'].items()}]
-
-
-@essai
-def prison():
-    from tableur import Classeur; w = Classeur(dep('https://www.justice.gouv.fr/sites/default/files/2026-10/STMF_2026_10_1.xlsx')); return {n: [[str(c)[:44] for c in l[:11] if c] for l in list(w.lignes(n))[:7]] for n in w.noms() if n.startswith('t_') or n == 'Sommaire'}
+def c_nom():
+    import nominations as m; r = m.collecter(None); c = r.annexes['cache']; K = sorted(c['C'].items(), key=lambda x: x[1][0]); return [r.notes, len(c['C']), len(c['D']), Counter(v[0][:4] for v in c['D'].values()), Counter(v[0][:4] for v in c['C'].values()), K[:4], K[-6:], random_(list(c['D'].values()), 45), len(json.dumps(c))]
+def random_(L, n):
+    import random; random.seed(3); return random.sample(L, min(n, len(L)))
 
 
 
@@ -114,4 +81,4 @@ def lancer(g):
 with ThreadPoolExecutor(7) as x: list(x.map(lancer, P))
 open('sonde.json', 'w').write('{}'); print(json.dumps(S, ensure_ascii=False, indent=1, default=str))
 #
-# envoi 91 1798224863
+# envoi 92 1798224981

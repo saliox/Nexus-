@@ -67,6 +67,9 @@ def cabinet(titre, corps):
     return out
 
 
+VAGUE = re.compile(r'(?:dans|sur) (?:cet|ces|ses|son|leurs?) (?:emplois?|fonctions?|mandats?)\W*$')  # « est renouvelée dans cet emploi » : le poste n'est pas dit
+
+
 def decret(titre, corps):
     """[[nom, poste]…] : chaque personne pour laquelle le décret dit « est nommée », avec le poste tel que publié. Les listes de carrière n'ont pas cette forme."""
     out, M = [], list(PERSONNE.finditer(corps))
@@ -74,7 +77,7 @@ def decret(titre, corps):
         suite = corps[m.end():m.end() + 900]; k = re.search(ACTE, suite)
         if not k or re.search(r'\.\s+[A-ZÀ-Ý]', suite[:k.start()]) or PERSONNE.search(suite[:k.start()]): continue
         t = suite[k.start():]; p = re.split(rf"(?:[;.](?:\s|$)|{SUITE})", t)[0].strip(' ,')
-        if 18 < len(p) and not SYNDICAT.search(t[:500]) and len(m[2].split()) > 1: out.append([nom_simple(m[2]), re.sub(r'^sont (\w+?)s\b', r'est \1', p)[:330]])
+        if 18 < len(p) and not VAGUE.search(p) and not SYNDICAT.search(t[:500]) and len(m[2].split()) > 1: out.append([nom_simple(m[2]), re.sub(r'^sont (\w+?)s\b', r'est \1', p)[:330]])
     return out[:12]
 
 
@@ -114,7 +117,7 @@ def lire(flux, C, D):
 
 def ranger(C, D):
     """Fichiers publiés, un par année. Ils servent aussi de mémoire : la base complète n'est jamais relue si la mémoire de GitHub est vidée."""
-    F = {}
+    F, D = {}, {k: [j, [x for x in L if not VAGUE.search(x[1])]] for k, (j, L) in D.items()}
     for cid, (j, t, L) in C.items(): F.setdefault(f'nominations/cabinets-{j[:4]}.json', []).append([j, cid, t, L])
     for cid, (j, L) in D.items(): F.setdefault(f'nominations/{j[:4]}.json', []).extend([j, cid, *x] for x in L)
     return {k: sorted(v, key=lambda x: (x[0], x[1]), reverse=True) for k, v in F.items()}  # tri stable : les personnes d'un même décret restent dans l'ordre
@@ -126,7 +129,8 @@ def relire(racine=PUBLIE):
     for a in S['cabinets']:
         for j, cid, t, L in json.loads((racine / f'nominations/cabinets-{a}.json').read_text(encoding='utf-8')): C[cid] = [j, t, L]
     for a in S['decrets']:
-        for j, cid, *x in json.loads((racine / f'nominations/{a}.json').read_text(encoding='utf-8')): D.setdefault(cid, [j, []])[1].append(x)
+        for j, cid, *x in json.loads((racine / f'nominations/{a}.json').read_text(encoding='utf-8')):
+            if not VAGUE.search(x[1]): D.setdefault(cid, [j, []])[1].append(x)
     return {'version': VERSION, 'lu': S['lu'], 'C': C, 'D': D}
 
 

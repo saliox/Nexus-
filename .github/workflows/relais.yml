@@ -1,0 +1,22 @@
+name: Relais
+# Deuxième horloge, indépendante des tâches planifiées de GitHub, qui partent en retard ou pas du tout.
+# L'environnement « relais » porte une minuterie (Settings, Environments, Wait timer). Ce passage attend sans occuper de machine, propose une collecte, puis prépare le passage suivant.
+# Sécurité : si la minuterie manque, le passage le voit à sa durée et s'arrête. Il ne peut donc pas tourner en boucle.
+on:
+  workflow_dispatch:
+permissions: {contents: read, actions: write}
+concurrency: {group: relais}  # une seule chaîne à la fois
+jobs:
+  sonner:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: relais
+    steps:
+      - env: {GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}'}
+        run: |
+          debut=$(gh api "repos/$GH_REPO/actions/runs/$GITHUB_RUN_ID" -q .created_at)
+          attente=$(( ($(date +%s) - $(date -d "$debut" +%s)) / 60 ))
+          echo "Attente : $attente minutes"
+          if [ "$attente" -lt 20 ]; then echo "::warning::Minuterie absente ou trop courte sur l'environnement « relais ». La chaîne s'arrête."; exit 0; fi
+          gh workflow run relais.yml --ref main
+          gh workflow run donnees.yml --ref main -f relais=true

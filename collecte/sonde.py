@@ -58,26 +58,24 @@ def liens(h, motif):
     L = [[u, propre(html.unescape(re.sub('<[^>]+>', ' ', x)))[:140]] for u, x in re.findall(r'(?s)<a\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>', t)]
     return [x for x in L if re.search(motif, x[0] + ' ' + x[1], re.I) and len(x[1]) > 25][:7]
 def art(h):
-    time.sleep(1.2)
+    time.sleep(1.3)
     try:
         b = telecharger(h, essais=1, delai=60)
         if b[:4] == b'%PDF' or b'%PDF' in b[:20]: return lu(h)
         if b[:2] == b'\x1f\x8b': b = gzip.decompress(b)
         t = re.sub(r'(?s)<(script|style|nav|footer|aside|svg)\b.*?</\1>', ' ', texte(b)); i = t.find('<h1'); t = t[max(i, 0):]; x = ' | '.join(x for x in (propre(html.unescape(re.sub('<[^>]+>', ' ', x))) for x in re.findall(r'(?s)<(?:p|h1|h2|li|time)\b[^>]*>(.*?)</(?:p|h1|h2|li|time)>', t)) if len(x) > 9)
-        d = re.search(r'"datePublished"\s*:\s*"([^"]+)', texte(b)); return (d.group(1) if d else '?') + ' ' + (x[:4600] if 'conseil-etat' not in h else x[-7000:])
+        d = re.search(r'"datePublished"\s*:\s*"([^"]+)', texte(b)); return (d.group(1) if d else '?') + ' ' + (x[:9000] if 'conseil-etat' not in h else x[-7000:])
     except Exception as e: return repr(e)[:120]
 
 
 
 
-def pdfl(h):
-    f = '/tmp/%d.pdf' % (abs(hash(h)) % 99999); open(f, 'wb').write(telecharger(h, essais=1, delai=90)); return re.sub(r'[ ]{3,}', '   ', subprocess.run(['pdftotext', '-layout', f, '-'], capture_output=True, text=True).stdout)
+
+UU = ["https://disclose.ngo/fr/article/petrole-et-paradis-fiscaux-les-interets-caches-de-la-ministre-de-la-transition-energetique", "https://www.franceinfo.fr/enquetes-franceinfo/enquete-factures-impayees-entreprises-condamnees-les-ardoises-de-teddy-riner_8311605.html", "https://www.franceinfo.fr/enquetes-franceinfo/enquete-matthieu-pigasse-les-reseaux-du-banquier-de-gauche-au-pays-de-trump_8313234.html", "https://www.franceinfo.fr/enquetes-franceinfo/la-machine-redemarre-et-me-prend-le-crane-enquete-sur-les-accidents-du-travail-mortels-chez-paprec-le-geant-du-recyclage_8320755.html", "https://www.franceinfo.fr/faits-divers/justice-proces/sept-policiers-municipaux-de-villeneuve-saint-georges-juges-pour-violences-aggravees_8322999.html", "https://www.franceinfo.fr/faits-divers/justice-proces/un-policier-condamne-a-18-mois-de-prison-ferme-pour-un-tir-mortel-sur-un-automobiliste-noir-en-seine-saint-denis_8293448.html", "https://www.franceinfo.fr/faits-divers/police/un-policier-condamne-a-un-an-de-prison-avec-sursis-pour-des-violences-racontees-par-un-journaliste-infiltre_8266523.html", "https://www.franceinfo.fr/faits-divers/producteur-passe-a-tabac-par-des-policiers/c-est-bien-que-la-justice-se-montre-a-la-hauteur-michel-zecler-salue-le-requisitoire-de-l-avocate-generale-face-aux-policiers-soupconnes-de-l-avoir-passe-a-tabac_8290628.html", "https://www.franceinfo.fr/politique/jean-marie-le-pen/mort-de-jean-marie-le-pen-violences-incitations-a-la-haine-retour-sur-les-condamnations-de-l-homme-politique_7000142.html", "https://www.franceinfo.fr/replay-radio/le-tour-de-la-question/on-nous-a-enfermes-dans-un-investissement-qui-ne-vaut-rien-une-trentaine-de-clients-portent-plainte-contre-le-credit-mutuel-arkea_8313774.html", "https://www.franceinfo.fr/societe/justice/l-association-ac-anti-corruption-denonce-une-prise-illegale-d-interets-au-sein-de-l-office-de-tourisme-de-la-grande-motte-et-porte-plainte-contre-x_8131163.html", "https://www.franceinfo.fr/societe/justice/le-departement-de-l-eure-va-devoir-verser-une-amende-de-90-000-euros-pour-ne-pas-avoir-respecte-la-parite-apres-avoir-embauche-trop-de-femmes_8332347.html", "https://www.leclubdesjuristes.com/en-bref/jean-marc-morandini-definitivement-condamne-pour-corruption-de-mineurs-13678/"]
 
 
 @essai
-def paie():
-    a = pdfl('https://www.cdg82.fr/fileadmin/02_Gerer_ma_collectivite/03_La_remuneration/Note_information_indemnites_de_fonction.pdf'); i = a.find('Moins de 500'); 
-    return tenter({'cdg': lambda: a[max(0, i - 900):i + 2600], 'ps': lambda: art('https://www.publicsenat.fr/actualites/politique/montants-modalites-comment-est-fixe-la-remuneration-des-ministres')[:3800], 'ex': lambda: pdfl('https://www.assemblee-nationale.fr/dyn/17/questions/QANR5L17QE10858.pdf')[:3500], 'ue': lambda: art('https://www.europarl.europa.eu/portal/fr/faq?article=remuneration')[:300], 'ue2': lambda: art('https://www.europarl.europa.eu/meps/fr/about/meps')[:2200], 'sen': lambda: art('https://www.lafinancepourtous.com/2026/03/04/municipales-2026-combien-gagne-votre-maire/')[:2600], 'ely': lambda: art('https://www.ccomptes.fr/fr/publications/les-comptes-et-la-gestion-des-services-de-la-presidence-de-la-republique-exercice-2025')[:2200]})
+def lus(): return {u: art(u) for u in UU}
 
 
 def lancer(g):
@@ -91,4 +89,4 @@ def lancer(g):
 with ThreadPoolExecutor(7) as x: list(x.map(lancer, P))
 open('sonde.json', 'w').write('{}'); print(json.dumps(S, ensure_ascii=False, indent=1, default=str))
 #
-# envoi 97 1798226146
+# envoi 98 1798226306

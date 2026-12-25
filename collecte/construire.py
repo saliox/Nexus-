@@ -898,6 +898,7 @@ def principal():
         a = stats['lois_annee'].setdefault(v[1][:4], [0, 0, 0, 0]); a[0] += 1; a[1] += v[2]; a[2] += sum(v[3:6]) < 100; a[3] += v[7] & 1
     sources = sum(len(d['dossier']['sources']) for d in F.values() if d['t'] == 'dossier')
     force = json.loads((RACINE / 'redaction' / 'usage-force.json').read_text(encoding='utf-8'))
+    for k in ('remunerations', 'syndicats'): ecrire(SORTIE / f'{k}.json', json.loads((RACINE / 'redaction' / f'{k}.json').read_text(encoding='utf-8')))
     ecrire(SORTIE / 'usage-force.json', force); ecrire(SORTIE / 'fuites.json', json.loads((RACINE / 'redaction' / 'fuites.json').read_text(encoding='utf-8')))
     if P27: ecrire(SORTIE / 'presidentielle.json', P27)
     ecrire(SORTIE / 'verifications.json', {'lignes': verifs, 'types': {v[0]: F[v[0]]['t'] for v in verifs if v[0]}, 'noms': {v[0]: F[v[0]]['n'] for v in verifs if v[0]}})

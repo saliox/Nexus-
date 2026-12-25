@@ -57,17 +57,8 @@ def liens(h, motif):
     except Exception as e: return repr(e)[:100]
     L = [[u, propre(html.unescape(re.sub('<[^>]+>', ' ', x)))[:140]] for u, x in re.findall(r'(?s)<a\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>', t)]
     return [x for x in L if re.search(motif, x[0] + ' ' + x[1], re.I) and len(x[1]) > 25][:7]
-FI = 'https://www.franceinfo.fr/'
-def liste_(r, mo):
-    time.sleep(1.5)
-    try: t = texte(telecharger(FI + Q(r) if not r.startswith('http') else r, essais=1, delai=50))
-    except Exception as e: return []
-    L = [[u if u.startswith('http') else 'https://www.franceinfo.fr' + u, propre(html.unescape(re.sub('<[^>]+>', ' ', x)))[:150]] for u, x in re.findall(r'(?s)<a\b[^>]*href="([^"]+_\d{6,8}\.html)"[^>]*>(.*?)</a>', t)]; vu, o = set(), []
-    for u, x in L:
-        if u not in vu and len(x) > 25 and re.search(mo, x, re.I): vu.add(u); o.append([u, x])
-    return o
 def art(h):
-    time.sleep(1.5)
+    time.sleep(1.2)
     try:
         b = telecharger(h, essais=1, delai=60)
         if b[:4] == b'%PDF' or b'%PDF' in b[:20]: return lu(h)
@@ -79,53 +70,31 @@ def art(h):
 
 
 
-
-SUJ = {  # clé : (rubriques franceinfo, motif des titres, adresses connues)
-    'penicaud': (['politique/muriel-penicaud/', 'politique/affaire/business-france/'], 'Business France|favorit|Las Vegas|procès|juge|mise en examen|non-lieu', ['https://www.sudouest.fr/justice/muriel-penicaud-mise-en-examen-pour-complicite-de-favoritisme-17921987.php']),
-    'solere': (['politique/thierry-solere/'], 'procès|juge|mis en examen|renvo|condamn|tribunal', []),
-    'arif': (['politique/kader-arif/', 'politique/cour-de-justice-de-la-republique/'], 'Arif', ['https://www.ouest-france.fr/societe/justice/l-ancien-ministre-kader-arif-condamne-par-la-cjr-a-un-an-de-prison-avec-sursis-pour-favoritisme-6e5b7f5e-5a4e-11ed', 'https://www.leparisien.fr/politique/favoritisme-lancien-ministre-de-francois-hollande-kader-arif-condamne-a-un-an-de-prison-avec-sursis-26-10-2022.php']),
-    'mariani': (['politique/thierry-mariani/'], 'russe|enqu', ['https://www.lemonde.fr/societe/article/2024/11/13/les-enquetes-visant-l-association-dialogue-franco-russe-classees-sans-suite_6391827_3224.html', 'https://www.lefigaro.fr/actualite-france/l-association-dialogue-franco-russe-visee-par-deux-enquetes-en-france-20221024']),
-    'panot': (['politique/mathilde-panot/', 'politique/la-france-insoumise/mathilde-panot/'], 'apologie|class|convoqu', []),
-    'bouhafs': (['politique/taha-bouhafs/'], 'condamn|injure', ['https://www.courdecassation.fr/decision/6582bbc8747015f3f52007eb', 'https://www.marianne.net/societe/police-et-justice/je-m-en-cogne-taha-bouhafs-definitivement-condamne-pour-injure-raciste-envers-la-policiere-linda-kebbab']),
-    'bay': (['politique/nicolas-bay/'], 'enqu|procès|condamn|immunit|juge|relax', []),
-    'wauquiez': (['politique/les-republicains/laurent-wauquiez/'], 'enqu|perquis|dîner|emplois|PNF|justice', []),
-    'laporte': (['sports/rugby/bernard-laporte/', 'sports/rugby/ffr/', 'sports/rugby/'], 'Laporte|Altrad', []),
-    'jo': (['les-jeux-olympiques/paris-2024/', 'sports/jo/tony-estanguet/'], 'enqu|PNF|parquet|class|perquis', ['https://www.lequipe.fr/Jo-2024-paris/Tous-sports/Actualites/L-enquete-sur-la-remuneration-de-tony-estanguet-president-du-cojo-classee-sans-suite/1547443']),
-    'orpea': (['sante/politique-de-sante/orpea/', 'sante/ehpad/', 'societe/orpea/', 'economie/entreprises/orpea/'], 'Orpea|Emeis', []),
-    'levo': (['sante/affaires/levothyrox/', 'sante/levothyrox/', 'sante/medicament/levothyrox/'], 'Levothyrox|Merck', []),
-    'lubrizol': (['faits-divers/incendie/incendie-d-un-site-seveso-a-rouen/', 'environnement/lubrizol/'], 'Lubrizol|Normandie Logistique', []),
-    'deliveroo': (['economie/deliveroo/', 'economie/entreprises/deliveroo/', 'economie/emploi/uberisation/'], 'Deliveroo', ['https://www.lefigaro.fr/flash-eco/deliveroo-renonce-a-faire-appel-de-sa-condamnation-pour-travail-dissimule-20240523']),
-    'ubisoft': (['internet/jeux-videos/ubisoft/', 'internet/jeux-videos/', 'economie/entreprises/ubisoft/'], 'Ubisoft', []),
-    'bretigny': (['faits-divers/accident/accident-ferroviaire-de-bretigny-sur-orge/', 'faits-divers/accident/train/', 'faits-divers/accident-de-bretigny/'], 'Brétigny', []),
-    'pfas': (['sante/environnement-et-sante/pfas/', 'environnement/pfas/', 'sante/polluants-eternels/'], 'Arkema|Daikin|procès|plainte|enqu|justice|condamn', ['https://www.lemonde.fr/planete/article/2026/01/31/pollution-aux-pfas-pres-de-200-riverains-de-la-vallee-de-la-chimie-pres-de-lyon-demandent-reparation-aux-industriels_6664877_3244.html']),
-    'gi': (['politique/generation-identitaire/', 'societe/generation-identitaire/'], 'dissol|relax|condamn|Conseil', []),
-    'obono': (['politique/daniele-obono/', 'economie/medias/valeurs-actuelles/', 'economie/medias/presse/'], 'Valeurs actuelles|Obono', []),
-    'lepenjm': (['politique/jean-marie-le-pen/'], 'condamn|détail|chambres', ['https://www.lemonde.fr/police-justice/article/2018/03/27/jean-marie-le-pen-definitivement-condamne-pour-ses-propos-sur-les-chambres-a-gaz_5277009_1653578.html']),
-    'betharram': (['societe/education/notre-dame-de-betharram/', 'faits-divers/affaire/betharram/', 'societe/education/violences-a-notre-dame-de-betharram/', 'faits-divers/betharram/', 'societe/betharram/'], 'Bétharram', []),
-    'morandini': (['faits-divers/affaire/jean-marc-morandini/', 'economie/medias/jean-marc-morandini/'], 'condamn|cassation|définitiv', []),
-    'gallet': (['economie/medias/mathieu-gallet/', 'economie/medias/radio-france/'], 'Gallet.*(condamn|appel)|favorit', ['https://www.lemonde.fr/societe/article/2021/02/04/favoritisme-a-l-ina-peine-allegee-en-appel-pour-mathieu-gallet-condamne-a-30-000-euros-d-amende_6068802_3224.html']),
-    'vinci': (['economie/entreprises/vinci/', 'monde/qatar/'], 'Vinci', ['https://www.huffingtonpost.fr/international/article/chantiers-au-qatar-vinci-convoque-par-la-justice-pour-travail-force-et-reduction-en-servitude_209865.html']),
-    'durov': (['internet/telegram/', 'internet/reseaux-sociaux/telegram/', 'internet/pavel-durov/'], 'Durov|Telegram', []),
-    'air': (['environnement/pollution/', 'environnement/pollution-de-l-air/'], "Conseil d'Etat|Cour de justice|condamn|astreinte|manqué", []),
-    'facies': (['faits-divers/police/controle-au-facies/', 'societe/discriminations/controles-au-facies/', 'faits-divers/police/'], 'faciès', []),
-    'siecle': (['environnement/crise-climatique/affaire-du-siecle/', 'environnement/l-affaire-du-siecle/', 'environnement/climat/'], 'affaire du siècle|inaction', []),
-    'paprec': (['economie/entreprises/paprec/'], 'Paprec', ['https://www.franceinfo.fr/societe/justice/la-machine-redemarre-et-me-prend-le-crane-enquete-sur-les-accidents-du-travail-mortels-chez-paprec-le-geant-du-recyclage-des-dechets_8320755.html']),
-    'noisy': ([], 'x', ['https://www.franceinfo.fr/societe/justice/le-maire-de-noisy-le-sec-brievement-place-en-garde-a-vue-pour-un-hommage-rendu-a-georges-ibrahim-abdallah_8333577.html']),
-    'cumcum': (['economie/impots/cumcum/', 'economie/banques/', 'economie/impots/fraude/'], 'CumCum|dividendes', []),
-    'zecler': (['faits-divers/police/violences-policieres/', 'faits-divers/police/producteur-de-musique-frappe-a-paris/', 'faits-divers/police/violences-policieres/michel-zecler/'], 'Zecler', []),
-    'takata': ([], 'x', ['https://www.franceinfo.fr/economie/automobile/airbags-takata/airbags-takata-quelles-conditions-faut-il-remplir-pour-toucher-l-indemnisation-proposee-par-stellantis-a-ses-clients_8330301.html']),
-}
+@essai
+def lus():
+    U = ['https://www.europe1.fr/node/269162', 'https://fr.timesofisrael.com/apologie-du-terrorisme-la-procedure-visant-mathilde-panot-classee-sans-suite/', 'https://www.sportbusiness.club/?p=196212', 'https://www.rfi.fr/fr/am%C3%A9riques/20250710-le-p%C3%A9trolier-franco-britannique-perenco-accus%C3%A9-d-avoir-financ%C3%A9-des-paramilitaires-en-colombie', 'https://www.leclubdesjuristes.com/en-bref/jean-marc-morandini-definitivement-condamne-pour-corruption-de-mineurs-13678/', 'https://www.assemblee-nationale.fr/dyn/17/organes/autres-commissions/commissions-enquete/ce-violences-etablissements-scolaires', 'https://www.quechoisir.org/actualite-lasso-de-monsanto-paul-francois-gagne-definitivement-n84187/', 'https://ground.news/article/bernard-laporte-and-mohed-altrad-were-tried-on-appeal-10-years-after-the-case-was-opened', 'https://www.sudradio.fr/societe/betharram-entre-700-et-1-500-eleves-potentiellement-victimes-selon-les-projections-dune-ong', 'https://france3-regions.franceinfo.fr/faits-divers/accident/affaire-notre-dame-de-betharram', 'https://www.humanite.fr/politique/noisy-le-sec/', 'https://www.lefigaro.fr/flash-eco/bouygues-definitivement-condamne-pour-le-chantier-de-l-epr-flamanville-20210112', 'https://www.lefigaro.fr/flash-actu/bretigny-la-sncf-condamnee-a-300-000-euros-d-amende-20221026', 'https://www.lefigaro.fr/conjoncture/helvet-immo-la-condamnation-de-bnp-paribas-personal-finance-confirmee-en-appel-20231128', 'https://www.publicsenat.fr/actualites/politique/agnes-pannier-runacher']
+    return {u: art(u)[:3300] for u in U}
 
 
 @essai
-def sujets():
-    def f(k):
-        R, mo, U = SUJ[k]; L = []
-        for r in R: L += [x for x in liste_(r, mo) if x not in L]
-        L = sorted(L, key=lambda x: -int(re.search(r'_(\d+)\.html', x[0])[1])); return {'L': [[x[0][-60:], x[1][:120]] for x in L[:9]], 'A': {u: art(u)[:2700] for u in [x[0] for x in L[:3]]}}
-    out = {}
-    for k in SUJ: out[k] = tenter({"x": lambda: f(k)})["x"]
+def listes():
+    R = {'lyon200': ('environnement/pollution/pfas/', 'Lyon|Arkema|Pierre-B'), 'waq': ('politique/les-republicains/laurent-wauquiez/', '.'), 'lub': ('faits-divers/incendie/incendie-d-un-site-seveso-a-rouen/', 'mise en examen|examen'), 'pan': ('politique/agnes-pannier-runacher/', 'Perenco|HATVP|Disclose|pétrol|conflit'), 'apr': ('politique/gouvernement-d-elisabeth-borne/', 'Pannier'), 'lep2': ('politique/jean-marie-le-pen/', 'condamn'), 'zec': ('faits-divers/producteur-passe-a-tabac-par-des-policiers/', 'condamn|verdict|peine'), 'sncf': ('economie/transports/sncf/', 'Brétigny|condamn'), 'lvmh': ('economie/entreprises/lvmh/', 'Ruffin|Squarcini|espionn'), 'bet': ('societe/education/', 'Bétharram'), 'tel': ('internet/telegram/', 'Durov|enqu')}; out = {}
+    for k, (r, mo) in R.items():
+        time.sleep(1.2)
+        try: t = texte(telecharger('https://www.franceinfo.fr/' + r, essais=1, delai=50))
+        except Exception as e: out[k] = repr(e)[:50]; continue
+        L, vu = [], set()
+        for u, x in re.findall(r'(?s)<a\b[^>]*href="([^"]+_\d{6,8}\.html)"[^>]*>(.*?)</a>', t):
+            x = propre(html.unescape(re.sub('<[^>]+>', ' ', x)))
+            if u not in vu and len(x) > 25 and re.search(mo, x, re.I): vu.add(u); L.append([u, x[:120]])
+        out[k] = [L[:7], art(urllib.parse.urljoin('https://www.franceinfo.fr/', L[0][0]))[:2600] if L else '']
     return out
+
+
+@essai
+def off():
+    def pdf(u): return lu(u)[:3600]
+    return tenter({'cjip': lambda: liens('https://www.justice.gouv.fr/documentation/bulletin-officiel?', 'LVMH'), 'tel': lambda: liens('https://www.tribunal-de-paris.justice.fr/75/communiques-de-presse-et-discours?page=3', '08-2024|28-08|26-08|Telegram|Durov'), 'siecle': lambda: art('https://paris.tribunal-administratif.fr/decisions-de-justice/dernieres-decisions/l-affaire-du-siecle-l-etat-devra-reparer-le-prejudice-ecologique-dont-il-est-responsable')[:2600], 'ce_gi': lambda: art('https://www.conseil-etat.fr/actualites/generation-identitaire-le-conseil-d-etat-ne-suspend-pas-la-dissolution')[:2600]})
 
 
 def lancer(g):
@@ -139,4 +108,4 @@ def lancer(g):
 with ThreadPoolExecutor(7) as x: list(x.map(lancer, P))
 open('sonde.json', 'w').write('{}'); print(json.dumps(S, ensure_ascii=False, indent=1, default=str))
 #
-# envoi 89 1798224413
+# envoi 90 1798224740

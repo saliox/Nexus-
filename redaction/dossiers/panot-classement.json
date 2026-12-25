@@ -1,0 +1,93 @@
+{
+ "verifie_le": "2026-12-25",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "La France insoumise"
+ ],
+ "titre": "Mathilde Panot : enquête pour apologie du terrorisme classée sans suite",
+ "domaine": "Vie politique",
+ "date": "2025-01-30",
+ "accroche": "La police l’avait convoquée après un texte de son groupe publié le 7 octobre 2023.",
+ "procedure": "Classement sans suite",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "La présidente du groupe La France insoumise a annoncé le 30 janvier 2025 que la procédure la visant était classée sans suite.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Le jour des attaques du Hamas, son groupe avait publié un texte qui parlait d’une « offensive armée de forces palestiniennes » et critiquait la politique d’Israël.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "La députée avait été convoquée par la police en avril 2024, pendant la campagne des élections européennes.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2023-10-07",
+   "t": "Publication du texte.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2024-04",
+   "t": "Convocation de Mathilde Panot.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2025-01-30",
+   "t": "Elle annonce le classement.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA720892",
+   "nom": "Mathilde Panot",
+   "role": "Présidente du groupe La France insoumise à l’Assemblée.",
+   "etape": "classement sans suite",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Mathilde Panot",
+   "t": "Parle d’une victoire contre l’autoritarisme et dénonce une utilisation politique de la justice.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Une seule source a été lue. Le classement a été annoncé par la députée elle-même.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Mathilde Panot annonce le classement sans suite de la procédure",
+   "editeur": "Europe 1",
+   "url": "https://www.europe1.fr/node/269162",
+   "date": "2025-01-30",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  }
+ ]
+}

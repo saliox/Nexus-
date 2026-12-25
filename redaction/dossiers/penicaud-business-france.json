@@ -1,0 +1,138 @@
+{
+ "verifie_le": "2026-12-25",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "Gouvernements d’Emmanuel Macron"
+ ],
+ "titre": "Soirée à Las Vegas : Muriel Pénicaud mise en examen",
+ "domaine": "Marchés et aides publics",
+ "date": "2023-10",
+ "accroche": "Une soirée de 2016 autour d’Emmanuel Macron, confiée à Havas sans appel d’offres.",
+ "procedure": "Mise en examen pour complicité de favoritisme ; suite non retrouvée",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "En janvier 2016, l’agence publique Business France a confié à Havas une soirée pour Emmanuel Macron, alors ministre. Elle a coûté environ 300 000 €, sans mise en concurrence. Muriel Pénicaud dirigeait l’agence.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Une inspection de l’État a critiqué ce contrat. Le parquet de Paris a ouvert une enquête en 2017.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "En 2019, Muriel Pénicaud, devenue ministre du Travail, était seulement témoin assistée. Havas Paris et une ancienne responsable de l’agence étaient déjà mises en examen.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Elle a été mise en examen à son tour en octobre 2023.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "t": "Emmanuel Macron n’est pas mis en cause dans les articles lus.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2016-01",
+   "t": "Soirée à Las Vegas.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2019-04-04",
+   "t": "Les juges annoncent la fin de leurs investigations.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2023-10",
+   "t": "Mise en examen de Muriel Pénicaud.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA717169",
+   "nom": "Muriel Pénicaud",
+   "role": "Directrice générale de Business France au moment des faits.",
+   "etape": "mise en examen",
+   "type": "personne"
+  },
+  {
+   "id": "siren-349208447",
+   "nom": "Havas Paris",
+   "role": "Organisatrice de la soirée.",
+   "etape": "mise en examen",
+   "type": "organisation"
+  },
+  {
+   "id": "siren-451930051",
+   "nom": "Business France",
+   "role": "Agence publique qui a passé la commande.",
+   "etape": "aucune procédure",
+   "type": "organisation"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Muriel Pénicaud",
+   "t": "Dit n’avoir rien à se reprocher et que son intégrité est totale.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "de": "Business France",
+   "t": "Expliquait en 2019 qu’un contrat plus large la liait déjà à Havas.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "La suite donnée après 2023 n’a pas été retrouvée : renvoi, non-lieu ou enquête toujours en cours.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Soirée Macron à Las Vegas : fin des investigations",
+   "editeur": "Public Sénat",
+   "url": "https://www.publicsenat.fr/actualites/non-classe/soiree-macron-a-las-vegas-fin-des-investigations-vers-une-mise-hors-de-cause-de",
+   "date": "2019-04-04",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  },
+  {
+   "n": 2,
+   "titre": "Muriel Pénicaud dit n’avoir « rien » à se reprocher",
+   "editeur": "Le Figaro avec AFP",
+   "url": "https://www.lefigaro.fr/flash-eco/affaire-business-france-muriel-penicaud-dit-n-avoir-rien-a-se-reprocher-20231226",
+   "date": "2023-12-26",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  }
+ ]
+}

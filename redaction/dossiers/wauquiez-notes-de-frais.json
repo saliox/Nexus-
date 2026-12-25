@@ -1,0 +1,94 @@
+{
+ "verifie_le": "2026-12-25",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "UMP et Les Républicains"
+ ],
+ "titre": "La région Auvergne-Rhône-Alpes doit communiquer les notes de frais de Laurent Wauquiez",
+ "domaine": "Corruption et probité",
+ "date": "2026-03-10",
+ "accroche": "La région avait refusé de les donner à l’association Anticor.",
+ "procedure": "Décision du tribunal administratif : documents à communiquer",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "Le tribunal administratif de Lyon a ordonné à la région de transmettre à Anticor les notes de frais de son ancien président pour 2021, 2022 et 2023.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "La demande porte sur les repas, avec le nom des invités, les déplacements, les séjours et les factures. Elle concerne Laurent Wauquiez et les membres de son cabinet.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Anticor avait saisi la justice en décembre 2024, après les refus de la région.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Ne pas donner un document n’est pas un délit. Cette décision ne dit pas si les dépenses étaient justifiées.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2024-12",
+   "t": "Anticor saisit le tribunal.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-03-10",
+   "t": "Décision du tribunal administratif de Lyon.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA267285",
+   "nom": "Laurent Wauquiez",
+   "role": "Président de la région pendant les années visées.",
+   "etape": "aucune procédure",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Anticor",
+   "t": "Rappelle que tout citoyen a le droit de demander ces documents.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Une seule source a été lue. Elle s’appuie sur le communiqué de l’association.",
+  "La réponse de la région et un éventuel recours n’ont pas été retrouvés.",
+  "Le même article signale des enquêtes judiciaires sur la gestion de la région. Elles ne sont pas décrites ici, faute de source lue en entier.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "La justice ordonne à la région de communiquer les notes de frais",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/politique/les-republicains/laurent-wauquiez/la-justice-ordonne-a-la-region-auvergne-rhone-alpes-de-communiquer-a-l-association-anticor-les-notes-de-frais-de-laurent-wauquiez_7861109.html",
+   "date": "2026-03-11",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  }
+ ]
+}

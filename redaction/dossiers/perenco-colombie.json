@@ -1,0 +1,76 @@
+{
+ "verifie_le": "2026-12-25",
+ "relu": false,
+ "titre": "Le pétrolier Perenco accusé d’avoir financé des paramilitaires en Colombie",
+ "domaine": "Corruption et probité",
+ "date": "2025-07-08",
+ "accroche": "La justice colombienne a saisi deux bureaux du groupe franco-britannique.",
+ "procedure": "Saisie de biens en Colombie ; l’entreprise conteste",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "Selon la justice colombienne, Perenco aurait aidé un groupe paramilitaire entre 1997 et 2005. Deux propriétés ont été saisies à Bogota en juillet 2025. L’entreprise nie tout lien.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Des témoins affirment que le groupe donnait de l’argent, du carburant et de la nourriture. En échange, les hommes armés auraient surveillé ses puits.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Les biens saisis valent environ 10 millions de dollars. Ils doivent servir à indemniser des victimes.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2025-07-08",
+   "t": "Saisie de deux bureaux à Bogota.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-perenco",
+   "nom": "Perenco",
+   "role": "Deuxième producteur français de pétrole.",
+   "etape": "enquête",
+   "type": "organisation"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Perenco",
+   "t": "Nie tout lien avec les paramilitaires et dit n’avoir pas pu se défendre.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Une seule source a été lue.",
+  "La procédure se déroule en Colombie. Sa suite n’a pas été vérifiée.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Perenco accusé d’avoir financé les paramilitaires en Colombie",
+   "editeur": "RFI",
+   "url": "https://www.rfi.fr/fr/am%C3%A9riques/20250710-le-p%C3%A9trolier-franco-britannique-perenco-accus%C3%A9-d-avoir-financ%C3%A9-les-paramilitaires-en-colombie",
+   "date": "2025-07-10",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  }
+ ]
+}

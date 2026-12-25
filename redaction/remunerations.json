@@ -1,0 +1,146 @@
+{
+ "consulte_le": "2026-12-25",
+ "sources": [
+  {
+   "editeur": "Public Sénat",
+   "titre": "Comment est fixée la rémunération des ministres ? (9 septembre 2026)",
+   "url": "https://www.publicsenat.fr/actualites/politique/montants-modalites-comment-est-fixe-la-remuneration-des-ministres"
+  },
+  {
+   "editeur": "Assemblée nationale",
+   "titre": "Fiche de synthèse : la situation matérielle du député",
+   "url": "https://www.assemblee-nationale.fr/dyn/synthese/deputes-groupes-parlementaires/la-situation-materielle-du-depute"
+  },
+  {
+   "editeur": "Ministère chargé des collectivités, note reprise par le centre de gestion du Tarn-et-Garonne",
+   "titre": "Indemnités de fonction des élus locaux après la loi du 22 décembre 2025",
+   "url": "https://www.cdg82.fr/fileadmin/02_Gerer_ma_collectivite/03_La_remuneration/Note_information_indemnites_de_fonction.pdf"
+  },
+  {
+   "editeur": "Assemblée nationale",
+   "titre": "Réponse du gouvernement à la question écrite n° 10858",
+   "url": "https://www.assemblee-nationale.fr/dyn/17/questions/QANR5L17QE10858.pdf"
+  },
+  {
+   "editeur": "Cour des comptes",
+   "titre": "Les comptes et la gestion des services de la présidence de la République, exercice 2025",
+   "url": "https://www.ccomptes.fr/fr/publications/les-comptes-et-la-gestion-des-services-de-la-presidence-de-la-republique-exercice-2025"
+  },
+  {
+   "editeur": "La finance pour tous",
+   "titre": "Combien gagne votre maire ? (4 mars 2026)",
+   "url": "https://www.lafinancepourtous.com/2026/03/04/municipales-2026-combien-gagne-votre-maire/"
+  }
+ ],
+ "postes": [
+  [
+   "Président de la République",
+   16038,
+   "Traitement, indemnité de résidence et indemnité de fonction réunis.",
+   0
+  ],
+  [
+   "Premier ministre",
+   16038,
+   "Même montant que le président de la République.",
+   0
+  ],
+  [
+   "Président de l’Assemblée nationale",
+   15336,
+   "Son indemnité de député, plus 7 698,50 € pour sa fonction.",
+   1
+  ],
+  [
+   "Questeur de l’Assemblée",
+   12938,
+   "Trois députés gèrent le budget de l’Assemblée. Leur indemnité, plus 5 300,36 € chacun.",
+   1
+  ],
+  [
+   "Ministre ou ministre délégué",
+   10692,
+   "Traitement, indemnité de résidence et indemnité de fonction réunis.",
+   0
+  ],
+  [
+   "Député",
+   7637,
+   "5 953 € une fois les cotisations retirées, avant l’impôt sur le revenu. L’indemnité de base est la même pour les sénateurs.",
+   1
+  ]
+ ],
+ "moyens": [
+  [
+   "Frais de mandat",
+   7238,
+   "Chaque mois, pour un député élu en métropole : permanence, déplacements, communication. L’argent doit servir au mandat.",
+   1
+  ],
+  [
+   "Salaires des collaborateurs",
+   11463,
+   "Chaque mois et par député, pour payer ses assistants.",
+   1
+  ]
+ ],
+ "maires": [
+  [
+   "Moins de 500 habitants",
+   1155.06,
+   447.64
+  ],
+  [
+   "De 500 à 999",
+   1820.96,
+   483.81
+  ],
+  [
+   "De 1 000 à 3 499",
+   2289.56,
+   878.83
+  ],
+  [
+   "De 3 500 à 9 999",
+   2396.44,
+   958.57
+  ],
+  [
+   "De 10 000 à 19 999",
+   2778.71,
+   1175.61
+  ],
+  [
+   "De 20 000 à 49 999",
+   3699.47,
+   1356.47
+  ],
+  [
+   "De 50 000 à 99 999",
+   4521.58,
+   1808.63
+  ],
+  [
+   "100 000 et plus",
+   5960.26,
+   2712.95
+  ]
+ ],
+ "autour": [
+  [
+   "Anciens présidents de la République",
+   "Deux anciens présidents touchent une dotation à vie : 86 456 € et 86 363 € brut en 2025. Elle est prévue par une loi de 1955.",
+   3
+  ],
+  [
+   "Services de l’Élysée",
+   "Ils ont coûté 125,3 millions d’euros en 2025. Près de 62 % servent à payer le personnel.",
+   4
+  ],
+  [
+   "Plusieurs mandats",
+   "Un élu local ne peut pas toucher plus de 8 897,93 € net par mois au total. Le surplus revient au budget d’une collectivité.",
+   5
+  ]
+ ]
+}

@@ -1,0 +1,107 @@
+{
+ "verifie_le": "2026-12-25",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "Gouvernements d’Emmanuel Macron"
+ ],
+ "titre": "La société familiale d’Agnès Pannier-Runacher et ses liens avec le pétrolier Perenco",
+ "domaine": "Corruption et probité",
+ "date": "2022-11-08",
+ "accroche": "Une enquête de Disclose et Investigate Europe sur un patrimoine non déclaré.",
+ "procedure": "Enquête de presse, aucune procédure connue de Nexus",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "Des membres de la famille de la ministre possèdent une société créée en 2016 avec 1,2 million d’euros. Selon Disclose, cet argent venait de fonds placés dans des paradis fiscaux, où Perenco investissait aussi. La ministre n’avait pas à la déclarer, mais elle ne l’a pas signalée.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Son père a longtemps dirigé le groupe pétrolier. Il a apporté le capital de la société.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "La loi oblige un ministre à déclarer ses propres parts et celles de son conjoint, pas celles de ses enfants.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "La Haute Autorité rappelle qu’un responsable doit quand même éviter les conflits d’intérêts liés à ses proches.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2016",
+   "t": "Création de la société familiale.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2022-11-08",
+   "t": "Publication de l’enquête.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA759832",
+   "nom": "Agnès Pannier-Runacher",
+   "role": "Ministre de la Transition énergétique au moment de l’enquête.",
+   "etape": "aucune procédure",
+   "type": "personne"
+  },
+  {
+   "id": "nom-perenco",
+   "nom": "Perenco",
+   "role": "Groupe pétrolier.",
+   "etape": "aucune procédure",
+   "type": "organisation"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Agnès Pannier-Runacher",
+   "t": "Dit n’avoir aucun conflit d’intérêts et ne jamais avoir traité de dossier lié à Perenco. Dit que ce patrimoine n’est pas le sien.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "de": "Anticor",
+   "t": "Estime au contraire que le conflit d’intérêts ne fait aucun doute.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Une seule source a été lue. Les documents cités par Disclose n’ont pas été consultés.",
+  "Les suites données par la Haute Autorité n’ont pas été vérifiées.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Pétrole et paradis fiscaux : les intérêts de la ministre",
+   "editeur": "Disclose",
+   "url": "https://disclose.ngo/fr/article/petrole-et-paradis-fiscaux-les-interets-caches-de-la-ministre-de-la-transition-energetique",
+   "date": "2022-11-08",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  }
+ ]
+}

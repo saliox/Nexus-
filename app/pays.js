@@ -5,34 +5,63 @@ const va = id => '#/fiche/' + encodeURIComponent(id), dec = (v, n = 1) => v.toLo
 
 /* ---------- la France et ses voisins ---------- */
 const PAYS = { AT: 'Autriche', BE: 'Belgique', BG: 'Bulgarie', CY: 'Chypre', CZ: 'Tchéquie', DE: 'Allemagne', DK: 'Danemark', EE: 'Estonie', EL: 'Grèce', ES: 'Espagne', FI: 'Finlande', FR: 'France', HR: 'Croatie', HU: 'Hongrie', IE: 'Irlande', IT: 'Italie', LT: 'Lituanie', LU: 'Luxembourg', LV: 'Lettonie', MT: 'Malte', NL: 'Pays-Bas', PL: 'Pologne', PT: 'Portugal', RO: 'Roumanie', SE: 'Suède', SI: 'Slovénie', SK: 'Slovaquie', EU27_2020: 'Moyenne UE' };
-const THEMES = [
-  ['Argent public', [
+const cent = v => dec(v, 0), THEMES = [
+  ['argent', 'Argent public', [
     ['dette', 'Dette publique', 'Ce que doivent l’État, la Sécurité sociale et les collectivités, comparé à la richesse produite en un an.', pc],
     ['deficit', 'Déficit public', 'Ce qui manque dans l’année pour payer les dépenses, comparé à la richesse produite.', v => v < 0 ? `${pc(-v)} d’excédent` : pc(v), v => -v],
     ['depense', 'Dépense publique', 'Tout ce que dépensent les administrations, comparé à la richesse produite. Les retraites et la santé en font partie.', pc],
-    ['impots', 'Impôts et cotisations', 'Tout ce qui est prélevé, comparé à la richesse produite.', pc]]],
-  ['Travail et niveau de vie', [
-    ['chomage', 'Chômage', 'Part des personnes au chômage parmi celles qui travaillent ou cherchent un emploi.', pc],
-    ['inflation', 'Hausse des prix', 'De combien les prix ont augmenté en un an.', v => v < 0 ? `baisse de ${pc(-v)}` : pc(v)],
-    ['richesse', 'Richesse produite par habitant', 'La moyenne européenne vaut 100. Les différences de prix entre pays sont prises en compte.', v => dec(v, 0), (v, m) => v / m * 100],
+    ['impots', 'Impôts et cotisations', 'Tout ce qui est prélevé, comparé à la richesse produite.', pc],
+    ['defense', 'Dépense pour la défense', 'L’armée et l’aide militaire, comparées à la richesse produite.', pc]]],
+  ['vie', 'Niveau de vie', [
+    ['pauvrete', 'Pauvreté', 'Part des habitants qui vivent avec moins de 60 % du niveau de vie du milieu dans leur pays.', pc],
     ['gini', 'Inégalités de revenus', '0 : tout le monde a le même revenu. 100 : une seule personne a tout. Après impôts et aides.', v => dec(v)],
+    ['richesse', 'Richesse produite par habitant', 'La moyenne européenne vaut 100. Les différences de prix entre pays sont prises en compte.', cent, (v, m) => v / m * 100],
+    ['inflation', 'Hausse des prix', 'De combien les prix ont augmenté en un an.', v => v < 0 ? `baisse de ${pc(-v)}` : pc(v)],
     ['salaires', 'Écart de salaire entre femmes et hommes', 'De combien une heure de travail des femmes est moins payée en moyenne, tous métiers réunis. Hors administration.', v => v < 0 ? `${pc(-v)} de plus` : pc(v)]]],
-  ['Société', [
-    ['vie', 'Espérance de vie', 'À la naissance.', v => `${dec(v)}\u00a0ans`],
-    ['femmes', 'Femmes au Parlement', 'Part des sièges occupés par des femmes, Assemblée et Sénat réunis pour la France.', pc],
-    ['prison', 'Personnes en prison', 'Pour 100 000 habitants.', v => dec(v, 0)],
-    ['homicides', 'Homicides', 'Pour 100 000 habitants, tels qu’enregistrés par la police.', v => dec(v)]]]];
-export async function voisins(o) {
+  ['travail', 'Travail et retraites', [
+    ['chomage', 'Chômage', 'Part des personnes au chômage parmi celles qui travaillent ou cherchent un emploi.', pc],
+    ['emploi', 'Emploi', 'Part des 20 à 64 ans qui ont un emploi.', pc],
+    ['travail', 'Durée de la vie au travail', 'Le nombre d’années qu’une personne de 15 ans passera au travail ou au chômage, si rien ne change.', v => `${dec(v)}\u00a0ans`],
+    ['vieillesse', 'Dépense pour les retraites', 'Pensions et aide aux personnes âgées, comparées à la richesse produite.', pc]]],
+  ['sante', 'Santé', [
+    ['medecins', 'Médecins en activité', 'Pour 100 000 habitants, généralistes et spécialistes.', cent],
+    ['lits', 'Lits d’hôpital', 'Pour 100 000 habitants. Un pays qui soigne plus souvent sans nuit à l’hôpital en a moins besoin.', cent],
+    ['soins', 'Dépense publique de santé', 'Comparée à la richesse produite.', pc],
+    ['vie', 'Espérance de vie', 'À la naissance.', v => `${dec(v)}\u00a0ans`]]],
+  ['securite', 'Sécurité et justice', [
+    ['homicides', 'Homicides', 'Pour 100 000 habitants, tels qu’enregistrés par la police.', v => dec(v)],
+    ['policiers', 'Policiers', 'Pour 100 000 habitants. La gendarmerie est comptée, pas la police municipale.', cent],
+    ['juges', 'Juges professionnels', 'Pour 100 000 habitants.', v => dec(v)],
+    ['prison', 'Personnes en prison', 'Pour 100 000 habitants.', cent]]],
+  ['immigration', 'Immigration', [
+    ['nes', 'Habitants nés à l’étranger', 'Part de la population. Les personnes nées à l’étranger avec la nationalité du pays sont comptées aussi.', pc],
+    ['sejour', 'Premiers titres de séjour', 'Titres de plus de trois mois donnés dans l’année à des personnes venues de hors d’Europe, pour 1 000 habitants. Les étudiants sont comptés.', v => dec(v)],
+    ['asile', 'Demandes d’asile', 'Premières demandes déposées dans l’année, pour 1 000 habitants. Une demande n’est pas un accord.', v => dec(v)]]],
+  ['ecole', 'École et jeunesse', [
+    ['ecole', 'Dépense publique d’éducation', 'De la maternelle à l’université, comparée à la richesse produite.', pc],
+    ['decrochage', 'Jeunes sortis tôt de l’école', 'Part des 18 à 24 ans sans diplôme du lycée et qui ne suivent plus de formation.', pc],
+    ['jeunes', 'Chômage des jeunes', 'Part des 15 à 24 ans au chômage, parmi ceux qui travaillent ou cherchent un emploi.', pc],
+    ['natalite', 'Enfants par femme', 'Le nombre moyen d’enfants qu’aurait une femme, si rien ne changeait.', v => dec(v, 2)]]],
+  ['cadre', 'Logement, énergie, nature', [
+    ['prixlog', 'Prix des logements depuis 2015', 'De combien le prix d’achat des logements a changé depuis 2015.', v => v < 0 ? `baisse de ${dec(-v, 0)}\u00a0%` : `${dec(v, 0)}\u00a0%`, v => v - 100],
+    ['renouvelable', 'Énergie renouvelable', 'Part du soleil, du vent, de l’eau et du bois dans l’énergie consommée. Le nucléaire n’est pas compté.', pc],
+    ['bio', 'Agriculture biologique', 'Part des terres agricoles cultivées en bio, ou en train de le devenir.', pc]]],
+  ['politique', 'Politique', [['femmes', 'Femmes au Parlement', 'Part des sièges occupés par des femmes, Assemblée et Sénat réunis pour la France.', pc]]]];
+const SUITE = { sante: [['#/sante', 'Médecins et maternités en France']], securite: [['#/prisons', 'Qui est en prison ?'], ['#/force', 'Usage de la force']], argent: [['#/depenses', 'Où va l’argent public ?'], ['#/economie', 'Dette, chômage, croissance']], vie: [['#/niches', 'Niches fiscales']], politique: [['#/portrait', 'Qui sont nos élus ?']], cadre: [['#/emissions', 'Émissions déclarées']] };
+export async function voisins(o, p) {
   const encore = debut(o, 'La France et ses voisins'), X = await o.lire('voisins.json'), src = await o.releve(['voisins']); if (!encore()) return;
   const bloc = ([k, t, d, f, g = v => v]) => {
     const x = X[k]; if (!x) return ''; const m = x.V.EU27_2020?.[x.an], val = c => { const v = x.V[c]?.[x.an]; return v == null ? null : g(v, m); }, fr = val('FR'), ue = val('EU27_2020'); if (fr == null || k === 'richesse' && !m) return '';
     const tous = Object.keys(x.V).filter(c => c !== 'EU27_2020' && val(c) != null).sort((a, b) => val(b) - val(a)), ligne = c => [PAYS[c], val(c)], haut = Math.max(...tous.map(val)), ans = Object.entries(x.V.FR);
     return `<section class="act"><h3>${t}</h3><p class="etiq">${d} Année ${x.an}.</p>${barres(['FR', 'EU27_2020', 'DE', 'ES', 'IT'].filter(c => val(c) != null).map(ligne), f, 'Pays', haut)}<details><summary><b>Tous les pays de l’Union</b></summary>${barres(tous.map(ligne), f, 'Pays', haut)}</details>${k !== 'richesse' && ans.length > 3 ? `<details><summary><b>La France, année après année</b></summary>${barres(ans.map(([a, v]) => [a, g(v, m)]), f, 'Année')}</details>` : ''}</section>`;
   };
-  o.poser(`<h1 tabindex="-1">La France et ses voisins</h1><p class="intro">Treize chiffres officiels, calculés de la même façon dans les pays de l’Union européenne.</p>
+  const T = THEMES.find(t => t[0] === p.get('t')) || THEMES[0], n = THEMES.reduce((s, t) => s + t[2].filter(x => X[x[0]]).length, 0);
+  o.poser(`<h1 tabindex="-1">La France et ses voisins</h1><p class="intro">${n} chiffres officiels, calculés de la même façon dans les pays de l’Union européenne. Choisis un sujet.</p>
+    <nav class="sommaire" aria-label="Sujet"><ul>${THEMES.map(t => `<li><a href="#/voisins?t=${t[0]}"${t === T ? ' aria-current="true"' : ''}>${t[1]}</a></li>`).join('')}</ul></nav>
     <p class="avert">Un chiffre plus haut n’est ni bien ni mal en soi. Un pays qui prélève plus peut aussi payer davantage de soins, de retraites ou d’écoles.</p>
-    ${THEMES.map(([t, L]) => `<h2>${t}</h2>${L.map(bloc).join('')}`).join('')}
-    <p class="note">Les pays n’enregistrent pas tous les crimes de la même manière : pour les homicides, un petit écart ne veut rien dire. Quand la moyenne européenne n’est pas publiée, elle n’apparaît pas.</p><p class="src">Source : ${src}</p>`);
+    <h2>${T[1]}</h2>${T[2].map(bloc).join('')}
+    ${SUITE[T[0]] ? `<p class="actions">${SUITE[T[0]].map(([u, t]) => `<a class="bouton creux" href="${u}">${t}</a>`).join('')}</p>` : ''}
+    <p class="note">${T[0] === 'securite' ? 'Les pays n’enregistrent pas tous les crimes de la même manière : un petit écart ne veut rien dire. ' : ''}Quand la moyenne européenne n’est pas publiée, elle n’apparaît pas.${T[0] === 'immigration' ? ' Les nombres pour 1 000 habitants sont calculés par Nexus, à partir de deux tableaux d’Eurostat.' : ''}</p><p class="src">Source : ${src}</p>`);
 }
 
 /* ---------- où va l'argent public ---------- */

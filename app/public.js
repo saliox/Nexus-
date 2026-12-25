@@ -67,13 +67,13 @@ export async function verifications(o, p) {
 }
 
 /* ---------- décisions des autorités ---------- */
-const AUT = { adlc: ['Autorité de la concurrence', 'concurrence'], amf: ['Autorité des marchés financiers', 'amf'], cjip: ['Conventions judiciaires', 'cjip'], cnil: ['CNIL', 'cnil'] };
+const AUT = { adlc: ['Autorité de la concurrence', 'concurrence'], amf: ['Autorité des marchés financiers', 'amf'], acpr: ['Banques et assurances', 'acpr'], cjip: ['Conventions judiciaires', 'cjip'], cnil: ['CNIL', 'cnil'] };
 export async function autorites(o, p) {
   o.poser('<h1 tabindex="-1">Décisions des autorités</h1><p class="squelette">Chargement…</p>');
   const encore = o.actuel(), D = await o.lire('autorites.json'), a = AUT[p.get('a')] ? p.get('a') : 'adlc', q = p.get('q') || '', src = await o.releve([AUT[a][1]]); if (!encore()) return;
   const onglets = `<nav class="sommaire" aria-label="Autorité"><ul>${Object.entries(AUT).map(([k, v]) => `<li><a href="#/autorites?a=${k}"${k === a ? ' aria-current="true"' : ''}>${v[0]}</a></li>`).join('')}</ul></nav>`;
   const filtre = `<form class="filtres" data-filtres><input type="hidden" name="a" value="${a}"><label>${a === 'cnil' ? 'Activité ou manquement' : 'Entreprise ou sujet'}<input class="texte" name="q" value="${esc(q)}" autocomplete="off"></label></form>`;
-  const TEXTE = { adlc: 'Ententes et abus sanctionnés par l’Autorité de la concurrence depuis 2009. Un recours a pu changer la sanction : ouvre la décision pour voir la suite connue.', amf: 'Décisions de la commission des sanctions depuis 2020. Seules les sociétés sont nommées. Les décisions qui ne visent que des particuliers ne sont pas reprises.', cjip: 'Accords signés par des entreprises avec le parquet national financier. L’entreprise paie une amende et les poursuites s’arrêtent. Ce n’est pas une condamnation.', cnil: 'Sanctions pour non-respect des données personnelles. La CNIL décrit souvent l’organisme sans le nommer : Nexus ne cherche pas à l’identifier.' };
+  const TEXTE = { adlc: 'Ententes et abus sanctionnés par l’Autorité de la concurrence depuis 2009. Un recours a pu changer la sanction : ouvre la décision pour voir la suite connue.', amf: 'Décisions de la commission des sanctions depuis 2020. Seules les sociétés sont nommées. Les décisions qui ne visent que des particuliers ne sont pas reprises.', acpr: 'Sanctions contre des banques, des assureurs et des sociétés de paiement, décidées par l’Autorité de contrôle prudentiel et de résolution. Seuls les communiqués qui nomment un organisme sont repris.', cjip: 'Accords signés par des entreprises avec le parquet national financier. L’entreprise paie une amende et les poursuites s’arrêtent. Ce n’est pas une condamnation.', cnil: 'Sanctions pour non-respect des données personnelles. La CNIL décrit souvent l’organisme sans le nommer : Nexus ne cherche pas à l’identifier.' };
   let corps;
   if (a === 'cnil') {
     if (!D.cnil) corps = '<p>Source momentanément indisponible.</p>';

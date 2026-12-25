@@ -1,0 +1,73 @@
+{
+ "verifie_le": "2026-12-25",
+ "relu": false,
+ "titre": "Contrôles d’identité discriminatoires : le Conseil d’État reconnaît la pratique mais rejette le recours",
+ "domaine": "Services publics",
+ "date": "2023-10-11",
+ "accroche": "Six associations voulaient obliger l’État à changer ses règles.",
+ "procedure": "Recours rejeté ; l’existence de contrôles discriminatoires est reconnue",
+ "preuve": "Source primaire consultée",
+ "resume": [
+  {
+   "t": "Le Conseil d’État constate que des contrôles d’identité discriminatoires existent et ne sont pas des cas isolés. Il ne les juge pas pour autant généralisés, et il refuse d’ordonner une réforme.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Amnesty International et cinq autres associations avaient lancé une action de groupe en 2021.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Contrôler une personne à cause de son origine réelle ou supposée est une discrimination, rappelle la décision.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Les mesures demandées revenaient à redéfinir toute une politique publique. Selon les juges, ce choix revient au gouvernement et au Parlement.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2023-10-11",
+   "t": "Décision du Conseil d’État.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-etat-francais",
+   "nom": "État français",
+   "role": "Visé par le recours.",
+   "etape": "irrégularité constatée",
+   "type": "institution"
+  }
+ ],
+ "reponses": [],
+ "limites": [
+  "La réponse du ministère de l’Intérieur n’a pas été cherchée.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Contrôles d’identité discriminatoires : la décision expliquée",
+   "editeur": "Conseil d’État",
+   "url": "https://conseil-etat.fr/actualites/controles-d-identite-discriminatoires-la-determination-d-une-politique-publique-ne-releve-pas-du-juge-administratif",
+   "date": "2023-10-11",
+   "primaire": true,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  }
+ ]
+}

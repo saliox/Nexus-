@@ -1,0 +1,107 @@
+{
+ "verifie_le": "2026-12-25",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "titre": "Jeux de Paris 2024 : l’enquête sur la rémunération de Tony Estanguet classée sans suite",
+ "domaine": "Corruption et probité",
+ "date": "2026-04",
+ "accroche": "Le président du comité d’organisation était payé 270 000 € par an comme prestataire.",
+ "procedure": "Classement sans suite",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "Le parquet national financier a classé l’enquête sur la rémunération de Tony Estanguet. Il évoque une erreur de droit commise de bonne foi.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "L’enquête, ouverte en février 2024, portait sur le passage d’un statut de salarié à celui de prestataire. La question était de savoir s’il fallait suivre les règles des marchés publics.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Les organismes publics consultés à l’époque n’avaient pas demandé d’appliquer ces règles. Le montant avait été approuvé par le conseil d’administration dès 2018.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "D’autres enquêtes, sur des marchés passés par le comité et par la société chargée des chantiers, avaient conduit à des perquisitions en juin 2023.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2023-06-20",
+   "t": "Perquisitions au siège du comité et de la Solideo.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2024-02",
+   "t": "Ouverture de l’enquête sur la rémunération.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-04",
+   "t": "Classement sans suite.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-tony-estanguet",
+   "nom": "Tony Estanguet",
+   "role": "Président du comité d’organisation des Jeux de Paris 2024.",
+   "etape": "classement sans suite",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Comité d’organisation",
+   "t": "Disait coopérer pleinement avec les enquêteurs en 2023.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "limites": [
+  "La date exacte du classement n’est pas précisée dans l’article lu.",
+  "La suite des enquêtes sur les marchés n’a pas été retrouvée.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Le parquet financier clôt le dossier sur la rémunération de Tony Estanguet",
+   "editeur": "SportBusiness Club avec AFP",
+   "url": "https://www.sportbusiness.club/?p=196212",
+   "date": "2026-04-04",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  },
+  {
+   "n": 2,
+   "titre": "Paris 2024 : perquisitions sur plusieurs sites",
+   "editeur": "franceinfo",
+   "url": "https://www.francetvinfo.fr/les-jeux-olympiques/paris-2024/paris-2024-une-perquisition-est-en-cours-au-comite-d-organisation-des-jeux-a-saint-denis_5899754.html",
+   "date": "2023-06-20",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  }
+ ]
+}

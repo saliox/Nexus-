@@ -6,7 +6,7 @@
 - Cinq vues : réseau, affaires, dates, carte des élus, synthèse. La fiche s'ouvre par-dessus le réseau.
 - Collecte quotidienne : Assemblée nationale (2002 à aujourd'hui), Sénat et gouvernements (1959), Parlement européen (1979), HATVP lobbying et déclarations d'intérêts, Autorité de la concurrence (2009), parrainages 2017 et 2022, propriétaires de médias (édition de décembre 2024), sondages électoraux depuis 2016, votes nominatifs à l'Assemblée depuis 2012, comptes des partis (CNCCFP), candidatures 2027 (Hémicycle), résultats 2022, affirmations vérifiées (franceinfo).
 - Pages : votes des lois par groupe et par député, présidentielle 2027 et comparateur, violences policières et usage de la force, affirmations vérifiées, dossiers, sondages, médias, chiffres, chemins.
-- Tests : 95 sur la collecte, une attaque simulée du site (`tests/securite.mjs`), environ 100 par moteur sur le site, accessibilité automatique (axe), stabilité du chargement.
+- Tests : 104 sur la collecte, une attaque simulée du site (`tests/securite.mjs`), environ 100 par moteur sur le site, accessibilité automatique (axe), stabilité du chargement.
 
 - Fonctions de direction d'entreprise (418) et marchés publics par entreprise (3 637 entreprises), sans total en euros.
 - Contrôle mensuel (`controle.yml`) : liens morts, dossiers à revérifier, sources silencieuses, un ticket par problème.
@@ -18,7 +18,7 @@
 - Enquêtes et fuites de documents : `redaction/fuites.json`, six fiches.
 - Autorités : concurrence avec les recours, AMF, CNIL, conventions judiciaires. Comptes de campagne par élu.
 - Sondages : commanditaire, noms ajoutés ou retirés entre deux vagues, mises au point officielles.
-- 193 dossiers rédigés, dont tous les ministres jugés par la Cour de justice de la République (`collection: cjr`). Les affaires sont en haut de la fiche de chaque personne, parti ou entreprise, avec l'étape exacte et la réponse.
+- 218 dossiers rédigés, dont tous les ministres jugés par la Cour de justice de la République (`collection: cjr`). Les affaires sont en haut de la fiche de chaque personne, parti ou entreprise, avec l'étape exacte et la réponse.
 - Contenu des déclarations d'intérêts (892 élus et ministres reconnus), actions déclarées dans 36 grandes sociétés.
 - Élus locaux : 34 845 maires, 4 049 conseillers départementaux, 1 749 conseillers régionaux, 1 224 responsables d'intercommunalité.
 - Réserve parlementaire de 2013 à 2017, bénéficiaire par bénéficiaire. Questions des députés depuis 2022 (43 455) et textes identiques. Présence en commission depuis 2022.
@@ -36,14 +36,15 @@
 - Chiffres nationaux : dette, chômage et croissance (`insee.py`), corruption jugée (`probite.py`), départements et régions (`collectivites.py`), logements sociaux (`logement_social.py`), reliés par `relier_france.py`. Pages dans `app/france.js`. Aide dans `app/guide.js` : guide et lexique.
 - Ma commune (`app/commune.js`) : eau (`eau.py`), délinquance (`delinquance.py`), votes et circonscription (`vote_commune.py`), assemblés par `relier_communes.py`. Comparaison européenne et dépense publique (`voisins.py`), lobbying par sujet (`relier_lobbying.py`) : pages dans `app/pays.js`.
 - Vie locale (`vie_locale.py`, Insee et ventes immobilières), écoles (`ecoles.py`), Cour européenne (`cedh.py`), patrimoine des ministres (`patrimoine.py`), décrets attendus (`application_lois.py`), niches fiscales (`niches.py`), assemblés par `relier_vie.py`, qui calcule aussi le portrait des élus, les réponses des ministères et les nouveautés. Pages dans `app/gouv.js` et `app/vivre.js`.
+- Vie pratique, santé, prisons, nominations (25 décembre, soir) : `medecins.py`, `impots_locaux.py`, `proximite.py`, `votes_passes.py`, `prisons.py`, `sages.py`, `acpr.py`, `nominations.py`, assemblés par `relier_proche.py`. Pages dans `app/proche.js`, `app/societe.js` et `app/nommer.js`. Textes suivis à la main : `redaction/remunerations.json` et `redaction/syndicats.json`, à relire chaque année.
 - Actualité judiciaire : les pages de rubrique de franceinfo (`/politique/affaire/`, `/politique/front-national/`, `/societe/justice/`…) se lisent depuis la sonde et donnent les suites les plus récentes. À relire à chaque séance.
 - Communiqués officiels de justice : `tribunal-de-paris.justice.fr/75/communiques-de-presse` (tribunal), `-0` (parquet financier), `-et-discours` (parquet), `cours-appel.justice.fr/paris/communiques-de-presse`. À relire à chaque séance : première source des nouveaux dossiers.
 
 ## En cours
 
-- Affaires visant des responsables politiques : 133 dossiers citant une personne, publiés avec l'accord du propriétaire. Le 23 décembre 2026, il a aussi donné un accord général pour les suivantes, « du moment que c'est sourcé et vérifié ». Chaque nouvelle affaire lui est signalée. L'accord au cas par cas reste nécessaire pour un policier ou un gendarme.
+- Affaires visant des responsables politiques : 148 dossiers citant une personne, publiés avec l'accord du propriétaire. Le 23 décembre 2026, il a aussi donné un accord général pour les suivantes, « du moment que c'est sourcé et vérifié ». Chaque nouvelle affaire lui est signalée. L'accord au cas par cas reste nécessaire pour un policier ou un gendarme.
 - Programmes et votes : ajouter les programmes de 2027 quand ils seront publiés, avec les mêmes sujets pour tous.
-- Mise à jour planifiée : GitHub retarde ou saute les tâches planifiées des dépôts récents (d'autres dépôts relèvent 8 à 14 heures). Le 24 décembre, un seul passage sur cinq est parti, à 16 h 39 UTC ; aucun le 25 avant 7 h 30 UTC, soit une heure après la mise en place des 48 créneaux. Depuis, 48 créneaux par jour, et `collecte/veille.py` décide s'il faut collecter. À contrôler : `gh run list --event schedule` et la première ligne du journal « veille », qui donne le créneau d'origine, donc le retard réel. Relais prêt (`relais.yml`), en attente d'un réglage du propriétaire : Settings, Environments, « relais », Wait timer 120, Save protection rules. Essai du 25 décembre à 7 h 42 UTC : la minuterie n'était pas enregistrée, le relais s'est arrêté comme prévu. Il démarrera seul dès qu'elle le sera.
+- Mise à jour planifiée : GitHub retarde ou saute les tâches planifiées des dépôts récents (d'autres dépôts relèvent 8 à 14 heures). Le 24 décembre, un seul passage sur cinq est parti, à 16 h 39 UTC ; aucun le 25 avant 7 h 30 UTC, soit une heure après la mise en place des 48 créneaux. Depuis, 48 créneaux par jour, et `collecte/veille.py` décide s'il faut collecter. Le 25 décembre à 14 h 19 UTC, une exécution planifiée est partie seule. À contrôler : `gh run list --event schedule` et la première ligne du journal « veille », qui donne le créneau d'origine, donc le retard réel. Relais prêt (`relais.yml`), en attente d'un réglage du propriétaire : Settings, Environments, « relais », Wait timer 120, Save protection rules. Essai du 25 décembre à 7 h 42 UTC : la minuterie n'était pas enregistrée, le relais s'est arrêté comme prévu. Il démarrera seul dès qu'elle le sera.
 - AMF : site fermé pour maintenance du 23 décembre 18 h au 28 décembre 9 h, selon sa page d'accueil. La collecte repart seule ensuite. À contrôler le 28.
 
 ## Prochaines actions
@@ -55,12 +56,14 @@
 5. Dossiers du 24 décembre à revérifier d'ici fin janvier : appels éventuels (Hassan, Placé, Guerriau, Chalus, Bridey, Casino, SIEAM, Yves Rocher, TotalEnergies), jugement de Vincent Bolloré, enquêtes Lang, Bagayoko, Szpiner, Dati 2025, panthéonisations, 13-Novembre. Sondages de l'Élysée (jugement du 21 janvier 2022) : chercher l'arrêt d'appel avant d'écrire.
 6. Dossiers de la quatrième version du 24 décembre à revérifier : pourvoi de Didier Robert, appels de Sébastien Delogu et de Jean-Christophe Lagarde, procès de François Asselineau et de l'incendie de Wintzenheim (25 janvier au 10 février 2027), enquêtes sur Christian Estrosi et Éric Ciotti, Damien Abad, Kick, Altice.
 7. Dossiers du 25 décembre à revérifier : enquêtes (fuites vers le RN, groupe Identité et démocratie, Chenu, Beaurain, Vassal, Morano, Fedorova, Moudenc), jugement d'Hubert Falco sur la métropole, arrêt de la rue d'Aubagne, appels de Marie-France Lorho, Karl Olive, Nathalie Elimas, Yves Foulon, Esther Benbassa, pourvois éventuels de Laetitia Avia, Marc-Étienne Lansade, Jean-Pierre Bechter et Jean-Christophe Cambadélis. Vincent Bolloré : jugement le 25 mars 2027. Gaël Perdriau : décision le 30 décembre 2026.
-8. Avis de la HATVP sur les passages du public au privé : la recherche du site refuse la lecture automatique (403).
-9. DGCCRF : le site refuse la lecture automatique (403). Demander un accès ou un jeu de données ouvert.
+8. Dossiers du 25 décembre au soir à revérifier : arrêt d'appel Laporte et Altrad (audience de septembre 2026), suite de la mise en examen de Muriel Pénicaud, pourvois Levothyrox, second pourvoi de Jean-Marc Morandini, appel du parquet dans l'affaire Deliveroo, appels de Paprec, instruction Telegram, appel dans le dossier Branco, enquête de Noisy-le-Sec, recours de Teddy Riner. Usage de la force : appel éventuel dans l'affaire de Sevran.
+9. Sources à retenter : Géorisques (catastrophes naturelles, pollutions industrielles) et aides d'État, en maintenance le 25 décembre. L'OFB refuse le téléchargement des ventes de pesticides (403).
+10. Avis de la HATVP sur les passages du public au privé : la recherche du site refuse la lecture automatique (403).
+11. DGCCRF : le site refuse la lecture automatique (403). Demander un accès ou un jeu de données ouvert.
 
 ## Dépend du propriétaire
 
-- Sécurité du dépôt (Settings) : double authentification du compte, règle interdisant d'effacer ou de réécrire la branche `main`, signalement privé des failles, détection des secrets.
+- Sécurité du dépôt (Settings) : double authentification faite le 25 décembre. Restent la règle interdisant d'effacer ou de réécrire la branche `main`, signalement privé des failles, détection des secrets.
 - Renommer le dépôt en « Nexus » (Settings, General, Repository name) : l'environnement de Claude n'en a pas le droit.
 - Mentions légales : contact indiqué, « saliox ». Une adresse électronique serait utile.
 - Relecture juridique avant de publier des affaires visant des personnes physiques.

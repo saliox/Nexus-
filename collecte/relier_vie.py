@@ -121,5 +121,5 @@ def nouveau(F, rec, V, tab, frise, auj, ecrire):
     lois = [[x[0], x[1], x[2]] for x in annexe(rec, 'application_lois', 'recentes') or [] if dans(x[1])]
     X = {'du': d0, 'au': auj, 'affaires': [e for e in frise if e[1] == 'affaire' and dans(e[0])], 'sanctions': [e for e in frise if e[1] in ('sanction', 'convention') and dans(e[0])], 'votes': [e for e in frise if e[1] == 'loi' and dans(e[0])], 'lois': lois,
          'sondages': [[l[0], l[1], l[3], l[4], l[5]] for l in tab['lignes'] if l[2] == 'Présidentielle' and dans(l[1])], 'cedh': [a for a in (annexe(rec, 'cedh') or {'A': []})['A'] if dans(a[0])],
-         'censure': [[s[0], s[1], s[2][:260], s[4]] for s in V.get('17', {'scrutins': []})['scrutins'] if dans(s[1]) and 'motion de censure' in s[2]], 'venir': sorted(e for e in frise if e[0] > auj)[:12]}
+         'censure': [[s[0], s[1], s[2][:260], s[3], s[4]] for s in V.get('17', {'scrutins': []})['scrutins'] if dans(s[1]) and 'motion de censure' in s[2]], 'venir': sorted((e for e in frise if e[0] > auj), key=lambda e: (e[0] + '-12-31'[len(e[0]) - 4:] if len(e[0]) < 10 else e[0], e))[:12]}
     ecrire('nouveau.json', X); print('quoi de neuf :', {k: len(v) for k, v in X.items() if isinstance(v, list)})

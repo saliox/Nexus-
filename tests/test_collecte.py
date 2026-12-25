@@ -664,6 +664,13 @@ class Deuxieme(unittest.TestCase):
         self.assertEqual(M.reponses({'questions': {'annexes': {'cache': {'17ecrites-v3': {'x': L}}}}}, '2026-12-25'), [['Santé', 60, 30, 60, 20]])  # une question retirée n'est pas comptée, une question récente n'est pas en retard
         self.assertEqual([M.ville(c) for c in ('75112', '69383', '13201', '14258')], ['75056', '69123', '13055', '14258'])
 
+    def test_nouveautes(self):
+        import relier_vie as M
+        S = {}; V = {'17': {'scrutins': [[9, '2026-12-14', "la motion de censure déposée par M. X", 0, 125, 0, 0], [8, '2026-12-13', "l'ensemble du projet de loi", 1, 9, 0, 0], [7, '2026-10-01', 'la motion de censure ancienne', 1, 300, 0, 0]]}}
+        M.nouveau({}, {}, V, {'lignes': []}, [['2027', 'affaire', 'Tard', '', ''], ['2027-02', 'affaire', 'Février', '', ''], ['2027-01-03', 'affaire', 'Janvier', '', ''], ['2026-12-20', 'affaire', 'Passé', '', '']], '2026-12-25', S.__setitem__); X = S['nouveau.json']
+        self.assertEqual([x[3:] for x in X['censure']], [[0, 125]])  # le résultat vient du registre, pas du nombre de voix
+        self.assertEqual([e[2] for e in X['venir']], ['Janvier', 'Février', 'Tard']); self.assertEqual([e[2] for e in X['affaires']], ['Passé'])  # une date imprécise passe après les autres
+
     def test_noms_uniques(self):
         import construire, types as T
         texte = (RACINE_COLLECTE / 'construire.py').read_text(encoding='utf-8'); mods = {n.split(' as ')[-1].strip() for l in texte.split('\n') if l.startswith('import ') for n in l[7:].split(',') if '.' not in n}

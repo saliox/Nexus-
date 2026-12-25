@@ -155,4 +155,4 @@ blockquote.citation{margin-left:0}
 .sommaire+.note,.filtres+p{margin-top:1.1rem}
 .jauge{display:block;width:100%;height:.55rem;margin:.3rem 0 .35rem}.jauge rect{fill:var(--c,#6FA39B)}@media(min-width:60rem){.deux-col{columns:2;column-gap:3rem}.deux-col li{break-inside:avoid}}
 .liste+.note,.liste+.src,details+p{margin-top:.9rem}#elus h3{margin:1.4rem 0 .2rem}#elus h2+h3{margin-top:.6rem}
-.barres+h3,.note+h3,section>p+h3{margin-top:1.5rem}
+.barres+h3,.note+h3,.cadre+h3,p:not(.src)+h3,details+h3{margin-top:1.5rem}

@@ -139,7 +139,9 @@ if (D / 'votes' / 'groupes.json').exists():
         for v in V: exige(v[1] == '.' or v['.pca'.index(v[1]) + 1] == max(v[2:5]), f'Position de groupe contraire au décompte : {g} {v}')
 P = D / 'presidentielle.json'
 if P.exists():
-    for c in json.loads(P.read_text(encoding='utf-8'))['candidats']: exige(c[4].startswith('https://') and c[0] in ids, f'Candidature sans source ou sans fiche : {c[1]}')
+    X = json.loads(P.read_text(encoding='utf-8')); T = X['resultats2022']
+    exige(len(T) == 12 and all(l[2] and l[2][0] > 0 for l in T) and sum(bool(l[3]) for l in T) == 2, 'Présidentielle 2022 : douze candidats au premier tour et deux au second attendus')
+    for c in X['candidats']: exige(c[4].startswith('https://') and c[0] in ids, f'Candidature sans source ou sans fiche : {c[1]}')
 print(f'{nb} affirmations rédigées contrôlées sur l’usage de la force')
 print(f'{n} fiches contrôlées, {len(pb)} problème(s)')
 for x in pb[:40]: print(' -', x)

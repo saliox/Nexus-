@@ -7,6 +7,9 @@
 - Un site officiel fermé pour maintenance est signalé comme tel, avec sa date de réouverture. La collecte repart dès qu'il rouvre.
 - Quoi de neuf prévient le lecteur si la mise à jour a plus de deux jours de retard.
 - Correction : le collecteur des écoles plantait quand il réutilisait sa mémoire. Un test cherche maintenant cette faute dans tous les collecteurs.
+- Avant chaque publication automatique, chaque page est ouverte dans un navigateur. Si l'une d'elles échoue, rien n'est publié et la version précédente reste en ligne.
+- Correction : entre 6 h 48 et 6 h 53 UTC, la page Présidentielle ne s'affichait plus. Une source relue depuis la mémoire n'avait pas la même forme qu'une source fraîche. Les deux passent maintenant par le même format, avec un test.
+- Correction : 11 dissolutions sans nom dans la source affichaient « undefined ». La page dit maintenant que le nom manque.
 - Correction : le site de l'Autorité des marchés financiers n'est pas en panne. Il est fermé pour maintenance du 23 au 28 décembre 2026.
 
 ## 25 décembre 2026

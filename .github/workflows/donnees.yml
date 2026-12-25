@@ -18,6 +18,7 @@ on:
 permissions:
   contents: write
   pages: write
+  actions: read
 concurrency:
   group: donnees-${{ github.ref }}
 jobs:
@@ -29,8 +30,10 @@ jobs:
       - uses: actions/checkout@v4
         with: {ref: '${{ github.ref_name }}', sparse-checkout: "donnees/etat.json\ncollecte/veille.py", sparse-checkout-cone-mode: false}
       - id: jour
-        env: {CRENEAU: '${{ github.event.schedule }}'}
-        run: python3 collecte/veille.py
+        env: {CRENEAU: '${{ github.event.schedule }}', GH_TOKEN: '${{ github.token }}'}
+        run: |
+          export ECHECS=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow donnees.yml --branch "$GITHUB_REF_NAME" --status failure --created ">=$(date -u -d '-20 hours' +%FT%TZ)" --json databaseId --jq length || echo 0)
+          python3 collecte/veille.py
   collecte:
     needs: veille
     if: needs.veille.outputs.faire == 'oui'
@@ -53,6 +56,11 @@ jobs:
       - run: python3 collecte/verifier.py 2>&1 | tee -a rapport.txt
         shell: bash
       - run: python3 collecte/pages.py
+      - name: Ouvrir chaque page avant de publier
+        env: {CANAL: chrome, PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'}
+        run: |
+          (cd "$RUNNER_TEMP" && npm init -y >/dev/null && npm i --silent playwright@1.63.0)
+          PW="$RUNNER_TEMP/node_modules/playwright" node tests/site.mjs chromium publication
       - uses: actions/cache/save@v4
         if: always()
         with:

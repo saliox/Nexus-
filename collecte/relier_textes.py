@@ -132,7 +132,7 @@ def amendements(F, alias, rec, nommer, ecrire):
     for k, X in sorted(C.items(), reverse=True):
         for h, n, gr, tete, sorts, elus in X['identiques']:
             (doss, art, u, quand) = tete if k == 'S' else (*tete[1:3], lien_amendement(tete[0], *tete[3:6]), tete[6]); E = [i for a in elus if (i := elu(k[:2], a)) in F]
-            I.append([X['dossiers'].get(doss) or 'Texte non précisé', art, quand, u, n, [[groupe(k[:2], g) or 'Autre groupe', c] for g, c in gr if g], [s for s in Counter({k: sum(n for x, n in sorts if ('Résultat non publié' if x in MUETS else x) == k) for k in {'Résultat non publié' if x in MUETS else x for x, _ in sorts}}).most_common()], sorted(([i, F[i]['n']] for i in E), key=lambda x: norm(x[1])), k[:2]])
+            I.append([X['dossiers'].get(doss) or 'Texte non précisé', art, quand, u, n, [[groupe(k[:2], g) or 'Autre groupe', c] for g, c in gr if g], [s for s in Counter({k: sum(n for x, n in sorts if ('Résultat non publié' if x in MUETS else x) == k) for k in sorted({'Résultat non publié' if x in MUETS else x for x, _ in sorts})}).most_common()], sorted(([i, F[i]['n']] for i in E), key=lambda x: norm(x[1])), k[:2]])
     ecrire('amendements-identiques.json', sorted(I, key=lambda x: (-len(x[5]), -x[4], x[2]))[:300])
     print('amendements :', comptes, '; origine reconnue', nb, 'pour', len(P), 'élus et', len(orgs), 'organisations, dont', sum(1 for x in orgs if x[1]), 'du répertoire'); print('  ', [(x[0], x[2]) for x in orgs[:25]]); print('   sans fiche :', [(x[0], x[2]) for x in orgs if not x[1]][:60])
 

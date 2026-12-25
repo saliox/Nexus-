@@ -31,12 +31,6 @@
    "s": [
     1
    ]
-  },
-  {
-   "t": "Ne pas donner un document n’est pas un délit. Cette décision ne dit pas si les dépenses étaient justifiées.",
-   "s": [
-    1
-   ]
   }
  ],
  "chronologie": [
@@ -74,6 +68,7 @@
   }
  ],
  "limites": [
+  "Cette décision ne dit pas si les dépenses étaient justifiées ou non.",
   "Une seule source a été lue. Elle s’appuie sur le communiqué de l’association.",
   "La réponse de la région et un éventuel recours n’ont pas été retrouvés.",
   "Le même article signale des enquêtes judiciaires sur la gestion de la région. Elles ne sont pas décrites ici, faute de source lue en entier.",

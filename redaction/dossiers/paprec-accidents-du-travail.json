@@ -9,7 +9,7 @@
  "preuve": "Une seule source",
  "resume": [
   {
-   "t": "Une société du groupe de recyclage a été condamnée à 225 000 € d’amende pour la mort d’un salarié à Nîmes. Le groupe a aussi reçu une amende de 170 000 € pour un accident grave dans l’Hérault. Il a fait appel dans les deux affaires.",
+   "t": "Une société du groupe de recyclage a été condamnée à 225 000 € d’amende pour la mort d’un salarié à Nîmes. Une amende de 170 000 € a aussi été prononcée pour un accident grave dans l’Hérault. Le groupe a fait appel dans les deux affaires.",
    "s": [
     1
    ]
@@ -66,10 +66,17 @@
  ],
  "acteurs": [
   {
+   "id": "siren-853842441",
+   "nom": "Paprec Méditerranée",
+   "role": "Exploitait la machine de Nîmes.",
+   "etape": "condamnation non définitive",
+   "type": "organisation"
+  },
+  {
    "id": "siren-489455360",
    "nom": "Paprec Group",
    "role": "Groupe de recyclage.",
-   "etape": "condamnation non définitive",
+   "etape": "suite inconnue",
    "type": "organisation"
   }
  ],
@@ -84,6 +91,7 @@
  ],
  "limites": [
   "Une seule source a été lue.",
+  "Pour l’accident de Lansargues, l’article dit « Paprec » sans préciser la société condamnée.",
   "Le directeur de site et les victimes ne sont pas nommés.",
   "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
  ],

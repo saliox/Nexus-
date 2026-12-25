@@ -72,7 +72,15 @@
    "type": "personne"
   }
  ],
- "reponses": [],
+ "reponses": [
+  {
+   "de": "Rassemblement national et Marine Le Pen",
+   "t": "Jugeaient la demande abusive. Le tribunal ne les a pas suivis : il y voit une erreur de droit, sans intention de nuire.",
+   "s": [
+    1
+   ]
+  }
+ ],
  "limites": [
   "Un appel éventuel n’a pas été vérifié.",
   "Il s’agit d’une affaire civile, sans délit reproché à personne.",

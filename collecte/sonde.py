@@ -57,21 +57,29 @@ def liens(h, motif):
     except Exception as e: return repr(e)[:100]
     L = [[u, propre(html.unescape(re.sub('<[^>]+>', ' ', x)))[:140]] for u, x in re.findall(r'(?s)<a\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>', t)]
     return [x for x in L if re.search(motif, x[0] + ' ' + x[1], re.I) and len(x[1]) > 25][:7]
-def art(h):
-    time.sleep(1.3)
+import urllib.parse
+import gzip
+def art(h, n=6500):
+    time.sleep(1.4)
     try:
         b = telecharger(h, essais=1, delai=60)
-        if b[:4] == b'%PDF' or b'%PDF' in b[:20]: return lu(h)
         if b[:2] == b'\x1f\x8b': b = gzip.decompress(b)
         t = re.sub(r'(?s)<(script|style|nav|footer|aside|svg)\b.*?</\1>', ' ', texte(b)); i = t.find('<h1'); t = t[max(i, 0):]; x = ' | '.join(x for x in (propre(html.unescape(re.sub('<[^>]+>', ' ', x))) for x in re.findall(r'(?s)<(?:p|h1|h2|li|time)\b[^>]*>(.*?)</(?:p|h1|h2|li|time)>', t)) if len(x) > 9)
-        d = re.search(r'"datePublished"\s*:\s*"([^"]+)', texte(b)); return (d.group(1) if d else '?') + ' ' + (x[:7000] if 'conseil-etat' not in h else x[-7000:])
+        d = re.search(r'"datePublished"\s*:\s*"([^"]+)', texte(b)); return (d.group(1) if d else '?') + ' ' + x[:n]
     except Exception as e: return repr(e)[:120]
 
 
+F = 'https://www.franceinfo.fr/'
+@essai
+def lus(): return {u: art(u) for u in [F + 'environnement/pollution/pfas/insuffisant-et-potentiellement-illegal-l-utilisation-d-un-nouveau-pfas-dans-la-vallee-de-la-chimie-pres-de-lyon-suscite-la-colere-des-habitants-et-d-associations-environnementales_8136734.html', F + 'faits-divers/producteur-passe-a-tabac-par-des-policiers/affaire-michel-zecler-notre-suivi-du-proces/les-condamnations-des-trois-policiers-dans-l-affaire-michel-zecler-sont-desormais-definitives_8309742.html', 'https://www.letemps.ch/monde/affaire-betharram-la-justice-francaise-met-en-examen-un-deuxieme-homme-pour-viol', 'https://www.europe1.fr/node/249916', 'https://www.europe1.fr/node/326684', 'https://www.justiceinfo.net/fr/139986-france-les-principales-condamnations-et-provocations-de-jean-marie-le-pen.html', 'https://www.publicsenat.fr/actualites/politique/chambres-a-gaz-qualifiees-de-detail-jean-marie-le-pen-definitivement-condamne-0', 'https://ansm.sante.fr/actualites/communique-levothyrox']}
 
 
 @essai
-def lus(): return {u: art(u) for u in ['https://www.franceinfo.fr/societe/justice/l-avocat-juan-branco-accuse-de-viols-et-d-agression-sexuelle-obtient-un-non-lieu-les-plaignantes-font-appel_8326671.html', 'https://www.lefigaro.fr/flash-eco/deliveroo-renonce-a-faire-appel-de-sa-condamnation-pour-travail-dissimule-20240523']}
+def entreprises(): 
+    o = {}
+    for q in ('489455360', '438102113', '981629975', '443395884', '542070958', '319632790', 'Paprec Mediterranee', 'Merck Sante'):
+        time.sleep(.4); R = json.loads(telecharger('https://recherche-entreprises.api.gouv.fr/search?per_page=4&q=' + urllib.parse.quote(q)))['results']; o[q] = [[r['siren'], r['nom_complet'], r['siege'].get('libelle_commune'), r.get('activite_principale')] for r in R]
+    return o
 
 
 def lancer(g):
@@ -85,4 +93,4 @@ def lancer(g):
 with ThreadPoolExecutor(7) as x: list(x.map(lancer, P))
 open('sonde.json', 'w').write('{}'); print(json.dumps(S, ensure_ascii=False, indent=1, default=str))
 #
-# envoi 99 1798226405
+# envoi 100 1798231456

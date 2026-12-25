@@ -5,10 +5,10 @@
  "formations": [
   "Rassemblement national"
  ],
- "titre": "Jean-Marie Le Pen : trois condamnations définitives pour ses propos",
+ "titre": "Jean-Marie Le Pen : condamné définitivement à plusieurs reprises",
  "domaine": "Vie politique",
  "date": "2018-03-27",
- "accroche": "Chambres à gaz, Occupation, Roms : le fondateur du Front national a été condamné à plusieurs reprises.",
+ "accroche": "Propos sur les chambres à gaz, l’Occupation ou les Roms, et violences contre une candidate.",
  "procedure": "Condamnations définitives ; l’intéressé est mort en janvier 2025",
  "preuve": "Recoupé par des sources indépendantes",
  "resume": [
@@ -44,6 +44,18 @@
    "t": "Marine Le Pen, qui lui avait succédé, avait condamné les propos de 2015. Le parti l’a ensuite exclu.",
    "s": [
     5
+   ]
+  },
+  {
+   "t": "Il a aussi été condamné pour des violences contre une candidate socialiste en 1997 : trois mois de prison avec sursis et un an d’inéligibilité, confirmés en cassation.",
+   "s": [
+    3
+   ]
+  },
+  {
+   "t": "Il a été relaxé en appel en 2022 pour une phrase visant plusieurs artistes. Dans l’affaire des assistants au Parlement européen, il n’a pas été jugé, à cause de son état de santé.",
+   "s": [
+    3
    ]
   }
  ],
@@ -89,15 +101,15 @@
  "reponses": [
   {
    "de": "Jean-Marie Le Pen",
-   "t": "Avait dit ne pas regretter ses propos.",
+   "t": "Disait ne pas regretter ses propos. Après l’arrêt de 2018, il avait dénoncé une entente entre magistrats.",
    "s": [
+    1,
     2
    ]
   }
  ],
  "limites": [
-  "Cette page ne donne pas toutes ses condamnations, seulement celles décrites dans les articles lus.",
-  "Certains articles ont été lus en partie.",
+  "Cette page ne donne pas toutes ses condamnations : les principales sont dans la source 3.",
   "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
  ],
  "sources": [
@@ -108,7 +120,7 @@
    "url": "https://www.europe1.fr/node/249916",
    "date": "2018-03-27",
    "primaire": false,
-   "lecture": "lu en partie",
+   "lecture": "lu en entier",
    "consulte_le": "2026-12-25"
   },
   {
@@ -118,7 +130,7 @@
    "url": "https://www.publicsenat.fr/actualites/politique/chambres-a-gaz-qualifiees-de-detail-jean-marie-le-pen-definitivement-condamne-0",
    "date": "2018-03-27",
    "primaire": false,
-   "lecture": "lu en partie",
+   "lecture": "lu en entier",
    "consulte_le": "2026-12-25"
   },
   {
@@ -128,7 +140,7 @@
    "url": "https://www.justiceinfo.net/fr/139986-france-les-principales-condamnations-et-provocations-de-jean-marie-le-pen.html",
    "date": "2025-01-07",
    "primaire": false,
-   "lecture": "lu en partie",
+   "lecture": "lu en entier",
    "consulte_le": "2026-12-25"
   },
   {
@@ -136,9 +148,9 @@
    "titre": "Condamné définitivement pour ses propos sur les Roms",
    "editeur": "Europe 1",
    "url": "https://www.europe1.fr/node/326684",
-   "date": "2016",
+   "date": "2016-03-07",
    "primaire": false,
-   "lecture": "lu en partie",
+   "lecture": "lu en entier",
    "consulte_le": "2026-12-25"
   },
   {

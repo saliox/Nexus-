@@ -40,6 +40,13 @@
    ]
   },
   {
+   "t": "Le tribunal a relaxé Serge Simon, alors vice-président de la fédération. Le parquet a fait appel de cette relaxe.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
    "t": "Dans une autre affaire, une enquête fiscale visant Bernard Laporte a été classée sans suite en 2024 : aucune infraction n’a pu être établie.",
    "s": [
     3
@@ -88,7 +95,7 @@
  "reponses": [
   {
    "de": "Bernard Laporte",
-   "t": "A fait appel. Il dit avoir renoncé à l’argent du contrat.",
+   "t": "A fait appel. Son avocat affirme que ni la corruption ni le trafic d’influence n’existent. Il dit avoir renoncé au contrat.",
    "s": [
     1,
     2
@@ -117,7 +124,7 @@
    "url": "https://www.rugbypass.com/fr/news/lappel-du-proces-altrad-laporte-aura-lieu-en-decembre-2025",
    "date": "2025-03-11",
    "primaire": false,
-   "lecture": "lu en entier",
+   "lecture": "lu en partie",
    "consulte_le": "2026-12-25"
   },
   {

@@ -67,8 +67,8 @@
    "type": "organisation"
   },
   {
-   "id": "siren-981629975",
-   "nom": "Daikin Chemical Europe",
+   "id": "siren-438102113",
+   "nom": "Daikin Chemical France",
    "role": "Exploite une usine voisine.",
    "etape": "suite inconnue",
    "type": "organisation"
@@ -77,15 +77,22 @@
  "reponses": [
   {
    "de": "Daikin",
-   "t": "Assure que le nouveau produit n’augmentera pas ses rejets.",
+   "t": "Dit tout faire depuis plusieurs années pour maîtriser son effet sur l’environnement. Assure que le nouveau produit n’augmentera pas ses rejets.",
    "s": [
+    1,
     3
+   ]
+  },
+  {
+   "de": "Arkema",
+   "t": "N’a pas souhaité répondre à France Télévisions.",
+   "s": [
+    1
    ]
   }
  ],
  "limites": [
   "Aucun juge ne s’est encore prononcé sur la responsabilité des deux entreprises.",
-  "La réponse d’Arkema ne figure pas dans les passages lus.",
   "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
  ],
  "sources": [

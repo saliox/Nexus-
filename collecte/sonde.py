@@ -59,72 +59,76 @@ def liens(h, motif):
     return [x for x in L if re.search(motif, x[0] + ' ' + x[1], re.I) and len(x[1]) > 25][:7]
 
 E = 'https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets'
-M = 'https://api.insee.fr/melodi/file/'
-
-
-def ech(base, id, n=2, **k):
-    r = j(base + '/' + id + '/records?limit=%d' % n + ''.join('&%s=%s' % (a, Q(b)) for a, b in k.items())); return [r['total_count'], r['results']]
+D = 'https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets'
 
 
 @essai
-def leximpact():
-    x = j('https://www.data.gouv.fr/api/1/datasets/?q=application+des+lois&page_size=3'); out = []
-    for d in x['data']:
-        R = d['resources'] if isinstance(d['resources'], list) else j('https://www.data.gouv.fr/api/1/datasets/%s/' % d['id'])['resources']
-        out.append([d['title'], d['id'], d['description'][:1800], [[r['title'], r['format'], r.get('filesize'), r['url'], r.get('last_modified', '')[:10]] for r in R][:12]])
-    for t, _, _, R in out:
-        for r in R:
-            if r[1] in ('csv', 'json') and 'lex' in (t + r[3]).lower() or 'arom' in t:
-                try: b = telecharger(r[3], delai=90); r.append([len(b), b[:2500].decode('utf-8', 'replace')])
-                except Exception as e: r.append(repr(e)[:100])
+def patrimoine():
+    import xml.etree.ElementTree as ET
+    b = telecharger('https://www.hatvp.fr/livraison/opendata/liste.csv', delai=90).decode('utf-8', 'replace'); L = [l for l in csv.DictReader(io.StringIO(b), delimiter=';') if l['type_mandat'] == 'gouvernement' and l['type_document'] == 'dsp' and l['open_data']]
+    T, ex, N = {}, {}, []
+    for l in L:
+        try: x = ET.fromstring(telecharger('https://www.hatvp.fr/livraison/dossiers/' + l['open_data'], delai=60))
+        except Exception as e: N.append(repr(e)[:80]); continue
+        for d in x:
+            if not d.tag.endswith('Dto'): continue
+            for i in d.findall('items/items'):
+                for c in i:
+                    v = (c.text or '').strip()
+                    if re.fullmatch(r'-?[\d.,E]+', v) or c.tag in ('nature', 'droitReel', 'regimeJuridique', 'typeCompte', 'typeBien'): T.setdefault(d.tag, Counter())[c.tag] += 1; ex.setdefault(d.tag + '.' + c.tag, [])[:] = (ex.get(d.tag + '.' + c.tag, []) + [v])[-5:]
+    return [len(L), {k: dict(v) for k, v in T.items()}, ex, N]
+
+
+@essai
+def lois():
+    out = []
+    for u in ('https://barometre.assemblee-nationale.fr/barometre_application_lois_assemblee.csv', 'https://barometre.assemblee-nationale.fr/barometre_application_mesures_assemblee.csv'):
+        b = telecharger(u, delai=120).decode('utf-8-sig'); L = list(csv.DictReader(io.StringIO(b), delimiter=';')); out.append([len(L), list(L[0]), L[-2:]])
+        for k in ('État', 'Loi sans échéancier', 'Législature', 'Présidence', 'Date prévue'):
+            if k in L[0]: out.append([k, Counter(l[k] for l in L).most_common(25)])
+        if 'État' in L[0]: out.append([l for l in L if l['État'] not in ('appliqué',)][-6:]); out.append([l for l in L if l['État'] not in ('appliqué',)][2000:2003])
     return out
 
 
 @essai
-def etat():
-    return tenter({'cab': lambda: ech(E, 'jaune-personnels-des-cabinets-ministeriels1', 3), 'cabmeta': lambda: str(j(E + '/jaune-personnels-des-cabinets-ministeriels1'))[:2500], 'df': lambda: ech(E, 'plf-2024-vm-tome-2_depenses-fiscales', 3), 'rem': lambda: ech(E, 'plf-2027-pap-operateurs-les-10-plus-hautes-remunerations', 5, order_by='montant_2025_en_keur desc'),
-        'bv': lambda: ech(E, 'plf-2026-budget-vert', 2, where='type_depense like "fiscale"'), 'delib': lambda: ech(E, 'deliberations-de-fiscalite-directe-locale-des-communes-2026-hors-taux', 1), 'taux': lambda: [d for d in dg('taux fiscalité directe locale communes', 5)]})
-
-
-def csvzip(u, n=3):
-    b = telecharger(u, delai=240); z = zipfile.ZipFile(io.BytesIO(b)); return [len(b), [[i.filename, i.file_size] for i in z.infolist()], {i.filename: z.open(i).read(1500).decode('utf-8', 'replace') for i in z.infolist()[:n]}], z
-
-
-@essai
-def insee_():
-    out = {}
-    L = {d['identifier']: d for d in j('https://api.insee.fr/melodi/catalog/all')}
-    for k in ('DS_BPE', 'DS_FILOSOFI_CC', 'DS_POPULATIONS_HISTORIQUES'):
-        P = [p['accessURL'] for p in L[k]['product'] if 'CSV_FR' in p['accessURL']]; out[k] = [P]
-        for u in P[:1]:
-            try:
-                r, z = csvzip(u); out[k].append(r)
-                if k == 'DS_BPE':
-                    for i in z.infolist():
-                        if 'metadata' in i.filename.lower(): out['types'] = [l for l in z.open(i).read().decode('utf-8', 'replace').splitlines() if 'FACILITY_TYPE' in l][:400]
-                        else: out['falaise'] = [l for l in z.open(i).read().decode('utf-8', 'replace').splitlines() if '14258' in l][:120]
-                else: out[k + '_f'] = [l for i in z.infolist() if 'metadata' not in i.filename.lower() for l in z.open(i).read().decode('utf-8', 'replace').splitlines() if '14258' in l][:40]
-            except Exception as e: out[k].append(repr(e)[:200])
-    return out
-
-
-@essai
-def dvf():
-    b = telecharger('https://data-pipeline-open.s3.sbg.io.cloud.ovh.net/dvf/stats_whole_period.csv', delai=240).decode('utf-8', 'replace'); L = b.splitlines(); return [len(L), L[0], [l for l in L if ',14258,' in l or l.startswith('14258')][:3], Counter(l.split(',')[0] for l in L[:200000]).most_common(5), L[1:4], [l for l in L if 'commune' in l][:2], [l for l in L if 'nation' in l][:2]]
-
-
-@essai
-def hudoc():
-    q = 'contentsitename:ECHR AND (NOT (doctype=PR OR doctype=HFCOMOLD OR doctype=HECOMOLD)) AND (respondent="FRA") AND (documentcollectionid2:"JUDGMENTS")'
-    B = 'https://hudoc.echr.coe.int/app/query/results?query=%s&select=itemid,docname,appno,article,conclusion,importance,kpdate,violation,nonviolation,languageisocode,ecli,originatingbody,respondent&sort=kpdate%%20Descending&start=%d&length=%d'
-    x = j(B % (Q(q), 0, 500)); y = j(B % (Q(q), 1000, 500)); R = [r['columns'] for r in x['results']]
-    return [x['resultcount'], len(R), len(y['results']), y['results'][-1:], Counter(r['languageisocode'] for r in R).most_common(9), Counter(r['kpdate'][:4] for r in R).most_common(20), R[:2], sum(not r.get('ecli') for r in R)]
+def niches():
+    r = j(E + '/plf-2024-vm-tome-2_depenses-fiscales/exports/json'); k = list(r[0]); N = [x for x in r if any(isinstance(x.get('empty%d' % i), (int, float)) for i in (4, 5, 6, 7, 8))]
+    v = j(E + '/plf-2026-budget-vert/records?select=type_depense,count(*)&group_by=type_depense&limit=20')['results']
+    return [len(r), len(N), N[:3], [x for x in r if 'empty2' in x and x['empty2'] is None][:4], v, j(E + '/plf-2026-budget-vert/records?limit=3&where=' + Q('impot_si_depense_fiscale is not null'))]
 
 
 @essai
 def ecoles():
-    D = 'https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets'
-    return tenter({'rentrees': lambda: j(D + '/fr-en-ips_ecoles_v2/records?select=rentree_scolaire,count(*)&group_by=rentree_scolaire&limit=20')['results'], 'eff': lambda: j(D + '/fr-en-ecoles-effectifs-nb_classes/records?select=rentree_scolaire,count(*)&group_by=rentree_scolaire&limit=20')['results'], 'col': lambda: j(D + '/fr-en-indicateurs-valeur-ajoutee-colleges/records?select=session,count(*)&group_by=session&limit=20')['results'], 'lyc': lambda: j(D + '/fr-en-indicateurs-de-resultat-des-lycees-gt_v2/records?select=annee,count(*)&group_by=annee&limit=20')['results'], 'ipsc': lambda: j(D + '/fr-en-ips_colleges/records?select=rentree_scolaire,count(*)&group_by=rentree_scolaire&limit=20')['results']})
+    L = [i for i in (r['dataset_id'] for d in range(0, 400, 100) for r in j(D + '?limit=100&offset=%d&select=dataset_id' % d)['results']) if 'ips' in i and re.search('ecole|college|lycee', i)]
+    out = {}
+    for i in sorted(set(L)):
+        try:
+            x = j(D + '/' + i + '/records?limit=1&order_by=rentree_scolaire%20desc'); out[i] = [x['total_count'], x['results']]
+        except Exception as e: out[i] = repr(e)[:90]
+    out['annuaire'] = j(D + '/fr-en-annuaire-education/records?limit=1')['results']; out['pro'] = j(D + '/fr-en-indicateurs-de-resultat-des-lycees-pro_v2/records?limit=1')['results']
+    return out
+
+
+@essai
+def melodi():
+    out = {}
+    for u in ('DS_FILOSOFI_CC/DS_FILOSOFI_CC_2023_CSV_FR', 'DS_BPE/DS_BPE_2025_CSV_FR'):
+        z = zipfile.ZipFile(io.BytesIO(telecharger('https://api.insee.fr/melodi/file/' + u, delai=240))); n = next(i for i in z.namelist() if 'data' in i and 'meta' not in i); C, G = Counter(), []
+        for l in io.TextIOWrapper(z.open(n), 'utf-8'):
+            p = l.split(';'); C[p[1]] += 1
+            if ('MED_SL' in l or 'PR_MD60' in l) and ('FRANCE' in p[1] or '"DEP"' in p[1]) and len(G) < 8 or p[0] == '"75056"' and len(G) < 14: G.append(l.strip())
+        out[u] = [C.most_common(20), G]
+    b = telecharger('https://data-pipeline-open.s3.sbg.io.cloud.ovh.net/dvf/stats_whole_period.csv', delai=240).decode(); out['dvf'] = [Counter(l.split(',')[3] for l in b.splitlines()[1:] if l.count(',') == 15), [l for l in b.splitlines() if ',nation,' in l and ',departement,' not in l][:3], [l for l in b.splitlines() if l.startswith(('75056', '69123', '67482', '97411'))][:5]]
+    d = j('https://www.data.gouv.fr/api/1/datasets/64998de5926530ebcecc7b15/'); out['desc'] = d['description'][:1800]
+    return out
+
+
+@essai
+def questions():
+    import questions as M
+    b = telecharger(M.B.format('17', 'ecrites', 'ecrites'), delai=200); z = zipfile.ZipFile(io.BytesIO(b)); n = [i for i in z.namelist() if i.endswith('.json')]; out = []
+    for i in n[:: max(1, len(n) // 4)][:3]: out.append(json.loads(z.read(i)))
+    return str(out)[:7000]
 
 
 def lancer(g):

@@ -6,7 +6,7 @@
 - Cinq vues : réseau, affaires, dates, carte des élus, synthèse. La fiche s'ouvre par-dessus le réseau.
 - Collecte quotidienne : Assemblée nationale (2002 à aujourd'hui), Sénat et gouvernements (1959), Parlement européen (1979), HATVP lobbying et déclarations d'intérêts, Autorité de la concurrence (2009), parrainages 2017 et 2022, propriétaires de médias (édition de décembre 2024), sondages électoraux depuis 2016, votes nominatifs à l'Assemblée depuis 2012, comptes des partis (CNCCFP), candidatures 2027 (Hémicycle), résultats 2022, affirmations vérifiées (franceinfo).
 - Pages : votes des lois par groupe et par député, présidentielle 2027 et comparateur, violences policières et usage de la force, affirmations vérifiées, dossiers, sondages, médias, chiffres, chemins.
-- Tests : 93 sur la collecte, environ 100 par moteur sur le site, accessibilité automatique (axe), stabilité du chargement.
+- Tests : 95 sur la collecte, une attaque simulée du site (`tests/securite.mjs`), environ 100 par moteur sur le site, accessibilité automatique (axe), stabilité du chargement.
 
 - Fonctions de direction d'entreprise (418) et marchés publics par entreprise (3 637 entreprises), sans total en euros.
 - Contrôle mensuel (`controle.yml`) : liens morts, dossiers à revérifier, sources silencieuses, un ticket par problème.
@@ -51,18 +51,16 @@
 1. Revérifier le dossier MoDem début janvier (délai de pourvoi) et le dossier FN-RN après le 4 mars 2027. Vérifier le caractère définitif de la condamnation de Jérôme Cahuzac, les pourvois d'Olivier Dussopt et de Gaël Perdriau, la décision du juge pour Alexis Kohler, l'état de l'enquête sur Fabien Roussel, l'issue des appels d'Alain Griset, l'appel de Sophia Chikirou, la décision sur un procès des comptes de campagne 2017 de LFI, les enquêtes sur McKinsey, le jugement de Rachida Dati (21 janvier 2027), la suite de l'information judiciaire sur Édouard Philippe.
 2. Présidentielle : passer à la liste officielle le 19 mars 2027 (à confirmer : le vote a été avancé d'une semaine le 23 décembre 2026), programmes, soutiens.
 3. Présidentielle : remplacer les dates « à confirmer » de `redaction/presidentielle.json` par celles du décret de convocation, attendu avant le 31 janvier 2027.
-4. Jean-Paul Delevoye : retrouver une source sur l'issue de l'enquête ouverte après la saisine de la HATVP (décembre 2019) avant d'écrire un dossier.
-5. Surveillance et libertés : résumer les décisions 2015-713 et 2023-850, et finir la lecture de la 2025-885.
-6. Dossiers du 24 décembre à revérifier d'ici fin janvier : appels éventuels (Hassan, Placé, Guerriau, Chalus, Bridey, Casino, SIEAM, Yves Rocher, TotalEnergies), jugement de Vincent Bolloré, enquêtes Lang, Bagayoko, Szpiner, Dati 2025, panthéonisations, 13-Novembre. Sondages de l'Élysée (jugement du 21 janvier 2022) : chercher l'arrêt d'appel avant d'écrire. Thierry Solère : suite à trouver.
-7. Dossiers de la quatrième version du 24 décembre à revérifier : pourvoi de Didier Robert, appels de Sébastien Delogu et de Jean-Christophe Lagarde, procès de François Asselineau et de l'incendie de Wintzenheim (25 janvier au 10 février 2027), enquêtes sur Christian Estrosi et Éric Ciotti, Damien Abad, Kick, Altice.
-8. Dossiers du 25 décembre à revérifier : enquêtes (fuites vers le RN, groupe Identité et démocratie, Chenu, Beaurain, Vassal, Morano, Fedorova, Moudenc), jugement d'Hubert Falco sur la métropole, arrêt de la rue d'Aubagne, appels de Marie-France Lorho, Karl Olive, Nathalie Elimas, Yves Foulon, Esther Benbassa, pourvois éventuels de Laetitia Avia, Marc-Étienne Lansade, Jean-Pierre Bechter et Jean-Christophe Cambadélis. Vincent Bolloré : jugement le 25 mars 2027. Gaël Perdriau : décision le 30 décembre 2026.
-9. Affaires repérées sans source lisible : Kader Arif (Cour de justice de la République, 2022), Jean Tiberi (définitif, 2014 ou 2015), Gaston Flosse, Helvet Immo (BNP Paribas), Wildenstein, Valeurs actuelles, Thierry Solère, Jean-Paul Huchon, Jean-Pierre Kucheida, association Dialogue franco-russe, Business France (Muriel Pénicaud), AZF, prothèses PIP, Orpea. À écrire quand une source accessible confirme la dernière étape. Alain Carignon a obtenu une réhabilitation judiciaire : ne pas rédiger.
-4. Avis de la HATVP sur les passages du public au privé : la recherche du site refuse la lecture automatique (403).
-5. DGCCRF : le site refuse la lecture automatique (403). Demander un accès ou un jeu de données ouvert.
-6. Épingler les actions GitHub par empreinte : lecture des dépôts `actions/*` refusée depuis l'espace de travail.
+4. Surveillance et libertés : résumer les décisions 2015-713 et 2023-850, et finir la lecture de la 2025-885.
+5. Dossiers du 24 décembre à revérifier d'ici fin janvier : appels éventuels (Hassan, Placé, Guerriau, Chalus, Bridey, Casino, SIEAM, Yves Rocher, TotalEnergies), jugement de Vincent Bolloré, enquêtes Lang, Bagayoko, Szpiner, Dati 2025, panthéonisations, 13-Novembre. Sondages de l'Élysée (jugement du 21 janvier 2022) : chercher l'arrêt d'appel avant d'écrire.
+6. Dossiers de la quatrième version du 24 décembre à revérifier : pourvoi de Didier Robert, appels de Sébastien Delogu et de Jean-Christophe Lagarde, procès de François Asselineau et de l'incendie de Wintzenheim (25 janvier au 10 février 2027), enquêtes sur Christian Estrosi et Éric Ciotti, Damien Abad, Kick, Altice.
+7. Dossiers du 25 décembre à revérifier : enquêtes (fuites vers le RN, groupe Identité et démocratie, Chenu, Beaurain, Vassal, Morano, Fedorova, Moudenc), jugement d'Hubert Falco sur la métropole, arrêt de la rue d'Aubagne, appels de Marie-France Lorho, Karl Olive, Nathalie Elimas, Yves Foulon, Esther Benbassa, pourvois éventuels de Laetitia Avia, Marc-Étienne Lansade, Jean-Pierre Bechter et Jean-Christophe Cambadélis. Vincent Bolloré : jugement le 25 mars 2027. Gaël Perdriau : décision le 30 décembre 2026.
+8. Avis de la HATVP sur les passages du public au privé : la recherche du site refuse la lecture automatique (403).
+9. DGCCRF : le site refuse la lecture automatique (403). Demander un accès ou un jeu de données ouvert.
 
 ## Dépend du propriétaire
 
+- Sécurité du dépôt (Settings) : double authentification du compte, règle interdisant d'effacer ou de réécrire la branche `main`, signalement privé des failles, détection des secrets.
 - Renommer le dépôt en « Nexus » (Settings, General, Repository name) : l'environnement de Claude n'en a pas le droit.
 - Mentions légales : contact indiqué, « saliox ». Une adresse électronique serait utile.
 - Relecture juridique avant de publier des affaires visant des personnes physiques.

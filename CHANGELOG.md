@@ -1,5 +1,15 @@
 # Versions
 
+## 25 décembre 2026, sécurité
+
+- Correction : trois cartes et les liens de la page du gouvernement n'étaient pas protégés contre une source piégée. La politique de contenu aurait bloqué tout script, mais du faux contenu aurait pu s'afficher. Aucune trace d'un tel cas.
+- Politique de contenu plus stricte, étendue aux pages Méthode, Mentions et Corrections. Les sites ouverts depuis Nexus ne savent plus d'où vient le lecteur. Tous les liens externes sont chiffrés.
+- Nexus masque son contenu s'il est affiché dans un autre site.
+- La tâche qui lit les sites externes ne peut plus modifier le dépôt. Une tâche séparée contrôle le résultat, puis publie.
+- Tout fichier publié est contrôlé : coordonnées, numéros sensibles, balises actives. Un courriel et un téléphone d'entreprises, repris d'avis de rappel, ont été retirés.
+- Correction : huit maires dont la source avait perdu le département sont de nouveau rangés au bon endroit.
+- Page « Sécurité » du dépôt, avec la façon de signaler une faille.
+
 ## 25 décembre 2026, mise à jour automatique
 
 - La mise à jour quotidienne a 48 créneaux par jour au lieu d'un ou deux par heure le matin : GitHub en retarde ou en saute beaucoup. Un passage inutile s'arrête en quelques secondes.

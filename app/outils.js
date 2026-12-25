@@ -1,6 +1,7 @@
 // Échappe tout, puis pose les espaces insécables de la typographie française.
 export const esc = s => String(s ?? '').replace(/« /g, '«\u00a0').replace(/(\d) (?=\d{3}(?!\d))/g, '$1\u202f').replace(/ (»|[:;?!%€])/g, '\u00a0$1').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-export const lien = u => /^https?:\/\//i.test(u || '') ? esc(u) : '#';
+export const trace = d => /^[\dMLHVCSQTAZmlhvcsqtaz.,\s-]*$/.test(d) ? d : ''; // dessin d'une carte : des chiffres et des lettres de tracé, rien d'autre
+export const lien = u => /^https?:\/\//i.test(u || '') ? esc(u.replace(/^http:/i, 'https:')) : '#'; // jamais « javascript: », jamais de lien non chiffré
 export const nb = n => Number(n).toLocaleString('fr-FR');
 const M = 'janvier février mars avril mai juin juillet août septembre octobre novembre décembre'.split(' ');
 export const jour = d => { if (!d) return ''; const [a, m, j] = d.slice(0, 10).split('-'); return !m ? a : !j ? `${M[m - 1]} ${a}` : `${+j === 1 ? '1er' : +j} ${M[m - 1]} ${a}`; };

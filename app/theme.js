@@ -1,3 +1,5 @@
 try { document.documentElement.dataset.theme = localStorage.getItem('apparence') === 'sombre' ? 'sombre' : 'clair'; } catch { document.documentElement.dataset.theme = 'clair'; }
 // accueil : les fichiers du réseau sont demandés tout de suite, au lieu d'être découverts l'un après l'autre
 if (/^(#\/?)?$/.test(location.hash) && document.querySelector('script[src="app/theme.js"]')) for (const [r, h] of [['modulepreload', 'app/donnees.js'], ['modulepreload', 'app/outils.js'], ['modulepreload', 'app/eventail.js'], ['modulepreload', 'app/vivant.js'], ['modulepreload', 'app/rendu.js'], ['preload', 'donnees/eventail.json']]) { const l = document.createElement('link'); l.rel = r; if (r === 'preload') { l.as = 'fetch'; l.crossOrigin = 'anonymous'; } l.href = h; document.head.append(l); }
+// Nexus affiché dans la page d'un autre site : le contenu est masqué, pour qu'il ne serve pas de décor à une fausse page
+if (window.top !== window.self) { let ami = false; try { ami = top.location.origin === location.origin; } catch { } if (!ami) document.documentElement.classList.add('encadre'); }

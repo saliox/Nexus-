@@ -20,6 +20,7 @@ PARTS = 256
 
 
 def ecrire(chemin, objet):
+    if chemin.name.startswith('.'): return print('fichier sans nom écarté :', chemin.parent.name, len(objet))
     chemin.parent.mkdir(parents=True, exist_ok=True)
     chemin.write_text(json.dumps(objet, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
 

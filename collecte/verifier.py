@@ -96,6 +96,13 @@ for x in json.loads((R / 'redaction' / 'fuites.json').read_text(encoding='utf-8'
         for a in x[k]: exige(a.get('s') and all(1 <= i <= n_s for i in a['s']), f"Fuite {x['id']} : affirmation sans source : {a['t'][:60]}")
     exige(x['preuve'] in ('officiel', 'documents', 'allegation') and x.get('pays') and x.get('verifie_le'), f"Fuite {x['id']} incomplète")
     exige(not x.get('personnes') or x.get('accord_editeur'), f"Fuite {x['id']} : elle vise une personne, accord de l’éditeur requis")
+# rien de privé ni d'actif, nulle part : ce que Nexus publie vient de dizaines de sites, et l'un d'eux peut se tromper ou être piraté
+INTERDITS = (('Courriel', '@', re.compile(r'[\w.+-]{1,64}@[\w-]{1,63}(?:\.[\w-]{1,63}){0,3}\.[a-z]{2,}')), ('IBAN', 'FR', re.compile(r'\bFR\d\d(?: ?[0-9A-Z]{4}){5} ?[0-9A-Z]{3}\b')), ('Balise active', '<', re.compile(r'<\s*/?\s*(?:script|iframe|object|embed|img|svg|form|input|a|link|meta|style|base)\b', re.I)), ('Lien actif', 'cript:', re.compile(r'"\s*(?:java|vb)script:', re.I)),
+             ('Téléphone', None, re.compile(r'(?<![\d/_.=-])(?:\+33 ?|0)[1-9](?:[ .-]\d\d){4}(?!\d)')), ('Numéro de sécurité sociale', None, re.compile(r'(?<!\d)[12] \d\d (?:0[1-9]|1[0-2]) \d\d \d{3} \d{3}(?!\d)')))
+for p in sorted(D.rglob('*.json')):
+    t = p.read_text(encoding='utf-8')
+    for quoi, cle, x in INTERDITS:
+        if (cle is None or cle in t) and (m := x.search(t)): pb.append(f'{quoi} dans {p.relative_to(D)} : {m[0][:60]}')
 # données ajoutées sur les élus : ni contact, ni date de naissance, ni conjoint
 for dossier in ('interets', 'locaux', 'locaux/noms', 'reserve', 'questions', 'amendements'):
     for p in sorted((D / dossier).glob('*.json')) if (D / dossier).exists() else []:

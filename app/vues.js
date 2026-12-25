@@ -1,5 +1,5 @@
 // Frise des dates, carte des élus et synthèse. Chargé à la demande.
-import { ISSUES, esc, lien, nb, jour, euros, barres, ligne } from './outils.js';
+import { ISSUES, esc, lien, trace, nb, jour, euros, barres, ligne } from './outils.js';
 import { joli } from './vivant.js';
 const $ = s => document.querySelector(s), va = id => '#/fiche/' + encodeURIComponent(id), maj = s => s ? s[0].toUpperCase() + s.slice(1) : '';
 const quand = d => d.length > 7 ? jour(d).replace(/ \d{4}$/, '') : d.length > 4 ? jour(d + '-01').replace(/^1er /, '').replace(/ \d{4}$/, '') : '';
@@ -24,7 +24,7 @@ export async function carte(o, p) {
   o.poser('<h1 tabindex="-1">Carte des élus</h1><p class="squelette">Chargement…</p>');
   const encore = o.actuel(), D = await o.lire('carte.json'), d = p.get('d') || '', src = await o.releve(['assemblee', 'senat', 'carte']); if (!encore()) return;
   const nom = Object.fromEntries(D.departements.map(x => [x[0], x[1]])), total = Object.values(D.elus).reduce((s, L) => s + L.length, 0) + D.ailleurs.reduce((s, x) => s + x[1].length, 0), choisi = D.elus[d] || D.ailleurs.find(x => x[0] === d)?.[1];
-  const forme = x => { const L = D.elus[x[0]] || [], a = `<path d="${x[2]}"${x[0] === d ? ' class="choisi"' : ''}/>`; return x[5] === 1 ? a : `<a href="#/carte?d=${x[0]}" aria-label="${esc(x[1])}, ${o.plusieurs(L.length, 'élu', 'élus')}">${a}<g class="pt" transform="translate(${x[3]} ${x[4]})"><circle r="${(15 + Math.sqrt(L.length) * 3.6).toFixed(0)}"/><text dy=".36em">${L.length}</text></g></a>`; };
+  const forme = x => { const L = D.elus[x[0]] || [], a = `<path d="${trace(x[2])}"${x[0] === d ? ' class="choisi"' : ''}/>`; return x[5] === 1 ? a : `<a href="#/carte?d=${x[0]}" aria-label="${esc(x[1])}, ${o.plusieurs(L.length, 'élu', 'élus')}">${a}<g class="pt" transform="translate(${x[3]} ${x[4]})"><circle r="${(15 + Math.sqrt(L.length) * 3.6).toFixed(0)}"/><text dy=".36em">${L.length}</text></g></a>`; };
   const liste = L => { const G = L.filter(e => /^Dép/.test(e[2])), S = L.filter(e => /^Sén/.test(e[2])), bloc = (t, X) => X.length ? `<h3>${t}</h3><ul class="liste">${X.map(e => ligne(e[0], 'personne', e[1], e[4] || 'Groupe non indiqué', e[3].replace(' circonscription', ' circ.'))).join('')}</ul>` : ''; return bloc('Députés', G) + bloc('Sénateurs', S); };
   o.poser(`<h1 tabindex="-1">Carte des élus</h1><p class="intro">${nb(total)} députés et sénateurs en fonction. Touche un département pour voir les siens.</p>
     <div class="deux"><div class="hexa"><svg viewBox="-10 -10 1020 1010" role="group" aria-label="Carte de France, nombre d’élus nationaux par département">${D.departements.map(forme).join('')}</svg></div>

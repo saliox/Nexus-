@@ -7,13 +7,17 @@ from commun import norm
 from relier import annexe
 
 dep = lambda c: (c[:3] if c.startswith('97') or c.startswith('98') else c[:2]).lower()
+# les écoles de Paris, Lyon et Marseille sont rangées par arrondissement
+ville = lambda c: '75056' if '75101' <= c <= '75120' else '69123' if '69381' <= c <= '69389' else '13055' if '13201' <= c <= '13216' else c
 
 
 # ---------- communes : habitants, niveau de vie, services, prix, écoles ----------
 def vie(rec, ecrire):
     V, E = annexe(rec, 'vie_locale') or {}, annexe(rec, 'ecoles') or {}
     if not V: return
-    L, X, D = V['L'], E.get('X', {}), defaultdict(dict)
+    L, X, D = V['L'], defaultdict(list), defaultdict(dict)
+    for c, T in E.get('X', {}).items(): X[ville(c)] += T
+    for T in X.values(): T.sort(key=lambda t: (t[0], norm(t[1])))
     for g, v in L.items():
         if g.startswith('com:'): D[dep(g[4:])][g[4:]] = [v[0], v[1], v[2], v[3], v[4], X.get(g[4:], [])]
     for d, x in D.items(): ecrire(f'communes/vie/{d}.json', x)

@@ -118,6 +118,7 @@ def portrait(F, auj, ecrire):
 def nouveau(F, rec, V, tab, frise, auj, ecrire):
     """Quinze derniers jours, sans tri éditorial : tout ce qui est daté dans les registres suivis."""
     d0 = (date.fromisoformat(auj) - timedelta(days=15)).isoformat(); dans = lambda d: d0 <= (d or '')[:10] <= auj
+    frise = [[*e[:2], F.get(e[4][8:], {}).get('n') or e[2], *e[3:]] if e[1] == 'affaire' else e for e in frise]  # le titre entier : « Toulon » seul ne dit rien
     lois = [[x[0], x[1], x[2]] for x in annexe(rec, 'application_lois', 'recentes') or [] if dans(x[1])]
     X = {'du': d0, 'au': auj, 'affaires': [e for e in frise if e[1] == 'affaire' and dans(e[0])], 'sanctions': [e for e in frise if e[1] in ('sanction', 'convention') and dans(e[0])], 'votes': [e for e in frise if e[1] == 'loi' and dans(e[0])], 'lois': lois,
          'sondages': [[l[0], l[1], l[3], l[4], l[5]] for l in tab['lignes'] if l[2] == 'Présidentielle' and dans(l[1])], 'cedh': [a for a in (annexe(rec, 'cedh') or {'A': []})['A'] if dans(a[0])],

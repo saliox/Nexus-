@@ -667,9 +667,9 @@ class Deuxieme(unittest.TestCase):
     def test_nouveautes(self):
         import relier_vie as M
         S = {}; V = {'17': {'scrutins': [[9, '2026-12-14', "la motion de censure déposée par M. X", 0, 125, 0, 0], [8, '2026-12-13', "l'ensemble du projet de loi", 1, 9, 0, 0], [7, '2026-10-01', 'la motion de censure ancienne', 1, 300, 0, 0]]}}
-        M.nouveau({}, {}, V, {'lignes': []}, [['2027', 'affaire', 'Tard', '', ''], ['2027-02', 'affaire', 'Février', '', ''], ['2027-01-03', 'affaire', 'Janvier', '', ''], ['2026-12-20', 'affaire', 'Passé', '', '']], '2026-12-25', S.__setitem__); X = S['nouveau.json']
+        M.nouveau({'dossier-a': {'n': 'Passé : titre entier'}}, {}, V, {'lignes': []}, [['2027', 'affaire', 'Tard', '', ''], ['2027-02', 'affaire', 'Février', '', ''], ['2027-01-03', 'affaire', 'Janvier', '', ''], ['2026-12-20', 'affaire', 'Passé', '', '#/fiche/dossier-a']], '2026-12-25', S.__setitem__); X = S['nouveau.json']
         self.assertEqual([x[3:] for x in X['censure']], [[0, 125]])  # le résultat vient du registre, pas du nombre de voix
-        self.assertEqual([e[2] for e in X['venir']], ['Janvier', 'Février', 'Tard']); self.assertEqual([e[2] for e in X['affaires']], ['Passé'])  # une date imprécise passe après les autres
+        self.assertEqual([e[2] for e in X['venir']], ['Janvier', 'Février', 'Tard']); self.assertEqual([e[2] for e in X['affaires']], ['Passé : titre entier'])  # une date imprécise passe après les autres
 
     def test_noms_uniques(self):
         import construire, types as T

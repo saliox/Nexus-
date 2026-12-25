@@ -58,72 +58,73 @@ def liens(h, motif):
     L = [[u, propre(html.unescape(re.sub('<[^>]+>', ' ', x)))[:140]] for u, x in re.findall(r'(?s)<a\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>', t)]
     return [x for x in L if re.search(motif, x[0] + ' ' + x[1], re.I) and len(x[1]) > 25][:7]
 
-
-def ids(base):
-    x = []
-    for d in range(0, 900, 100):
-        L = j(base + '?limit=100&offset=%d&select=dataset_id' % d)['results']; x += [r['dataset_id'] for r in L]
-        if len(L) < 100: break
-    return x
+E = 'https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets'
+M = 'https://api.insee.fr/melodi/file/'
 
 
 def ech(base, id, n=2, **k):
     r = j(base + '/' + id + '/records?limit=%d' % n + ''.join('&%s=%s' % (a, Q(b)) for a, b in k.items())); return [r['total_count'], r['results']]
 
 
-E = 'https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets'
-D = 'https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets'
-
-
 @essai
-def plf():
-    L = ids(E); R = [i for i in L if re.search('plf-?20?2[4567]|plf2[4567]|2026|2027|fiscales|cabinet', i)]
-    return [R, tenter({i: (lambda i=i: ech(E, i, 1)) for i in R if re.search('2027|2026|depenses_fiscales|remun', i)})]
-
-
-@essai
-def melodi():
-    L = {d['identifier']: d for d in j('https://api.insee.fr/melodi/catalog/all')}
-    return {k: json.dumps(L[k], ensure_ascii=False)[:2600] for k in ('DS_BPE', 'DS_FILOSOFI_CC', 'DS_POPULATIONS_HISTORIQUES', 'DS_RP_EMPLOI_LR_PRINC')}
-
-
-@essai
-def ecoles():
-    return tenter({i: (lambda i=i: ech(D, i, 2)) for i in ('fr-en-ips_ecoles_v2', 'fr-en-ips_colleges', 'fr-en-ips_lycees', 'fr-en-indicateurs-valeur-ajoutee-colleges', 'fr-en-indicateurs-de-resultat-des-lycees-gt_v2', 'fr-en-ecoles-effectifs-nb_classes')})
-
-
-@essai
-def dvf():
-    return tenter({q: (lambda q=q: dg(q, 5)) for q in ('DVF statistiques', 'demandes de valeurs foncières statistiques', 'indicateurs immobiliers communes', 'écrouées établissement mensuelle')})
-
-
-@essai
-def prisons():
-    d = j('https://www.data.gouv.fr/api/1/datasets/6af08dbbd098ad5b525346cb/'); return [[r['title'], r['format'], r['url'][-120:]] for r in d['resources']][:120]
-
-
-@essai
-def infractions():
-    t = texte(telecharger('https://ec.europa.eu/implementing-eu-law/search-infringement-decisions/', delai=60)); J = re.findall(r'src="([^"]+\.js)"', t); out = []
-    for u in J:
-        b = texte(telecharger(urllib.parse.urljoin('https://ec.europa.eu/implementing-eu-law/search-infringement-decisions/', u), delai=60)); out.append([u, len(b), sorted(set(re.findall(r'"(/?[a-zA-Z0-9_./-]*(?:api|rest|service|infring)[a-zA-Z0-9_./?=-]*)"', b)))[:60], re.findall(r'https?://[a-z0-9.-]*europa\.eu[^"\'` ]*', b)[:30]])
+def leximpact():
+    x = j('https://www.data.gouv.fr/api/1/datasets/?q=application+des+lois&page_size=3'); out = []
+    for d in x['data']:
+        R = d['resources'] if isinstance(d['resources'], list) else j('https://www.data.gouv.fr/api/1/datasets/%s/' % d['id'])['resources']
+        out.append([d['title'], d['id'], d['description'][:1800], [[r['title'], r['format'], r.get('filesize'), r['url'], r.get('last_modified', '')[:10]] for r in R][:12]])
+    for t, _, _, R in out:
+        for r in R:
+            if r[1] in ('csv', 'json') and 'lex' in (t + r[3]).lower() or 'arom' in t:
+                try: b = telecharger(r[3], delai=90); r.append([len(b), b[:2500].decode('utf-8', 'replace')])
+                except Exception as e: r.append(repr(e)[:100])
     return out
 
 
 @essai
-def patrimoine():
-    b = telecharger('https://www.hatvp.fr/livraison/opendata/liste.csv', delai=90).decode('utf-8', 'replace'); L = [l for l in csv.DictReader(io.StringIO(b), delimiter=';') if l['type_mandat'] in ('gouvernement', 'president', 'autre') and l['type_document'].startswith('dsp')]
-    u = 'https://www.hatvp.fr/livraison/dossiers/'; f = [l for l in L if l['open_data']]
-    return [[[l['nom'], l['qualite'], l['type_document'], l['date_publication'], l['date_depot'], l['statut_publication'], l['open_data']] for l in L], tenter({'x': lambda: texte(telecharger(u + f[0]['open_data'], delai=60))[:9000]})]
+def etat():
+    return tenter({'cab': lambda: ech(E, 'jaune-personnels-des-cabinets-ministeriels1', 3), 'cabmeta': lambda: str(j(E + '/jaune-personnels-des-cabinets-ministeriels1'))[:2500], 'df': lambda: ech(E, 'plf-2024-vm-tome-2_depenses-fiscales', 3), 'rem': lambda: ech(E, 'plf-2027-pap-operateurs-les-10-plus-hautes-remunerations', 5, order_by='montant_2025_en_keur desc'),
+        'bv': lambda: ech(E, 'plf-2026-budget-vert', 2, where='type_depense like "fiscale"'), 'delib': lambda: ech(E, 'deliberations-de-fiscalite-directe-locale-des-communes-2026-hors-taux', 1), 'taux': lambda: [d for d in dg('taux fiscalité directe locale communes', 5)]})
+
+
+def csvzip(u, n=3):
+    b = telecharger(u, delai=240); z = zipfile.ZipFile(io.BytesIO(b)); return [len(b), [[i.filename, i.file_size] for i in z.infolist()], {i.filename: z.open(i).read(1500).decode('utf-8', 'replace') for i in z.infolist()[:n]}], z
 
 
 @essai
-def barometre():
-    return tenter({u: (lambda u=u: tete(u)) for u in ('https://www.assemblee-nationale.fr/dyn/barometre-application-des-lois', 'https://www.assemblee-nationale.fr/dyn/17/barometre', 'https://www2.assemblee-nationale.fr/decouvrir-l-assemblee/barometre-de-l-application-des-lois', 'https://www.data.gouv.fr/api/1/datasets/?q=application+des+lois&page_size=5')})
+def insee_():
+    out = {}
+    L = {d['identifier']: d for d in j('https://api.insee.fr/melodi/catalog/all')}
+    for k in ('DS_BPE', 'DS_FILOSOFI_CC', 'DS_POPULATIONS_HISTORIQUES'):
+        P = [p['accessURL'] for p in L[k]['product'] if 'CSV_FR' in p['accessURL']]; out[k] = [P]
+        for u in P[:1]:
+            try:
+                r, z = csvzip(u); out[k].append(r)
+                if k == 'DS_BPE':
+                    for i in z.infolist():
+                        if 'metadata' in i.filename.lower(): out['types'] = [l for l in z.open(i).read().decode('utf-8', 'replace').splitlines() if 'FACILITY_TYPE' in l][:400]
+                        else: out['falaise'] = [l for l in z.open(i).read().decode('utf-8', 'replace').splitlines() if '14258' in l][:120]
+                else: out[k + '_f'] = [l for i in z.infolist() if 'metadata' not in i.filename.lower() for l in z.open(i).read().decode('utf-8', 'replace').splitlines() if '14258' in l][:40]
+            except Exception as e: out[k].append(repr(e)[:200])
+    return out
 
 
-def tete(u, n=1500):
-    r = urlopen(Request(u, headers=UA), timeout=60); return [r.status, r.geturl(), propre(re.sub('<[^>]+>', ' ', r.read(200000).decode('utf-8', 'replace')))[:n]]
+@essai
+def dvf():
+    b = telecharger('https://data-pipeline-open.s3.sbg.io.cloud.ovh.net/dvf/stats_whole_period.csv', delai=240).decode('utf-8', 'replace'); L = b.splitlines(); return [len(L), L[0], [l for l in L if ',14258,' in l or l.startswith('14258')][:3], Counter(l.split(',')[0] for l in L[:200000]).most_common(5), L[1:4], [l for l in L if 'commune' in l][:2], [l for l in L if 'nation' in l][:2]]
+
+
+@essai
+def hudoc():
+    q = 'contentsitename:ECHR AND (NOT (doctype=PR OR doctype=HFCOMOLD OR doctype=HECOMOLD)) AND (respondent="FRA") AND (documentcollectionid2:"JUDGMENTS")'
+    B = 'https://hudoc.echr.coe.int/app/query/results?query=%s&select=itemid,docname,appno,article,conclusion,importance,kpdate,violation,nonviolation,languageisocode,ecli,originatingbody,respondent&sort=kpdate%%20Descending&start=%d&length=%d'
+    x = j(B % (Q(q), 0, 500)); y = j(B % (Q(q), 1000, 500)); R = [r['columns'] for r in x['results']]
+    return [x['resultcount'], len(R), len(y['results']), y['results'][-1:], Counter(r['languageisocode'] for r in R).most_common(9), Counter(r['kpdate'][:4] for r in R).most_common(20), R[:2], sum(not r.get('ecli') for r in R)]
+
+
+@essai
+def ecoles():
+    D = 'https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets'
+    return tenter({'rentrees': lambda: j(D + '/fr-en-ips_ecoles_v2/records?select=rentree_scolaire,count(*)&group_by=rentree_scolaire&limit=20')['results'], 'eff': lambda: j(D + '/fr-en-ecoles-effectifs-nb_classes/records?select=rentree_scolaire,count(*)&group_by=rentree_scolaire&limit=20')['results'], 'col': lambda: j(D + '/fr-en-indicateurs-valeur-ajoutee-colleges/records?select=session,count(*)&group_by=session&limit=20')['results'], 'lyc': lambda: j(D + '/fr-en-indicateurs-de-resultat-des-lycees-gt_v2/records?select=annee,count(*)&group_by=annee&limit=20')['results'], 'ipsc': lambda: j(D + '/fr-en-ips_colleges/records?select=rentree_scolaire,count(*)&group_by=rentree_scolaire&limit=20')['results']})
 
 
 def lancer(g):

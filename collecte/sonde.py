@@ -66,9 +66,6 @@ def wiki(page, motif, n=5, large=900):
     return out[:n]
 
 
-U = {'falco': 'https://www.franceinfo.fr/faits-divers/justice-proces/detournement-de-fonds-publics-15-mois-de-prison-avec-sursis-et-trois-ans-de-peine-d-ineligibilite-requis-contre-l-ancien-maire-de-toulon-hubert-falco_8335212.html', 'perdriau': 'https://www.franceinfo.fr/faits-divers/justice-proces/chantage-a-la-sextape-a-saint-etienne-la-demande-de-remise-en-liberte-de-gael-perdriau-mise-en-delibere-au-30-decembre_8328891.html', 'morano': 'https://www.franceinfo.fr/politique/ump/nadine-morano/la-cour-d-appel-ecarte-l-immunite-parlementaire-de-nadine-morano-et-relance-l-instruction-dans-l-affaire-d-un-tweet-contre-la-marche-des-fiertes_8341178.html', 'fedorova': 'https://www.franceinfo.fr/societe/justice/xenia-fedorova-visee-par-une-enquete-pour-non-declaration-d-activites-d-influence-etrangere_8332968.html', 'bollore': 'https://www.franceinfo.fr/economie/vincent-bollore/proces-bollore-le-delibere-sera-rendu-le-25-mars-2027-a-10h-annonce-le-tribunal-correctionnel-de-paris_8334084.html', 'ikea0': 'https://www.franceinfo.fr/economie/entreprises/ikea/espionnage-de-salaries-chez-ikea-france-un-ancien-pdg-condamne-en-appel-a-quatre-mois-de-prison-avec-sursis_5626259.html', 'ikea1': 'https://www.franceinfo.fr/economie/entreprises/ikea/espionnage-de-salaries-ikea-france-condamnee-a-un-million-d-euros-d-amende_4664475.html', 'dep0': 'https://www.franceinfo.fr/sante/grossesse/depakine/sanofi-condamne-dans-l-affaire-depakine-pourquoi-ce-jugement-est-particulierement-important-notamment-pour-les-victimes_6775228.html', 'dep1': 'https://www.franceinfo.fr/sante/grossesse/depakine/sanofi-condamne-dans-l-affaire-depakine-une-tres-grande-victoire-dans-ce-combat-d-une-rudesse-extraordinaire-salue-la-lanceuse-d-alerte-marine-martin_6773560.html', 'dep2': 'https://www.franceinfo.fr/sante/grossesse/depakine/affaire-de-la-depakine-sanofi-condamne-a-indemniser-une-famille-a-hauteur-de-450-000-euros-pour-manque-d-informations-sur-la-notice_5138155.html', 'dep3': 'https://www.franceinfo.fr/sante/grossesse/depakine/depakine-il-faut-que-la-culpabilite-change-de-camp-estime-le-pere-d-une-fille-handicapee-qui-porte-plainte-contre-x_7877972.html', 'dep4': 'https://www.franceinfo.fr/sante/grossesse/depakine/affaire-de-la-depakine-le-tribunal-de-paris-juge-sanofi-responsable-d-un-manque-de-vigilance-et-d-information-sur-les-risques-du-medicament_4905085.html', 'dep5': 'https://www.franceinfo.fr/sante/grossesse/depakine/scandale-de-la-depakine-l-agence-nationale-de-securite-du-medicament-annonce-sa-mise-en-examen-pour-homicides-involontaires_4175049.html', 'aubagne': 'https://www.franceinfo.fr/faits-divers/immeubles-effondres-a-marseille/proces-en-appel-des-effondrements-de-la-rue-d-aubagne-jusqu-a-trois-ans-de-prison-ferme-requis-contre-les-prevenus_8325363.html', 'payan': 'https://www.franceinfo.fr/faits-divers/justice-proces/le-maire-de-marseille-entendu-par-les-gendarmes-apres-une-plainte-pour-menaces_8325240.html', 'ce_dep': 'https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2026-05-07/502487', 'brut': 'https://www.brut.media/fr/articles/france/justice-faits-divers/harcelement-moral-peine-confirmee-en-appel-pour-lex-deputee-laetitia-avia', 'elimas': 'https://thesun.my/world-news/former-french-ministry-official-convicted-for-work-place-harassment-IP14284387', 'elimas2': 'https://newswav.com/article/former-french-ministry-official-convicted-for-work-place-harassment-A2506_Tn3ZTK', 'elimas3': 'https://stephanelarue.com/?p=170486', 'chalus': 'https://la1ere.franceinfo.fr/guadeloupe/'}
-LI = {'arif': 'https://www.franceinfo.fr/politique/affaire/affaire-kader-arif/', 'mercier': 'https://www.franceinfo.fr/politique/michel-mercier/', 'mariani': 'https://www.franceinfo.fr/politique/thierry-mariani/', 'fn': 'https://www.franceinfo.fr/politique/front-national/', 'eelv': 'https://www.franceinfo.fr/politique/eelv/', 'elimas': 'https://www.franceinfo.fr/politique/gouvernement-de-jean-castex/', 'la1': 'https://la1ere.franceinfo.fr/guadeloupe/', 'cjr': 'https://www.franceinfo.fr/politique/cour-de-justice-de-la-republique/', 'avia': 'https://www.franceinfo.fr/politique/laetitia-avia/', 'azf': 'https://www.franceinfo.fr/faits-divers/explosion-de-l-usine-azf/', 'dussopt': 'https://www.franceinfo.fr/politique/olivier-dussopt/', 'jp2': 'https://www.franceinfo.fr/faits-divers/justice-proces/2.html', 'aff2': 'https://www.franceinfo.fr/politique/affaire/2.html', 'soc': 'https://www.franceinfo.fr/societe/justice/', 'rn2': 'https://www.franceinfo.fr/politique/rn/', 'eco': 'https://www.franceinfo.fr/economie/entreprises/', 'env': 'https://www.franceinfo.fr/environnement/pollution/', 'sante': 'https://www.franceinfo.fr/sante/medicament/', '20j': 'https://www.20minutes.fr/justice/', '20p': 'https://www.20minutes.fr/politique/', 'ld': 'https://www.ladepeche.fr/faits-divers/justice/', 'fig': 'https://www.lefigaro.fr/actualite-france/justice', 'hum': 'https://www.humanite.fr/societe/justice', 'hufj': 'https://www.huffingtonpost.fr/justice/', 'bfm': 'https://www.bfmtv.com/police-justice/', 'rtl': 'https://www.rtl.fr/actu/justice-faits-divers', 'euro1': 'https://www.europe1.fr/Police-Justice', 'cdj': 'https://www.leclubdesjuristes.com/en-bref/', 'aj': 'https://www.actu-juridique.fr/penal/'}
-
 
 def art(h):
     try:
@@ -83,22 +80,27 @@ def art(h):
 MOT = r'condamn|relax|enqu[êe]te|class[ée]e? sans|garde à vue|mis(?:e)? en examen|proc[èe]s|perquisition|d[ée]tournement|jug[ée]|corruption|scandale|non-lieu|appel|in[ée]ligib|plainte|cassation'
 
 
+R = {'fn': 14, 'affaire': 12, 'la-france-insoumise': 10, 'les-republicains': 10, 'ps': 10, 'eelv': 8, 'la-republique-en-marche': 10, 'gouvernement-de-sebastien-lecornu': 6}
+M2 = r'Chenu|d.tournement|soup[çc]on|vis[ée]e? par|enqu[êe]te|mis(?:e)? en examen|garde à vue|condamn|relax|class[ée]e? sans|perquisition|proc[èe]s|ing[ée]rence|conflit d|pr[ée]fet|HATVP|plainte'
+NON = r'Sarkozy|Marine Le Pen|assistants|Magnanville|attentat|Kolinka|Complément|Bolloré'
+
+
 @essai
 def listes():
-    def f(h):
+    def f(a):
+        s, n = a; h = 'https://www.franceinfo.fr/politique/%s/%s' % ('front-national' if s == 'fn' else s, f'{n}.html' if n > 1 else '')
         try: t = texte(telecharger(h, essais=1, delai=40))
-        except Exception as e: return repr(e)[:100]
-        o, vu = [], set()
+        except Exception as e: return []
+        o = []
         for u, x in re.findall(r'(?s)<a\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>', t):
-            x = propre(html.unescape(re.sub('<[^>]+>', ' ', x)))[:170]
-            if len(x) > 34 and re.search(MOT, x, re.I) and u not in vu: vu.add(u); o.append([u, x])
-        return o[:45]
-    with ThreadPoolExecutor(6) as x: return dict(zip(LI, x.map(f, LI.values())))
-
-
-@essai
-def textes():
-    with ThreadPoolExecutor(6) as x: return dict(zip(U, x.map(art, U.values())))
+            x = propre(html.unescape(re.sub('<[^>]+>', ' ', x)))[:190]
+            if len(x) > 34 and re.search(M2, x) and not re.search(NON, x): o.append((s, u, x))
+        return o
+    with ThreadPoolExecutor(8) as x: L = [y for l in x.map(f, [(s, n) for s, k in R.items() for n in range(1, k + 1)]) for y in l]
+    vu, o = set(), []
+    for s, u, x in L:
+        if u not in vu: vu.add(u); o.append([s, u, x])
+    return o
 
 
 def lancer(g):

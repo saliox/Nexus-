@@ -33,12 +33,13 @@ def lire(genre, octets):
     elif genre == 'epci': terr, lieu = colonne(C, 'code du departement'), next(c for c in C if norm(c).startswith('libelle') and re.search(r'epci|communaut', norm(c)))
     elif genre == 'ass': terr, lieu = C[0], C[1]
     else: terr, lieu = colonne(C, 'libelle de la region'), colonne(C, 'libelle de la section')
-    autre = next((c for c in C if 'code de la collectivite a statut' in norm(c)), None); out = []
+    autre = next((c for c in C if 'code de la collectivite a statut' in norm(c)), None); insee = next((c for c in C if norm(c) == 'code de la commune'), None); out = []
+    dep = lambda c: c[:3] if c.startswith('97') else c[:2]  # quelques lignes ont perdu leur département : le code de la commune le contient
     for x in L:
         f = propre(x.get(fct) or '') if fct else 'Maire' if genre == 'maires' else ''
         if genre == 'epci' and not re.match(r'pr[ée]sident', f, re.I): continue
         if not propre(x[nom]): continue
-        out.append([lieu_dit(x[terr]) or propre(x.get(autre)), lieu_dit(x[lieu]), f"{titre_nom(x[prenom])} {titre_nom(x[nom])}", iso(x[naiss]), f, iso(x.get(dfct) or '') or iso(x[deb])])
+        out.append([lieu_dit(x[terr]) or propre(x.get(autre)) or dep(propre(x.get(insee)) if genre == 'maires' else ''), lieu_dit(x[lieu]), f"{titre_nom(x[prenom])} {titre_nom(x[nom])}", iso(x[naiss]), f, iso(x.get(dfct) or '') or iso(x[deb])])
     return out
 
 

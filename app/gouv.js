@@ -1,5 +1,5 @@
 // Quoi de neuf, gouvernement, lois en attente, niches fiscales, Cour européenne des droits de l'homme, portrait des élus. Chargé à la demande.
-import { esc, nb, jour, euros, barres } from './outils.js';
+import { esc, lien, nb, jour, euros, barres } from './outils.js';
 import { norm } from './donnees.js';
 const va = id => '#/fiche/' + encodeURIComponent(id), dec = (v, n = 1) => v.toLocaleString('fr-FR', { maximumFractionDigits: n }), pc = v => `${dec(v, 0)}\u00a0%`, maj = s => s ? s[0].toUpperCase() + s.slice(1) : '', debut = (o, t) => { o.poser(`<h1 tabindex="-1">${t}</h1><p class="squelette">Chargement…</p>`); return o.actuel(); };
 const plier = (L, n, t = 'Voir la suite') => L.length > n ? `<ul class="liste">${L.slice(0, n).join('')}</ul><details><summary><b>${t}</b> <span>${nb(L.length - n)}</span></summary><ul class="liste">${L.slice(n).join('')}</ul></details>` : `<ul class="liste">${L.join('')}</ul>`;
@@ -24,7 +24,7 @@ const ancres = () => document.querySelectorAll('[data-ancre]').forEach(a => a.ad
 /* ---------- gouvernement ---------- */
 const BIENS = [['immobilier', 'Logements et terrains'], ['comptes', 'Comptes bancaires'], ['placements', 'Placements et parts de sociétés'], ['divers', 'Autres biens']];
 export const total = T => BIENS.reduce((s, [k]) => s + (T[k]?.[1] || 0), 0);
-export const patrimoine = (T, le, page) => `<p class="gp"><span>Biens déclarés</span><b>${euros(total(T))}</b></p>${T.dettes?.[1] ? `<p class="gp"><span>Dettes</span><b>${euros(T.dettes[1])}</b></p>` : '<p class="etiq">Aucune dette déclarée.</p>'}<details><summary><b>Détail</b></summary><ul class="liste">${BIENS.filter(([k]) => T[k]?.[0]).map(([k, t]) => `<li class="act"><p class="gp"><span>${t}</span><b>${euros(T[k][1])}</b></p></li>`).join('')}</ul></details><p class="etiq"><a href="${esc(page)}" rel="noopener">Déclaration du ${jour(le)}</a></p>`;
+export const patrimoine = (T, le, page) => `<p class="gp"><span>Biens déclarés</span><b>${euros(total(T))}</b></p>${T.dettes?.[1] ? `<p class="gp"><span>Dettes</span><b>${euros(T.dettes[1])}</b></p>` : '<p class="etiq">Aucune dette déclarée.</p>'}<details><summary><b>Détail</b></summary><ul class="liste">${BIENS.filter(([k]) => T[k]?.[0]).map(([k, t]) => `<li class="act"><p class="gp"><span>${t}</span><b>${euros(T[k][1])}</b></p></li>`).join('')}</ul></details><p class="etiq"><a href="${lien(page)}" rel="noopener">Déclaration du ${jour(le)}</a></p>`;
 export async function ministres(o) {
   const encore = debut(o, 'Le gouvernement'), D = await o.lire('ministres.json'), [sP, sQ] = await Promise.all([o.releve(['patrimoine']), o.releve(['questions'])]); if (!encore()) return;
   o.poser(`<h1 tabindex="-1">Le gouvernement</h1><p class="intro">Ce que les ministres possèdent, et s’ils répondent aux députés.</p>

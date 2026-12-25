@@ -1,5 +1,5 @@
 """Tests des collecteurs sur des échantillons au format réel des sources. Les personnes sont fictives."""
-import io, json, sys, unittest, zipfile
+import io, json, re, sys, unittest, zipfile
 from datetime import date
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'collecte'))
@@ -211,6 +211,29 @@ NSP = 3 %'''
         self.assertEqual(fautes, [])
         c = {'version': ecoles.VERSION, 'le': date.today().isoformat(), 'ans': ['2025'], 'ips': [1, 1, 1], 'n': [1, 0, 0], 'X': {'75056': [[0, 'École', 0, 0]]}}
         self.assertEqual(ecoles.collecter(c).annexes['cache'], c)
+
+    def test_colis_piege(self):
+        import colis, tarfile, tempfile, io
+        def paquet(d, *plus):
+            p = Path(d) / 'c.tgz'
+            with tarfile.open(p, 'w:gz') as t:
+                for n in ['donnees/etat.json', 'dossiers/a.html', 'atom.xml', 'sitemap.xml', *[f'donnees/fiches/{i}.json' for i in range(1100)]]: m = tarfile.TarInfo(n); m.size = 2; t.addfile(m, io.BytesIO(b'{}'))
+                for m, c in plus: t.addfile(m, io.BytesIO(c) if c is not None else None)
+            return p
+        def f(n, c=b'x', type=None, lien=''): m = tarfile.TarInfo(n); m.size = len(c or b''); m.type = type or m.type; m.linkname = lien; return m, c
+        with tempfile.TemporaryDirectory() as d:
+            self.assertEqual(colis.ouvrir(paquet(d), Path(d) / 's')[0], 1104)
+            for x in (f('app/app.js'), f('.github/workflows/x.yml'), f('donnees/../app/app.js'), f('/etc/x.json'), f('donnees/x.js'), f('donnees/.json'), f('dossiers/x.html/../../index.html'), f('donnees/x.json', None, tarfile.SYMTYPE, '/etc/passwd'), f('donnees/y.json', None, tarfile.LNKTYPE, 'donnees/etat.json')):
+                with self.assertRaises(ValueError, msg=x[0].name): colis.ouvrir(paquet(d, x), Path(d) / 's')
+            self.assertFalse((Path(d) / 'app').exists())
+
+    def test_droits_des_taches(self):
+        for p in sorted((Path(__file__).resolve().parents[1] / '.github' / 'workflows').glob('*.yml')):
+            t = p.read_text(encoding='utf-8'); tete, corps = t.split('\njobs:\n'); self.assertIn('\npermissions:', tete, p.name); self.assertNotIn('contents: write', tete, p.name)
+            for u in re.findall(r'uses: (\S+)', t): self.assertRegex(u, r'@[0-9a-f]{40}$', p.name)  # une version peut être remplacée, une empreinte non
+            for bloc in re.split(r'(?m)^(?=  [a-z_]+:$)', corps):
+                if 'contents: write' in bloc: self.assertFalse(re.search(r'npm |pip |apt-get|construire\.py|sonde\.py', bloc), f'{p.name} écrit dans le dépôt et exécute du code extérieur : {bloc[:40]}')
+                elif 'actions/checkout' in bloc: self.assertIn('persist-credentials: false', bloc, p.name)
 
     def test_veille(self):
         import veille as M

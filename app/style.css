@@ -156,3 +156,4 @@ blockquote.citation{margin-left:0}
 .jauge{display:block;width:100%;height:.55rem;margin:.3rem 0 .35rem}.jauge rect{fill:var(--c,#6FA39B)}@media(min-width:60rem){.deux-col{columns:2;column-gap:3rem}.deux-col li{break-inside:avoid}}
 .liste+.note,.liste+.src,details+p{margin-top:.9rem}#elus h3{margin:1.4rem 0 .2rem}#elus h2+h3{margin-top:.6rem}
 .barres+h3,.note+h3,.cadre+h3,p:not(.src)+h3,details+h3{margin-top:1.5rem}
+.encadre body>*{display:none!important}.encadre body::before{content:'Nexus ne s’affiche pas dans un autre site. Ouvre saliox.github.io/Nexus- directement.';display:block;padding:2rem;font:1.1rem/1.5 var(--texte)}

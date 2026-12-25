@@ -11,6 +11,7 @@ UA = {'User-Agent': 'Nexus/1.0 (+https://github.com/saliox/Nexus-)'}
 MOIS = {m: i + 1 for i, m in enumerate('janvier février mars avril mai juin juillet août septembre octobre novembre décembre'.split())}
 
 
+POIDS = 2_000_000_000  # octets : au-delà, la source est anormale ou malveillante
 MUETS = Counter()  # serveurs qui n'ont pas répondu du tout pendant cette exécution
 
 
@@ -42,6 +43,8 @@ def telecharger(url, essais=3, accept=None, delai=300):
         n += 1
         try:
             with urlopen(Request(url, headers={**UA, **({'Accept': accept} if accept else {}), **({'Range': f'bytes={len(debut)}-'} if debut else {})}), timeout=delai) as r:
+                if not r.geturl().startswith('https://'): raise ValueError(f'Redirigé vers une adresse non chiffrée : {r.geturl()[:120]}')
+                if int(r.headers.get('Content-Length') or 0) + len(debut) > POIDS: raise ValueError(f'Fichier trop lourd : {url[:120]}')
                 if debut and r.status != 206: debut = b''
                 try: return debut + r.read()
                 except IncompleteRead as e:

@@ -2,7 +2,7 @@
 import re, urllib.parse
 from collections import Counter, defaultdict
 
-from commun import Recolte, norm, propre, telecharger
+from commun import Recolte, norm, propre, sans_contact, telecharger
 from finances import decoder
 
 B = 'https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/rappelconso-v2-gtin-trie/exports/json?'
@@ -27,7 +27,7 @@ def lire(L):
         d = x['date_publication'][:10]; r = risque(x['risques_encourus']); ans[d[:4]] += 1; cats[propre(x['categorie_produit']).capitalize()] += 1; risq[r] += 1
         m = re.sub(r'[®™]', '', propre(x['marque_produit'])); k = norm(m); k = '' if SANS.match(k) else k
         t = propre(re.sub('¤', ', ', x['modeles_ou_references'] or '')); lien = x['lien_vers_la_fiche_rappel'] or ''
-        M[k]['n'][m] += 1; M[k]['L'].append([d, f, t[:110].capitalize(), r, propre(x['motif_rappel'])[:130].capitalize(), propre(x['distributeurs'])[:110], lien if lien.startswith('https://') else None])
+        M[k]['n'][m] += 1; M[k]['L'].append([d, f, t[:110].capitalize(), r, propre(x['motif_rappel'])[:130].capitalize(), sans_contact(propre(x['distributeurs']))[:110], lien if lien.startswith('https://') else None])
     for c in M.values(): c['L'].sort(reverse=True)
     return {'n': len(V), 'ans': dict(sorted(ans.items())), 'cats': cats.most_common(), 'risques': risq.most_common(), 'M': {k: [c['n'].most_common(1)[0][0] if k else 'Sans marque', c['L']] for k, c in sorted(M.items())}}
 

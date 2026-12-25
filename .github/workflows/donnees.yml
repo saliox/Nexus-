@@ -16,10 +16,7 @@ on:
     inputs:
       complet: {description: 'Relire toutes les sources, même celles déjà lues aujourd’hui', type: boolean, default: false}
       relais: {description: 'Passage du relais : ne collecte que si c’est nécessaire', type: boolean, default: false}
-permissions:
-  contents: write
-  pages: write
-  actions: read
+permissions: {}  # aucun droit par défaut : chaque travail demande le strict nécessaire
 env: {RELAIS: 'oui'}  # sans minuterie sur l'environnement « relais », le relais s'arrête seul : il démarrera dès qu'elle sera réglée
 concurrency:
   group: donnees-${{ github.ref }}
@@ -30,8 +27,8 @@ jobs:
     outputs: {faire: '${{ steps.jour.outputs.faire }}'}
     permissions: {contents: read, actions: write}
     steps:
-      - uses: actions/checkout@v4
-        with: {ref: '${{ github.ref_name }}', sparse-checkout: "donnees/etat.json\ncollecte/veille.py", sparse-checkout-cone-mode: false}
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: {ref: '${{ github.ref_name }}', persist-credentials: false, sparse-checkout: "donnees/etat.json\ncollecte/veille.py", sparse-checkout-cone-mode: false}
       - id: jour
         env: {CRENEAU: "${{ inputs.relais && 'relais' || github.event.schedule }}", EVENEMENT: "${{ inputs.relais && 'schedule' || github.event_name }}", GH_TOKEN: '${{ github.token }}'}
         run: |
@@ -49,12 +46,13 @@ jobs:
     if: needs.veille.outputs.faire == 'oui'
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    permissions: {contents: read}  # ce travail lit des sites externes et installe des outils : il ne peut rien écrire dans le dépôt
     steps:
-      - uses: actions/checkout@v4
-        with: {ref: '${{ github.ref_name }}'}  # dernière version de la branche, même si la tâche a attendu
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: {ref: '${{ github.ref_name }}', persist-credentials: false}  # dernière version de la branche, même si la tâche a attendu
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with: {python-version: '3.13'}
-      - uses: actions/cache/restore@v4
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: .cache-collecte
           key: collecte-${{ github.run_id }}
@@ -69,19 +67,41 @@ jobs:
       - name: Ouvrir chaque page avant de publier
         env: {CANAL: chrome, PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'}
         run: |
-          (cd "$RUNNER_TEMP" && npm init -y >/dev/null && npm i --silent playwright@1.63.0)
+          (cd "$RUNNER_TEMP" && npm init -y >/dev/null && npm i --silent --ignore-scripts playwright@1.63.0)
           PW="$RUNNER_TEMP/node_modules/playwright" node tests/site.mjs chromium publication
-      - uses: actions/cache/save@v4
+      - uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         if: always()
         with:
           path: .cache-collecte
           key: collecte-${{ github.run_id }}
+      - name: Préparer le colis
+        run: tar -czf colis.tgz donnees dossiers atom.xml sitemap.xml
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with: {name: colis, path: colis.tgz, retention-days: 1, compression-level: 0}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with: {name: rapport, path: rapport.txt, retention-days: 30}
+  publier:
+    needs: collecte
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions: {contents: write, pages: write, actions: read}  # seul travail qui écrit. Il n'installe rien et ne lit aucun site externe
+    env: {GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}'}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: {ref: '${{ github.ref_name }}'}
+      - name: Ouvrir et contrôler le colis
+        run: |
+          gh run download "$GITHUB_RUN_ID" -n colis -D "$RUNNER_TEMP/colis"
+          python3 collecte/colis.py "$RUNNER_TEMP/colis/colis.tgz" "$RUNNER_TEMP/sortie"
       - name: Publier les fichiers modifiés
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for essai in 1 2 3; do  # seuls les fichiers générés sont publiés, par-dessus la dernière version de la branche
-            git fetch -q origin "$GITHUB_REF_NAME" && git reset -q --soft FETCH_HEAD && git reset -q
+            git fetch -q origin "$GITHUB_REF_NAME" && git reset -q --hard FETCH_HEAD
+            rm -rf donnees dossiers && cp -r "$RUNNER_TEMP/sortie/." .
+            python3 collecte/verifier.py || exit 1
             git add donnees dossiers atom.xml sitemap.xml
             git diff --cached --quiet && exit 0
             git commit -qm "Données du $(date -u +%F)"
@@ -90,8 +110,4 @@ jobs:
           exit 1
       - name: Demander la mise en ligne
         if: github.ref == 'refs/heads/main'
-        env: {GH_TOKEN: '${{ github.token }}'}
-        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: {name: rapport, path: rapport.txt}
+        run: gh api -X POST "repos/$GH_REPO/pages/builds"

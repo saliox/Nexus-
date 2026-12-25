@@ -360,7 +360,7 @@ const ROUTES = {
 async function aller(premier) {
   if (/^#s(ec)?\d+$/.test(location.hash)) return;
   const ici = location.hash; tour++; arret.abort(); arret = new AbortController(); $('#res').hidden = true;
-  const [chemin, req] = location.hash.replace(/^#\/?/, '').split('?'), [nom, ...reste] = chemin.split('/'), r = ROUTES[nom] || ROUTES[''], id = decodeURIComponent(reste.join('/')); if (r === ROUTES.fiche && document.body.classList.contains('immersif')) { document.body.classList.add('feuillet'); MODES[mode].vue?.recadrer?.(); } else if (r !== ROUTES['']) immersif(false);
+  const [chemin, req] = location.hash.replace(/^#\/?/, '').split('?'), [nom, ...reste] = chemin.split('/'), r = ROUTES[nom] || ROUTES[''], id = (s => { try { return decodeURIComponent(s); } catch { return s; } })(reste.join('/')); if (r === ROUTES.fiche && document.body.classList.contains('immersif')) { document.body.classList.add('feuillet'); MODES[mode].vue?.recadrer?.(); } else if (r !== ROUTES['']) immersif(false);
   titre(r[1]);
   const actif = nom === 'fiche' ? (id.startsWith('dossier-') ? 'dossiers' : 'acteurs') : r[0];
   $$('[data-nav]').forEach(a => a.dataset.nav === actif ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));

@@ -1,0 +1,120 @@
+{
+ "verifie_le": "2026-12-25",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "La République en marche et Renaissance"
+ ],
+ "titre": "Karl Olive condamné en première instance pour un recrutement à la mairie de Poissy",
+ "domaine": "Corruption et probité",
+ "date": "2024-11-18",
+ "accroche": "Huit mois de prison avec sursis, sans inéligibilité. Il fait appel.",
+ "procedure": "Condamnation en première instance, appel annoncé",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "Le tribunal de Versailles a condamné le député Renaissance à huit mois de prison avec sursis pour prise illégale d’intérêts, quand il était maire de Poissy.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Il a annoncé faire appel : la condamnation n’est pas définitive.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Il avait participé en 2014 au recrutement du directeur des sports, en contournant les règles de la fonction publique. Le tribunal lui reproche aussi un logement de fonction loué trop bon marché au père de cet agent.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Les deux autres personnes jugées ont été condamnées à des peines avec sursis.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Le tribunal n’a pas prononcé d’inéligibilité, à cause de la date des faits.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2014",
+   "t": "Recrutement contesté.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2024-09-24",
+   "t": "Procès.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2024-11-18",
+   "t": "Jugement.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA795722",
+   "nom": "Karl Olive",
+   "role": "Député des Yvelines, ancien maire de Poissy.",
+   "etape": "condamnation non définitive",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Karl Olive",
+   "t": "Dit avoir fait confiance à ses services. Il rappelle que ces décisions ont été votées en conseil municipal.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "L’issue de l’appel n’a pas été retrouvée.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Le député Karl Olive condamné à huit mois de prison avec sursis",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/politique/le-depute-karl-olive-condamne-a-huit-mois-de-prison-avec-sursis-pour-prise-illegale-d-interets_6904985.html",
+   "date": "2024-11-18",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  },
+  {
+   "n": 2,
+   "titre": "Le député macroniste Karl Olive condamné pour prise illégale d’intérêts",
+   "editeur": "L’Humanité",
+   "url": "https://www.humanite.fr/politique/macronie/le-depute-karl-olive-condamne-pour-prise-illegale-dinterets",
+   "date": "2024-11-18",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  }
+ ]
+}

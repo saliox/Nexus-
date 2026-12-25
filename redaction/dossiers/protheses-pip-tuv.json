@@ -1,0 +1,121 @@
+{
+ "verifie_le": "2026-12-25",
+ "relu": false,
+ "titre": "Prothèses mammaires PIP : l’organisme de contrôle jugé responsable",
+ "domaine": "Santé",
+ "date": "2021-05-20",
+ "accroche": "Un gel non conforme, et un certificateur qui n’a rien vu.",
+ "procedure": "Responsabilité retenue par deux cours d’appel",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "Les cours d’appel d’Aix-en-Provence et de Paris ont jugé l’organisme allemand TÜV Rheinland responsable d’avoir mal contrôlé le fabricant PIP.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "PIP remplissait ses prothèses avec un gel fait maison, moins cher. L’Agence du médicament l’a découvert en 2010.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Selon la cour d’Aix, vérifier la comptabilité aurait montré que le fabricant achetait trop peu de gel autorisé.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Les juges ont confirmé une avance de 3 000 € par plaignante. Plus de 6 000 demandes ont été rejetées, faute de preuve sur le modèle porté.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Avant cela, plusieurs tribunaux avaient rendu des décisions contraires.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2010",
+   "t": "Découverte de la fraude.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2013-11-14",
+   "t": "Premier jugement contre l’organisme de contrôle.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2021-02-11",
+   "t": "Arrêt de la cour d’appel d’Aix-en-Provence.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2021-05-20",
+   "t": "Arrêt de la cour d’appel de Paris.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-tuv-rheinland",
+   "nom": "TÜV Rheinland",
+   "role": "Organisme allemand qui certifiait les prothèses.",
+   "etape": "responsabilité retenue, recours possible",
+   "type": "organisation"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "TÜV Rheinland",
+   "t": "Affirme que le fabricant a tout fait pour tromper les patientes, les autorités et ses contrôleurs.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "limites": [
+  "Les décisions rendues depuis 2021 n’ont pas été retrouvées.",
+  "Le procès pénal des dirigeants de PIP n’est pas détaillé ici.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "La cour d’appel d’Aix-en-Provence confirme la responsabilité du certificateur TÜV",
+   "editeur": "France 3 Régions",
+   "url": "https://france3-regions.francetvinfo.fr/provence-alpes-cote-d-azur/scandale-des-protheses-pip-la-cour-d-appel-d-aix-en-provence-confirme-la-responsabilite-de-la-societe-tuv-1952095.html",
+   "date": "2021-02-11",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  },
+  {
+   "n": 2,
+   "titre": "Onze ans après, la cour d’appel de Paris condamne l’organisme certificateur",
+   "editeur": "France Inter",
+   "url": "https://www.franceinter.fr/societe/scandale-des-protheses-pip-11-ans-apres-la-cour-d-appel-de-paris-condamne-l-organisme-certificateur-tuv",
+   "date": "2021-05-20",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  }
+ ]
+}

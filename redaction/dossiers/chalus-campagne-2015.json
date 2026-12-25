@@ -1,0 +1,113 @@
+{
+ "verifie_le": "2026-12-25",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "Divers gauche",
+  "La République en marche et Renaissance"
+ ],
+ "titre": "Ary Chalus condamné définitivement pour le financement de sa campagne régionale",
+ "domaine": "Financement politique",
+ "date": "2026-12-16",
+ "accroche": "Deux ans d’inéligibilité : il a dû quitter la présidence de la Guadeloupe.",
+ "procedure": "Condamnation définitive",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "La Cour de cassation a rendu définitive la condamnation du président de la région Guadeloupe : deux ans de prison avec sursis, 25 000 € d’amende et deux ans d’inéligibilité.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Il était poursuivi pour financement illégal de sa campagne de 2015 et abus de confiance.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Il a annoncé sa démission le jour même.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "La Cour a annulé un seul point, la confiscation de biens, qui sera rejugé.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Il a aussi été condamné en première instance, en septembre 2026, dans une autre affaire sur ses frais de député.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2015-12",
+   "t": "Élection à la tête de la région.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2025-05-20",
+   "t": "Condamnation par la cour d’appel de Basse-Terre.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-12-16",
+   "t": "La Cour de cassation confirme.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA610615",
+   "nom": "Ary Chalus",
+   "role": "Président de la région Guadeloupe jusqu’en décembre 2026, ancien député.",
+   "etape": "condamnation définitive",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Ary Chalus",
+   "t": "Dit prendre acte de la décision et avoir la conscience tranquille. Il conteste que des dépenses faites après le second tour aient été comptées.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "de": "Le Parti socialiste de Guadeloupe",
+   "t": "Estime avoir été victime de graves irrégularités en 2015.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "L’arrêt de la Cour de cassation n’a pas été lu directement.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Guadeloupe : inéligible, le président de région annonce sa démission",
+   "editeur": "Sud Radio (AFP)",
+   "url": "https://www.sudradio.fr/societe/guadeloupe-definitivement-declare-ineligible-le-president-de-region-contraint-de-quitter-ses-fonctions",
+   "date": "2026-12-16",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  }
+ ]
+}

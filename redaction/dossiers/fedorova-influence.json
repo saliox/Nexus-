@@ -1,0 +1,89 @@
+{
+ "verifie_le": "2026-12-25",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "titre": "Xenia Fedorova : une enquête sur une influence étrangère non déclarée",
+ "domaine": "Vie politique",
+ "date": "2026-12-17",
+ "accroche": "L’ancienne dirigeante de RT France n’est pas inscrite au registre obligatoire.",
+ "procedure": "Enquête en cours",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "Le parquet de Paris cherche à savoir si l’ancienne chroniqueuse de CNews a agi pour un acteur étranger sans le déclarer.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Depuis octobre 2025, toute personne qui tente d’influencer une décision publique pour un acteur étranger, hors Union européenne, doit s’inscrire auprès de la Haute Autorité pour la transparence.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "L’enquête a été ouverte à l’été 2026, après le signalement du député Sacha Houlié.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Ne pas s’inscrire est puni de trois ans de prison et de 45 000 € d’amende.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2025-10-01",
+   "t": "L’inscription devient obligatoire.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-06",
+   "t": "Signalement du député.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-12-17",
+   "t": "Le parquet confirme l’enquête.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-xenia-fedorova",
+   "nom": "Xenia Fedorova",
+   "role": "Ancienne dirigeante de RT France, chroniqueuse. Présumée innocente.",
+   "etape": "enquête",
+   "type": "personne"
+  }
+ ],
+ "reponses": [],
+ "limites": [
+  "Sa réaction n’a pas été retrouvée.",
+  "Une enquête ne dit pas que les faits sont établis.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Xenia Fedorova visée par une enquête pour non-déclaration d’activités d’influence étrangère",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/societe/justice/xenia-fedorova-visee-par-une-enquete-pour-non-declaration-d-activites-d-influence-etrangere_8332968.html",
+   "date": "2026-12-17",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  }
+ ]
+}

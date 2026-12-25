@@ -1,0 +1,93 @@
+{
+ "verifie_le": "2026-12-25",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "Les Écologistes"
+ ],
+ "titre": "Denis Baupin perd son procès en diffamation contre ses accusatrices et la presse",
+ "domaine": "Vie politique",
+ "date": "2019-04-19",
+ "accroche": "Six femmes, deux témoins et deux médias relaxés.",
+ "procedure": "Jugé en première instance, suite inconnue",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "Le tribunal de Paris a relaxé les six femmes, les deux témoins et les journalistes que l’ancien député écologiste poursuivait en diffamation.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Il a été condamné à verser au moins 500 € à chacun pour procédure abusive.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "En 2016, France Inter et Mediapart avaient publié des témoignages d’élues et de responsables écologistes. Elles l’accusaient de harcèlement et d’agressions sexuels, pour des faits remontant à la fin des années 1990.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "La procureure avait souligné le sérieux du travail des journalistes.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2016-05",
+   "t": "Publication des témoignages.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2019-04-19",
+   "t": "Jugement.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA609016",
+   "nom": "Denis Baupin",
+   "role": "Ancien député, vice-président de l’Assemblée nationale jusqu’en 2016.",
+   "etape": "partie plaignante",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Son avocat",
+   "t": "Souligne que le tribunal a jugé les propos diffamatoires. Les journalistes ont été relaxés pour leur bonne foi. Il se réservait le droit de faire appel.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Ce procès portait sur la diffamation. Il ne jugeait pas les faits dénoncés par ces femmes.",
+  "La fin de l’enquête sur ces faits n’a pas été retrouvée dans une source lue.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Denis Baupin perd son procès en diffamation contre des médias et ses accusatrices",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/politique/affaire/affaire-denis-baupin/denis-baupin-perd-son-proces-en-diffamation-contre-les-medias-et-ses-accusatrices_3406011.html",
+   "date": "2019-04-19",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  }
+ ]
+}

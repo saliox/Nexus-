@@ -1,0 +1,88 @@
+{
+ "verifie_le": "2026-12-25",
+ "relu": false,
+ "titre": "Naufrage de l’Erika : Total condamné, le dommage à la nature reconnu",
+ "domaine": "Environnement",
+ "date": "2012-09-25",
+ "accroche": "Une marée noire du Finistère à la Charente-Maritime en 1999.",
+ "procedure": "Condamnation définitive",
+ "preuve": "Source primaire consultée",
+ "resume": [
+  {
+   "t": "La Cour de cassation a confirmé la condamnation de Total : 375 000 € d’amende et 200 millions d’euros de réparations.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Le pétrolier, vieux de plus de vingt ans, s’est cassé en deux dans une tempête le 12 décembre 1999.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Sept ans d’enquête ont conclu que le naufrage n’était pas une fatalité.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Cette affaire a fait reconnaître le préjudice écologique : celui qui abîme gravement la nature doit réparer. La règle est maintenant dans le code civil.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "1999-12-12",
+   "t": "Naufrage au large de la Bretagne.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2007-02-12",
+   "t": "Ouverture du procès.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2012-09-25",
+   "t": "La Cour de cassation rejette les recours.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "siren-542051180",
+   "nom": "TotalEnergies SE",
+   "role": "Alors nommée Total. Avait loué le navire.",
+   "etape": "condamnation définitive",
+   "type": "organisation"
+  }
+ ],
+ "reponses": [],
+ "limites": [
+  "Le propriétaire du navire a aussi été condamné. Il n’est pas nommé dans la source.",
+  "L’arrêt lui-même n’a pas été lu, seulement sa présentation par le ministère.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Le procès Erika",
+   "editeur": "Ministère de la Justice",
+   "url": "https://www.justice.gouv.fr/actualites/actualite/proces-erika",
+   "date": "2024-07-10",
+   "primaire": true,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  }
+ ]
+}

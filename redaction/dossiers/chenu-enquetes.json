@@ -1,0 +1,99 @@
+{
+ "verifie_le": "2026-12-25",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "Rassemblement national"
+ ],
+ "titre": "Sébastien Chenu : deux enquêtes ouvertes à Valenciennes",
+ "domaine": "Corruption et probité",
+ "date": "2026-12-04",
+ "accroche": "Une collaboratrice payée par l’Assemblée et des prestations de campagne. Il conteste.",
+ "procedure": "Deux enquêtes en cours",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "Le parquet de Valenciennes a ouvert deux enquêtes qui visent Sébastien Chenu, président du groupe RN à l’Assemblée nationale.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Il n’est pas mis en examen.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "La première suit un signalement pour détournement de fonds publics, prise illégale d’intérêts et financement illégal de campagne. Une collaboratrice parlementaire dirigeait aussi une microentreprise de communication, qui aurait travaillé pour le parti pendant les campagnes locales de 2021.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "La seconde porte sur son adresse à Denain, déclarée en 2017 pour s’inscrire sur les listes électorales.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Les deux signalements viennent de la même personne, un militant local de La France insoumise.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2026-11-05",
+   "t": "Ouverture de l’enquête sur l’adresse.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-12-03",
+   "t": "Le parquet confirme les deux enquêtes.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA720468",
+   "nom": "Sébastien Chenu",
+   "role": "Député du Nord. Présumé innocent.",
+   "etape": "enquête",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Sébastien Chenu",
+   "t": "Conteste toute infraction et dénonce une opération politique. Il dit que son adresse a été validée par la mairie.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "La procureure précise que les infractions signalées restent à confirmer.",
+  "Une enquête ne dit pas que les faits sont établis.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Deux enquêtes ouvertes concernant le député RN Sébastien Chenu",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/politique/front-national/deux-enquetes-ouvertes-concernant-le-depute-rn-sebastien-chenu-notamment-pour-detournement-de-fonds-publics_8313609.html",
+   "date": "2026-12-04",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  }
+ ]
+}

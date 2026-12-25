@@ -1,0 +1,142 @@
+{
+ "verifie_le": "2026-12-25",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "La République en marche et Renaissance"
+ ],
+ "titre": "M’jid El Guerrab condamné définitivement pour l’agression d’un responsable socialiste",
+ "domaine": "Vie politique",
+ "date": "2024-11-13",
+ "accroche": "Deux coups de casque en 2017. Trois ans de prison, dont un ferme sous bracelet.",
+ "procedure": "Condamnation définitive",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "La Cour de cassation a rejeté le recours de l’ancien député LREM. Il est condamné à trois ans de prison, dont un an ferme sous bracelet électronique, et à deux ans d’inéligibilité.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Le 30 août 2017, il avait frappé à la tête avec un casque de scooter un responsable du PS, lors d’une dispute dans la rue à Paris.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "La victime a été opérée en urgence et a passé trois jours en réanimation.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Il avait quitté le parti présidentiel en septembre 2017, mais gardé son mandat jusqu’en 2022.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "La victime a ensuite retiré sa plainte, après un accord et une indemnisation. L’ancien député a été élu en juin 2026 conseiller des Français de l’étranger au Maroc.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2017-08-30",
+   "t": "Agression.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2022-05-12",
+   "t": "Condamnation par le tribunal de Paris.",
+   "s": [
+    3
+   ]
+  },
+  {
+   "d": "2023-10-18",
+   "t": "Peine confirmée en appel.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2024-11-13",
+   "t": "La Cour de cassation rejette son recours.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA720996",
+   "nom": "M’jid El Guerrab",
+   "role": "Ancien député des Français de l’étranger.",
+   "etape": "condamnation définitive",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "M’jid El Guerrab",
+   "t": "Avait affirmé que la victime avait tenu des propos racistes.",
+   "s": [
+    4
+   ]
+  }
+ ],
+ "limites": [
+  "La décision de la Cour de cassation est citée d’après l’AFP.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "M’jid El Guerrab définitivement condamné à un an de prison ferme",
+   "editeur": "H24info (AFP)",
+   "url": "https://h24info.ma/?p=862488",
+   "date": "2024-11-13",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  },
+  {
+   "n": 2,
+   "titre": "Coups de casque : l’agression racontée par la victime, avec une mise à jour",
+   "editeur": "Le Petit Journal",
+   "url": "https://lepetitjournal.com/expat-politique/actualites/boris-faure-coups-casque-339641",
+   "date": "2024-11",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  },
+  {
+   "n": 3,
+   "titre": "Le député M’jid El Guerrab condamné à un an de prison ferme",
+   "editeur": "Le Petit Journal",
+   "url": "https://lepetitjournal.com/expat-politique/actualites/depute-mjid-el-guerrab-condamne-prison-ferme-337996",
+   "date": "2022-05-12",
+   "primaire": false,
+   "lecture": "extrait lu",
+   "consulte_le": "2026-12-25"
+  },
+  {
+   "n": 4,
+   "titre": "M’jid El Guerrab condamné à trois ans de prison dont un ferme",
+   "editeur": "Le Desk",
+   "url": "https://ledesk.ma/enoff/france-mjid-el-guerrab-condamne-trois-ans-de-prison-dont-un-ferme-et-une-peine-dineligibilite/",
+   "date": "2022-05-12",
+   "primaire": false,
+   "lecture": "extrait lu",
+   "consulte_le": "2026-12-25"
+  }
+ ]
+}

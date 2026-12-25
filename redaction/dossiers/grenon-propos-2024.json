@@ -1,0 +1,114 @@
+{
+ "verifie_le": "2026-12-25",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "Rassemblement national"
+ ],
+ "titre": "Daniel Grenon condamné en appel pour injure, relaxé de l’autre accusation",
+ "domaine": "Vie politique",
+ "date": "2026-04-16",
+ "accroche": "Le député avait dit que des Maghrébins n’avaient pas leur place aux plus hautes fonctions.",
+ "procedure": "Condamnation en appel pour injure publique ; relaxe pour provocation à la discrimination",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "La cour d’appel de Paris a condamné le député de l’Yonne à 1 000 € d’amende pour injure publique. Elle l’a relaxé de l’accusation de provocation à la discrimination.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "En juillet 2024, en pleine campagne, il avait visé dans un journal local des ministres d’origine maghrébine.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Le Rassemblement national l’a ensuite exclu. Jordan Bardella avait jugé ses propos abjects.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Le tribunal de Sens lui avait infligé 3 000 € d’amende. Il doit aussi verser un euro à chaque association plaignante.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2024-07",
+   "t": "Propos publiés dans L’Yonne républicaine.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2025-05-02",
+   "t": "Condamnation en première instance.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2026-04-16",
+   "t": "Arrêt de la cour d’appel de Paris.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA795540",
+   "nom": "Daniel Grenon",
+   "role": "Condamné pour injure publique, relaxé pour provocation à la discrimination.",
+   "etape": "condamnation non définitive",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Daniel Grenon",
+   "t": "Conteste toute intention discriminatoire et parle d’une mauvaise manière de journaliste.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Un recours devant la Cour de cassation n’a pas été vérifié.",
+  "Selon ICI, l’amende d’appel est avec sursis. France 3 ne le précise pas.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Le député ex-RN de l’Yonne partiellement relaxé",
+   "editeur": "France 3 Régions",
+   "url": "https://france3-regions.franceinfo.fr/bourgogne-franche-comte/yonne/juge-pour-avoir-tenu-des-propos-racistes-le-depute-ex-rn-de-l-yonne-daniel-grenon-partiellement-relaxe-3335999.html",
+   "date": "2026-04-16",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  },
+  {
+   "n": 2,
+   "titre": "Daniel Grenon condamné en appel, relaxé pour l’incitation à la haine",
+   "editeur": "ICI, Radio France",
+   "url": "https://www.ici.fr/infos/faits-divers-justice/le-depute-de-l-yonne-daniel-grenon-condamne-en-appel-pour-propos-racistes-relaxe-pour-l-incitation-a-la-haine-2202274",
+   "date": "2026-04-16",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  }
+ ]
+}

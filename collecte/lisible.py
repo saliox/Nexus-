@@ -67,5 +67,6 @@ def ministre(s):
     """« Ministre, Ministère de la santé » : la même chose dite une seule fois."""
     s = re.sub(r"^(Garde des sceaux, ministre de la justice), Minist.*$", r'\1', s)
     if m := re.match(r"^((?:Ministre|Secrétaire d['’][ÉE]tat)[^,]*), (?:Ministère|Secrétariat d['’][ÉE]tat)[^,]* auprès .*?, (chargée? .*)$", s): return f'{m[1]}, {m[2]}'
+    if m := re.match(r'^(Ministre déléguée?), Ministère délégué (auprès .*)$', s): return f'{m[1]} {m[2]}'
     if m := re.match(r"^(Ministre(?: d['’][ÉE]tat)?), Ministère (d.*)$", s): return f'{m[1]} {m[2]}' if m[1] == 'Ministre' else f'{m[1]}, ministre {m[2]}'
     return s

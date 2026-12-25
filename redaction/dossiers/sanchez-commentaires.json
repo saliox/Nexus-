@@ -1,0 +1,110 @@
+{
+ "verifie_le": "2026-12-25",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "Rassemblement national"
+ ],
+ "titre": "Commentaires haineux sur Facebook : la condamnation de Julien Sanchez validée par la Cour européenne",
+ "domaine": "Vie politique",
+ "date": "2023-05-15",
+ "accroche": "Il n’avait pas supprimé assez vite des messages contre les musulmans.",
+ "procedure": "Condamnation définitive, sans violation relevée par la Cour européenne",
+ "preuve": "Source primaire consultée",
+ "resume": [
+  {
+   "t": "Julien Sanchez, alors candidat du Front national, a été condamné à une amende pour ne pas avoir effacé rapidement des commentaires contre les musulmans, écrits par d’autres sur sa page Facebook.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "La Cour européenne des droits de l’homme a jugé en 2023 que cette peine respectait la liberté d’expression.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Les messages datent d’octobre 2011, pendant la campagne des législatives à Nîmes.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "t": "La Cour a estimé qu’un élu habitué à la communication devait surveiller une page ouverte à tous en période électorale.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2011-10",
+   "t": "Publication des commentaires.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2021-09-02",
+   "t": "Première décision de la Cour européenne : pas de violation.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2023-05-15",
+   "t": "La Grande Chambre confirme. L’arrêt est définitif.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "pe-88552",
+   "nom": "Julien Sanchez",
+   "role": "Candidat à l’époque, aujourd’hui député européen RN.",
+   "etape": "condamnation définitive",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Julien Sanchez",
+   "t": "Juge la condamnation injuste. Il dit avoir supprimé les commentaires dès sa convocation, et ne pas pouvoir tout lire en campagne.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "limites": [
+  "Les décisions françaises n’ont pas été lues : elles sont citées d’après la Cour européenne et la presse.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Affaire Sanchez c. France, Grande Chambre, requête nº 45581/15",
+   "editeur": "Cour européenne des droits de l’homme",
+   "url": "https://hudoc.echr.coe.int/fre?i=001-224928",
+   "date": "2023-05-15",
+   "primaire": true,
+   "lecture": "résumé lu",
+   "consulte_le": "2026-12-25"
+  },
+  {
+   "n": 2,
+   "titre": "Julien Sanchez, maire de Beaucaire, débouté par la Cour européenne",
+   "editeur": "France 3 Occitanie",
+   "url": "https://france3-regions.francetvinfo.fr/occitanie/gard/commentaires-haineux-sur-facebook-julien-sanchez-maire-de-beaucaire-deboute-par-la-cour-europeenne-2233480.html",
+   "date": "2021-09-02",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  }
+ ]
+}

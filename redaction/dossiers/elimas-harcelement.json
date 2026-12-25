@@ -1,0 +1,119 @@
+{
+ "verifie_le": "2026-12-25",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "Gouvernements d’Emmanuel Macron",
+  "MoDem et UDF"
+ ],
+ "titre": "Nathalie Elimas, ancienne ministre, condamnée en première instance pour harcèlement moral",
+ "domaine": "Travail",
+ "date": "2025-06-16",
+ "accroche": "Dix mois de prison avec sursis et trois ans d’inéligibilité. Elle nie.",
+ "procedure": "Condamnation en première instance, suite inconnue",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "Le tribunal de Paris a condamné l’ancienne secrétaire d’État à l’Éducation prioritaire à dix mois de prison avec sursis, 5 000 € d’amende et trois ans d’inéligibilité.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "D’anciennes collaboratrices ont décrit des ordres contradictoires et une ambiance « paranoïaque » dans son cabinet.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "L’enquête interne avait commencé fin 2021. Elle a quitté le gouvernement en mars 2022.",
+   "s": [
+    2,
+    3
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2021-12",
+   "t": "Enquête administrative dans son cabinet.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2022-03-05",
+   "t": "Départ du gouvernement.",
+   "s": [
+    3
+   ]
+  },
+  {
+   "d": "2025-06-16",
+   "t": "Condamnation par le tribunal de Paris.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA720924",
+   "nom": "Nathalie Elimas",
+   "role": "Ancienne secrétaire d’État, MoDem.",
+   "etape": "condamnation non définitive",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Nathalie Elimas",
+   "t": "Nie les faits et parle d’une machination. Elle avait porté plainte pour dénonciation calomnieuse en 2022.",
+   "s": [
+    1,
+    3
+   ]
+  }
+ ],
+ "limites": [
+  "Un appel éventuel n’a pas été retrouvé.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Former French ministry official convicted for work place harassment",
+   "editeur": "NewsWav (AFP)",
+   "url": "https://newswav.com/article/former-french-ministry-official-convicted-for-work-place-harassment-A2506_Tn3ZTK",
+   "date": "2025-06-16",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  },
+  {
+   "n": 2,
+   "titre": "L’ex-ministre Nathalie Elimas écope de dix mois avec sursis",
+   "editeur": "Stéphane Larue",
+   "url": "https://stephanelarue.com/?p=170486",
+   "date": "2025-06-16",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  },
+  {
+   "n": 3,
+   "titre": "Nathalie Elimas, signalée à la justice, porte plainte",
+   "editeur": "Paris Match (AFP)",
+   "url": "https://www.parismatch.com/Actu/Politique/L-ex-secretaire-d-Etat-Nathalie-Elimas-signalee-a-la-justice-pour-harcelement-porte-plainte-1793608",
+   "date": "2022-03-12",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  }
+ ]
+}

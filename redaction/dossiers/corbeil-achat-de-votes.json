@@ -1,0 +1,105 @@
+{
+ "verifie_le": "2026-12-25",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "UMP et Les Républicains"
+ ],
+ "titre": "Achat de votes à Corbeil-Essonnes : l’ancien maire Jean-Pierre Bechter condamné en appel",
+ "domaine": "Financement politique",
+ "date": "2022-05-17",
+ "accroche": "Un système payé par le milliardaire Serge Dassault, selon la justice.",
+ "procedure": "Condamnation en appel, suite inconnue",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "La cour d’appel de Paris a condamné l’ancien maire LR à deux ans de prison avec sursis pour des achats de votes aux municipales de 2009 et 2010.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Des équipes étaient payées pour faire voter des habitants, contre de l’argent, un logement, une formation ou un permis de conduire.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "L’argent venait de Serge Dassault, ancien maire et industriel. Il est mort en 2018, avant la fin de l’enquête, et n’a pas été jugé pour ces faits.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Six personnes avaient été condamnées en première instance en 2020. Le tribunal parlait d’atteintes aux règles de la démocratie.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2010",
+   "t": "Jean-Pierre Bechter remporte la mairie.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2020-12-17",
+   "t": "Condamnation en première instance, à de la prison ferme.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2022-05-17",
+   "t": "Peine réduite en appel.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-jean-pierre-bechter",
+   "nom": "Jean-Pierre Bechter",
+   "role": "Maire de Corbeil-Essonnes pendant dix ans.",
+   "etape": "condamnation non définitive",
+   "type": "personne"
+  }
+ ],
+ "reponses": [],
+ "limites": [
+  "Un recours éventuel devant la Cour de cassation n’a pas été retrouvé.",
+  "La mort de Serge Dassault a mis fin aux poursuites : rien n’a été jugé contre lui dans cette affaire.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "L’ex-maire Jean-Pierre Bechter condamné à deux ans de prison avec sursis",
+   "editeur": "France Bleu Paris",
+   "url": "https://www.francebleu.fr/infos/faits-divers-justice/achat-de-votes-a-corbeil-essonnes-l-ex-maire-jean-pierre-bechter-condamne-a-deux-ans-de-prison-avec-1652800960",
+   "date": "2022-05-17",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  },
+  {
+   "n": 2,
+   "titre": "Jean-Pierre Bechter condamné à deux ans de prison ferme",
+   "editeur": "France 3 Paris Île-de-France",
+   "url": "https://france3-regions.francetvinfo.fr/paris-ile-de-france/essonne/jean-pierre-bechter-ancien-maire-corbeil-essonnes-condamne-2-ans-prison-ferme-1906770.html",
+   "date": "2020-12-17",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  }
+ ]
+}

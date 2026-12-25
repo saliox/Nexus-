@@ -145,7 +145,7 @@ NSP = 3 %'''
         with patch.object(commun, 'urlopen', side_effect=OSError('injoignable')) as u, patch.object(commun.time, 'sleep'):
             for _ in range(3):
                 with self.assertRaises(OSError): commun.telecharger('https://muet.example/x')
-        self.assertEqual(u.call_count, 7); commun.MUETS.clear()  # deux fois trois essais, puis un seul
+        self.assertEqual(u.call_count, 5); commun.MUETS.clear()  # trois essais, puis un seul à chaque appel
 
     def test_enquetes_senat(self):
         import enquetes
@@ -612,6 +612,64 @@ class Deuxieme(unittest.TestCase):
     def test_memes_noms(self):
         F = {'a': {'n': 'Bayer SAS'}, 'b': {'n': 'Même nom'}}
         self.assertEqual(construire.memes_noms({'L': [['a', 'BAYER SAS', 3], ('Autre', 'b', 'Même nom'), ['a', 'FNEDT']]}, {'a': 'BAYER SAS', 'b': 'Même nom'}, F), {'L': [['a', 'Bayer SAS', 3], ['Autre', 'b', 'Même nom'], ['a', 'FNEDT']]})
+
+    def test_vie_locale(self):
+        import vie_locale as M
+        S, an = M.services([{'GEO': '14258', 'GEO_OBJECT': 'COM', 'FACILITY_TYPE': 'D265', 'BPE_MEASURE': 'FACILITIES', 'OBS_VALUE': '14', 'TIME_PERIOD': '2025'}, {'GEO': 'X1', 'GEO_OBJECT': 'ARR', 'FACILITY_TYPE': 'D265', 'BPE_MEASURE': 'FACILITIES', 'OBS_VALUE': '99', 'TIME_PERIOD': '2025'}])
+        self.assertEqual((dict(S), an), ({'com:14258': [14] + [0] * (len(M.SERVICES) - 1)}, '2025'))
+        P, an = M.habitants([{'GEO': '14', 'GEO_OBJECT': 'DEP', 'POPREF_MEASURE': m, 'TIME_PERIOD': a, 'OBS_VALUE': v} for m, a, v in (('PSDC', '1968', '5'), ('PMUN', '2015', '7'), ('PMUN', '2025', '8'))]); self.assertEqual((P, an), ({'dep:14': [5, None, 7, 8]}, '2025'))
+        e = 'code_geo,echelle_geo,nb_ventes_whole_appartement,med_prix_m2_whole_appartement,nb_ventes_whole_maison,med_prix_m2_whole_maison\n'
+        self.assertEqual(M.prix(e + '14258,commune,239,1809.4,,\n14258000,section,9,9,9,9\n01001,commune,,,,\n'), {'com:14258': [239, 1809, 0, 0]})
+
+    def test_ecoles(self):
+        import ecoles as M
+        E = [{'numero_ecole': 'E1', 'code_commune_insee': '14700', 'denomination_principale': 'ECOLE PRIMAIRE', 'patronyme': '-', 'secteur': 'PUBLIC', 'rep': '1', 'rep_plus': '0', 'nombre_total_classes': 4, 'nombre_total_eleves': 90}]
+        C = [{'uai': 'C1', 'nom_de_l_etablissement': 'COLLEGE X', 'secteur': 'PR', 'taux_de_reussite_g': 88, 'va_du_taux_de_reussite_g': '-1'}, {'uai': 'C2', 'nom_de_l_etablissement': 'SANS LIEU', 'secteur': 'PU', 'taux_de_reussite_g': 80, 'va_du_taux_de_reussite_g': 0}]
+        L = [{'uai': 'L1', 'libelle_uai': 'LYCEE Y', 'secteur': 'public', 'code_commune': '14258', 'taux_reu_total': 96, 'va_reu_total': 1}]
+        X = M.assembler({'C1': ['Collège X', '14258'], 'E1': ['École X', '14258']}, E, [{'numero_ecole': 'E1', 'nombre_total_eleves': 100}], {'E1': 99.5}, C, {'C1': 110.3}, L, [], {})
+        self.assertEqual(X, {'14258': [[0, 'École X', 0, 1, 90, 100, 4, 99.5, None, None], [1, 'Collège X', 1, 0, None, None, None, 110.3, [88.0, -1.0], None], [2, 'LYCEE Y', 0, 0, None, None, None, None, [96.0, 1.0], None]]})  # un collège dont la commune est inconnue n'est pas placé au hasard ; le code postal du jeu des écoles n'est pas un code de commune
+
+    def test_cedh(self):
+        import cedh as M
+        self.assertEqual(M.articles('6;6-1;14+8;P1-1;P1-1-1'), ['6', '14', 'P1-1'])
+        x = lambda i, l, v='', n='': {'respondent': 'FRA', 'ecli': 'E1', 'kpdate': '2026-01-02T00:00', 'languageisocode': l, 'itemid': i, 'violation': v, 'nonviolation': n, 'importance': '3', 'appno': '1/20;2/20', 'docname': 'AFFAIRE DUPONT'}
+        self.assertEqual(M.reunir([x('b', 'ENG', '6', '8;6'), x('a', 'FRE'), {**x('c', 'FRE'), 'respondent': 'ITA'}]), [['2026-01-02', ['6'], ['8'], 3, 'a', '1/20']])  # deux langues, un seul arrêt ; aucun nom de requérant
+
+    def test_patrimoine(self):
+        import patrimoine as M
+        T = M.lire('<d><immeubleDto><items><items><valeurVenale>200 000</valeurVenale><adresse>12 rue X</adresse></items></items></immeubleDto><passifDto><items><items><restantDu>50000,4</restantDu></items></items></passifDto><conjointDto><items><items><nom>Y</nom></items></items></conjointDto></d>')
+        self.assertEqual(T, {'immobilier': [1, 200000], 'comptes': [0, 0], 'placements': [0, 0], 'divers': [0, 0], 'dettes': [1, 50000]})  # des totaux, jamais une adresse ni un proche
+
+    def test_application_des_lois(self):
+        import application_lois as M
+        loi = {'Identifiant Légifrance de la loi': 'J1', 'Date de publication de la loi': '2026-01-01', 'Titre de la loi': 'LOI X', 'Présidence': 'P', "Libellé de la commission de l'Assemblée saisie au fond": 'C', 'Chemin Assemblée du dossier législatif': 'x'}
+        champs = {k: '' for k in ('Articles', 'Objet', 'Base légale', 'Objectif initial de publication, observations', "Délai d'application (en jours)")}
+        m = lambda e, j='': {**champs, 'Identifiant loi': 'J1', 'État': e, "Délai d'application (en jours)": j, 'Objet': 'Décret'}
+        try: L = M.assembler([loi], [m('appliqué', '90'), m("en attente d'application"), m('sans objet')])
+        except KeyError as e: self.fail(f'champ de la source absent du test : {e}')
+        self.assertEqual((L[0][3:6], len(L[0][9])), ([2, 1, 90], 1))  # une mesure sans objet n'est ni attendue ni prise
+        self.assertRaises(ValueError, M.assembler, [loi], [m('état nouveau')])
+
+    def test_niches(self):
+        import niches as M
+        x = lambda c, v: {'code_depense': c, 'libelle': 'N' + c, 'impot_si_depense_fiscale': 'TVA', 'plf_2026_cp_ou_prevision_2026_si_depense_fiscale': v}
+        self.assertEqual([(g[0], g[6]) for g in M.lire([x('1', 80), x('2', 500), x('1', 20), x('3', None)])], [('2', 500), ('1', 100), ('3', None)])
+
+    def test_portrait_et_reponses(self):
+        import relier_vie as M
+        self.assertEqual(M.annees([['Députée', '', '2002-06-19', '2012-06-19'], ['Sénatrice', '', '2010-01-01', None], ['Maire', '', '1980-01-01', None]], '2022-06-19'), (20.0, '2002'))  # périodes qui se chevauchent comptées une fois, mandat local exclu
+        self.assertEqual([M.metier(x) for x in ('Avocat', 'Agricultrice', 'Professeur des écoles', '', 'Ingénieure')], ['Professions libérales', 'Agriculteurs', 'Enseignants et chercheurs', 'Sans profession ou non déclarée', 'Cadres et ingénieurs'])
+        q = lambda pose, rep='', clos='': ['1', 'a', pose, '', '', 'Santé', 'oui' if rep else '', '', '', rep, clos]
+        L = [q('2026-01-01', '2026-03-02')] * 30 + [q('2026-01-01')] * 20 + [q('2026-12-01')] * 10 + [q('2026-01-01', '', 'Fin de mandat')] * 9
+        self.assertEqual(M.reponses({'questions': {'annexes': {'cache': {'17ecrites-v3': {'x': L}}}}}, '2026-12-25'), [['Santé', 60, 30, 60, 20]])  # une question retirée n'est pas comptée, une question récente n'est pas en retard
+        self.assertEqual([M.ville(c) for c in ('75112', '69383', '13201', '14258')], ['75056', '69123', '13055', '14258'])
+
+    def test_nouveautes(self):
+        import relier_vie as M
+        S = {}; V = {'17': {'scrutins': [[9, '2026-12-14', "la motion de censure déposée par M. X", 0, 125, 0, 0], [8, '2026-12-13', "l'ensemble du projet de loi", 1, 9, 0, 0], [7, '2026-10-01', 'la motion de censure ancienne', 1, 300, 0, 0]]}}
+        M.nouveau({'dossier-a': {'n': 'Passé : titre entier'}}, {}, V, {'lignes': []}, [['2027', 'affaire', 'Tard', '', ''], ['2027-02', 'affaire', 'Février', '', ''], ['2027-01-03', 'affaire', 'Janvier', '', ''], ['2026-12-20', 'affaire', 'Passé', '', '#/fiche/dossier-a']], '2026-12-25', S.__setitem__); X = S['nouveau.json']
+        self.assertEqual([x[3:] for x in X['censure']], [[0, 125]])  # le résultat vient du registre, pas du nombre de voix
+        self.assertEqual([e[2] for e in X['venir']], ['Janvier', 'Février', 'Tard']); self.assertEqual([e[2] for e in X['affaires']], ['Passé : titre entier'])  # une date imprécise passe après les autres
 
     def test_noms_uniques(self):
         import construire, types as T

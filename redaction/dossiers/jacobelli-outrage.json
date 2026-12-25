@@ -1,0 +1,95 @@
+{
+ "verifie_le": "2026-12-25",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "Rassemblement national"
+ ],
+ "titre": "Laurent Jacobelli condamné en première instance pour outrage, relaxé de l’accusation d’injure raciste",
+ "domaine": "Vie politique",
+ "date": "2025-09-02",
+ "accroche": "300 € d’amende avec sursis, après des mots lancés à un autre député de Moselle.",
+ "procedure": "Condamnation en première instance ; relaxe pour l’injure à caractère raciste",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "Le tribunal de Thionville a condamné le porte-parole du Rassemblement national à 300 € d’amende avec sursis pour outrage et diffamation non publique. Il n’a pas retenu le caractère raciste.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Le 13 octobre 2023, en marge d’une visite ministérielle, il avait traité le député Belkhir Belhaddad de « racaille » et l’avait interrogé sur le Hamas.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Il doit aussi verser 150 € de dommages et intérêts.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2023-10-13",
+   "t": "Échange à Hayange.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2025-09-02",
+   "t": "Jugement du tribunal de Thionville.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA794598",
+   "nom": "Laurent Jacobelli",
+   "role": "Condamné pour outrage et diffamation, relaxé pour injure raciste.",
+   "etape": "condamnation non définitive",
+   "type": "personne"
+  },
+  {
+   "id": "an-PA720362",
+   "nom": "Belkhir Belhaddad",
+   "role": "A porté plainte.",
+   "etape": "partie plaignante",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Belkhir Belhaddad",
+   "t": "Juge la décision injuste. Son avocat a annoncé un appel.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Une seule source a été lue.",
+  "La suite de l’appel annoncé n’a pas été retrouvée.",
+  "La réaction de Laurent Jacobelli ne figure pas dans l’article.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Laurent Jacobelli condamné à 300 euros d’amende avec sursis",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/politique/front-national/le-porte-parole-du-rassemblement-national-laurent-jacobelli-condamne-a-300-euros-d-amende-avec-sursis-pour-outrage-et-diffamation_7468933.html",
+   "date": "2025-09-02",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  }
+ ]
+}

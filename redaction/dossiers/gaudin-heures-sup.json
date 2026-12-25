@@ -1,0 +1,105 @@
+{
+ "verifie_le": "2026-12-25",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "UMP et Les Républicains"
+ ],
+ "titre": "Marseille : Jean-Claude Gaudin condamné pour des heures supplémentaires jamais travaillées",
+ "domaine": "Corruption et probité",
+ "date": "2022-03-22",
+ "accroche": "Six mois de prison avec sursis, après un plaider-coupable.",
+ "procedure": "Condamnation après un plaider-coupable",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "L’ancien maire de Marseille a reconnu ne pas avoir mis fin à un système d’heures supplémentaires payées à des agents sans travail réel. Il a été condamné à six mois de prison avec sursis et 10 000 € d’amende.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Les faits vont de décembre 2013 à avril 2018 et concernent une quinzaine de services, dont le Samu social et les bibliothèques.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "En 2013, la chambre régionale des comptes estimait le coût à 10 millions d’euros par an.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Six autres personnes, dont son directeur de cabinet et des responsables de la ville, étaient poursuivies avec lui.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2017",
+   "t": "Le parquet national financier se saisit de l’enquête.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2022-03-22",
+   "t": "Condamnation.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "senat-89029V",
+   "nom": "Jean-Claude Gaudin",
+   "role": "Maire de Marseille de 1995 à 2020, mort en 2024.",
+   "etape": "condamnation définitive",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Jean-Claude Gaudin",
+   "t": "A reconnu avoir été négligent. Il s’est dit meurtri par cette condamnation.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "limites": [
+  "Il n’était pas accusé de s’être enrichi personnellement.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Marseille : Gaudin condamné à six mois de prison avec sursis",
+   "editeur": "Le Figaro (AFP)",
+   "url": "https://www.lefigaro.fr/flash-actu/marseille-gaudin-condamne-a-6-mois-de-prison-avec-sursis-dans-l-affaire-des-heures-supplementaires-indues-des-agents-municipaux-20220322",
+   "date": "2022-03-22",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  },
+  {
+   "n": 2,
+   "titre": "Jean-Claude Gaudin condamné en visio à six mois avec sursis",
+   "editeur": "Marsactu",
+   "url": "https://marsactu.fr/proces-des-heures-sup-bidons-jean-claude-gaudin-condamne-en-visio-a-6-mois-avec-sursis/",
+   "date": "2022-03-22",
+   "primaire": false,
+   "lecture": "extrait lu",
+   "consulte_le": "2026-12-25"
+  }
+ ]
+}

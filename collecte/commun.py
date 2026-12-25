@@ -19,7 +19,7 @@ def telecharger(url, essais=3, accept=None, delai=300):
     if not url.startswith('https://'):
         raise ValueError(f'HTTPS exigé : {url}')
     debut, n, hote = b'', 0, urlsplit(url).hostname
-    if MUETS[hote] > 1: essais, delai = 1, min(delai, 20)  # déjà injoignable deux fois : un seul essai, pour ne pas bloquer les autres sources
+    if MUETS[hote]: essais, delai = 1, min(delai, 45 if MUETS[hote] == 1 else 20)  # déjà injoignable après trois tentatives : un seul essai, pour ne pas bloquer les autres sources
     while n < essais:
         n += 1
         try:

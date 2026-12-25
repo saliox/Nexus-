@@ -1,5 +1,17 @@
 # Versions
 
+## 25 décembre 2026
+
+- Quoi de neuf : affaires, votes, lois publiées, sanctions, sondages et arrêts européens des quinze derniers jours, sans choix à la main.
+- Ma commune gagne quatre parties : habitants et niveau de vie, prix des logements vendus, écoles, collèges et lycées, vingt services comptés par l'Insee.
+- Le gouvernement : patrimoine déclaré par chaque ministre, et réponses de chaque ministère aux questions des députés.
+- Lois votées, pas encore appliquées : les décrets attendus par chaque loi depuis 2012, ceux qui sont publiés et ceux qui manquent.
+- Niches fiscales : chaque avantage d'impôt, son coût prévu et son effet sur l'environnement selon le gouvernement.
+- La France jugée en Europe : tous les arrêts de la Cour européenne des droits de l'homme, droit par droit, sans nom de particulier.
+- Qui sont nos élus : âge, métier, part des femmes et expérience, assemblée par assemblée et groupe par groupe.
+- 47 nouveaux dossiers, soit 193 au total. Neuf se terminent sans condamnation (relaxes, non-lieu, classements, prescription), à droite, à gauche, au centre et au Rassemblement national.
+- Mises à jour : date du jugement de Vincent Bolloré, nouveaux messages attribués à Jordan Bardella, demande de remise en liberté de Gaël Perdriau, démission d'Ary Chalus, second procès d'Hubert Falco.
+
 ## 24 décembre 2026, quatrième version
 
 - Ma commune réunit maintenant tout ce qui concerne un lieu : maire, député, sénateurs, budget, contrôles de l'eau du robinet, délinquance enregistrée, votes de 2022 et de 2024, logements sociaux et rapports officiels. Une commune se trouve depuis la barre de recherche.

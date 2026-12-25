@@ -1,12 +1,12 @@
 {
- "verifie_le": "2026-12-24",
+ "verifie_le": "2026-12-25",
  "relu": false,
  "accord_editeur": "2026-12-23",
- "titre": "Port de Lomé : Vincent Bolloré jugé pour corruption, jugement attendu",
+ "titre": "Port de Lomé : Vincent Bolloré jugé pour corruption, jugement attendu le 25 mars 2027",
  "domaine": "Corruption et probité",
  "date": "2026-12-17",
- "accroche": "Procès en décembre 2026. Il nie tout échange de services.",
- "procedure": "Procès terminé, jugement attendu",
+ "accroche": "Quatre ans de prison avec sursis demandés. Il nie tout échange de services.",
+ "procedure": "Procès terminé, jugement attendu le 25 mars 2027",
  "preuve": "Recoupé par des sources indépendantes",
  "resume": [
   {
@@ -96,6 +96,20 @@
     1,
     3
    ]
+  },
+  {
+   "d": "2026-12-16",
+   "t": "Le parquet demande quatre ans de prison avec sursis et cinq ans d’interdiction de gérer.",
+   "s": [
+    6
+   ]
+  },
+  {
+   "d": "2027-03-25",
+   "t": "Jugement prévu.",
+   "s": [
+    6
+   ]
   }
  ],
  "acteurs": [
@@ -132,7 +146,6 @@
   }
  ],
  "limites": [
-  "La date du jugement n’a pas été retrouvée.",
   "Les deux autres personnes jugées, un dirigeant et un cadre, ne sont pas nommées.",
   "Le président togolais n’est pas poursuivi : il est protégé par son immunité.",
   "La réaction du groupe aux réquisitions n’a pas été retrouvée.",
@@ -188,6 +201,16 @@
    "primaire": true,
    "lecture": "lu en entier",
    "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 6,
+   "titre": "Procès Bolloré : le délibéré sera rendu le 25 mars 2027",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/economie/vincent-bollore/proces-bollore-le-delibere-sera-rendu-le-25-mars-2027-a-10h-annonce-le-tribunal-correctionnel-de-paris_8334084.html",
+   "date": "2026-12-17",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
   }
  ]
 }

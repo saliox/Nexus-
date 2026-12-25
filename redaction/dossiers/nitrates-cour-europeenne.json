@@ -1,0 +1,81 @@
+{
+ "verifie_le": "2026-12-25",
+ "relu": false,
+ "titre": "Nitrates dans l’eau potable : la France condamnée par la Cour de justice de l’Union européenne",
+ "domaine": "Eau et alimentation",
+ "date": "2026-12-17",
+ "accroche": "Trop de nitrates dans 102 réseaux d’eau, répartis dans sept régions.",
+ "procedure": "Manquement constaté par la Cour de justice de l’Union européenne",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "La Cour a jugé que la France n’avait pas respecté la limite européenne de nitrates dans l’eau du robinet, dans 102 réseaux sur les 107 examinés.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "La limite est de 50 milligrammes par litre. Les nitrates viennent surtout des engrais et des déjections des élevages.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "La Commission européenne avait saisi la Cour en 2024.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Sept régions sont concernées : Bourgogne-Franche-Comté, Centre-Val de Loire, Grand Est, Hauts-de-France, Île-de-France, Occitanie et Pays de la Loire.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2024",
+   "t": "La Commission européenne lance la procédure.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-12-17",
+   "t": "La Cour constate le manquement.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-etat",
+   "nom": "État",
+   "role": "Doit mettre l’eau en conformité.",
+   "etape": "irrégularité constatée",
+   "type": "institution"
+  }
+ ],
+ "reponses": [],
+ "limites": [
+  "Cette décision ne fixe pas d’amende. Une nouvelle procédure serait nécessaire si la France ne faisait rien.",
+  "La réponse du gouvernement n’a pas été retrouvée.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "La France a « manqué à ses obligations » sur les nitrates dans l’eau potable",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/environnement/pollution/qualite-de-l-eau/la-france-condamnee-par-la-cour-de-justice-europeenne-pour-des-concentrations-trop-elevees-de-nitrates-dans-l-eau-potable_8333793.html",
+   "date": "2026-12-17",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  }
+ ]
+}

@@ -1,0 +1,103 @@
+{
+ "verifie_le": "2026-12-25",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "Ligue du Sud"
+ ],
+ "titre": "Jacques Bompard, ancien maire d’Orange, condamné définitivement pour prise illégale d’intérêts",
+ "domaine": "Corruption et probité",
+ "date": "2021-11-17",
+ "accroche": "Un an de prison avec sursis et cinq ans d’inéligibilité. Il a dû quitter la mairie.",
+ "procedure": "Condamnation définitive",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "La Cour de cassation a refusé d’examiner le recours de Jacques Bompard. Sa condamnation pour prise illégale d’intérêts est devenue définitive.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "La cour d’appel de Nîmes l’avait condamné à un an de prison avec sursis, 30 000 € d’amende et cinq ans d’inéligibilité.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Il était maire d’Orange depuis 1995. Il a été élu sous l’étiquette du Front national, puis a fondé la Ligue du Sud en 2010.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Son inéligibilité a été levée par la justice début 2026. Il a pu se présenter aux municipales de mars 2026.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2021-03-25",
+   "t": "Condamnation par la cour d’appel de Nîmes.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2021-11-17",
+   "t": "La Cour de cassation n’admet pas son recours.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA563",
+   "nom": "Jacques Bompard",
+   "role": "Ancien député et maire d’Orange.",
+   "etape": "condamnation définitive",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Jacques Bompard",
+   "t": "Dénonce une décision politique. Il a annoncé saisir la Cour européenne des droits de l’homme.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "La suite devant la Cour européenne n’a pas été retrouvée.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Orange : inéligibilité confirmée, Jacques Bompard devra démissionner",
+   "editeur": "Le Dauphiné libéré",
+   "url": "https://www.ledauphine.com/faits-divers-justice/2021/11/17/orange-ineligibilite-confirmee-jacques-bompard-devra-demissionner",
+   "date": "2021-11-17",
+   "primaire": false,
+   "lecture": "extrait lu",
+   "consulte_le": "2026-12-25"
+  },
+  {
+   "n": 2,
+   "titre": "Yann Bompard perd à nouveau son siège de maire",
+   "editeur": "France 3 Provence-Alpes",
+   "url": "https://france3-regions.franceinfo.fr/provence-alpes-cote-d-azur/vaucluse/avignon/yann-bompard-perd-a-nouveau-son-siege-de-maire-son-pere-jacques-brigue-un-sixieme-mandat-3315426.html",
+   "date": "2026-03-13",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  }
+ ]
+}

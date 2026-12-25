@@ -1,0 +1,111 @@
+{
+ "verifie_le": "2026-12-25",
+ "relu": false,
+ "titre": "Piratage de Greenpeace : EDF relaxée en appel",
+ "domaine": "Numérique",
+ "date": "2013-02-06",
+ "accroche": "L’ordinateur de Yannick Jadot avait été piraté. Un ancien cadre d’EDF a été condamné.",
+ "procedure": "Relaxe de l’entreprise en appel ; un ancien salarié condamné",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "La cour d’appel de Versailles a relaxé EDF. En 2011, le tribunal de Nanterre l’avait condamnée à 1,5 million d’euros d’amende pour complicité de piratage informatique.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "En 2006, des données avaient été volées sur l’ordinateur de Yannick Jadot, alors directeur des campagnes de Greenpeace.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "EDF avait signé en 2004 un contrat de surveillance avec une société privée, qui avait employé un pirate informatique.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Un ancien cadre a vu sa peine confirmée : trois ans de prison, dont trente mois avec sursis. Un autre a été relaxé.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2006",
+   "t": "Piratage de l’ordinateur.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2011-11",
+   "t": "EDF est condamnée en première instance.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2013-02-06",
+   "t": "EDF est relaxée en appel.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "siren-552081317",
+   "nom": "EDF",
+   "role": "Relaxée en appel.",
+   "etape": "relaxe",
+   "type": "organisation"
+  },
+  {
+   "id": "siren-350149530",
+   "nom": "Greenpeace France",
+   "role": "Victime du piratage.",
+   "etape": "partie plaignante",
+   "type": "organisation"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "EDF",
+   "t": "Dit avoir toujours été victime dans cette affaire.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "de": "Greenpeace",
+   "t": "Juge la décision grave et demande un recours devant la Cour de cassation.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Une seule source a été lue.",
+  "La suite devant la Cour de cassation n’a pas été retrouvée.",
+  "Les cadres ne sont pas nommés ici.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "EDF relaxée en appel pour espionnage de Greenpeace",
+   "editeur": "Reuters, publié par France Inter",
+   "url": "https://www.franceinter.fr/economie/edf-relaxee-en-appel-pour-espionnage-de-greenpeace",
+   "date": "2013-02-06",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  }
+ ]
+}

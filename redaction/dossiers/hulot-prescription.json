@@ -1,0 +1,103 @@
+{
+ "verifie_le": "2026-12-25",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "Gouvernements d’Emmanuel Macron"
+ ],
+ "titre": "Accusations contre Nicolas Hulot : l’enquête classée, les faits étant trop anciens",
+ "domaine": "Vie politique",
+ "date": "2022-09-12",
+ "accroche": "Six femmes l’accusaient. La justice ne peut plus juger. Il nie.",
+ "procedure": "Classement sans suite, faits prescrits",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "Le parquet de Paris a classé l’enquête pour viol et agression sexuelle qui visait l’ancien ministre de l’Écologie, parce que les faits étaient trop anciens pour être jugés.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "L’enquête avait été ouverte après un documentaire d’Envoyé spécial, en novembre 2021. Six femmes l’y accusaient pour des faits situés entre 1989 et 2001. L’une d’elles était mineure.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Une plainte de 2008 avait déjà été classée pour la même raison.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2008",
+   "t": "Première plainte, classée pour prescription.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2021-11-26",
+   "t": "Ouverture de l’enquête.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2022-09-12",
+   "t": "Classement sans suite.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA717147",
+   "nom": "Nicolas Hulot",
+   "role": "Ancien ministre de la Transition écologique.",
+   "etape": "prescription",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Nicolas Hulot",
+   "t": "A nié avant la diffusion du documentaire. Il dit n’avoir jamais contraint personne, et a quitté la vie publique.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "La prescription ne dit ni que les faits ont eu lieu, ni qu’ils n’ont pas eu lieu.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "L’enquête visant Nicolas Hulot classée sans suite en raison de la prescription",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/societe/harcelement-sexuel/affaire-nicolas-hulot-l-enquete-pour-viol-et-agression-sexuelle-sur-mineur-classee-sans-suite-en-raison-de-la-prescription_5356411.html",
+   "date": "2022-09-12",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  },
+  {
+   "n": 2,
+   "titre": "La justice confirme une plainte pour viol en 2008, classée pour prescription",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/politique/nicolas-hulot/la-justice-confirme-une-plainte-pour-viol-en-2008-a-l-encontre-de-nicolas-hulot-classee-pour-prescription_2601284.html",
+   "date": "2018-02-09",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  }
+ ]
+}

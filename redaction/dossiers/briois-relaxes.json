@@ -1,0 +1,110 @@
+{
+ "verifie_le": "2026-12-25",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "Rassemblement national"
+ ],
+ "titre": "Steeve Briois relaxé dans deux procès liés à ses écrits",
+ "domaine": "Vie politique",
+ "date": "2024-09-03",
+ "accroche": "Un message sur les migrants en 2016, un guide pour les élus FN en 2014 : deux relaxes.",
+ "procedure": "Relaxes en première instance",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "Steeve Briois, maire d’Hénin-Beaumont, a été relaxé en 2017 pour un message liant les migrants aux agressions sexuelles, puis en 2024 pour un guide destiné aux élus du Front national.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "En 2017, le tribunal de Paris a jugé que son message était couvert par son immunité de député européen.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "t": "En 2024, le tribunal de Nanterre l’a relaxé avec deux autres personnes. Le guide défendait la priorité nationale pour les logements sociaux.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Selon l’avocat de l’association plaignante, le second jugement porte sur la procédure : rien ne prouvait qui avait diffusé le guide.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2017-11-09",
+   "t": "Relaxe à Paris.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2024-09-03",
+   "t": "Relaxe à Nanterre.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "pe-124757",
+   "nom": "Steeve Briois",
+   "role": "Maire d’Hénin-Beaumont, ancien député européen.",
+   "etape": "relaxe",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Son avocat",
+   "t": "Dit que la décision montre que la France est un État de droit.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "de": "La Maison des Potes, association plaignante",
+   "t": "Avait dix jours pour faire appel du jugement de 2024.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Un appel éventuel du jugement de 2024 n’a pas été retrouvé.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Steeve Briois relaxé pour sa préface du « Guide de l’élu FN »",
+   "editeur": "France 3 Hauts-de-France",
+   "url": "https://france3-regions.franceinfo.fr/hauts-de-france/pas-calais/rassemblement-national-steeve-briois-relaxe-pour-sa-preface-du-guide-de-l-elu-fn-de-2014-3026303.html",
+   "date": "2024-09-03",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  },
+  {
+   "n": 2,
+   "titre": "Steeve Briois relaxé après son tweet sur les migrants",
+   "editeur": "20 Minutes (AFP)",
+   "url": "https://www.20minutes.fr/politique/2166559-20171109-front-national-steeve-briois-relaxe-apres-tweet-faisant-lien-entre-migrants-agressions-sexuelles",
+   "date": "2017-11-09",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  }
+ ]
+}

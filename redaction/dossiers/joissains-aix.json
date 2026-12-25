@@ -1,0 +1,110 @@
+{
+ "verifie_le": "2026-12-25",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "UMP et Les Républicains"
+ ],
+ "titre": "Maryse Joissains condamnée définitivement pour des emplois à la mairie d’Aix",
+ "domaine": "Corruption et probité",
+ "date": "2021-11-04",
+ "accroche": "Une promotion et des embauches de complaisance à la ville et à la métropole.",
+ "procedure": "Condamnation définitive",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "L’ancienne maire d’Aix-en-Provence a été condamnée à huit mois de prison avec sursis et trois ans d’inéligibilité. La Cour de cassation a confirmé la peine le 4 novembre 2021.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "La justice lui reprochait la promotion trop rapide de son chauffeur et des emplois donnés à des proches de celui-ci et à une collaboratrice.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "t": "En 2018, le tribunal de Montpellier avait prononcé un an de prison avec sursis et dix ans d’inéligibilité. La peine a ensuite été réduite.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Elle avait quitté la mairie en septembre 2021 pour raisons de santé, puis ses autres mandats après l’arrêt.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2014",
+   "t": "Mise en examen.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2018-07-18",
+   "t": "Condamnation en première instance.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2021-11-04",
+   "t": "La Cour de cassation confirme la condamnation.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA267399",
+   "nom": "Maryse Joissains-Masini",
+   "role": "Maire d’Aix-en-Provence de 2001 à 2021.",
+   "etape": "condamnation définitive",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Maryse Joissains",
+   "t": "Avait défendu son honnêteté pendant le procès. Son avocat trouvait le premier jugement très dur.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "limites": [
+  "Le jugement d’appel n’a pas été lu.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Maryse Joissains démissionne de ses fonctions à Aix et à la métropole",
+   "editeur": "ICI, Radio France",
+   "url": "https://www.francebleu.fr/infos/faits-divers-justice/maryse-joissains-demissionne-de-ses-fonctions-a-la-ville-d-aix-en-provence-et-a-la-metropole-1637159986",
+   "date": "2021-11-17",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  },
+  {
+   "n": 2,
+   "titre": "La maire d’Aix-en-Provence condamnée en première instance",
+   "editeur": "Le HuffPost (AFP)",
+   "url": "https://www.huffingtonpost.fr/2018/07/18/maryse-joissains-masini-la-maire-daix-en-provence-condamnee-en-premiere-instance_a_23484345/",
+   "date": "2018-07-18",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  }
+ ]
+}

@@ -1,5 +1,5 @@
 {
- "verifie_le": "2026-12-24",
+ "verifie_le": "2026-12-25",
  "relu": false,
  "accord_editeur": "2026-12-23",
  "formations": [
@@ -50,6 +50,12 @@
    "s": [
     1
    ]
+  },
+  {
+   "t": "Fin novembre, Mediapart et Le Monde ont publié d’autres messages de la même conversation. Le Monde dit en avoir obtenu le texte complet auprès du destinataire, et l’avoir fait certifier par un huissier.",
+   "s": [
+    3
+   ]
   }
  ],
  "chronologie": [
@@ -72,6 +78,13 @@
    "t": "Le parquet reçoit la plainte.",
    "s": [
     1
+   ]
+  },
+  {
+   "d": "2026-11-26",
+   "t": "Mediapart et Le Monde publient de nouveaux messages.",
+   "s": [
+    3
    ]
   },
   {
@@ -140,6 +153,16 @@
    "primaire": false,
    "lecture": "lu en entier",
    "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 3,
+   "titre": "Le parquet de Paris ouvre une enquête pour faux et usage de faux",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/politique/jordan-bardella/ecrits-antisemites-attribues-a-jordan-bardella-le-parquet-de-paris-ouvre-une-enquete-pour-faux-et-usage-de-faux-apres-une-plainte-du-president-du-rn_8310981.html",
+   "date": "2026-12-02",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
   }
  ]
 }

@@ -1,0 +1,86 @@
+{
+ "verifie_le": "2026-12-25",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "UMP et Les Républicains"
+ ],
+ "titre": "Contrat russe de Nicolas Sarkozy : l’enquête classée sans suite",
+ "domaine": "Corruption et probité",
+ "date": "2026-03-21",
+ "accroche": "Trois millions d’euros d’un assureur russe. Aucune infraction établie.",
+ "procedure": "Classement sans suite",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "Le parquet national financier a classé l’enquête sur un contrat de trois millions d’euros entre l’ancien président et la société d’assurance russe Reso Garantia, pour absence d’infraction.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "L’enquête durait depuis 2020, après un signalement de Tracfin, le service qui surveille l’argent suspect.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Les enquêteurs n’ont pas pu établir précisément le travail fourni, parce que la Russie a très peu coopéré.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2020",
+   "t": "Ouverture de l’enquête.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-03-21",
+   "t": "Le parquet annonce le classement.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "pe-4339",
+   "nom": "Nicolas Sarkozy",
+   "role": "Ancien président de la République.",
+   "etape": "classement sans suite",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Son avocat",
+   "t": "N’a pas souhaité réagir.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Le contrat lui-même n’a pas été rendu public.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Une enquête visant Nicolas Sarkozy pour trafic d’influence en Russie classée sans suite",
+   "editeur": "Euronews (AFP)",
+   "url": "https://fr.euronews.com/2026/03/22/une-enquete-visant-nicolas-sarkozy-pour-trafic-dinfluence-en-russie-classee-sans-suite",
+   "date": "2026-03-22",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  }
+ ]
+}

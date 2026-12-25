@@ -17,7 +17,7 @@ def un(x):
 
 
 def lire(octets):
-    """{député: [[uid, genre, date, thème, titre, ministère, répondu, empreinte du texte, groupe à cette date]]}"""
+    """{député: [[uid, genre, date, thème, titre, ministère, répondu, empreinte du texte, groupe à cette date, date de la réponse, motif de clôture]]}"""
     z, D = zipfile.ZipFile(io.BytesIO(octets)), defaultdict(list)
     for n in z.namelist():
         if not n.endswith('.json'): continue
@@ -30,15 +30,16 @@ def lire(octets):
         t = norm(brut(tq.get('texte') if isinstance(tq.get('texte'), str) else '')); e = ''
         if g == 'QE' and len(t) > 300:  # la formule d'appel change avec l'auteur : le corps commence après « sur »
             c = t.split(' sur ', 1)[-1]; e = blake2b(c[:1200].encode(), digest_size=6).hexdigest()
-        D[a].append([uid, g, d, propre(str(ix.get('rubrique') or '')), propre(str(an or ''))[:150], propre(((q.get('minInt') or {}).get('abrege')) or '')[:80], 1 if tr.get('texte') else 0, e, propre(((q.get('auteur') or {}).get('groupe') or {}).get('developpe') or '')])
+        D[a].append([uid, g, d, propre(str(ix.get('rubrique') or '')), propre(str(an or ''))[:150], propre(((q.get('minInt') or {}).get('abrege')) or '')[:80], 1 if tr.get('texte') else 0, e, propre(((q.get('auteur') or {}).get('groupe') or {}).get('developpe') or ''),
+                     ((tr.get('infoJO') or {}).get('dateJO') or '')[:10] if tr.get('texte') else '', '' if tr.get('texte') else propre(str((q.get('cloture') or {}).get('libelleCloture') or ''))[:60]])
     return D
 
 
 def collecter(cache=None):
-    r, cache = Recolte(), {k: v for k, v in (cache or {}).items() if k.endswith('-v2')}
+    r, cache = Recolte(), {k: v for k, v in (cache or {}).items() if k.endswith('-v3')}
     for leg in ('17', '16'):
         for g, f in (('gouvernement', 'gouvernement'), ('ecrites', 'ecrites')):
-            k = f'{leg}{g}-v2'
+            k = f'{leg}{g}-v3'
             if leg == '16' and k in cache: continue
             try: cache[k] = lire(telecharger(B.format(leg, g, f), essais=4))
             except Exception as e:

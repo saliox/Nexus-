@@ -1,0 +1,99 @@
+{
+ "verifie_le": "2026-12-25",
+ "relu": false,
+ "formations": [
+  "Rassemblement national"
+ ],
+ "titre": "Parlement européen : une enquête sur l’argent de l’ancien groupe où siégeait le RN",
+ "domaine": "Corruption et probité",
+ "date": "2026-06-30",
+ "accroche": "4,3 millions d’euros contestés, dont plus de 2 millions versés à une agence proche du parti.",
+ "procedure": "Enquête du parquet européen en cours",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "Le parquet européen enquête sur l’usage de fonds européens par un ancien groupe politique du Parlement européen, entre 2019 et 2024. La presse l’identifie comme Identité et démocratie, où siégeait le Rassemblement national.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Un rapport interne du Parlement européen parle de plus de 4,3 millions d’euros dépensés à tort.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "La plus grande partie de la somme aurait profité à deux agences de communication, e-Politic et Unanime, liées à des proches de Marine Le Pen.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Des perquisitions ont eu lieu en France, en Espagne, en Italie et en Belgique.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Le RN n’a occupé ni la présidence ni le secrétariat général de ce groupe.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2025-07",
+   "t": "Le parquet européen annonce l’ouverture d’une enquête.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-06-30",
+   "t": "Perquisitions dans plusieurs pays.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-rattachement-rassemblement-national",
+   "nom": "Rassemblement national",
+   "role": "Membre de l’ancien groupe. Aucune mise en examen signalée.",
+   "etape": "enquête",
+   "type": "parti"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Jordan Bardella",
+   "t": "A confirmé des perquisitions chez des prestataires de communication du parti.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Une enquête ne dit pas que les faits sont établis.",
+  "Le parquet européen n’a pas nommé le groupe : c’est la presse qui l’identifie.",
+  "La suite depuis juillet 2026 n’a pas été vérifiée. Cette enquête est aussi à l’origine de celle sur les fuites du ministère de l’Intérieur.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Quatre questions sur la nouvelle affaire qui éclabousse le RN au Parlement européen",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/politique/front-national/quatre-questions-sur-la-nouvelle-affaire-qui-eclabousse-le-rn-au-parlement-europeen-autour-de-soupcons-de-detournement-de-fonds-par-un-groupe-de-partis-d-extreme-droite_8087879.html",
+   "date": "2026-07-01",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  }
+ ]
+}

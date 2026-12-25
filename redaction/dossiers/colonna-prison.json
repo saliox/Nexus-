@@ -1,0 +1,144 @@
+{
+ "verifie_le": "2026-12-25",
+ "relu": false,
+ "titre": "Mort d’Yvan Colonna en prison : l’État condamné, un procès pour assassinat",
+ "domaine": "Services publics",
+ "date": "2026-04-23",
+ "accroche": "75 000 € à la famille pour défaut de surveillance. Une enquête sur la prison a été classée.",
+ "procedure": "Renvoi devant la cour d’assises ; responsabilité de l’État reconnue",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "Le tribunal administratif de Marseille a condamné l’État à verser 75 000 € à la famille d’Yvan Colonna, tué par un autre détenu à la prison d’Arles en 2022.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Les juges ont ordonné un procès pour assassinat terroriste contre le détenu accusé.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Le tribunal a relevé un défaut de surveillance. Il reproche aussi à l’administration de ne pas avoir placé l’agresseur dans un quartier d’évaluation de la radicalisation.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Il n’a pas retenu de faute dans le refus de transférer Yvan Colonna.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Une enquête sur l’administration pénitentiaire, ouverte après le signalement de deux députés corses, a été classée en octobre 2025 : le procureur n’a pas trouvé d’infraction.",
+   "s": [
+    3
+   ]
+  },
+  {
+   "t": "Yvan Colonna purgeait une peine de prison à perpétuité pour l’assassinat du préfet Claude Érignac.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2022-03-02",
+   "t": "Agression à la prison d’Arles.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "d": "2022-03-21",
+   "t": "Mort d’Yvan Colonna.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2025-02-18",
+   "t": "L’État est condamné.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2025-10-13",
+   "t": "Classement de l’enquête sur la prison.",
+   "s": [
+    3
+   ]
+  },
+  {
+   "d": "2026-04-23",
+   "t": "Un procès est ordonné.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-etat",
+   "nom": "État",
+   "role": "Condamné à indemniser la famille.",
+   "etape": "responsabilité retenue, recours possible",
+   "type": "institution"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Le procureur de Tarascon",
+   "t": "Affirme qu’aucune donnée n’a été supprimée du logiciel de la prison.",
+   "s": [
+    3
+   ]
+  }
+ ],
+ "limites": [
+  "Le nom de l’accusé n’est pas repris ici : il n’est pas encore jugé.",
+  "Un appel éventuel de l’État n’a pas été retrouvé.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "L’État condamné à verser 75 000 euros à la famille d’Yvan Colonna",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/politique/affaire/agression-d-yvan-colonna-en-prison/mort-d-yvan-colonna-l-etat-condamne-par-la-justice-a-verser-75-000-euros-a-sa-femme-et-ses-enfants_7081860.html",
+   "date": "2025-02-18",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  },
+  {
+   "n": 2,
+   "titre": "Les juges d’instruction ordonnent un procès pour assassinat",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/politique/affaire/agression-d-yvan-colonna-en-prison/mort-d-yvan-colonna-les-juges-d-instruction-ordonnent-un-proces-pour-assassinat-en-relation-avec-une-entreprise-terroriste_7965989.html",
+   "date": "2026-04-26",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  },
+  {
+   "n": 3,
+   "titre": "Classement sans suite d’une enquête visant l’administration pénitentiaire",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/politique/affaire/agression-d-yvan-colonna-en-prison/mort-d-yvan-colonna-classement-sans-suite-d-une-enquete-visant-l-administration-penitentiaire_7551025.html",
+   "date": "2025-10-13",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  }
+ ]
+}

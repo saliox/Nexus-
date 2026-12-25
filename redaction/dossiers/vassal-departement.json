@@ -1,0 +1,130 @@
+{
+ "verifie_le": "2026-12-25",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "Divers droite"
+ ],
+ "titre": "Bouches-du-Rhône : Martine Vassal entendue en garde à vue",
+ "domaine": "Corruption et probité",
+ "date": "2026-10-16",
+ "accroche": "Voyages, subventions et embauche en question. Elle est ressortie sans poursuite.",
+ "procedure": "Enquête préliminaire en cours",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "La présidente du département a été entendue en garde à vue avec son directeur de cabinet, dans une enquête pour détournement de fonds publics, trafic d’influence et corruption.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Les deux sont ressortis libres et sans poursuite à ce stade.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "L’enquête suit le signalement d’un ancien directeur du département. Il dénonce des voyages coûteux et des subventions données pour s’attirer des soutiens.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Les enquêteurs examinent aussi l’embauche du directeur de cabinet, parce que la loi interdit de recruter son conjoint.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Le département et la métropole ont été perquisitionnés en juin.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "L’auteur du signalement est lui-même visé par une plainte de Martine Vassal.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2025-08-21",
+   "t": "La presse révèle le signalement.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2026-06",
+   "t": "Perquisitions.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-10",
+   "t": "Garde à vue.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-martine-vassal",
+   "nom": "Martine Vassal",
+   "role": "Présidente du département des Bouches-du-Rhône. Présumée innocente.",
+   "etape": "enquête",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Martine Vassal",
+   "t": "Dénonce des infractions imaginaires.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "de": "L’avocat du département",
+   "t": "Assure qu’aucune règle n’a été enfreinte : elle n’est ni mariée, ni pacsée, ni en concubinage avec un membre de son cabinet.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Une garde à vue ne dit pas que les faits sont établis.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Martine Vassal et son directeur de cabinet entendus en garde à vue",
+   "editeur": "20 Minutes",
+   "url": "https://www.20minutes.fr/faits_divers/4254868-20261016-marseille-martine-vassal-directeur-cabinet-entendu-garde-vue-detournement-fonds-publics",
+   "date": "2026-10-16",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  },
+  {
+   "n": 2,
+   "titre": "Martine Vassal dénonce des « infractions imaginaires »",
+   "editeur": "20 Minutes",
+   "url": "https://www.20minutes.fr/politique/4169185-20250823-marseille-accusee-detournement-fonds-publics-martine-vassal-denonce-infractions-imaginaires",
+   "date": "2025-08-23",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  }
+ ]
+}

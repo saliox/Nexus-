@@ -152,7 +152,7 @@ blockquote.citation{margin-left:0}
 .refmap path.e0,.legref .e0{fill:color-mix(in srgb,var(--action) 14%,var(--fond))}.refmap path.e1,.legref .e1{fill:color-mix(in srgb,var(--action) 32%,var(--fond))}.refmap path.e2,.legref .e2{fill:color-mix(in srgb,var(--action) 52%,var(--fond))}.refmap path.e3,.legref .e3{fill:color-mix(in srgb,var(--action) 74%,var(--fond))}.refmap path.e4,.legref .e4{fill:color-mix(in srgb,var(--action) 100%,var(--fond))}
 .chemise .stade{margin:.5rem 0 0;font-size:.92rem;color:var(--encre2)}
 .lexique{max-width:44rem;margin:0}.lexique dt{font-weight:600;margin-top:1rem}.lexique dd{margin:.15rem 0 0;color:var(--encre2,inherit)}
-.sommaire+.note,.filtres+p{margin-top:1.1rem}
+.sommaire+.note,.sommaire+p,.filtres+p{margin-top:1.1rem}
 .jauge{display:block;width:100%;height:.55rem;margin:.3rem 0 .35rem}.jauge rect{fill:var(--c,#6FA39B)}@media(min-width:60rem){.deux-col{columns:2;column-gap:3rem}.deux-col li{break-inside:avoid}}
 .liste+.note,.liste+.src,details+p{margin-top:.9rem}#elus h3{margin:1.4rem 0 .2rem}#elus h2+h3{margin-top:.6rem}
 .barres+h3,.note+h3,.cadre+h3,p:not(.src)+h3,details+h3{margin-top:1.5rem}

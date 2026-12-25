@@ -5,6 +5,7 @@ from html import unescape
 from commun import Recolte, iso, propre, telecharger, texte
 
 URL = 'https://www.conseil-constitutionnel.fr/les-membres-depuis-1959'
+MINI = 80
 SOURCE = {'titre': 'Les membres depuis 1959', 'editeur': 'Conseil constitutionnel', 'licence': 'Document public', 'url': URL, 'frequence': 'à chaque nomination'}
 clair = lambda s: propre(unescape(re.sub('<[^>]+>', ' ', s)))
 
@@ -12,7 +13,7 @@ clair = lambda s: propre(unescape(re.sub('<[^>]+>', ' ', s)))
 def lire(t):
     """[[nom, début, fin, nommé le, par qui, précisions, adresse]…]"""
     out = []
-    for a in t.split('<article data-date-prise-fonction')[1:]:
+    for a in re.split(r'<article\b[^>]*node--type-membre[^>]*>', t)[1:]:
         n = re.search(r'(?s)class="title"[^>]*data-nom="([^"]*)" data-prenom="([^"]*)"', a); h = re.search(r'href="(/membres/[^"]+)"', a)
         if not n: continue
         F = [clair(x) for x in re.findall(r'(?s)<div class="field field--name-field-texte[^>]*>(.*?)</div>', a)]; tout = ' '.join(F); D = [iso(x) for x in re.findall(r'\d{1,2}(?:\s?er)? [a-zéûô]+ \d{4}', re.sub(r'(\d) er', r'\1er', next((x for x in F if x.startswith('En fonction')), '')))]
@@ -24,5 +25,5 @@ def lire(t):
 
 def collecter():
     r = Recolte(); L = lire(texte(telecharger(URL, delai=90))); U = {(x[0], x[1]): x for x in L}
-    if len(U) < 80: raise ValueError(f'{len(U)} membres lus')
+    if len(U) < MINI: raise ValueError(f'{len(U)} membres lus')
     r.annexes['membres'] = sorted(U.values(), key=lambda x: x[1] or '', reverse=True); r.notes.append(f"{len(U)} membres depuis 1959, {sum(not x[4] for x in U.values())} sans autorité reconnue"); return r

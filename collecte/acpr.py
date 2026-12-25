@@ -7,15 +7,28 @@ from commun import Recolte, iso, propre, slug, telecharger, texte
 
 B = 'https://acpr.banque-france.fr'
 SOURCE = {'titre': 'Décisions de la commission des sanctions', 'editeur': 'Autorité de contrôle prudentiel et de résolution', 'licence': 'Document public', 'url': B + '/fr/reglementation/recueil-des-sanctions', 'frequence': 'à chaque décision'}
-PAGES, MAX = range(1, 9), 45
+VERSION, PAGES, MAX = 2, range(1, 9), 45
+CONNUS = {'BRED': 'siren-552091795'}  # même entreprise, vérifiée : BRED Banque Populaire
 CIVIL = re.compile(r'\b(?:MM?\.|Mmes?|Mlle|Monsieur|Madame)\s')
 
 
+MOTS = dict(zip('un une deux trois quatre cinq six sept huit neuf dix onze douze treize quatorze quinze seize vingt vingts trente quarante cinquante soixante'.split(), [1, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 20, 20, 30, 40, 50, 60]))
+FOIS = {'cent': 100, 'cents': 100, 'mille': 1000, 'million': 10**6, 'millions': 10**6, 'milliard': 10**9, 'milliards': 10**9}
+
+
 def montant(p):
-    m = re.search(r"sanction pécuniaire (?:d[e’']|d’un montant de)\s*(un|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|[\d ,.\u202f\xa0]+)\s*(million|milliard)?s?(?:\s*d)?[’' ]*(?:d[’'])?euros?", p, re.I)
+    """Montant en euros, écrit en chiffres (« 2,5 millions ») ou en lettres (« vingt millions », « quatre cent mille »)."""
+    m = re.search(r"sanction pécuniaire (?:d[e’']|d.un montant de)\s*([^.;()]{1,70}?)\s*(?:d[e’']\s*)?euros?\b", p, re.I)
     if not m: return None
-    n = {'un': 1, 'deux': 2, 'trois': 3, 'quatre': 4, 'cinq': 5, 'six': 6, 'sept': 7, 'huit': 8, 'neuf': 9, 'dix': 10}.get(m[1].lower()); n = n if n is not None else float(re.sub(r'[ \u202f\xa0]', '', m[1]).replace(',', '.').rstrip('.'))
-    return round(n * {'million': 1e6, 'milliard': 1e9}.get((m[2] or '').lower(), 1))
+    tot = cour = 0
+    for x in re.findall(r'\d[\d \u202f\xa0]*(?:,\d+)?|[a-zé]+', m[1].lower().replace('quatre-vingt', 'quatrevingt')):
+        if x[0].isdigit(): cour += float(re.sub(r'[ \u202f\xa0]', '', x).replace(',', '.'))
+        elif x.startswith('quatrevingt'): cour += 80
+        elif x in MOTS: cour += MOTS[x]
+        elif x in ('cent', 'cents'): cour = (cour or 1) * 100
+        elif x in FOIS: tot, cour = (tot + (cour or 1) * FOIS[x], 0)
+        elif x not in ('et', 'd', 'de'): return None
+    return round(tot + cour) or None
 
 
 def coupe(t, n=420):
@@ -34,7 +47,7 @@ def lire(h):
 
 
 def collecter(cache=None):
-    r, V, U = Recolte(), dict(cache or {}), set()
+    r, V, U = Recolte(), dict(cache['V']) if cache and cache.get('version') == VERSION else {}, set()
     for p in PAGES:
         try: L = re.findall(r'<loc>([^<]+)', texte(telecharger(f'{B}/sitemaps/acpr/sitemap.xml?page={p}', essais=2, delai=90)))
         except Exception:
@@ -45,6 +58,7 @@ def collecter(cache=None):
     D = [(u, x) for u, x in V.items() if x]
     if len(D) < 6: raise ValueError(f'{len(D)} décisions lues sur {len(U)} communiqués')
     for u, (d, n, t, m, res) in D:
-        did, oid = 'acpr-' + slug(u.rsplit('/', 1)[1])[-60:], 'nom-' + slug(n)
-        r.fiche(did, 'decision', f'{n} : {t or "sanction"}'[:160], s='Sanction de l’Autorité de contrôle prudentiel et de résolution', genre='acpr', date=d, total=m or 0, resume=res, liens=[['Communiqué officiel', u]]); r.fiche(oid, 'organisation', n, s='Nommée dans une décision de l’Autorité de contrôle prudentiel et de résolution'); r.relation(oid, 'sanction', did, d, None, '', u)
-    r.annexes['cache'] = V; r.notes.append(f'{len(D)} décisions depuis {min(x[0] for _, x in D)[:4]}, {len(V) - len(D)} communiqués sans organisme nommé'); return r
+        n = n[0].upper() + n[1:]
+        did, oid = 'acpr-' + slug(u.rsplit('/', 1)[1])[-60:], CONNUS.get(n) or 'nom-' + slug(n)
+        r.fiche(did, 'decision', f'{n} : {t or "sanction"}'[:160], s='Sanction de l’Autorité de contrôle prudentiel et de résolution', genre='acpr', date=d, total=m or 0, resume=res, liens=[['Communiqué officiel', u]]); CONNUS.get(n) or r.fiche(oid, 'organisation', n, s='Nommée dans une décision de l’Autorité de contrôle prudentiel et de résolution'); r.relation(oid, 'sanction', did, d, None, '', u)
+    r.annexes['cache'] = {'version': VERSION, 'V': V}; r.notes.append(f'{len(D)} décisions depuis {min(x[0] for _, x in D)[:4]}, {len(V) - len(D)} communiqués sans organisme nommé'); return r

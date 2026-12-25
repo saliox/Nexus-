@@ -802,6 +802,10 @@ class Deuxieme(unittest.TestCase):
         h = lambda qui: f'<h1>Titre</h1><p>Par une décision du 12 mars 2024, la Commission des sanctions a prononcé à l’encontre de {qui}, un blâme et une sanction pécuniaire de 2,5 millions d’euros.</p><p>Cette décision sanctionne des manquements graves dans la lutte contre le blanchiment.</p>'
         self.assertEqual(M.lire(h('la société Banque Test'))[:4], ['2024-03-12', 'Banque Test', 'un blâme', 2500000]); self.assertIsNone(M.lire(h('M. X')))  # un particulier n'est jamais repris
 
+    def test_montants_en_lettres(self):
+        import acpr as M
+        for t, n in (('vingt millions d’euros', 20000000), ('quatre cent mille euros', 400000), ('2,5 millions d’euros', 2500000), ('100 000 euros', 100000), ('un million deux cent mille euros', 1200000), ('soixante-quinze mille euros', 75000), ('quatre-vingt-dix mille euros', 90000), ('un montant non précisé en euros', None)): self.assertEqual(M.montant(f'a prononcé un blâme et une sanction pécuniaire de {t} à l’encontre de'), n)
+
     def test_votes_passes(self):
         import votes_passes as M
         self.assertEqual([M.liste('2024', x) for x in ('LA FRANCE FIERE, MENEE PAR QUELQU’UN ET SOUTENUE PAR UN AUTRE', 'REVEIL EUR', 'PARTI INCONNU')], ['Reconquête', 'Parti socialiste, Place publique', 'PARTI INCONNU'])

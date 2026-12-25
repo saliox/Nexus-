@@ -24,19 +24,19 @@ const cent = v => dec(v, 0), THEMES = [
     ['travail', 'Durée de la vie au travail', 'Le nombre d’années qu’une personne de 15 ans passera au travail ou au chômage, si rien ne change.', v => `${dec(v)}\u00a0ans`],
     ['vieillesse', 'Dépense pour les retraites', 'Pensions et aide aux personnes âgées, comparées à la richesse produite.', pc]]],
   ['sante', 'Santé', [
-    ['medecins', 'Médecins en activité', 'Pour 100 000 habitants, généralistes et spécialistes.', cent],
-    ['lits', 'Lits d’hôpital', 'Pour 100 000 habitants. Un pays qui soigne plus souvent sans nuit à l’hôpital en a moins besoin.', cent],
+    ['medecins', 'Médecins en activité', 'Pour 100 000 habitants, généralistes et spécialistes.', cent],
+    ['lits', 'Lits d’hôpital', 'Pour 100 000 habitants. Un pays qui soigne plus souvent sans nuit à l’hôpital en a moins besoin.', cent],
     ['soins', 'Dépense publique de santé', 'Comparée à la richesse produite.', pc],
     ['vie', 'Espérance de vie', 'À la naissance.', v => `${dec(v)}\u00a0ans`]]],
   ['securite', 'Sécurité et justice', [
-    ['homicides', 'Homicides', 'Pour 100 000 habitants, tels qu’enregistrés par la police.', v => dec(v)],
-    ['policiers', 'Policiers', 'Pour 100 000 habitants. La gendarmerie est comptée, pas la police municipale.', cent],
-    ['juges', 'Juges professionnels', 'Pour 100 000 habitants.', v => dec(v)],
-    ['prison', 'Personnes en prison', 'Pour 100 000 habitants.', cent]]],
+    ['homicides', 'Homicides', 'Pour 100 000 habitants, tels qu’enregistrés par la police.', v => dec(v)],
+    ['policiers', 'Policiers', 'Pour 100 000 habitants. La gendarmerie est comptée, pas la police municipale.', cent],
+    ['juges', 'Juges professionnels', 'Pour 100 000 habitants.', v => dec(v)],
+    ['prison', 'Personnes en prison', 'Pour 100 000 habitants.', cent]]],
   ['immigration', 'Immigration', [
     ['nes', 'Habitants nés à l’étranger', 'Part de la population. Les personnes nées à l’étranger avec la nationalité du pays sont comptées aussi.', pc],
-    ['sejour', 'Premiers titres de séjour', 'Titres de plus de trois mois donnés dans l’année à des personnes venues de hors d’Europe, pour 1 000 habitants. Les étudiants sont comptés.', v => dec(v)],
-    ['asile', 'Demandes d’asile', 'Premières demandes déposées dans l’année, pour 1 000 habitants. Une demande n’est pas un accord.', v => dec(v)]]],
+    ['sejour', 'Premiers titres de séjour', 'Titres de plus de trois mois donnés dans l’année à des personnes venues de hors d’Europe, pour 1 000 habitants. Les étudiants sont comptés.', v => dec(v)],
+    ['asile', 'Demandes d’asile', 'Premières demandes déposées dans l’année, pour 1 000 habitants. Une demande n’est pas un accord.', v => dec(v)]]],
   ['ecole', 'École et jeunesse', [
     ['ecole', 'Dépense publique d’éducation', 'De la maternelle à l’université, comparée à la richesse produite.', pc],
     ['decrochage', 'Jeunes sortis tôt de l’école', 'Part des 18 à 24 ans sans diplôme du lycée et qui ne suivent plus de formation.', pc],
@@ -61,7 +61,7 @@ export async function voisins(o, p) {
     <p class="avert">Un chiffre plus haut n’est ni bien ni mal en soi. Un pays qui prélève plus peut aussi payer davantage de soins, de retraites ou d’écoles.</p>
     <h2>${T[1]}</h2>${T[2].map(bloc).join('')}
     ${SUITE[T[0]] ? `<p class="actions">${SUITE[T[0]].map(([u, t]) => `<a class="bouton creux" href="${u}">${t}</a>`).join('')}</p>` : ''}
-    <p class="note">${T[0] === 'securite' ? 'Les pays n’enregistrent pas tous les crimes de la même manière : un petit écart ne veut rien dire. ' : ''}Quand la moyenne européenne n’est pas publiée, elle n’apparaît pas.${T[0] === 'immigration' ? ' Les nombres pour 1 000 habitants sont calculés par Nexus, à partir de deux tableaux d’Eurostat.' : ''}</p><p class="src">Source : ${src}</p>`);
+    <p class="note">${T[0] === 'securite' ? 'Les pays n’enregistrent pas tous les crimes de la même manière : un petit écart ne veut rien dire. ' : ''}Quand la moyenne européenne n’est pas publiée, elle n’apparaît pas.${T[0] === 'immigration' ? ' Les nombres pour 1 000 habitants sont calculés par Nexus, à partir de deux tableaux d’Eurostat.' : ''}</p><p class="src">Source : ${src}</p>`);
 }
 
 /* ---------- où va l'argent public ---------- */

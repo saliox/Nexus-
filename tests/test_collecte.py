@@ -1,5 +1,6 @@
 """Tests des collecteurs sur des échantillons au format réel des sources. Les personnes sont fictives."""
 import io, json, sys, unittest, zipfile
+from datetime import date
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'collecte'))
 import amf, assemblee, campagnes, cjip, cnil, commun, concurrence, construire, controle, declarations, entreprises, lobbying, marches, medias, partis, presidentielle, senat, sondages, verifications, votes  # noqa: E402
@@ -182,6 +183,22 @@ NSP = 3 %'''
             finally: construire.SOURCES, construire.CACHE, construire.sceau, construire.AVEC_RECOLTES = avant[:4]; construire.REPRISE.update(avant[4])
         import veille; self.assertEqual([veille.jour(t) for t in ('2026-12-26T03:59Z', '2026-12-26T04:00Z')], ['2026-12-25', '2026-12-26'])
         self.assertNotEqual(construire.sceau(amf), construire.sceau(cnil)); self.assertIsNone(construire.sceau(T.SimpleNamespace()))
+
+    def test_memoire_encore_fraiche(self):
+        """Une variable créée seulement pendant la lecture d'une source ne doit pas servir quand la mémoire est réutilisée."""
+        import ast, ecoles
+        fautes = []
+        for f in sorted(RACINE_COLLECTE.glob('*.py')):
+            for d in ast.walk(ast.parse(f.read_text(encoding='utf-8'))):
+                if not (isinstance(d, ast.FunctionDef) and d.name == 'collecter'): continue
+                noms = lambda N, c: {n.id for x in N for n in ast.walk(x) if isinstance(n, ast.Name) and isinstance(n.ctx, c)}
+                for i, b in enumerate(d.body):
+                    if isinstance(b, ast.If) and isinstance(b.test, ast.UnaryOp) and 'frais' in ast.dump(b.test) and not b.orelse:
+                        avant = noms(d.body[:i], ast.Store) | {x.arg for x in d.args.args}; apres = d.body[i + 1:]
+                        fautes += [f'{f.name} : {n}' for n in sorted((noms(b.body, ast.Store) - avant) & (noms(apres, ast.Load) - noms(apres, ast.Store)))]
+        self.assertEqual(fautes, [])
+        c = {'version': ecoles.VERSION, 'le': date.today().isoformat(), 'ans': ['2025'], 'ips': [1, 1, 1], 'n': [1, 0, 0], 'X': {'75056': [[0, 'École', 0, 0]]}}
+        self.assertEqual(ecoles.collecter(c).annexes['cache'], c)
 
     def test_veille(self):
         import veille as M

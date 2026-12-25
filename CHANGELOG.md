@@ -6,6 +6,7 @@
 - Une source en panne est retentée six heures plus tard, sans relire les autres. Les sources déjà lues dans la journée ne le sont pas une seconde fois.
 - Un site officiel fermé pour maintenance est signalé comme tel, avec sa date de réouverture. La collecte repart dès qu'il rouvre.
 - Quoi de neuf prévient le lecteur si la mise à jour a plus de deux jours de retard.
+- Correction : le collecteur des écoles plantait quand il réutilisait sa mémoire. Un test cherche maintenant cette faute dans tous les collecteurs.
 - Correction : le site de l'Autorité des marchés financiers n'est pas en panne. Il est fermé pour maintenance du 23 au 28 décembre 2026.
 
 ## 25 décembre 2026

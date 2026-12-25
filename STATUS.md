@@ -6,7 +6,7 @@
 - Cinq vues : réseau, affaires, dates, carte des élus, synthèse. La fiche s'ouvre par-dessus le réseau.
 - Collecte quotidienne : Assemblée nationale (2002 à aujourd'hui), Sénat et gouvernements (1959), Parlement européen (1979), HATVP lobbying et déclarations d'intérêts, Autorité de la concurrence (2009), parrainages 2017 et 2022, propriétaires de médias (édition de décembre 2024), sondages électoraux depuis 2016, votes nominatifs à l'Assemblée depuis 2012, comptes des partis (CNCCFP), candidatures 2027 (Hémicycle), résultats 2022, affirmations vérifiées (franceinfo).
 - Pages : votes des lois par groupe et par député, présidentielle 2027 et comparateur, violences policières et usage de la force, affirmations vérifiées, dossiers, sondages, médias, chiffres, chemins.
-- Tests : 91 sur la collecte, environ 100 par moteur sur le site, accessibilité automatique (axe), stabilité du chargement.
+- Tests : 92 sur la collecte, environ 100 par moteur sur le site, accessibilité automatique (axe), stabilité du chargement.
 
 - Fonctions de direction d'entreprise (418) et marchés publics par entreprise (3 637 entreprises), sans total en euros.
 - Contrôle mensuel (`controle.yml`) : liens morts, dossiers à revérifier, sources silencieuses, un ticket par problème.

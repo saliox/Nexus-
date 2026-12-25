@@ -60,5 +60,5 @@ def collecter(cache=None):
         if (perdues := len(E) - T[0]) > 3000: raise ValueError(f'{perdues} écoles sans commune connue')
         moy = lambda D: round(sum(v for v in D.values() if v) / max(1, sum(bool(v) for v in D.values())), 1)
         cache = {'version': VERSION, 'le': date.today().isoformat(), 'ans': [aE, a0, iE, aC, aL], 'ips': [moy(IE), moy(IC), moy(IL)], 'n': T, 'X': X}
-    r.annexes['cache'] = cache; r.notes.append(f"Écoles, collèges, lycées : {cache['n']}, années {cache['ans']}, {len(E)} écoles lues, écoles de Paris {sum(v[0] == 0 for c, V in cache['X'].items() if c.startswith('75') for v in V)}")
+    r.annexes['cache'] = cache; r.notes.append(f"Écoles, collèges, lycées : {cache['n']}, années {cache['ans']}, dont écoles de Paris {sum(v[0] == 0 for c, V in cache['X'].items() if c.startswith('75') for v in V)}")
     return r

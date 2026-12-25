@@ -57,49 +57,27 @@ def liens(h, motif):
     except Exception as e: return repr(e)[:100]
     L = [[u, propre(html.unescape(re.sub('<[^>]+>', ' ', x)))[:140]] for u, x in re.findall(r'(?s)<a\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>', t)]
     return [x for x in L if re.search(motif, x[0] + ' ' + x[1], re.I) and len(x[1]) > 25][:7]
+def wiki(page, motif, n=5, large=900):
+    """Paragraphes d'un article qui parlent de l'affaire, avec les adresses citées : sert seulement à trouver les sources à lire."""
+    x = j('https://fr.wikipedia.org/w/api.php?action=parse&prop=wikitext&redirects=1&format=json&page=' + Q(page)); t = x['parse']['wikitext']['*']; out = []
+    for p in t.split('\n'):
+        if re.search(motif, p, re.I) and len(p) > 80:
+            u = re.findall(r'(?:url|lire en ligne)\s*=\s*(https?://[^\s|}\]]+)', p) + re.findall(r'\[(https?://[^\s\]]+)', p); s = re.sub(r'<ref[^>]*/>|<ref.*?</ref>', '', p); s = re.sub(r'\{\{[^{}]*\}\}', '', s); out.append([propre(re.sub(r"\[\[(?:[^|\]]*\|)?([^\]]*)\]\]|'''?", r'\1', s))[:large], u[:6]])
+    return out[:n]
 
-import base64, gzip as gz
-GARDE = {'75056', '69123', '97411', '13055', '59350', '67482'}
-def reduire(x):
-    if isinstance(x, dict): return {k: reduire(v) for k, v in x.items() if len(x) < 1500 or re.search(r'(^|:)14\d{3}$', str(k)) or str(k).split(':')[-1] in GARDE or str(k)[:4] in ('dep:', 'fr')}
-    return x
-def paquet(x): b = base64.b64encode(gz.compress(json.dumps(x, ensure_ascii=False).encode())).decode(); return [b[i:i + 3000] for i in range(0, len(b), 3000)]
 
-
-@essai
-def vie_():
-    import vie_locale as M; c = M.collecter(None); return [c.notes, paquet(reduire(c.annexes['cache']))]
+P = {'arif': ('Kader Arif', 'condamn|tribunal|appel|enquête'), 'avia': ('Laetitia Avia', 'condamn|appel|harcèlement'), 'guerrab': ("M'jid El Guerrab", 'condamn|appel|cassation'), 'cambadelis': ('Jean-Christophe Cambadélis', 'condamn|MNEF'), 'desir': ('Harlem Désir', 'condamn'), 'carignon': ('Alain Carignon', 'condamn|cassation'), 'flosse': ('Gaston Flosse', 'condamn|cassation|relax'), 'bareges': ('Brigitte Barèges', 'condamn|relax|appel'), 'lepen': ('Jean-Marie Le Pen', 'inéligib|Mantes'), 'tapie': ('Affaire VA-OM', 'condamn|appel|prison'), 'mercier': ('Michel Mercier', 'condamn|appel|tribunal'), 'tiberi': ('Affaire des faux électeurs du 5e arrondissement de Paris', 'condamn|cassation'), 'elf': ('Affaire Elf', 'condamn|appel|relax'), 'erika': ('Erika (pétrolier)', 'condamn|cassation'), 'azf': ("Catastrophe de l'usine AZF", 'condamn|cassation|relax'), 'bretigny': ('Accident ferroviaire de Brétigny-sur-Orge', 'condamn|appel|relax'), 'ikea': ('IKEA France', 'condamn|espionn|appel'), 'deliveroo': ('Deliveroo', 'condamn|appel|travail dissimul'), 'spanghero': ('Spanghero', 'condamn|appel'), 'squarcini': ('Bernard Squarcini', 'condamn|LVMH|appel'), 'lubrizol': ("Incendie de l'usine Lubrizol à Rouen", 'examen|condamn|procès'), 'orpea': ('Orpea', 'examen|perquis|enquête'), 'depakine': ('Affaire de la Dépakine', 'examen|condamn|appel'), 'helvet': ('Affaire Helvet Immo', 'condamn|appel'), 'rugy': ('Affaire François de Rugy', 'class|relax|condamn|diffam'), 'hulot': ('Nicolas Hulot', 'prescri|class|plainte'), 'baupin': ('Affaire Baupin', 'prescri|class|relax'), 'lansade': ('Marc-Étienne Lansade', 'condamn|appel|tribunal'), 'pip': ('Prothèses mammaires de la société Poly Implant Prothèse', 'condamn|cassation'), 'vinci': ('Vinci (entreprise)', 'Qatar|condamn'), 'corbeil': ('Serge Dassault', 'condamn|achat'), 'solere': ('Thierry Solère', 'examen|renvoi|tribunal|procès'), 'mariani': ('Thierry Mariani', 'enquête|condamn'), 'collard': ('Gilbert Collard', 'condamn|relax'), 'briois': ('Steeve Briois', 'condamn'), 'juppe': ('Alain Juppé', 'condamn'), 'leotard': ('François Léotard', 'condamn'), 'huchon': ('Jean-Paul Huchon', 'condamn')}
 
 
 @essai
 def ecoles_():
-    import ecoles as M; c = M.collecter(None); return [c.notes, paquet(reduire(c.annexes['cache']))]
+    import ecoles as M
+    try: c = M.collecter(None); return [c.notes, str(c.annexes['cache']['X'].get('14258'))[:3000], c.annexes['cache']['ips']]
+    except Exception as e: return str(e)[:900]
 
 
 @essai
-def cedh_():
-    import cedh as M; c = M.collecter(None); return [c.notes, paquet(c.annexes['cache'])]
-
-
-@essai
-def patrimoine_():
-    import patrimoine as M; c = M.collecter(None); return [c.notes, paquet(c.annexes)]
-
-
-@essai
-def lois_():
-    import application_lois as M; c = M.collecter(); return [c.notes, paquet(c.annexes)]
-
-
-@essai
-def niches_():
-    import niches as M; c = M.collecter(None); return [c.notes, paquet(c.annexes['cache'])]
-
-
-@essai
-def questions_():
-    import questions as M; c = M.collecter(None); X = c.annexes['cache']; X = {k: v for k, v in X.items() if k.startswith('17ecrites')}; from collections import Counter as K
-    return [c.notes, K(q[10] for D in X.values() for L in D.values() for q in L).most_common(12), paquet({k: {a: [[q[0], q[1], q[2], '', '', q[5], q[6], '', '', q[9], q[10]] for q in L] for a, L in D.items()} for k, D in X.items()})]
+def pages(): return tenter({k: (lambda v=v: wiki(*v)) for k, v in P.items()})
 
 
 def lancer(g):

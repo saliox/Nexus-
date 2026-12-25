@@ -32,7 +32,7 @@ def reponses(rec, auj):
         if not k.startswith('17ecrites'): continue
         for L in C.values():
             for q in L:
-                if len(q) < 11 or not q[2] or re.search('retir|caduc', norm(q[10])): continue
+                if len(q) < 11 or not q[2] or q[10]: continue
                 x = T[q[5] or 'Non indiqué']; x[0] += 1
                 if q[6]: x[1] += 1; x[2] += [(date.fromisoformat(q[9]) - date.fromisoformat(q[2])).days] if q[9] else []
                 elif q[2] < limite: x[3] += 1

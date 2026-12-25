@@ -17,7 +17,9 @@ def lire(jeu, choix, champ=None, recul=0):
     if champ:
         A = sorted({str(x[champ]) for x in json.loads(telecharger(f'{B}{jeu}/records?select={champ}&group_by={champ}&limit=60'))['results']}); an = A[-1 - recul]
         u += '&where=' + Q(f"{champ}='{an}'" if len(an) == 9 else f"{champ}>=date'{an[:4]}-01-01' and {champ}<date'{int(an[:4]) + 1}-01-01'")
-    return json.loads(telecharger(u, delai=240)), (an or '')[:9 if an and '-' in an[:5] and len(an) == 9 else 4]
+    try: b = telecharger(u, delai=240)
+    except Exception as e: raise RuntimeError(f'{jeu} : {e}, {getattr(e, "read", lambda: b"")()[:300]}, {u}') from e
+    return json.loads(b), (an or '')[:9 if an and '-' in an[:5] and len(an) == 9 else 4]
 
 
 def n(v):

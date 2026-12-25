@@ -12,6 +12,7 @@
 - L'argent des syndicats et du patronat : ce que chaque organisation reçoit du fonds commun.
 - Sanctions contre des banques et des assurances (Autorité de contrôle prudentiel et de résolution).
 - 25 nouveaux dossiers et trois jugements de novembre 2026 sur l'usage de la force.
+- Correction, le soir même : quinze de ces dossiers ont été précisés après une seconde lecture des sources. Le dossier sur Philippe Brun disait à tort que le contenu du signalement n'était pas connu. Le dossier Levothyrox citait un communiqué dont seul le titre avait pu être lu. Plusieurs entreprises sont maintenant désignées par leur nom exact.
 
 ## 25 décembre 2026, sécurité
 

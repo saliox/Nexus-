@@ -49,7 +49,7 @@ def collecter(cache=None):
         champs = 'numero_ecole,code_commune_insee,denomination_principale,patronyme,secteur,rep,rep_plus,nombre_total_classes,nombre_total_eleves'
         E, aE = lire('fr-en-ecoles-effectifs-nb_classes', champs, 'rentree_scolaire'); E0, a0 = lire('fr-en-ecoles-effectifs-nb_classes', 'numero_ecole,nombre_total_eleves', 'rentree_scolaire', 5)
         ips = lambda jeu, *k: (lambda T: ({x['uai']: next((n(x[i]) for i in k if n(x.get(i)) is not None), None) for x in T[0]}, T[1]))(lire(jeu, ','.join(('uai',) + k), 'rentree_scolaire'))
-        IE, iE = ips('fr-en-ips-ecoles-ap2022', 'ips'); IC, iC = ips('fr-en-ips-colleges-ap2023', 'ips'); IL, iL = ips('fr-en-ips-lycees-ap2023', 'ips_ensemble_gt_pro', 'ips_voie_gt', 'ips_voie_pro')
+        IE, iE = ips('fr-en-ips-ecoles-ap2022', 'ips'); IC, iC = ips('fr-en-ips-colleges-ap2023', 'ips'); IL, iL = ips('fr-en-ips-lycees-ap2023', 'ips_voie_gt', 'ips_voie_pro')
         C, aC = lire('fr-en-indicateurs-valeur-ajoutee-colleges', 'uai,nom_de_l_etablissement,secteur,taux_de_reussite_g,va_du_taux_de_reussite_g', 'session')
         lyc = 'uai,libelle_uai,secteur,code_commune,taux_reu_total,va_reu_total'; L, aL = lire('fr-en-indicateurs-de-resultat-des-lycees-gt_v2', lyc, 'annee'); P, _ = lire('fr-en-indicateurs-de-resultat-des-lycees-pro_v2', lyc, 'annee')
         noms = {x['identifiant_de_l_etablissement']: [x['nom_etablissement'], x['code_commune']] for x in lire('fr-en-annuaire-education', 'identifiant_de_l_etablissement,nom_etablissement,code_commune')[0]}

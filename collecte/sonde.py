@@ -59,80 +59,61 @@ def liens(h, motif):
     return [x for x in L if re.search(motif, x[0] + ' ' + x[1], re.I) and len(x[1]) > 25][:7]
 import tarfile
 def dep(u, d=240): return telecharger(u, essais=1, delai=d)
-def lu_long(h, f='/tmp/x%d.pdf'):
-    f = f % (abs(hash(h)) % 9999); open(f, 'wb').write(dep(h)); return re.sub(r'[ ]{3,}', '   ', subprocess.run(['pdftotext', '-layout', f, '-'], capture_output=True, text=True).stdout)
-def feuilles(b, n=4, lignes=8):
-    import openpyxl
-    w = openpyxl.load_workbook(io.BytesIO(b), read_only=True, data_only=True); return {s.title: [s.max_row, [[str(c)[:38] for c in r[:14] if c is not None] for r in s.iter_rows(min_row=1, max_row=lignes, values_only=True)]] for s in w.worksheets[:n]}
 DR = 'https://data.drees.solidarites-sante.gouv.fr/api/explore/v2.1/catalog/datasets/'
-
-
-@essai
-def geo():
-    def z(u):
-        b = dep(u, 90); z = zipfile.ZipFile(io.BytesIO(b)); return [len(b), [[n.filename, n.file_size, z.open(n).read(700).decode('utf-8', 'replace')] for n in z.infolist()]]
-    return tenter({'gaspar': lambda: z('https://files.georisques.fr/GASPAR/gaspar.zip'), 'gaspar0': lambda: z('http://files.georisques.fr/GASPAR/gaspar.zip'), 'irep': lambda: z('https://files.georisques.fr/irep/2024.zip')})
-
-
-@essai
-def cc():
-    t = texte(dep('https://www.conseil-constitutionnel.fr/les-membres-depuis-1959')); i = t.find('Nommé'); s = re.sub(r'\s+', ' ', re.sub('<[^>]+>', '|', t)); s = re.sub(r'(\| ?)+', '|', s); k = s.find('Nommé'); return [len(t), t[max(0, i - 900):i + 500], s[k - 300:k + 1500], s.count('Nommé')]
+from campagnes import lignes_xlsx
+def feuilles(b, mots=''):
+    z = zipfile.ZipFile(io.BytesIO(b)); n = re.findall(r'<sheet [^>]*name="([^"]+)"', z.read('xl/workbook.xml').decode()); ch = [html.unescape(re.sub('<[^>]+>', '', m)) for m in re.findall(r'(?s)<si>(.*?)</si>', z.read('xl/sharedStrings.xml').decode())]; o = {}
+    for i, t in enumerate(n):
+        if mots and not re.search(mots, t, re.I): continue
+        x = z.read('xl/worksheets/sheet%d.xml' % (i + 1)).decode(); R = re.findall(r'(?s)<row [^>]*>(.*?)</row>', x); o[t] = [len(R), [[(ch[int(v)] if ty == 's' else v)[:60] for ty, v in re.findall(r'<c [^>]*?(?:t="(\w+)")?[^>]*><v>([^<]*)</v>', re.sub(r'<f[^>]*>.*?</f>|<f[^>]*/>', '', r))][:12] for r in R[:14]]]
+    return [n, o]
 
 
 @essai
 def prison():
-    B = 'https://www.justice.gouv.fr'; t = texte(dep(B + '/documentation/etudes-et-statistiques/statistiques-trimestrielles-milieu-ferme')); L = re.findall(r'href="([^"]+)"[^>]*>\s*(?:<[^>]+>\s*)*([^<]{8,140})', t); L = [x for x in L if re.search('xls|ods|csv|pdf|2026|mensuel|densit', x[0] + x[1], re.I)][:16]
-    return [L, tenter({'mens': lambda: liens(B + '/documentation/etudes-et-statistiques', 'mensuel|densit|occupation'), 'etab': lambda: liens(B + '/recherche?search_api_fulltext=densité+carcérale+établissement', 'densit|établissement|mensuel')})]
+    b = dep('https://www.justice.gouv.fr/sites/default/files/2026-10/STMF_2026_10_1.xlsx'); n, o = feuilles(b, 'xxxxx'); k = [x for x in n]; return [k, feuilles(b, 'etab|densit|occup|établ|_1$|T1$|^1')[1]]
+
+
+@essai
+def mensuel():
+    B = 'https://www.justice.gouv.fr/documentation/etudes-et-statistiques'; return tenter({k: (lambda u=u: [x for x in liens(u, 'détenu|incarc|mensuel|densit|occup')]) for k, u in {'p': B, 'l': B + '/infos-rapides-justice-liste-tous-numeros', 'm': B + '/statistiques-mensuelles-population-detenue-ecrouee', 'm2': B + '/mesure-lincarceration', 'm3': B + '/statistique-mensuelle-personnes-ecrouees-detenues-france'}.items()})
 
 
 @essai
 def apl():
-    a = j(DR + '530_l-accessibilite-potentielle-localisee-apl/attachments')['attachments']; L = [[x['metas'].get('title'), x['href'][-70:]] for x in a]; g = [x['href'] for x in a if 'generalist' in x['href']]; return [L, feuilles(dep(g[0]), 5, 12) if g else None]
+    a = j(DR + '530_l-accessibilite-potentielle-localisee-apl/attachments')['attachments']; L = [x['href'] for x in a if 'generalist' in x['href']]; b = dep(L[0]); return [L, len(b), feuilles(b, '20|note|lisez|desc')]
 
 
 @essai
-def mater():
-    return [j(DR + 'fichier_maternites_112021/records?limit=2&order_by=annee%20desc')['results'], j(DR + 'fichier_maternites_112021/records?select=annee,count(*)%20as%20n,sum(acctot)%20as%20a&group_by=annee&limit=40')['results'], j(DR + 'graphique-1-evolution-du-nombre-de-lits-et-de-places-au-31-decembre-depuis-fin-2013/records?limit=20&order_by=annee')['results'][-3:], j(DR + 'dd_effectifs_medecins_en_activite_2012-a-2026/records?limit=20&order_by=annees')['results'][-3:]]
-
-
-@essai
-def elec():
-    r = urlopen(Request('https://data-pipeline-open.s3.sbg.io.cloud.ovh.net/elections/candidats_results.csv', headers=UA), timeout=60); h = r.readline().decode(); L = [r.readline().decode()[:260] for _ in range(3)]; n, t, V = 0, time.time(), {}
-    for l in r:
-        n += 1; k = l[:14].split(b';')[0]; V[k] = V.get(k, 0) + 1
-        if time.time() - t > 60: break
-    return [h, L, n, {k.decode(): v for k, v in V.items()}]
-
-
-@essai
-def pm():
-    b = dep('https://static.data.gouv.fr/resources/police-municipale-effectifs-par-commune/20260212-085753/enquete-stats-pm-2024.ods'); x = zipfile.ZipFile(io.BytesIO(b)).read('content.xml').decode(); R = re.findall(r'(?s)<table:table-row.*?</table:table-row>', x); return [len(R), [[propre(re.sub('<[^>]+>', ' ', c))[:60] for c in re.findall(r'(?s)<table:table-cell.*?(?:</table:table-cell>|/>)', r)][:16] for r in R[:9]]]
+def eurostat():
+    def e(q):
+        code, q = q.split('?'); x = j('https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/%s?format=JSON&lang=FR&geo=FR&geo=EU27_2020&%s&sinceTimePeriod=2014' % (code, q)); return [x['label'][:80], [[i, s, list(x['dimension'][i]['category']['label'].items())[:9]] for i, s in zip(x['id'], x['size']) if s > 1 and i != 'time'], len(x['value']), list(x['value'].values())[-3:], list(x['dimension']['time']['category']['index'])[-1:]]
+    return tenter({k: (lambda q=q: e(q)) for k, q in {'asile': 'migr_asyappctza?citizen=EXT_EU27_2020&applicant=FRST&sex=T&age=TOTAL', 'asile1000': 'tps00191?', 'sejour': 'migr_resfirst?reason=TOTAL&citizen=TOTAL&duration=TOTAL&unit=PER', 'etrangers': 'migr_pop1ctz?citizen=TOTAL&citizen=FOR&sex=T&age=TOTAL&unit=NR', 'nes': 'migr_pop3ctb?c_birth=FOR&c_birth=TOTAL&sex=T&age=TOTAL&unit=NR', 'policiers': 'crim_just_job?isco08=OC5412&sex=T&unit=P_HTHAB', 'juges': 'crim_just_job?isco08=PRISJ&sex=T&unit=P_HTHAB', 'juges2': 'crim_just_job?isco08=OC2612A&sex=T&unit=P_HTHAB', 'medecins': 'hlth_rs_prs2?unit=P_HTHAB&wstatus=PRACT&med_spec=PHYS', 'lits': 'hlth_rs_bds1?unit=P_HTHAB&facility=HBEDT&hlthcare=TOTAL', 'pauvrete': 'ilc_li02?statinfo=MED_EI&unit=PC&rskpovth=A_60&sex=T&age=TOTAL', 'ecart': 'sdg_05_20?nace_r2=B-S_X_O', 'elec': 'nrg_pc_204?siec=E7000&nrg_cons=KWH2500-4999&unit=KWH&tax=I_TAX&currency=EUR', 'ges': 'sdg_13_10?', 'renouv': 'nrg_ind_ren?nrg_bal=REN&unit=PC', 'educ': 'gov_10a_exp?sector=S13&na_item=TE&unit=PC_GDP&cofog99=GF09', 'sante': 'gov_10a_exp?sector=S13&na_item=TE&unit=PC_GDP&cofog99=GF07', 'defense': 'gov_10a_exp?sector=S13&na_item=TE&unit=PC_GDP&cofog99=GF02', 'vieillesse': 'gov_10a_exp?sector=S13&na_item=TE&unit=PC_GDP&cofog99=GF1002', 'smic': 'earn_mw_cur?currency=EUR', 'logement': 'ilc_lvho07a?incgrp=TOTAL&sex=T&age=TOTAL', 'prixlog': 'prc_hpi_a?purchase=TOTAL&unit=I15_A_AVG', 'decrochage': 'edat_lfse_14?sex=T&wstatus=POP&age=Y18-24', 'retraite': 'lfsi_dwl_a?sex=T', 'route': 'sdg_11_40?unit=RT', 'emploi': 'lfsi_emp_a?indic_em=EMP_LFS&sex=T&age=Y20-64&unit=PC_POP', 'jeunes': 'une_rt_a?sex=T&age=Y15-24&unit=PC_ACT', 'femmesv': 'crim_hom_soff?', 'natalite': 'demo_find?indic_de=TOTFERRT', 'bio': 'org_cropar?crops=UAAXK0000&agprdmet=TOTAL&unit=PC_UAA'}.items()})
 
 
 @essai
 def jo():
-    z = tarfile.open(fileobj=io.BytesIO(dep('https://echanges.dila.gouv.fr/OPENDATA/JORF/JORF_20261223-220122.tar.gz'))); o = []
-    for m in z.getmembers():
+    z = tarfile.open(fileobj=io.BytesIO(dep('https://echanges.dila.gouv.fr/OPENDATA/JORF/JORF_20261223-220122.tar.gz'))); o, N = [], Counter()
+    for m in z:
         if '/article/' in m.name and m.name.endswith('.xml'):
-            s = z.extractfile(m).read().decode('utf-8', 'replace')
-            if re.search(r'au cabinet d|portant nomination[^<]{0,90} - M', s): o.append(s[:3800])
-    return [len(o), o[:3]]
+            s = z.extractfile(m).read().decode('utf-8', 'replace'); t = re.search(r'<TITRE_TXT[^>]*>([^<]*)', s); t = t.group(1) if t else ''; k = 'cab' if re.search(r'(?:nomination|cessation|fin de fonctions)[^<]{0,60}cabinet', t) else 'dec' if re.match('Décret', t) and re.search(r'nomination|cessation|fin de fonctions', t) else ''
+            N[k] += 1
+            if k: c = re.search(r'(?s)<BLOC_TEXTUEL>(.*?)</BLOC_TEXTUEL>', s); o.append([k, t[:200], re.search('cid="([^"]+)"', s).group(1), re.sub(r'\s+', ' ', re.sub('<[^>]+>', ' ', c.group(1) if c else ''))[:420]])
+    return [N, [x for x in o if x[0] == 'cab'][:5], [x for x in o if x[0] == 'dec'][:12]]
 
 
 @essai
 def acpr():
-    B = 'https://acpr.banque-france.fr'; return tenter({'sm': lambda: [len(x := texte(dep(B + '/sitemap.xml'))), x[:600]], 'sm1': lambda: [u for u in re.findall(r'<loc>([^<]+)', texte(dep(B + '/fr/sitemap.xml'))) if 'sanction' in u][:20], 'pg': lambda: re.findall(r'href="(/fr/[^"]*(?:sanction|jurisprud|recueil)[^"]*)"', texte(dep(B + '/fr/nos-missions/sanctionner-les-manquements')))[:20]})
+    B = 'https://acpr.banque-france.fr'; L = []
+    for p in range(1, 9):
+        try: L += [u for u in re.findall(r'<loc>([^<]+)', texte(dep(B + '/sitemaps/acpr/sitemap.xml?page=%d' % p))) if 'sanction' in u and '/fr/' in u]
+        except Exception as e: L.append(repr(e)[:80]); break
+    r = texte(dep(B + '/fr/reglementation/recueil-des-sanctions')); return [len(L), L[:6], L[-6:], liens(B + '/fr/reglementation/recueil-des-sanctions', 'décision|sanction|société'), len(r)]
 
 
 @essai
-def paie():
-    a = lu('https://www.assemblee-nationale.fr/dyn/synthese/deputes-groupes-parlementaires/la-situation-materielle-du-depute'); D = {'vp1': 'https://www.vie-publique.fr/fiches/19431-quel-est-le-salaire-du-president-de-la-republique', 'vp2': 'https://www.vie-publique.fr/fiches/20179-combien-gagne-un-ministre', 'vp3': 'https://www.vie-publique.fr/fiches/19492-quelles-sont-les-indemnites-dun-parlementaire', 'vp4': 'https://www.vie-publique.fr/fiches/20180-les-elus-locaux-sont-ils-remuneres', 'cl': 'https://www.collectivites-locales.gouv.fr/collectivites-locales-elus/indemnites-des-elus', 'sen': 'https://www.senat.fr/connaitre-le-senat/role-et-fonctionnement/lindemnite-parlementaire.html', 'sen2': 'https://www.senat.fr/role/senateurs_info/statut.html', 'elysee': 'https://www.elysee.fr/la-presidence/le-budget-de-la-presidence', 'vpr': 'https://www.vie-publique.fr/recherche?search_api_fulltext=indemnit%C3%A9+parlementaire'}
-    return [[a[m.start() - 160:m.start() + 60] for m in list(re.finditer(r'\d €|\d euros', a))[:16]], {k: lu(u)[:1300] for k, u in D.items()}]
-
-
-@essai
-def agf():
-    t = lu_long('https://www.agfpn.fr/pdfs/rapport-agfpn-2025-vf.pdf'); L = t.splitlines(); return [l[:190] for l in L if re.search(r'^\s*(CFDT|CGT|CGT.FO|CFTC|CFE.CGC|UNSA|SOLIDAIRES|MEDEF|LES ENTREPRENEURS|U2P|FNSEA|UDES|FESAC|TOTAL)\b.*\d', l)][:70]
+def geo():
+    return tenter({'g': lambda: len(dep('https://files.georisques.fr/GASPAR/gaspar.zip', 60)), 'dg': lambda: [[r['title'], r['url']] for r in j('https://www.data.gouv.fr/api/1/datasets/675ccaefca9ad114f7b02f30/')['resources']][:4]})
 
 
 def lancer(g):

@@ -145,7 +145,7 @@ NSP = 3 %'''
         with patch.object(commun, 'urlopen', side_effect=OSError('injoignable')) as u, patch.object(commun.time, 'sleep'):
             for _ in range(3):
                 with self.assertRaises(OSError): commun.telecharger('https://muet.example/x')
-        self.assertEqual(u.call_count, 7); commun.MUETS.clear()  # deux fois trois essais, puis un seul
+        self.assertEqual(u.call_count, 5); commun.MUETS.clear()  # trois essais, puis un seul à chaque appel
 
     def test_enquetes_senat(self):
         import enquetes

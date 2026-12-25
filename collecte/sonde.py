@@ -78,4 +78,14 @@ def wikis():
     with ThreadPoolExecutor(5) as x: return dict(zip(W, x.map(f, W)))
 
 
-# 76b
+def lancer(g):
+    t = time.time()
+    try: S[g.__name__] = g()
+    except Exception as e:
+        import traceback; S[g.__name__] = f'{type(e).__name__} {e}' + traceback.format_exc()[-900:]
+    print(g.__name__, round(time.time() - t), 's', file=sys.stderr); S[g.__name__ + '_s'] = round(time.time() - t)
+
+
+with ThreadPoolExecutor(7) as x: list(x.map(lancer, P))
+open('sonde.json', 'w').write('{}'); print(json.dumps(S, ensure_ascii=False, indent=1, default=str))
+#

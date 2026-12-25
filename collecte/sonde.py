@@ -70,18 +70,14 @@ def art(h):
 
 
 
+def pdfl(h):
+    f = '/tmp/%d.pdf' % (abs(hash(h)) % 99999); open(f, 'wb').write(telecharger(h, essais=1, delai=90)); return re.sub(r'[ ]{3,}', '   ', subprocess.run(['pdftotext', '-layout', f, '-'], capture_output=True, text=True).stdout)
+
+
 @essai
 def paie():
-    U = ['https://www.assemblee-nationale.fr/dyn/synthese/deputes-groupes-parlementaires/la-situation-materielle-du-depute', 'https://www.service-public.gouv.fr/particuliers/actualites/A17917', 'https://www.service-public.fr/particuliers/vosdroits/F34877', 'https://www.info.gouv.fr/actualite/quelle-est-la-remuneration-des-ministres', 'https://www.amf.asso.fr/documents-indemnites-fonction-elus-locaux/7828', 'https://www.maire-info.com/indemnites-des-elus', 'https://www.collectivites-locales.gouv.fr/indemnites-de-fonction', 'https://www.hatvp.fr/', 'https://www.ccomptes.fr/fr/publications/les-comptes-et-la-gestion-des-services-de-la-presidence-de-la-republique-exercice-2025', 'https://www.ccomptes.fr/fr/publications/les-comptes-et-la-gestion-des-services-de-la-presidence-de-la-republique-exercice-2024', 'https://www.europarl.europa.eu/news/fr/faq/14/quel-est-le-salaire-des-deputes']
-    out = {}
-    for u in U:
-        x = art(u); out[u] = [len(x), [x[max(0, m.start() - 170):m.end() + 70] for m in list(re.finditer(r'\d[\d  ,.]*\s?(?:€|euros)', x))[:12]]]
-    return out
-
-
-@essai
-def an7():
-    t = texte(telecharger('https://www.assemblee-nationale.fr/dyn/synthese/deputes-groupes-parlementaires/la-situation-materielle-du-depute')); t = re.sub(r'\s+', ' ', html.unescape(re.sub('<[^>]+>', ' ', t))); i = t.find('indemnité parlementaire de base'); return [t[i - 200:i + 2600], [u for u in re.findall(r'href="([^"]+\.pdf[^"]*)"', texte(telecharger('https://www.assemblee-nationale.fr/dyn/synthese/deputes-groupes-parlementaires/la-situation-materielle-du-depute')))][:4]]
+    a = pdfl('https://www.cdg82.fr/fileadmin/02_Gerer_ma_collectivite/03_La_remuneration/Note_information_indemnites_de_fonction.pdf'); i = a.find('Moins de 500'); 
+    return tenter({'cdg': lambda: a[max(0, i - 900):i + 2600], 'ps': lambda: art('https://www.publicsenat.fr/actualites/politique/montants-modalites-comment-est-fixe-la-remuneration-des-ministres')[:3800], 'ex': lambda: pdfl('https://www.assemblee-nationale.fr/dyn/17/questions/QANR5L17QE10858.pdf')[:3500], 'ue': lambda: art('https://www.europarl.europa.eu/portal/fr/faq?article=remuneration')[:300], 'ue2': lambda: art('https://www.europarl.europa.eu/meps/fr/about/meps')[:2200], 'sen': lambda: art('https://www.lafinancepourtous.com/2026/03/04/municipales-2026-combien-gagne-votre-maire/')[:2600], 'ely': lambda: art('https://www.ccomptes.fr/fr/publications/les-comptes-et-la-gestion-des-services-de-la-presidence-de-la-republique-exercice-2025')[:2200]})
 
 
 def lancer(g):
@@ -95,4 +91,4 @@ def lancer(g):
 with ThreadPoolExecutor(7) as x: list(x.map(lancer, P))
 open('sonde.json', 'w').write('{}'); print(json.dumps(S, ensure_ascii=False, indent=1, default=str))
 #
-# envoi 96 1798226058
+# envoi 97 1798226146

@@ -78,3 +78,4 @@ def wikis():
     with ThreadPoolExecutor(5) as x: return dict(zip(W, x.map(f, W)))
 
 
+# 76b

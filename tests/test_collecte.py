@@ -814,6 +814,9 @@ class Deuxieme(unittest.TestCase):
         import sages as M
         a = lambda n, p, f, d, i: f'<article{i} class="node node--type-membre"><a href="/membres/x"><article class="media"></article><div class="title" data-nom="{n}" data-prenom="{p}">{p} {n}</div><div class="field field--name-field-texte-fonction">{f}</div><div class="field field--name-field-texte-nomination">{d}</div></a></article>'
         L = M.lire(a('FICTIF', 'Paul', 'En fonction du 11 mars 1992 au 11 mars 2001', 'Nommé le 25 février 1992 par le Président de la République', ' data-date-prise-fonction="1992-03-11"') + a('D&#039;ESSAI', 'Zoé', 'En fonction depuis le 1er mars 2022', 'Membre de droit', ''))
+        for t, d, par in (('Nommée le 31 août 2010 et renommée le 12 février 2013 par le Président de l\'Assemblée Nationale', '2010-08-31', 'Président de l’Assemblée nationale'), ('Nommé le mars 1965 par le Président de la République', None, 'Président de la République'), ('Nommé membre le 22 Février 1995 par le président du Sénat', '1995-02-22', 'Président du Sénat')):
+            x = M.lire(a('X', 'Y', 'En fonction du 1 mars 2010 au 1 mars 2019', t, ''))[0]; self.assertEqual((x[3], x[4]), (d, par))
+        x = M.lire(a('X', 'Y', 'En fonction de mai 1981 au 2 décembre 2020', 'Membre de droit en tant qu’ancien Président de la République', ''))[0]; self.assertEqual((x[1], x[2], x[4]), (None, '2020-12-02', 'Membre de droit'))
         self.assertEqual(L[0][:5], ['Paul Fictif', '1992-03-11', '2001-03-11', '1992-02-25', 'Président de la République']); self.assertEqual((L[1][1], L[1][2], L[1][4]), ('2022-03-01', None, 'Membre de droit'))
 
     def test_nominations(self):

@@ -1,5 +1,5 @@
 """Outils partagés par les collecteurs. Bibliothèque standard uniquement."""
-import csv, io, json, re, time, unicodedata
+import csv, html, io, json, re, time, unicodedata
 from collections import Counter
 from datetime import date, datetime, timezone
 from http.client import IncompleteRead
@@ -12,6 +12,24 @@ MOIS = {m: i + 1 for i, m in enumerate('janvier février mars avril mai juin jui
 
 
 MUETS = Counter()  # serveurs qui n'ont pas répondu du tout pendant cette exécution
+
+
+class Maintenance(HTTPError):
+    """Le site annonce lui-même une fermeture. `fin` : date et heure de Paris de sa réouverture, si elle est écrite."""
+    def __init__(self, e, fin): super().__init__(e.url, e.code, 'site en maintenance' + (f' jusqu’au {fin}' if fin else ''), e.hdrs, None); self.fin = fin
+
+
+def aujourdhui(): return date.today()
+
+
+def fin_maintenance(t):
+    """« fermé du 23/12 à 18h au 28/12 à 9h » → 2026-12-28T09:00. Sans année écrite, c'est la prochaine fois que ce jour arrive, à six mois près."""
+    m = re.search(r"\bdu \d{1,2}/\d{1,2}.{0,25}?\bau (\d{1,2})/(\d{1,2})(?:/(\d{4}))?(?:\s*à\s*(\d{1,2})\s*[h:](\d{2})?)?", t)
+    if not m: return None
+    j, a = aujourdhui(), int(m[3] or 0)
+    try: d = min((date(x, int(m[2]), int(m[1])) for x in ([a] if a else [j.year - 1, j.year, j.year + 1])), key=lambda d: abs((d - j).days))
+    except ValueError: return None
+    return f"{d.isoformat()}T{int(m[4]):02}:{m[5] or '00'}" if m[4] else f'{d.isoformat()}T23:59'
 
 
 def telecharger(url, essais=3, accept=None, delai=300):
@@ -30,6 +48,10 @@ def telecharger(url, essais=3, accept=None, delai=300):
                     if len(e.partial) > 1_000_000 and r.headers.get('Accept-Ranges') == 'bytes': debut += e.partial; n -= 1; continue  # il avance : la tentative ne compte pas
                     if n == essais: raise
         except HTTPError as e:
+            if e.code == 503:
+                try: t = html.unescape(re.sub(r'\s+', ' ', re.sub('<[^>]+>', ' ', texte(e.read(300_000)))))
+                except Exception: t = ''
+                if 'maintenance' in t.lower(): raise Maintenance(e, fin_maintenance(t)) from None  # inutile d'insister
             if e.code in (400, 401, 403, 404, 410) or n == essais:
                 raise
         except OSError:

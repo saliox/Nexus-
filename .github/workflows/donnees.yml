@@ -1,14 +1,20 @@
 name: Données
 # Télécharge les registres officiels, contrôle et publie. Aucune intervention humaine.
-# GitHub retarde ou saute parfois une tâche planifiée : on essaie toutes les demi-heures le matin, puis toutes les deux heures, et on s'arrête en quelques secondes si le relevé du jour est déjà en ligne.
+# GitHub retarde de plusieurs heures, ou saute, les tâches planifiées d'un dépôt récent. On ne peut pas l'empêcher : on prévoit donc 48 passages par jour.
+# Chaque passage s'arrête en quelques secondes si tout est à jour (collecte/veille.py). Une source en panne est retentée six heures plus tard, sans relire les autres.
+# Quatre lignes au lieu d'une : le journal dit de quel créneau vient le passage, donc le retard réel de GitHub.
 on:
   schedule:
-    - cron: '13,43 2-14 * * *'
-    - cron: '13 15-21/2 * * *'
+    - cron: '17,47 0-5 * * *'
+    - cron: '19,49 6-11 * * *'
+    - cron: '21,51 12-17 * * *'
+    - cron: '23,53 18-23 * * *'
   push:
     branches: [main, v1]
     paths: ['collecte/**', '!collecte/sonde.py', 'redaction/**', '.github/workflows/donnees.yml']
   workflow_dispatch:
+    inputs:
+      complet: {description: 'Relire toutes les sources, même celles déjà lues aujourd’hui', type: boolean, default: false}
 permissions:
   contents: write
   pages: write
@@ -21,12 +27,10 @@ jobs:
     outputs: {faire: '${{ steps.jour.outputs.faire }}'}
     steps:
       - uses: actions/checkout@v4
-        with: {ref: '${{ github.ref_name }}', sparse-checkout: donnees/etat.json, sparse-checkout-cone-mode: false}
+        with: {ref: '${{ github.ref_name }}', sparse-checkout: "donnees/etat.json\ncollecte/veille.py", sparse-checkout-cone-mode: false}
       - id: jour
-        run: |
-          deja=$(jq -r '.construit[0:10]' donnees/etat.json 2>/dev/null || echo jamais)
-          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$deja" = "$(date -u +%F)" ]; then faire=non; else faire=oui; fi
-          echo "Dernier relevé : $deja. À faire : $faire"; echo "faire=$faire" >> "$GITHUB_OUTPUT"
+        env: {CRENEAU: '${{ github.event.schedule }}'}
+        run: python3 collecte/veille.py
   collecte:
     needs: veille
     if: needs.veille.outputs.faire == 'oui'
@@ -44,7 +48,7 @@ jobs:
           restore-keys: collecte-
       - run: (sudo apt-get install -y -qq poppler-utils || (sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils)) >/dev/null
       - run: python3 tests/test_collecte.py
-      - run: python3 collecte/construire.py 2>&1 | tee rapport.txt
+      - run: python3 collecte/construire.py ${{ inputs.complet && '--complet' || '' }} 2>&1 | tee rapport.txt
         shell: bash
       - run: python3 collecte/verifier.py 2>&1 | tee -a rapport.txt
         shell: bash

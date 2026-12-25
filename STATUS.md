@@ -6,7 +6,7 @@
 - Cinq vues : réseau, affaires, dates, carte des élus, synthèse. La fiche s'ouvre par-dessus le réseau.
 - Collecte quotidienne : Assemblée nationale (2002 à aujourd'hui), Sénat et gouvernements (1959), Parlement européen (1979), HATVP lobbying et déclarations d'intérêts, Autorité de la concurrence (2009), parrainages 2017 et 2022, propriétaires de médias (édition de décembre 2024), sondages électoraux depuis 2016, votes nominatifs à l'Assemblée depuis 2012, comptes des partis (CNCCFP), candidatures 2027 (Hémicycle), résultats 2022, affirmations vérifiées (franceinfo).
 - Pages : votes des lois par groupe et par député, présidentielle 2027 et comparateur, violences policières et usage de la force, affirmations vérifiées, dossiers, sondages, médias, chiffres, chemins.
-- Tests : 87 sur la collecte, environ 100 par moteur sur le site, accessibilité automatique (axe), stabilité du chargement.
+- Tests : 91 sur la collecte, environ 100 par moteur sur le site, accessibilité automatique (axe), stabilité du chargement.
 
 - Fonctions de direction d'entreprise (418) et marchés publics par entreprise (3 637 entreprises), sans total en euros.
 - Contrôle mensuel (`controle.yml`) : liens morts, dossiers à revérifier, sources silencieuses, un ticket par problème.
@@ -43,9 +43,8 @@
 
 - Affaires visant des responsables politiques : 133 dossiers citant une personne, publiés avec l'accord du propriétaire. Le 23 décembre 2026, il a aussi donné un accord général pour les suivantes, « du moment que c'est sourcé et vérifié ». Chaque nouvelle affaire lui est signalée. L'accord au cas par cas reste nécessaire pour un policier ou un gendarme.
 - Programmes et votes : ajouter les programmes de 2027 quand ils seront publiés, avec les mêmes sujets pour tous.
-- Collecte du 24 décembre : le site du Sénat a mis trop de temps à répondre (votes, cadeaux) et l'AMF aussi. La dernière version valide reste en ligne ; à revoir le 25.
-- Mise à jour planifiée : la première exécution « schedule » de GitHub date du 24 décembre 2026 à 16 h 39 UTC, très en retard sur l'heure prévue. Aucune n'est partie le 25 décembre avant 5 h 20 UTC. La tâche essaie maintenant toutes les demi-heures de 2 h 13 à 14 h 43 UTC, puis toutes les deux heures jusqu'à 21 h 13, et s'arrête si le relevé du jour existe. À vérifier : `gh run list --event schedule`.
-- AMF : le site répond « 503 » depuis le 23 décembre. La dernière version valide reste en ligne.
+- Mise à jour planifiée : GitHub retarde ou saute les tâches planifiées des dépôts récents (d'autres dépôts relèvent 8 à 14 heures). Le 24 décembre, un seul passage sur cinq est parti, à 16 h 39 UTC ; aucun le 25 avant 6 h 30 UTC. Depuis, 48 créneaux par jour, et `collecte/veille.py` décide s'il faut collecter. À contrôler : `gh run list --event schedule` et la première ligne du journal « veille », qui donne le créneau d'origine, donc le retard réel. Si un jour entier passe sans mise à jour, prévoir un relais (environnement GitHub avec minuterie, réglage à faire par le propriétaire).
+- AMF : site fermé pour maintenance du 23 décembre 18 h au 28 décembre 9 h, selon sa page d'accueil. La collecte repart seule ensuite. À contrôler le 28.
 
 ## Prochaines actions
 

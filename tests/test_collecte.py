@@ -771,6 +771,66 @@ class Deuxieme(unittest.TestCase):
         self.assertEqual([x[3:] for x in X['censure']], [[0, 125]])  # le résultat vient du registre, pas du nombre de voix
         self.assertEqual([e[2] for e in X['venir']], ['Janvier', 'Février', 'Tard']); self.assertEqual([e[2] for e in X['affaires']], ['Passé : titre entier'])  # une date imprécise passe après les autres
 
+    def test_tableur_et_prisons(self):
+        import prisons as M
+        def feuille(L): return '<worksheet><sheetData>' + ''.join('<row r="%d">%s</row>' % (i + 1, ''.join(f'<c r="{chr(65 + j)}{i + 1}" t="inlineStr"><is><t>{c}</t></is></c>' if not isinstance(c, int) else f'<c r="{chr(65 + j)}{i + 1}"><v>{c}</v></c>' for j, c in enumerate(l) if c != '')) for i, l in enumerate(L)) + '</sheetData></worksheet>'
+        F = {'T1': [['Tableau 1 : total'], ['Date', 'Prévenus', 'Condamnés', 'Sous-Total'], ['01/07/2026', 20, 60, 80], ['01/10/2026', 25, 65, 90]], 'T4': [['Tableau 4 : nationalité'], ['Statut', 'Date', 'Français', 'Étrangers', 'Total'], ['Détenus', '01/10/2026', 70, 20, 90], ['Non détenus', '01/10/2026', 5, 1, 6], ['Détenus', '01/07/2026', 60, 20, 80]],
+             'T7': [['Tableau 7 : peines'], ['Statut', 'Date', 'Un an', 'Dix ans'], ['Condamnés détenus', '01/10/2026', 40, 25]], 'T9': [['Tableau 9 : infractions'], ['Statut', 'Date', 'Vol', 'Viol'], ['Condamnés détenus', '01/10/2026', 30, 35], ['Condamnés non détenus', '01/10/2026', 3, 3]]}
+        b = io.BytesIO()
+        with zipfile.ZipFile(b, 'w') as z:
+            z.writestr('xl/workbook.xml', '<sheets>' + ''.join(f'<sheet name="{n}" sheetId="{i}" r:id="rId{i}"/>' for i, n in enumerate(F)) + '</sheets>'); z.writestr('xl/_rels/workbook.xml.rels', ''.join(f'<Relationship Id="rId{i}" Type="x" Target="worksheets/{n}.xml"/>' for i, n in enumerate(F)))
+            for n, L in F.items(): z.writestr(f'xl/worksheets/{n}.xml', feuille(L))
+        X = M.lire(b.getvalue()); self.assertEqual(X['total'], [['2026-07-01', 80, 20, 60], ['2026-10-01', 90, 25, 65]]); self.assertEqual(X['nations'], ['2026-10-01', [['Français', 70], ['Étrangers', 20]]]); self.assertEqual(X['infractions'][1], [['Vol', 30], ['Viol', 35]])
+
+    def test_acces_aux_soins(self):
+        import medecins as M
+        L = [{'annee': a, 'nom_mat': 'CH TEST', 'type': '2', 'fi_et': '1', 'com': '14258', 'nomcom': 'Falaise', 'acctot': n} for a, n in (('2013', 400), ('2015', 380))]
+        self.assertEqual(M.maternites(L)[0][2:], ['14258', 2, 2013, 2015, 380]); self.assertEqual([M.nombre(x) for x in ('3.456', 'NS')], [3.46, None])
+
+    def test_taxe_fonciere(self):
+        import impots_locaux as M
+        C, M2 = M.lire('exercice;insee_com;mpoid;e12vote;e32vote;taux_global_tfb;taux_plein_teom;h12vote;thsurtaxrstau\n2025;14001;300;40;5;45;10;12;\n2025;14002;100;20;5;25;;;\n')
+        self.assertEqual(C['14001']['2025'], [45, 40, 5, 10, 12, None]); self.assertEqual((M2['2025']['14'], M2['2025']['fr']), (40.0, 40.0))  # moyenne pondérée par la population
+
+    def test_police_municipale(self):
+        import proximite as M
+        P, t = M.police([['Titre'], ['Code', 'Nom des communes', 'Habitants', 'Nombre d’agents de police municipale', 'ASVP', 'Gardes'], ['14', 'FALAISE (ville)', '8000', '3', '1', ''], ['TOTAL NATIONAL', '', '', '28846', '7776', '614']])
+        self.assertEqual((P, t), ({('14', 'falaise'): [3, 1, 0]}, [28846, 7776, 614]))
+
+    def test_acpr(self):
+        import acpr as M
+        h = lambda qui: f'<h1>Titre</h1><p>Par une décision du 12 mars 2024, la Commission des sanctions a prononcé à l’encontre de {qui}, un blâme et une sanction pécuniaire de 2,5 millions d’euros.</p><p>Cette décision sanctionne des manquements graves dans la lutte contre le blanchiment.</p>'
+        self.assertEqual(M.lire(h('la société Banque Test'))[:4], ['2024-03-12', 'Banque Test', 'un blâme', 2500000]); self.assertIsNone(M.lire(h('M. X')))  # un particulier n'est jamais repris
+
+    def test_montants_en_lettres(self):
+        import acpr as M
+        for t, n in (('vingt millions d’euros', 20000000), ('quatre cent mille euros', 400000), ('2,5 millions d’euros', 2500000), ('100 000 euros', 100000), ('un million deux cent mille euros', 1200000), ('soixante-quinze mille euros', 75000), ('quatre-vingt-dix mille euros', 90000), ('un montant non précisé en euros', None)): self.assertEqual(M.montant(f'a prononcé un blâme et une sanction pécuniaire de {t} à l’encontre de'), n)
+
+    def test_votes_passes(self):
+        import votes_passes as M
+        self.assertEqual([M.liste('2024', x) for x in ('LA FRANCE FIERE, MENEE PAR QUELQU’UN ET SOUTENUE PAR UN AUTRE', 'REVEIL EUR', 'PARTI INCONNU')], ['Reconquête', 'Parti socialiste, Place publique', 'PARTI INCONNU'])
+
+    def test_sages(self):
+        import sages as M
+        a = lambda n, p, f, d, i: f'<article{i} class="node node--type-membre"><a href="/membres/x"><article class="media"></article><div class="title" data-nom="{n}" data-prenom="{p}">{p} {n}</div><div class="field field--name-field-texte-fonction">{f}</div><div class="field field--name-field-texte-nomination">{d}</div></a></article>'
+        L = M.lire(a('FICTIF', 'Paul', 'En fonction du 11 mars 1992 au 11 mars 2001', 'Nommé le 25 février 1992 par le Président de la République', ' data-date-prise-fonction="1992-03-11"') + a('D&#039;ESSAI', 'Zoé', 'En fonction depuis le 1er mars 2022', 'Membre de droit', ''))
+        for t, d, par in (('Nommée le 31 août 2010 et renommée le 12 février 2013 par le Président de l\'Assemblée Nationale', '2010-08-31', 'Président de l’Assemblée nationale'), ('Nommé le mars 1965 par le Président de la République', None, 'Président de la République'), ('Nommé membre le 22 Février 1995 par le président du Sénat', '1995-02-22', 'Président du Sénat')):
+            x = M.lire(a('X', 'Y', 'En fonction du 1 mars 2010 au 1 mars 2019', t, ''))[0]; self.assertEqual((x[3], x[4]), (d, par))
+        x = M.lire(a('X', 'Y', 'En fonction de mai 1981 au 2 décembre 2020', 'Membre de droit en tant qu’ancien Président de la République', ''))[0]; self.assertEqual((x[1], x[2], x[4]), (None, '2020-12-02', 'Membre de droit'))
+        self.assertEqual(L[0][:5], ['Paul Fictif', '1992-03-11', '2001-03-11', '1992-02-25', 'Président de la République']); self.assertEqual((L[1][1], L[1][2], L[1][4]), ('2022-03-01', None, 'Membre de droit'))
+
+    def test_nominations(self):
+        import nominations as M, tempfile
+        a = lambda cid, t, c: f'<ARTICLE><CONTEXTE><TEXTE cid="{cid}" date_publi="2026-12-20"><TITRE_TXT debut="x">{t}</TITRE_TXT></TEXTE></CONTEXTE><BLOC_TEXTUEL><CONTENU>{c}</CONTENU></BLOC_TEXTUEL></ARTICLE>'.encode()
+        C, D = {}, {}
+        for x in (a('J1', 'Arrêté du 18 décembre 2026 portant nomination au cabinet du ministre des essais', '<p>Mme Zoé Fictive est nommée conseillère énergie au cabinet du ministre des essais.</p>'), a('J2', 'Décret du 18 décembre 2026 portant nomination du préfet du Test - M. FICTIF (Paul)', '<p>Par décret du Président de la République en date du 18 décembre 2026, M. Paul FICTIF est nommé préfet du Test.</p>'), a('J3', 'Décret du 18 décembre 2026 portant nomination dans l’armée active', '<p>M. Autre Fictif est nommé.</p>')): M.trier(x, C, D)
+        self.assertEqual(C, {'J1': ['2026-12-20', 'Cabinet du ministre des essais', [[1, 'Zoé Fictive', 'conseillère énergie']]]}); self.assertEqual(D, {'J2': ['2026-12-20', [['Paul Fictif', 'est nommé préfet du Test']]]})
+        for c, attendu in (("Il est mis fin, à compter du 2 juin 2020, aux fonctions de M. Paul FICTIF, chef de cabinet, appelé à d'autres fonctions. Mme Zoé FICTIVE est nommée, à compter du 3 juin 2020, conseillère presse au cabinet du ministre, en remplacement de M. Jean AUTRE.", [[-1, 'Paul Fictif', 'chef de cabinet'], [1, 'Zoé Fictive', 'conseillère presse']]),
+                           ("Sont nommés au cabinet du ministre : Directeur du cabinet : M. Paul FICTIF. Conseillère technique : Mme Zoé DE LA FICTIVE.", [[1, 'Paul Fictif', 'Directeur du cabinet'], [1, 'Zoé De La Fictive', 'Conseillère technique']]),
+                           ("Il est mis fin aux fonctions de conseillère parlementaire exercées au cabinet du ministre par Mme Zoé FICTIVE.", [[-1, 'Zoé Fictive', 'conseillère parlementaire']])): self.assertEqual(M.cabinet('Arrêté portant cessation de fonctions et nomination au cabinet', c), attendu)
+        with tempfile.TemporaryDirectory() as t:  # ce qui est publié suffit à tout reprendre
+            t = pathlib.Path(t); M.publier({'C': C, 'D': D, 'lu': '20261220-010000'}, lambda k, v: ((t / k).parent.mkdir(exist_ok=True), (t / k).write_text(json.dumps(v)))); X = M.relire(t); self.assertEqual((X['C'], X['D'], X['lu']), (C, D, '20261220-010000'))
+
     def test_noms_uniques(self):
         import construire, types as T
         texte = (RACINE_COLLECTE / 'construire.py').read_text(encoding='utf-8'); mods = {n.split(' as ')[-1].strip() for l in texte.split('\n') if l.startswith('import ') for n in l[7:].split(',') if '.' not in n}

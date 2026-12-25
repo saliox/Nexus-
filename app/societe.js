@@ -1,0 +1,34 @@
+// Médecins et maternités, personnes détenues : chiffres officiels, sans classement. Chargé à la demande.
+import { esc, nb, jour, barres } from './outils.js';
+import { norm } from './donnees.js';
+const dec = (v, n = 1) => v.toLocaleString('fr-FR', { maximumFractionDigits: n }), pc = v => `${dec(v)}\u00a0%`;
+const debut = (o, t) => { o.poser(`<h1 tabindex="-1">${t}</h1><p class="squelette">Chargement…</p>`); return o.actuel(); };
+const beau = s => s.toLowerCase().replace(/(^|[\s'’(-])([\p{L}])/gu, (_, a, b) => a + b.toUpperCase()).replace(/\b(De|Du|Des|La|Le|Les|Et|Sur|En|Aux|Au|D|L)\b(?=[\s'’-])/g, (m, _, i) => i ? m.toLowerCase() : m);
+
+export async function sante(o, p) {
+  const encore = debut(o, 'Médecins et maternités'), rien = () => null, [D, C] = await Promise.all([o.lire('sante.json'), o.lire('communes.json').catch(rien)]), src = await o.releve(['medecins']), q = p.get('q') || ''; if (!encore()) return;
+  const L0 = D.lits[0], L1 = D.lits.at(-1), M0 = D.medecins[0], M1 = D.medecins.at(-1), A = Object.entries(D.parAn), nom = d => C?.deps?.[d] || d.toUpperCase(), F = D.fermees.filter(x => norm(`${x[1]} ${x[0]} ${nom((/^97/.test(x[2]) ? x[2].slice(0, 3) : x[2].slice(0, 2)).toLowerCase())}`).includes(norm(q)));
+  o.poser(`<h1 tabindex="-1">Médecins et maternités</h1><p class="intro">Combien de médecins, de lits et de maternités, et où ils manquent. Chiffres du ministère de la Santé.</p>
+    <h2>Le manque de généralistes</h2><p><b>${pc(D.part)} des habitants</b> vivent dans une commune où chacun peut espérer moins de ${dec(D.seuil)} consultations par an. C’est le seuil sous lequel le ministère parle de manque de médecins.</p><p>La moyenne en France était de ${dec(D.moy.at(-1))} consultations en ${D.ans.at(-1)}, ${dec(D.moy[0]) === dec(D.moy.at(-1)) ? `comme en ${D.ans[0]}` : `contre ${dec(D.moy[0])} en ${D.ans[0]}`}.</p>
+    <details><summary><b>Voir chaque département</b></summary>${barres(Object.entries(D.deps).sort((a, b) => b[1] - a[1]).map(([d, v]) => [nom(d), v]), pc, 'Département', 100)}<p class="note">Part des habitants qui vivent dans une commune sous le seuil. Calcul de Nexus, à partir du chiffre publié pour chaque commune.</p></details>
+    <p class="actions"><a class="bouton" href="#/commune">Voir ma commune</a></p>
+    <h2>Médecins en activité</h2><p>${nb(M1[1])} généralistes en ${M1[0]}, contre ${nb(M0[1])} en ${M0[0]}. ${nb(M1[2])} spécialistes, contre ${nb(M0[2])}.</p>${barres(D.medecins.map(x => [x[0], x[1]]), nb, 'Année')}<p class="note">Généralistes, y compris les remplaçants et les médecins salariés.</p>
+    <h2>Lits d’hôpital</h2><p>${nb(L1[1])} lits fin ${L1[0]}, soit ${nb(L0[1] - L1[1])} de moins qu’en ${L0[0]}. Dans le même temps, les places d’hôpital de jour sont passées de ${nb(L0[2])} à ${nb(L1[2])}.</p>${barres(D.lits.map(x => [x[0], x[1]]), nb, 'Année')}
+    <h2>Maternités</h2><p>${nb(D.parAn[A.at(-1)[0]][0])} maternités en ${A.at(-1)[0]}, contre ${nb(A[0][1][0])} en ${A[0][0]}. Il y a aussi moins de naissances : ${nb(A.at(-1)[1][1])} accouchements, contre ${nb(A[0][1][1])}.</p>${barres(A.map(([a, v]) => [a, v[0]]), nb, 'Année')}
+    <h3>Sorties de la liste depuis ${A[0][0]}</h3><form class="filtres" data-filtres><label>Ville ou département<input class="texte" name="q" value="${esc(q)}" autocomplete="off" enterkeyhint="search"></label></form><p class="note" role="status">${o.plusieurs(F.length, 'maternité', 'maternités')}</p>
+    <ul class="liste">${F.slice(0, 60).map(([n, v, c, , , z, a]) => `<li class="act"><p><b><a href="#/commune?c=${/^75/.test(c) ? '75056' : c}">${esc(beau(v))}</a></b></p><p class="etiq">${esc(beau(n))}. Dernière année dans la liste : ${z}${a ? `, avec ${nb(a)} accouchements` : ''}.</p></li>`).join('')}</ul>${F.length > 60 ? '<p class="note">Écris une ville ou un département pour voir les autres.</p>' : ''}
+    <p class="note">Une maternité sort de la liste quand elle ferme, mais aussi quand elle fusionne ou change de numéro officiel.</p><p class="src">Source : ${src}</p>`);
+}
+
+const INF = { 'Santé publique': 'Drogues et santé publique', 'Atteinte à l\'autorité de l\'Etat': 'Atteintes à l’autorité de l’État', 'Autre atteinte aux biens': 'Autres atteintes aux biens', 'Autre atteinte à la personne': 'Autres atteintes aux personnes', 'Viol ou agression sexuelle': 'Viols et agressions sexuelles', 'Homicide volontaire': 'Homicides volontaires', 'Atteinte économique, financière, sociale et à l\'environnement': 'Argent, travail, environnement', 'Circulation et transport': 'Route et transports', Vol: 'Vols' };
+export async function prisons(o) {
+  const encore = debut(o, 'Qui est en prison ?'), D = await o.lire('prisons.json'), src = await o.releve(['prisons']); if (!encore()) return;
+  const T = D.total, z = T.at(-1), an = T.find(x => x[0] === `${z[0].slice(0, 4) - 1}${z[0].slice(4)}`) || T[0], [dN, N] = D.nations, tn = N.reduce((s, x) => s + x[1], 0), etr = tn - N[0][1], [, P] = D.peines, tp = P.reduce((s, x) => s + x[1], 0), [, I] = D.infractions, ti = I.reduce((s, x) => s + x[1], 0), pr = P.find(x => /^6 mois/.test(x[0]))[1] + P.find(x => /1 an$/.test(x[0]))[1];
+  o.poser(`<h1 tabindex="-1">Qui est en prison ?</h1><p class="intro">Le nombre de personnes détenues, pourquoi et pour combien de temps. Chiffres du ministère de la Justice au ${jour(z[0])}.</p>
+    <p><b>${nb(z[1])} personnes</b> étaient détenues, soit ${nb(Math.abs(z[1] - an[1]))} de ${z[1] >= an[1] ? 'plus' : 'moins'} qu’au ${jour(an[0])}. ${nb(z[2])} attendaient un jugement définitif : elles sont présumées innocentes.</p>${barres(T.filter(x => x[0].slice(5) === z[0].slice(5)).map(x => [jour(x[0]), x[1]]), nb, 'Date')}
+    <h2>Pour quels faits</h2><p>L’infraction principale des personnes condamnées.</p>${barres(I.filter(x => x[0] !== 'Non renseigné').sort((a, b) => b[1] - a[1]).map(([n, v]) => [INF[n] || n, v / ti * 100]), pc, 'Infraction')}
+    <h2>Pour combien de temps</h2><p>${pc(pr / tp * 100)} des personnes condamnées ont une peine d’un an au plus.</p>${barres(P.filter(x => x[0] !== 'Non renseigné').map(([n, v]) => [n.replace(/^De plus de /, 'Plus de ').replace(/^6 mois ou moins/, '6 mois au plus'), v]), nb, 'Durée')}
+    <h2>Nationalité</h2><p>${pc(N[0][1] / tn * 100)} des personnes détenues ont la nationalité française, ${pc(etr / tn * 100)} sont étrangères.</p>${barres(N.filter(x => x[0] !== 'Autres').map(([n, v]) => [n === 'Europe hors UE' ? 'Europe, hors Union' : n === 'Union européenne hors France' ? 'Union européenne' : n, v]), nb, 'Nationalité')}
+    <p class="note">Ce chiffre décrit les personnes détenues. Il ne mesure pas qui commet des délits.</p>
+    <p class="actions"><a class="bouton creux" href="#/voisins?t=securite">Comparer avec les autres pays</a><a class="bouton creux" href="#/probite">La corruption en chiffres</a></p><p class="src">Source : ${src}. Condamnés et personnes en attente de jugement au ${jour(dN)}. Les personnes sous bracelet électronique ne sont pas comptées.</p>`);
+}

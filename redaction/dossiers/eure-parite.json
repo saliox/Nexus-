@@ -1,0 +1,69 @@
+{
+ "verifie_le": "2026-12-25",
+ "relu": false,
+ "titre": "Le département de l’Eure doit payer 90 000 € pour ne pas avoir respecté la parité",
+ "domaine": "Services publics",
+ "date": "2026-12-16",
+ "accroche": "Trois femmes et un homme dirigent les services : il faut au moins 40 % de chaque sexe.",
+ "procedure": "Amende annoncée, exonération demandée",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "La loi impose un minimum de 40 % de femmes et 40 % d’hommes aux postes de direction des grandes collectivités. L’Eure compte trois femmes pour un homme et doit payer.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "La règle date de 2012. Elle devait surtout aider les femmes à accéder à ces postes.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2026-12-16",
+   "t": "Le président du département révèle l’amende.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-departement-de-l-eure",
+   "nom": "Département de l’Eure",
+   "role": "Visé par l’amende.",
+   "etape": "sanction administrative",
+   "type": "institution"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Alexandre Rassaërt, président du département",
+   "t": "Juge la situation absurde et demande à ne pas payer. Refuse de recruter selon le sexe.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Une seule source a été lue.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Le département de l’Eure va devoir verser une amende de 90 000 euros",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/societe/justice/le-departement-de-l-eure-va-devoir-verser-une-amende-de-90-000-euros-pour-ne-pas-avoir-respecte-la-parite-apres-avoir-embauche-trop-de-femmes_8332347.html",
+   "date": "2026-12-16",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  }
+ ]
+}

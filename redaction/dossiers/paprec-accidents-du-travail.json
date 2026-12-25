@@ -1,0 +1,102 @@
+{
+ "verifie_le": "2026-12-25",
+ "relu": false,
+ "titre": "Accidents du travail chez Paprec : deux condamnations en première instance",
+ "domaine": "Travail",
+ "date": "2026-12-08",
+ "accroche": "Un ouvrier de 21 ans est mort sur une machine qui avait déjà blessé un collègue.",
+ "procedure": "Condamnations en première instance, appels formés",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "Une société du groupe de recyclage a été condamnée à 225 000 € d’amende pour la mort d’un salarié à Nîmes. Le groupe a aussi reçu une amende de 170 000 € pour un accident grave dans l’Hérault. Il a fait appel dans les deux affaires.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Le premier accident, en avril 2022, a blessé un intérimaire à la tête. L’inspection du travail a noté plus de 40 défauts sur la machine et l’absence de formation à la sécurité.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Un an plus tard, un ouvrier est mort dans des conditions proches, sur le même type de machine. Le tribunal a retenu une faute caractérisée : elle tournait toujours.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Un directeur de site est jugé pour un troisième accident, mortel, en mai 2025. Le parquet a demandé trois ans de prison, dont deux avec sursis.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "France Télévisions compte quatre accidents mortels en quatre ans dans le groupe.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2022-04-08",
+   "t": "Accident grave à Lansargues.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-03-26",
+   "t": "Condamnation pour la mort d’un ouvrier à Nîmes.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-11-05",
+   "t": "Condamnation pour l’accident de Lansargues.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "siren-489455360",
+   "nom": "Paprec Group",
+   "role": "Groupe de recyclage.",
+   "etape": "condamnation non définitive",
+   "type": "organisation"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Paprec",
+   "t": "Parle d’erreurs humaines et a fait appel. Dit son respect pour les victimes et refuse de commenter des affaires en cours.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Une seule source a été lue.",
+  "Le directeur de site et les victimes ne sont pas nommés.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Enquête sur les accidents du travail mortels chez Paprec",
+   "editeur": "France Télévisions, L’Œil du 20 heures",
+   "url": "https://www.franceinfo.fr/enquetes-franceinfo/la-machine-redemarre-et-me-prend-le-crane-enquete-sur-les-accidents-du-travail-mortels-chez-paprec-le-geant-du-recyclage_8320755.html",
+   "date": "2026-12-08",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  }
+ ]
+}

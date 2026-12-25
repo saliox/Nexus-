@@ -1,0 +1,76 @@
+{
+ "verifie_le": "2026-12-25",
+ "relu": false,
+ "titre": "Office de tourisme de La Grande-Motte : une plainte après un rapport sur des recrutements familiaux",
+ "domaine": "Corruption et probité",
+ "date": "2026-07-31",
+ "accroche": "Sept salariés recrutés sur onze avaient un lien de famille avec un responsable.",
+ "procedure": "Plainte contre X, suite inconnue",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "La chambre régionale des comptes a relevé de nombreuses embauches de proches à l’office de tourisme. L’association AC Anti-Corruption a porté plainte contre X.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Entre 2021 et 2023, onze personnes ont été recrutées après neuf départs. Sept avaient un parent dans la direction ou au comité où siègent des élus.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "La chambre juge aussi flou l’emploi de l’argent, qui vient de la taxe de séjour et de la ville.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2026-07-08",
+   "t": "Publication du rapport.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-07-12",
+   "t": "Dépôt de la plainte.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-office-de-tourisme-de-la-grande-motte",
+   "nom": "Office de tourisme de La Grande-Motte",
+   "role": "Organisme contrôlé.",
+   "etape": "irrégularité constatée",
+   "type": "organisation"
+  }
+ ],
+ "reponses": [],
+ "limites": [
+  "La réponse de l’office et de la ville n’est pas dans l’article lu.",
+  "Une plainte ne prouve pas un délit. Personne n’est nommé ici.",
+  "Une seule source a été lue, le rapport n’a pas été consulté.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "AC Anti-Corruption dénonce une prise illégale d’intérêts",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/societe/justice/l-association-ac-anti-corruption-denonce-une-prise-illegale-d-interets-au-sein-de-l-office-de-tourisme-de-la-grande-motte-et-porte-plainte-contre-x_8131163.html",
+   "date": "2026-08-01",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  }
+ ]
+}

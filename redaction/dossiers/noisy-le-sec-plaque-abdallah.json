@@ -1,0 +1,88 @@
+{
+ "verifie_le": "2026-12-25",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "Parti communiste"
+ ],
+ "titre": "Le maire de Noisy-le-Sec visé par une enquête pour apologie du terrorisme",
+ "domaine": "Vie politique",
+ "date": "2026-12-17",
+ "accroche": "La ville avait donné à une place le nom de Georges Ibrahim Abdallah, condamné en 1987.",
+ "procedure": "Enquête préliminaire ; garde à vue terminée, aucune poursuite annoncée",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "Le maire communiste Olivier Sarrabeyrouse a été placé brièvement en garde à vue le 17 décembre 2026. Le parquet de Bobigny enquête sur une plaque de rue posée en 2025.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "La plaque présentait Georges Ibrahim Abdallah comme un militant « injustement incarcéré ». Elle a depuis été retirée.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Cet ancien chef d’un groupe armé libanais avait été condamné à la perpétuité pour complicité dans l’assassinat de deux diplomates en 1982. Il a toujours nié. Il a été libéré en juillet 2025, après plus de quarante ans de prison.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2025",
+   "t": "La plaque est posée.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-12-17",
+   "t": "Garde à vue du maire.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-olivier-sarrabeyrouse",
+   "nom": "Olivier Sarrabeyrouse",
+   "role": "Maire communiste de Noisy-le-Sec.",
+   "etape": "enquête",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Aurélie Trouvé, députée La France insoumise",
+   "t": "Dit que la place soutenait la cause des prisonniers palestiniens. Elle dénonce une répression.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Une seule source a été lue.",
+  "La réponse du maire ne figure pas dans l’article lu.",
+  "Une garde à vue n’est pas une condamnation. La suite donnée à l’enquête n’est pas connue.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Le maire de Noisy-le-Sec brièvement placé en garde à vue",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/societe/justice/le-maire-de-noisy-le-sec-brievement-place-en-garde-a-vue-pour-un-hommage-rendu-a-georges-ibrahim-abdallah_8333577.html",
+   "date": "2026-12-17",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  }
+ ]
+}

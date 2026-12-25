@@ -1,5 +1,18 @@
 # Versions
 
+## 25 décembre 2026, soir
+
+- Qui est nommé, et où ? 10 000 nominations par décret et 11 000 mouvements dans les cabinets des ministres, lus dans le Journal officiel depuis mai 2012, puis complétés chaque jour.
+- Ma commune gagne quatre parties : accès à un généraliste, taux de la taxe foncière, police municipale et guichets France services, votes depuis 2002.
+- Médecins et maternités : manque de généralistes par département, lits d'hôpital, maternités depuis 2013.
+- Qui est en prison ? Nombre de personnes détenues, faits, durée des peines et nationalité.
+- La France et ses voisins passe de treize à 33 chiffres, rangés en neuf sujets, dont l'immigration, la santé et l'école.
+- Le Conseil constitutionnel : qui a choisi chaque membre depuis 1959.
+- Combien gagnent-ils ? Président, ministres, députés, maires et adjoints.
+- L'argent des syndicats et du patronat : ce que chaque organisation reçoit du fonds commun.
+- Sanctions contre des banques et des assurances (Autorité de contrôle prudentiel et de résolution).
+- 25 nouveaux dossiers et trois jugements de novembre 2026 sur l'usage de la force.
+
 ## 25 décembre 2026, sécurité
 
 - Correction : trois cartes et les liens de la page du gouvernement n'étaient pas protégés contre une source piégée. La politique de contenu aurait bloqué tout script, mais du faux contenu aurait pu s'afficher. Aucune trace d'un tel cas.

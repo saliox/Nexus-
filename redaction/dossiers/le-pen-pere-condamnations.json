@@ -1,0 +1,155 @@
+{
+ "verifie_le": "2026-12-25",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "Rassemblement national"
+ ],
+ "titre": "Jean-Marie Le Pen : trois condamnations définitives pour ses propos",
+ "domaine": "Vie politique",
+ "date": "2018-03-27",
+ "accroche": "Chambres à gaz, Occupation, Roms : le fondateur du Front national a été condamné à plusieurs reprises.",
+ "procedure": "Condamnations définitives ; l’intéressé est mort en janvier 2025",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "En 2018, la Cour de cassation a confirmé une amende de 30 000 € pour contestation de crime contre l’humanité. Il avait répété que les chambres à gaz étaient un « détail » de la guerre.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Il avait tenu ces propos pour la première fois en 1987. La justice civile l’avait déjà condamné deux fois pour cela.",
+   "s": [
+    2,
+    3
+   ]
+  },
+  {
+   "t": "En 2012, la cour d’appel l’a condamné à trois mois de prison avec sursis et 10 000 € d’amende, pour avoir minimisé la dureté de l’Occupation.",
+   "s": [
+    3
+   ]
+  },
+  {
+   "t": "Une amende de 5 000 € pour des propos injurieux envers les Roms est devenue définitive après le rejet de son pourvoi.",
+   "s": [
+    4
+   ]
+  },
+  {
+   "t": "Marine Le Pen, qui lui avait succédé, avait condamné les propos de 2015. Le parti l’a ensuite exclu.",
+   "s": [
+    5
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "1987-09-13",
+   "t": "Première déclaration sur les chambres à gaz.",
+   "s": [
+    3
+   ]
+  },
+  {
+   "d": "2015-04-02",
+   "t": "Il répète ces propos à la télévision.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2017-03-01",
+   "t": "Condamnation en appel.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2018-03-27",
+   "t": "La Cour de cassation rejette son pourvoi.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "pe-1023",
+   "nom": "Jean-Marie Le Pen",
+   "role": "Fondateur du Front national, mort en 2025.",
+   "etape": "condamnation définitive",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Jean-Marie Le Pen",
+   "t": "Avait dit ne pas regretter ses propos.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "limites": [
+  "Cette page ne donne pas toutes ses condamnations, seulement celles décrites dans les articles lus.",
+  "Certains articles ont été lus en partie.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Jean-Marie Le Pen définitivement condamné",
+   "editeur": "Europe 1",
+   "url": "https://www.europe1.fr/node/249916",
+   "date": "2018-03-27",
+   "primaire": false,
+   "lecture": "lu en partie",
+   "consulte_le": "2026-12-25"
+  },
+  {
+   "n": 2,
+   "titre": "Chambres à gaz qualifiées de « détail » : condamnation définitive",
+   "editeur": "Public Sénat",
+   "url": "https://www.publicsenat.fr/actualites/politique/chambres-a-gaz-qualifiees-de-detail-jean-marie-le-pen-definitivement-condamne-0",
+   "date": "2018-03-27",
+   "primaire": false,
+   "lecture": "lu en partie",
+   "consulte_le": "2026-12-25"
+  },
+  {
+   "n": 3,
+   "titre": "Les principales condamnations de Jean-Marie Le Pen",
+   "editeur": "Justice Info",
+   "url": "https://www.justiceinfo.net/fr/139986-france-les-principales-condamnations-et-provocations-de-jean-marie-le-pen.html",
+   "date": "2025-01-07",
+   "primaire": false,
+   "lecture": "lu en partie",
+   "consulte_le": "2026-12-25"
+  },
+  {
+   "n": 4,
+   "titre": "Condamné définitivement pour ses propos sur les Roms",
+   "editeur": "Europe 1",
+   "url": "https://www.europe1.fr/node/326684",
+   "date": "2016",
+   "primaire": false,
+   "lecture": "lu en partie",
+   "consulte_le": "2026-12-25"
+  },
+  {
+   "n": 5,
+   "titre": "Amende confirmée pour Jean-Marie Le Pen",
+   "editeur": "Europe 1",
+   "url": "https://www.europe1.fr/politique/les-chambres-a-gaz-details-de-lhistoire-amende-confirmee-pour-jean-marie-le-pen-2991317",
+   "date": "2017-03-01",
+   "primaire": false,
+   "lecture": "lu en partie",
+   "consulte_le": "2026-12-25"
+  }
+ ]
+}

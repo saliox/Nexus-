@@ -1,5 +1,5 @@
 {
- "verifie_le": "2026-12-24",
+ "verifie_le": "2026-12-25",
  "relu": false,
  "cadre": [
   {
@@ -645,6 +645,33 @@
    ],
    "decisions": [
     {
+     "d": "2026-11-20",
+     "nom": "Producteur de musique frappé à Paris en 2020",
+     "issue": "Trois policiers condamnés définitivement",
+     "t": "Un à deux ans de prison ferme, avec interdiction définitive d’être policier. La cour a retenu le motif raciste et le mensonge dans le procès-verbal. Aucun appel n’a été formé.",
+     "s": [
+      34
+     ]
+    },
+    {
+     "d": "2026-11-20",
+     "nom": "Automobiliste tué à Sevran en 2022",
+     "issue": "Un policier condamné, recours possible",
+     "t": "Cinq ans de prison, dont trois et demi avec sursis. La cour a écarté la légitime défense. Un appel éventuel n’a pas été vérifié.",
+     "s": [
+      35
+     ]
+    },
+    {
+     "d": "2026-11-03",
+     "nom": "Deux frères mineurs frappés à Paris en 2019",
+     "issue": "Un policier condamné en première instance",
+     "t": "Un an de prison avec sursis. Les faits avaient été racontés dans un livre par un journaliste entré dans le commissariat. Le policier conteste ce récit.",
+     "s": [
+      36
+     ]
+    },
+    {
      "d": "2026-03-17",
      "nom": "Restaurant parisien évacué pendant les « gilets jaunes »",
      "issue": "Neuf policiers condamnés en première instance",
@@ -1177,6 +1204,36 @@
    "nature": "justice",
    "lecture": "lu en entier",
    "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 34,
+   "titre": "Les condamnations des trois policiers sont désormais définitives",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/faits-divers/producteur-passe-a-tabac-par-des-policiers/affaire-michel-zecler-notre-suivi-du-proces/les-condamnations-des-trois-policiers-dans-l-affaire-michel-zecler-sont-desormais-definitives_8309742.html",
+   "date": "2026-12-01",
+   "nature": "media",
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  },
+  {
+   "n": 35,
+   "titre": "Un policier condamné pour un tir mortel en Seine-Saint-Denis",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/faits-divers/justice-proces/un-policier-condamne-a-18-mois-de-prison-ferme-pour-un-tir-mortel-sur-un-automobiliste-noir-en-seine-saint-denis_8293448.html",
+   "date": "2026-11-21",
+   "nature": "media",
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  },
+  {
+   "n": 36,
+   "titre": "Un policier condamné après le récit d’un journaliste infiltré",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/faits-divers/police/un-policier-condamne-a-un-an-de-prison-avec-sursis-pour-des-violences-racontees-par-un-journaliste-infiltre_8266523.html",
+   "date": "2026-11-03",
+   "nature": "media",
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
   }
  ]
 }

@@ -1,0 +1,84 @@
+{
+ "verifie_le": "2026-12-25",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "titre": "Juan Branco : non-lieu dans une enquête pour viols, les plaignantes font appel",
+ "domaine": "Vie politique",
+ "date": "2026-12-11",
+ "accroche": "L’avocat, candidat déclaré à la présidentielle, conteste les faits depuis le début.",
+ "procedure": "Non-lieu, appel des plaignantes",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "Un juge a décidé de ne pas envoyer Juan Branco devant un tribunal. Trois femmes l’accusaient, deux de viol et une d’agression sexuelle. Elles ont fait appel.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Le parquet demandait un procès pour l’une des accusations, portant sur 2021, et un non-lieu pour les faits de 2017.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Le juge a relevé des contradictions dans un témoignage. Il estime que la contrainte n’est pas établie.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2026-12-11",
+   "t": "Les avocats annoncent le non-lieu.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "cand-juan-branco",
+   "nom": "Juan Branco",
+   "role": "Avocat, candidat déclaré à la présidentielle de 2027.",
+   "etape": "non-lieu",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Juan Branco",
+   "t": "Dit avoir vu son nom lié pendant près de six ans à des crimes qu’il n’a pas commis.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "de": "Avocats des plaignantes",
+   "t": "Jugent la décision incompréhensible.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Une seule source a été lue.",
+  "Les plaignantes ne sont pas nommées. Leur appel n’a pas encore été jugé.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Juan Branco obtient un non-lieu, les plaignantes font appel",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/societe/justice/l-avocat-juan-branco-accuse-de-viols-et-d-agression-sexuelle-obtient-un-non-lieu-les-plaignantes-font-appel_8326671.html",
+   "date": "2026-12-12",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  }
+ ]
+}

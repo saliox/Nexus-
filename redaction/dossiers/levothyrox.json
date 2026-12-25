@@ -1,0 +1,171 @@
+{
+ "verifie_le": "2026-12-25",
+ "relu": false,
+ "titre": "Levothyrox : le fabricant et l’Agence du médicament mis en examen",
+ "domaine": "Santé",
+ "date": "2025-05-28",
+ "accroche": "Le changement de formule d’un médicament de la thyroïde, en 2017, a entraîné plus de 30 000 signalements.",
+ "procedure": "Mises en examen confirmées en appel, pourvois en cassation annoncés ; fabricant condamné au civil",
+ "preuve": "Source primaire consultée",
+ "resume": [
+  {
+   "t": "En 2017, la formule du Levothyrox a changé sans que les patients soient bien informés. Plus de 30 000 personnes ont signalé des effets indésirables. Merck et l’Agence du médicament sont mis en examen pour tromperie, ce qu’ils contestent.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "L’Agence avait elle-même demandé le changement, pour rendre le médicament plus stable. Ni les médecins ni les pharmaciens n’avaient été invités à alerter leurs patients.",
+   "s": [
+    3
+   ]
+  },
+  {
+   "t": "En avril 2025, la cour administrative d’appel de Paris a jugé que l’État avait commis une faute en informant mal les patients. Elle a pourtant refusé de les indemniser pour leur anxiété.",
+   "s": [
+    4
+   ]
+  },
+  {
+   "t": "En juillet 2023, le tribunal de Toulouse a condamné Merck à indemniser une patiente pour des souffrances physiques et psychologiques.",
+   "s": [
+    5
+   ]
+  },
+  {
+   "t": "Les autorités sanitaires ont conclu que le changement n’avait pas causé de problèmes de santé graves.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2017-03",
+   "t": "La nouvelle formule arrive en pharmacie.",
+   "s": [
+    3
+   ]
+  },
+  {
+   "d": "2022-10",
+   "t": "Mise en examen de Merck.",
+   "s": [
+    3
+   ]
+  },
+  {
+   "d": "2022-12",
+   "t": "Mise en examen de l’Agence du médicament.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2025-04-04",
+   "t": "La justice administrative reconnaît une faute de l’État.",
+   "s": [
+    4
+   ]
+  },
+  {
+   "d": "2025-05",
+   "t": "La cour d’appel d’Aix-en-Provence confirme les mises en examen.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-merck-filiale-francaise",
+   "nom": "Merck, filiale française",
+   "role": "Fabricant du médicament.",
+   "etape": "mise en examen",
+   "type": "organisation"
+  },
+  {
+   "id": "siren-180036113",
+   "nom": "Agence nationale de sécurité du médicament",
+   "role": "Avait demandé le changement de formule.",
+   "etape": "mise en examen",
+   "type": "institution"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Agence du médicament",
+   "t": "Conteste toute tromperie et toute intention de nuire. Dit n’avoir jamais nié les difficultés des patients.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "de": "Merck",
+   "t": "Conteste sa mise en examen et a annoncé un pourvoi.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Le résultat des pourvois en cassation n’a pas été retrouvé.",
+  "Aucune date de procès n’était fixée en mai 2025.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "L’Agence du médicament se pourvoit en cassation",
+   "editeur": "Europe 1",
+   "url": "https://www.europe1.fr/node/755867",
+   "date": "2025-05-28",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  },
+  {
+   "n": 2,
+   "titre": "Communiqué Levothyrox",
+   "editeur": "Agence nationale de sécurité du médicament",
+   "url": "https://ansm.sante.fr/actualites/communique-levothyrox",
+   "date": "2025-05-28",
+   "primaire": true,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  },
+  {
+   "n": 3,
+   "titre": "Levothyrox : Merck en examen pour tromperie",
+   "editeur": "Que Choisir",
+   "url": "https://www.quechoisir.org/actualite-levothyrox-merck-en-examen-pour-tromperie-n103739",
+   "date": "2022-10-25",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  },
+  {
+   "n": 4,
+   "titre": "La justice rejette une indemnisation par l’État, malgré une faute avérée",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/sante/levothyrox/levothyrox-la-justice-rejette-une-indemnisation-par-l-etat-malgre-une-faute-averee_7170639.html",
+   "date": "2025-04-04",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  },
+  {
+   "n": 5,
+   "titre": "Merck condamné à indemniser une patiente",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/sante/levothyrox/levothyrox-le-laboratoire-merck-condamne-a-indemniser-une-patiente-pour-des-souffrances-corporelles-et-psychologiques-une-premiere-dans-cette-affaire_5958716.html",
+   "date": "2023-07-19",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  }
+ ]
+}

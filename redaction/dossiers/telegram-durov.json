@@ -1,0 +1,76 @@
+{
+ "verifie_le": "2026-12-25",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "titre": "Telegram : Pavel Durov mis en examen à Paris",
+ "domaine": "Numérique",
+ "date": "2024-08-28",
+ "accroche": "La justice reproche au patron de la messagerie de ne pas coopérer contre les trafics.",
+ "procedure": "Mise en examen ; suite non vérifiée",
+ "preuve": "Source primaire consultée",
+ "resume": [
+  {
+   "t": "Le fondateur de Telegram a été mis en examen le 28 août 2024, quelques jours après son arrestation en France. Il est présumé innocent.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Les juges lui reprochent notamment d’avoir laissé la messagerie servir à des trafics et à la diffusion d’images d’enfants, et de ne pas répondre aux demandes de la justice.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Ils visent aussi des services de chiffrement fournis sans déclaration.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2024-08-28",
+   "t": "Mise en examen.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-pavel-durov",
+   "nom": "Pavel Durov",
+   "role": "Fondateur et dirigeant de Telegram.",
+   "etape": "mise en examen",
+   "type": "personne"
+  },
+  {
+   "id": "nom-telegram",
+   "nom": "Telegram",
+   "role": "Messagerie utilisée partout dans le monde.",
+   "etape": "suite inconnue",
+   "type": "organisation"
+  }
+ ],
+ "reponses": [],
+ "limites": [
+  "La réponse de Pavel Durov n’est pas dans le document lu.",
+  "La suite de l’instruction depuis 2024 n’a pas été vérifiée.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Communiqué du 28 août 2024",
+   "editeur": "Parquet de Paris",
+   "url": "https://www.tribunal-de-paris.justice.fr/sites/default/files/2024-08/2024-08-28%20-%20CP%20TELEGRAM%20mise%20en%20examen.pdf",
+   "date": "2024-08-28",
+   "primaire": true,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  }
+ ]
+}

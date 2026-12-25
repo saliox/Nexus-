@@ -1,0 +1,89 @@
+{
+ "verifie_le": "2026-12-25",
+ "relu": false,
+ "titre": "Deliveroo condamné en première instance pour travail dissimulé",
+ "domaine": "Travail",
+ "date": "2022-04",
+ "accroche": "Les livreurs étaient déclarés indépendants alors qu’ils auraient dû être salariés.",
+ "procedure": "Condamnation en première instance ; l’entreprise a retiré son appel",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "Le tribunal de Paris a infligé à Deliveroo 375 000 € d’amende, le maximum prévu. L’entreprise a renoncé à son appel en mai 2024, quelques jours avant le second procès.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Entre 2015 et 2017, l’entreprise avait fait travailler des livreurs comme indépendants, au lieu de les salarier.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Deux anciens dirigeants ont été condamnés à un an de prison avec sursis et 30 000 € d’amende. Un troisième cadre a reçu une peine plus légère.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Selon l’avocat des livreurs, une autre procédure vise la période 2018 à 2021.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2022-04",
+   "t": "Jugement du tribunal de Paris.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2024-05-23",
+   "t": "Deliveroo annonce qu’il retire son appel.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "siren-810365817",
+   "nom": "Deliveroo France",
+   "role": "Condamnée pour travail dissimulé.",
+   "etape": "condamnation non définitive",
+   "type": "organisation"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Deliveroo",
+   "t": "Conteste le jugement, mais dit qu’il porte sur un modèle abandonné depuis.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Le parquet avait aussi fait appel. Nexus n’a pas vérifié s’il l’a maintenu : la condamnation n’est donc pas présentée comme définitive.",
+  "Une seule source a été lue. Les dirigeants ne sont pas nommés.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Deliveroo renonce à faire appel de sa condamnation",
+   "editeur": "Le Figaro avec AFP",
+   "url": "https://www.lefigaro.fr/flash-eco/deliveroo-renonce-a-faire-appel-de-sa-condamnation-pour-travail-dissimule-20240523",
+   "date": "2024-05-23",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  }
+ ]
+}

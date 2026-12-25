@@ -1,0 +1,76 @@
+{
+ "verifie_le": "2026-12-25",
+ "relu": false,
+ "titre": "Des clients du Crédit Mutuel Arkéa portent plainte après la chute de leurs placements",
+ "domaine": "Banque et finance",
+ "date": "2026-12-04",
+ "accroche": "Ils avaient investi à crédit dans l’immobilier et ont perdu jusqu’à 80 % de leur mise.",
+ "procedure": "Plainte déposée, aucun jugement",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "Une trentaine d’épargnants accusent la banque de les avoir trompés. Ils avaient acheté des parts de placements immobiliers, souvent avec un crédit accordé par la même banque.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Un couple dit avoir demandé un placement prudent. Il doit rembourser un crédit pendant vingt-cinq ans pour des parts qui ont perdu 80 % de leur valeur.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Les plaignants reprochent à la banque d’avoir vendu en 2019 sa participation dans la société de placement, avec 194 millions d’euros de gain, tout en continuant à proposer ces produits.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2026-12-04",
+   "t": "La plainte est rendue publique.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "siren-775577018",
+   "nom": "Crédit Mutuel Arkéa",
+   "role": "Banque visée par la plainte.",
+   "etape": "suite inconnue",
+   "type": "organisation"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Crédit Mutuel Arkéa et Praemia, ex-Primonial",
+   "t": "Expliquent les pertes par une crise brutale de l’immobilier de bureau, après la hausse des taux en 2023.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Une plainte ne prouve pas une faute.",
+  "Une seule source a été lue.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Une trentaine de clients portent plainte contre le Crédit Mutuel Arkéa",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/replay-radio/le-tour-de-la-question/on-nous-a-enfermes-dans-un-investissement-qui-ne-vaut-rien-une-trentaine-de-clients-portent-plainte-contre-le-credit-mutuel-arkea_8313774.html",
+   "date": "2026-12-04",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  }
+ ]
+}

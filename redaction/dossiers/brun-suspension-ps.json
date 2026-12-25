@@ -1,0 +1,113 @@
+{
+ "verifie_le": "2026-12-25",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "Parti socialiste"
+ ],
+ "titre": "Philippe Brun suspendu par le Parti socialiste : la justice refuse d’intervenir",
+ "domaine": "Vie politique",
+ "date": "2026-09-23",
+ "accroche": "Le député ne pouvait plus se présenter à la primaire de la gauche.",
+ "procedure": "Demande rejetée en urgence, confirmée en appel le même jour",
+ "preuve": "Source primaire consultée",
+ "resume": [
+  {
+   "t": "Le Parti socialiste a suspendu le député Philippe Brun, puis refusé sa candidature à la primaire pour 2027. Le tribunal de Paris, puis la cour d’appel, ont refusé de suspendre cette décision.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Les juges rappellent qu’un désaccord interne ne leur permet pas d’annuler en urgence la décision d’un parti.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Les statuts du parti autorisent une suspension provisoire en cas d’urgence, avant l’avis d’une commission. Le tribunal n’a pas vu de violation flagrante de ces règles.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Le parti invoquait un signalement interne. Le tribunal ne s’est pas prononcé sur les faits signalés : il a seulement vérifié la procédure.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2026-09-21",
+   "t": "Philippe Brun saisit le tribunal.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-09-23",
+   "t": "Rejet par le tribunal, puis par la cour d’appel.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA793624",
+   "nom": "Philippe Brun",
+   "role": "Député, suspendu de façon provisoire par son parti.",
+   "etape": "aucune procédure",
+   "type": "personne"
+  },
+  {
+   "id": "an-rattachement-parti-socialiste",
+   "nom": "Parti socialiste",
+   "role": "A pris la mesure de suspension.",
+   "etape": "autorité",
+   "type": "parti"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Philippe Brun",
+   "t": "Contestait la suspension et le rejet de sa candidature.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Le contenu du signalement n’est pas connu. Aucune poursuite n’est mentionnée dans les documents lus.",
+  "La décision de la commission interne du parti n’a pas été cherchée.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Communiqué sur le jugement en référé du 23 septembre 2026",
+   "editeur": "Tribunal judiciaire de Paris",
+   "url": "https://www.tribunal-de-paris.justice.fr/sites/default/files/2026-09/CP%2023.09.2026%20-%20R%C3%A9f%C3%A9r%C3%A9s.pdf",
+   "date": "2026-09-23",
+   "primaire": true,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  },
+  {
+   "n": 2,
+   "titre": "Communiqué sur l’arrêt du 23 septembre 2026",
+   "editeur": "Cour d’appel de Paris",
+   "url": "https://www.tribunal-de-paris.justice.fr/sites/default/files/2026-09/Communiqu%C3%A9%20de%20presse%20CA%20Paris%2023-09-2026%20r%C3%A9f%C3%A9r%C3%A9s.pdf",
+   "date": "2026-09-23",
+   "primaire": true,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  }
+ ]
+}

@@ -1,0 +1,123 @@
+{
+ "verifie_le": "2026-12-25",
+ "relu": false,
+ "titre": "Polluants éternels près de Lyon : près de 200 habitants attaquent Arkema et Daikin",
+ "domaine": "Environnement",
+ "date": "2026-02-01",
+ "accroche": "Ils demandent plus de 36 millions d’euros pour une pollution aux PFAS.",
+ "procedure": "Action civile engagée ; responsabilité non jugée",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "Près de 200 habitants du sud de Lyon poursuivent deux industriels de la chimie. Ils les croient responsables d’une forte pollution aux PFAS, des substances qui restent très longtemps dans la nature.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "En mars 2024, 300 militants étaient entrés dans l’usine Arkema de Pierre-Bénite pour dénoncer ses rejets dans le Rhône.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "t": "En juillet 2026, la préfecture a autorisé Daikin à utiliser un nouveau gaz de la famille des PFAS. Elle s’appuie sur une étude faite par l’industriel, qui juge l’effet sur la santé acceptable.",
+   "s": [
+    3
+   ]
+  },
+  {
+   "t": "Des associations et des habitants ont aussi attaqué l’État.",
+   "s": [
+    3
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2024-03-02",
+   "t": "Des militants entrent dans l’usine Arkema.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2026-02-01",
+   "t": "L’action des habitants est rendue publique.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-07-24",
+   "t": "La préfecture autorise un nouveau gaz chez Daikin.",
+   "s": [
+    3
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "siren-319632790",
+   "nom": "Arkema France",
+   "role": "Exploite une usine à Pierre-Bénite.",
+   "etape": "suite inconnue",
+   "type": "organisation"
+  },
+  {
+   "id": "siren-981629975",
+   "nom": "Daikin Chemical Europe",
+   "role": "Exploite une usine voisine.",
+   "etape": "suite inconnue",
+   "type": "organisation"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Daikin",
+   "t": "Assure que le nouveau produit n’augmentera pas ses rejets.",
+   "s": [
+    3
+   ]
+  }
+ ],
+ "limites": [
+  "Aucun juge ne s’est encore prononcé sur la responsabilité des deux entreprises.",
+  "La réponse d’Arkema ne figure pas dans les passages lus.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "À Lyon, une plainte de près de 200 citoyens contre deux industriels",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/environnement/pollution/pfas/pollution-des-sols-a-lyon-une-plainte-historique-de-pres-de-200-citoyens-contre-deux-industriels_7777910.html",
+   "date": "2026-02-01",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  },
+  {
+   "n": 2,
+   "titre": "Au sud de Lyon, le « scandale sanitaire » Arkema",
+   "editeur": "Politis",
+   "url": "https://www.politis.fr/articles/2024/03/polluants-eternels-pfas-perfluores-au-sud-de-lyon-le-scandale-sanitaire-arkema/",
+   "date": "2024-03-05",
+   "primaire": false,
+   "lecture": "lu en partie",
+   "consulte_le": "2026-12-25"
+  },
+  {
+   "n": 3,
+   "titre": "L’utilisation d’un nouveau PFAS suscite la colère",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/environnement/pollution/pfas/insuffisant-et-potentiellement-illegal-l-utilisation-d-un-nouveau-pfas-dans-la-vallee-de-la-chimie-pres-de-lyon-suscite-la-colere-des-habitants-et-d-associations-environnementales_8136734.html",
+   "date": "2026-08-06",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  }
+ ]
+}

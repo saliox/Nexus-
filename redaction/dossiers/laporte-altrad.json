@@ -1,0 +1,134 @@
+{
+ "verifie_le": "2026-12-25",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "UMP et Les Républicains"
+ ],
+ "titre": "Bernard Laporte et Mohed Altrad condamnés en première instance pour corruption",
+ "domaine": "Corruption et probité",
+ "date": "2022-12-13",
+ "accroche": "Un contrat d’image de 180 000 €, puis des décisions favorables au groupe Altrad dans le rugby.",
+ "procedure": "Condamnation en première instance, appel formé",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "L’ancien secrétaire d’État aux Sports présidait la Fédération française de rugby. Le tribunal de Paris l’a condamné à deux ans de prison avec sursis et 75 000 € d’amende. Il a fait appel et reste présumé innocent.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "En mars 2017, sa société a reçu 180 000 € du groupe Altrad pour un contrat d’image jamais exécuté.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Le tribunal y a vu un accord de corruption : le groupe a ensuite obtenu le premier contrat de sponsor sur le maillot du XV de France.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Mohed Altrad, patron du groupe et du club de Montpellier, a été condamné à 18 mois de prison avec sursis et 50 000 € d’amende.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Dans une autre affaire, une enquête fiscale visant Bernard Laporte a été classée sans suite en 2024 : aucune infraction n’a pu être établie.",
+   "s": [
+    3
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2017-03",
+   "t": "Signature du contrat d’image.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2022-12-13",
+   "t": "Jugement du tribunal de Paris.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2024-03-21",
+   "t": "L’enquête fiscale est classée sans suite.",
+   "s": [
+    3
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA388274",
+   "nom": "Bernard Laporte",
+   "role": "Ancien secrétaire d’État, président de la Fédération de rugby jusqu’en 2023.",
+   "etape": "condamnation non définitive",
+   "type": "personne"
+  },
+  {
+   "id": "nom-mohed-altrad",
+   "nom": "Mohed Altrad",
+   "role": "Patron du groupe Altrad.",
+   "etape": "condamnation non définitive",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Bernard Laporte",
+   "t": "A fait appel. Il dit avoir renoncé à l’argent du contrat.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "limites": [
+  "Le procès en appel, prévu en décembre 2025, a été reporté à septembre 2026 selon la presse. Nexus n’a pas retrouvé l’arrêt de la cour d’appel.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Bernard Laporte condamné à deux ans de prison avec sursis",
+   "editeur": "Europe 1",
+   "url": "https://www.europe1.fr/node/73507",
+   "date": "2022-12-13",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  },
+  {
+   "n": 2,
+   "titre": "L’appel du procès Altrad-Laporte",
+   "editeur": "RugbyPass",
+   "url": "https://www.rugbypass.com/fr/news/lappel-du-proces-altrad-laporte-aura-lieu-en-decembre-2025",
+   "date": "2025-03-11",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  },
+  {
+   "n": 3,
+   "titre": "L’enquête pour fraude fiscale visant Bernard Laporte classée sans suite",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/faits-divers/justice-proces/info-franceinfo-soupcons-de-fraude-fiscale-visant-bernard-laporte-l-enquete-classee-sans-suite_6505703.html",
+   "date": "2024-04-24",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  }
+ ]
+}

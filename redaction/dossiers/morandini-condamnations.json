@@ -1,0 +1,107 @@
+{
+ "verifie_le": "2026-12-25",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "titre": "Jean-Marc Morandini, animateur de CNews, condamné définitivement",
+ "domaine": "Vie politique",
+ "date": "2026-01-14",
+ "accroche": "Des messages sexuels envoyés à des adolescents, et un second dossier de harcèlement sexuel.",
+ "procedure": "Condamnation définitive ; seconde condamnation en appel, pourvoi formé",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "La Cour de cassation a confirmé le 14 janvier 2026 la condamnation de l’animateur pour corruption de mineurs. Il avait envoyé des demandes sexuelles à trois adolescents entre 2009 et 2016.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "La peine est de deux ans de prison avec sursis et 20 000 € d’amende, avec l’interdiction définitive de travailler au contact de mineurs.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Dans un autre dossier, la cour d’appel de Paris l’a condamné en janvier 2025 à dix-huit mois de prison avec sursis pour harcèlement sexuel sur un jeune comédien, et à une amende pour travail dissimulé.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "t": "Son pourvoi dans ce second dossier n’avait pas encore été examiné en janvier 2026.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2025-01-27",
+   "t": "Condamnation en appel pour harcèlement sexuel.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2025-03-21",
+   "t": "Condamnation en appel pour corruption de mineurs.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-01-14",
+   "t": "La Cour de cassation confirme cette seconde condamnation.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-jean-marc-morandini",
+   "nom": "Jean-Marc Morandini",
+   "role": "Animateur de télévision sur CNews.",
+   "etape": "condamnation définitive",
+   "type": "personne"
+  },
+  {
+   "id": "media-cnews",
+   "nom": "CNews",
+   "role": "Chaîne qui l’emploie, non poursuivie.",
+   "etape": "aucune procédure",
+   "type": "media"
+  }
+ ],
+ "reponses": [],
+ "limites": [
+  "Les victimes ne sont pas nommées.",
+  "La réponse de l’animateur ne figure pas dans les passages lus.",
+  "La suite du second pourvoi n’a pas été vérifiée.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Jean-Marc Morandini définitivement condamné",
+   "editeur": "Le Club des juristes",
+   "url": "https://www.leclubdesjuristes.com/en-bref/jean-marc-morandini-definitivement-condamne-pour-corruption-de-mineurs-13678/",
+   "date": "2026-01-14",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  },
+  {
+   "n": 2,
+   "titre": "Jean-Marc Morandini condamné en appel pour harcèlement sexuel",
+   "editeur": "Le Figaro avec AFP",
+   "url": "https://www.lefigaro.fr/faits-divers/jean-marc-morandini-condamne-en-appel-a-18-mois-de-prison-avec-sursis-pour-harcelement-sexuel-20250127",
+   "date": "2025-01-27",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  }
+ ]
+}

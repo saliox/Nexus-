@@ -1,0 +1,135 @@
+{
+ "verifie_le": "2026-12-25",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "MoDem et UDF"
+ ],
+ "titre": "Bétharram : deux mises en examen après des dizaines d’années de violences",
+ "domaine": "Services publics",
+ "date": "2026-02-06",
+ "accroche": "D’anciens élèves d’un établissement catholique du Béarn dénoncent des violences physiques et sexuelles.",
+ "procedure": "Enquête en cours, deux personnes mises en examen ; signalements visant François Bayrou classés sans suite",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "Près de 250 plaintes visent Notre-Dame-de-Bétharram, dans les Pyrénées-Atlantiques. Beaucoup de faits sont trop anciens pour être jugés. Deux personnes ont été mises en examen : un ancien surveillant, puis un religieux en février 2026.",
+   "s": [
+    1,
+    3
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Le religieux est poursuivi pour viol par personne ayant autorité. La plainte porte sur des faits du début des années 1990, encore jugeables. Il les conteste et a été placé sous contrôle judiciaire.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "D’autres personnes ont été mises en cause. Plusieurs sont mortes, et d’autres faits sont prescrits.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Deux députés de La France insoumise avaient signalé François Bayrou, alors Premier ministre, à la Cour de justice de la République. Ils l’accusaient de n’avoir rien dénoncé.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "t": "Le procureur général près la Cour de cassation a classé ces signalements. Selon lui, aucune infraction relevant de cette cour ne peut être retenue contre François Bayrou.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2025-02-21",
+   "t": "Mise en examen d’un ancien surveillant.",
+   "s": [
+    3
+   ]
+  },
+  {
+   "d": "2025-03-03",
+   "t": "Classement des signalements visant François Bayrou.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2026-02-06",
+   "t": "Le parquet de Pau annonce une seconde mise en examen.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA410",
+   "nom": "François Bayrou",
+   "role": "Visé par deux signalements, classés sans suite.",
+   "etape": "classement sans suite",
+   "type": "personne"
+  },
+  {
+   "id": "an-PA720892",
+   "nom": "Mathilde Panot",
+   "role": "Auteure d’un des signalements.",
+   "etape": "partie plaignante",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Le religieux mis en examen",
+   "t": "Conteste les faits.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Les personnes mises en examen ne sont pas nommées : elles ne sont pas des personnalités publiques et sont présumées innocentes.",
+  "Le rapport de la commission indépendante, publié en juin 2026, n’a pas été lu.",
+  "L’article du Temps n’a pas été lu en entier.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Affaire Bétharram : une seconde mise en examen pour viol",
+   "editeur": "Le Club des juristes",
+   "url": "https://www.leclubdesjuristes.com/en-bref/affaire-betharram-une-seconde-mise-en-examen-pour-viol-14160/",
+   "date": "2026-02-06",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  },
+  {
+   "n": 2,
+   "titre": "Deux signalements visant François Bayrou classés sans suite",
+   "editeur": "Le Club des juristes",
+   "url": "https://www.leclubdesjuristes.com/en-bref/affaire-betharram-deux-signalements-a-la-cour-de-justice-de-la-republique-visant-francois-bayrou-classes-sans-suite-9583/",
+   "date": "2025-03-03",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-25"
+  },
+  {
+   "n": 3,
+   "titre": "La justice française met en examen un deuxième homme pour viol",
+   "editeur": "Le Temps",
+   "url": "https://www.letemps.ch/monde/affaire-betharram-la-justice-francaise-met-en-examen-un-deuxieme-homme-pour-viol",
+   "date": "2026-02-06",
+   "primaire": false,
+   "lecture": "lu en partie",
+   "consulte_le": "2026-12-25"
+  }
+ ]
+}

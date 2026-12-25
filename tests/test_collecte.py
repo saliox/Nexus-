@@ -828,6 +828,7 @@ class Deuxieme(unittest.TestCase):
         for c, attendu in (("Il est mis fin, à compter du 2 juin 2020, aux fonctions de M. Paul FICTIF, chef de cabinet, appelé à d'autres fonctions. Mme Zoé FICTIVE est nommée, à compter du 3 juin 2020, conseillère presse au cabinet du ministre, en remplacement de M. Jean AUTRE.", [[-1, 'Paul Fictif', 'chef de cabinet'], [1, 'Zoé Fictive', 'conseillère presse']]),
                            ("Sont nommés au cabinet du ministre : Directeur du cabinet : M. Paul FICTIF. Conseillère technique : Mme Zoé DE LA FICTIVE.", [[1, 'Paul Fictif', 'Directeur du cabinet'], [1, 'Zoé De La Fictive', 'Conseillère technique']]),
                            ("Il est mis fin aux fonctions de conseillère parlementaire exercées au cabinet du ministre par Mme Zoé FICTIVE.", [[-1, 'Zoé Fictive', 'conseillère parlementaire']])): self.assertEqual(M.cabinet('Arrêté portant cessation de fonctions et nomination au cabinet', c), attendu)
+        self.assertEqual(M.decret('', 'Mme Zoé FICTIVE est renouvelée dans cet emploi pour une durée de deux ans.'), [])  # le poste n'est pas dit
         with tempfile.TemporaryDirectory() as t:  # ce qui est publié suffit à tout reprendre
             t = pathlib.Path(t); M.publier({'C': C, 'D': D, 'lu': '20261220-010000'}, lambda k, v: ((t / k).parent.mkdir(exist_ok=True), (t / k).write_text(json.dumps(v)))); X = M.relire(t); self.assertEqual((X['C'], X['D'], X['lu']), (C, D, '20261220-010000'))
 

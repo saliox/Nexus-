@@ -6,25 +6,30 @@
  "date": "2025-05-28",
  "accroche": "Le changement de formule d’un médicament de la thyroïde, en 2017, a entraîné plus de 30 000 signalements.",
  "procedure": "Mises en examen confirmées en appel, pourvois en cassation annoncés ; fabricant condamné au civil",
- "preuve": "Source primaire consultée",
+ "preuve": "Recoupé par des sources indépendantes",
  "resume": [
   {
    "t": "En 2017, la formule du Levothyrox a changé sans que les patients soient bien informés. Plus de 30 000 personnes ont signalé des effets indésirables. Merck et l’Agence du médicament sont mis en examen pour tromperie, ce qu’ils contestent.",
    "s": [
-    1,
-    2
+    1
    ]
   }
  ],
  "faits": [
   {
-   "t": "L’Agence avait elle-même demandé le changement, pour rendre le médicament plus stable. Ni les médecins ni les pharmaciens n’avaient été invités à alerter leurs patients.",
+   "t": "L’Agence avait elle-même demandé le changement. Ni les médecins ni les pharmaciens n’avaient été invités à alerter leurs patients.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "t": "En avril 2025, la cour administrative d’appel de Paris a jugé que l’État avait commis une faute en informant mal les patients. Elle a pourtant refusé de les indemniser pour leur anxiété.",
    "s": [
     3
    ]
   },
   {
-   "t": "En avril 2025, la cour administrative d’appel de Paris a jugé que l’État avait commis une faute en informant mal les patients. Elle a pourtant refusé de les indemniser pour leur anxiété.",
+   "t": "En juin 2020, Merck avait déjà été condamné à verser 1 000 € à chacun des 3 300 plaignants, faute de les avoir informés.",
    "s": [
     4
    ]
@@ -32,7 +37,7 @@
   {
    "t": "En juillet 2023, le tribunal de Toulouse a condamné Merck à indemniser une patiente pour des souffrances physiques et psychologiques.",
    "s": [
-    5
+    4
    ]
   },
   {
@@ -47,14 +52,14 @@
    "d": "2017-03",
    "t": "La nouvelle formule arrive en pharmacie.",
    "s": [
-    3
+    2
    ]
   },
   {
    "d": "2022-10",
    "t": "Mise en examen de Merck.",
    "s": [
-    3
+    2
    ]
   },
   {
@@ -68,7 +73,7 @@
    "d": "2025-04-04",
    "t": "La justice administrative reconnaît une faute de l’État.",
    "s": [
-    4
+    3
    ]
   },
   {
@@ -81,8 +86,8 @@
  ],
  "acteurs": [
   {
-   "id": "nom-merck-filiale-francaise",
-   "nom": "Merck, filiale française",
+   "id": "nom-merck-laboratoire",
+   "nom": "Merck (laboratoire)",
    "role": "Fabricant du médicament.",
    "etape": "mise en examen",
    "type": "organisation"
@@ -114,6 +119,7 @@
  "limites": [
   "Le résultat des pourvois en cassation n’a pas été retrouvé.",
   "Aucune date de procès n’était fixée en mai 2025.",
+  "Les articles disent « Merck » sans préciser la société du groupe.",
   "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
  ],
  "sources": [
@@ -129,16 +135,6 @@
   },
   {
    "n": 2,
-   "titre": "Communiqué Levothyrox",
-   "editeur": "Agence nationale de sécurité du médicament",
-   "url": "https://ansm.sante.fr/actualites/communique-levothyrox",
-   "date": "2025-05-28",
-   "primaire": true,
-   "lecture": "lu en entier",
-   "consulte_le": "2026-12-25"
-  },
-  {
-   "n": 3,
    "titre": "Levothyrox : Merck en examen pour tromperie",
    "editeur": "Que Choisir",
    "url": "https://www.quechoisir.org/actualite-levothyrox-merck-en-examen-pour-tromperie-n103739",
@@ -148,7 +144,7 @@
    "consulte_le": "2026-12-25"
   },
   {
-   "n": 4,
+   "n": 3,
    "titre": "La justice rejette une indemnisation par l’État, malgré une faute avérée",
    "editeur": "franceinfo",
    "url": "https://www.franceinfo.fr/sante/levothyrox/levothyrox-la-justice-rejette-une-indemnisation-par-l-etat-malgre-une-faute-averee_7170639.html",
@@ -158,13 +154,13 @@
    "consulte_le": "2026-12-25"
   },
   {
-   "n": 5,
+   "n": 4,
    "titre": "Merck condamné à indemniser une patiente",
    "editeur": "franceinfo",
    "url": "https://www.franceinfo.fr/sante/levothyrox/levothyrox-le-laboratoire-merck-condamne-a-indemniser-une-patiente-pour-des-souffrances-corporelles-et-psychologiques-une-premiere-dans-cette-affaire_5958716.html",
    "date": "2023-07-19",
    "primaire": false,
-   "lecture": "lu en entier",
+   "lecture": "lu en partie",
    "consulte_le": "2026-12-25"
   }
  ]

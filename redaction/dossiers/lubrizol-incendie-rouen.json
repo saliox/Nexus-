@@ -75,7 +75,7 @@
  ],
  "acteurs": [
   {
-   "id": "nom-lubrizol-france",
+   "id": "siren-542070958",
    "nom": "Lubrizol France",
    "role": "Exploite l’usine.",
    "etape": "mise en examen",
@@ -121,7 +121,7 @@
    "url": "https://questions.assemblee-nationale.fr/q17/17-19494QE.htm",
    "date": "2026-10",
    "primaire": true,
-   "lecture": "lu en entier",
+   "lecture": "lu en partie",
    "consulte_le": "2026-12-25"
   },
   {
@@ -141,7 +141,7 @@
    "url": "https://www.tendanceouest.com/actualite-386290-rouen-lubrizol-l-etat-doit-indemniser-un-agriculteur.html",
    "date": "2021-08-09",
    "primaire": false,
-   "lecture": "lu en entier",
+   "lecture": "lu en partie",
    "consulte_le": "2026-12-25"
   }
  ]

@@ -77,14 +77,16 @@
  "reponses": [
   {
    "de": "Philippe Brun",
-   "t": "Contestait la suspension et le rejet de sa candidature.",
+   "t": "Contestait la suspension et le rejet de sa candidature. Il soutenait que le bureau du parti avait été trompé. La cour n’a pas retenu cet argument.",
    "s": [
-    1
+    1,
+    2
    ]
   }
  ],
  "limites": [
-  "Le contenu du signalement n’est pas connu. Aucune poursuite n’est mentionnée dans les documents lus.",
+  "Le communiqué de la cour décrit les faits signalés. Nexus ne les reprend pas : aucun juge ne les a encore examinés. Philippe Brun est présumé innocent.",
+  "Aucune poursuite n’est mentionnée dans les documents lus.",
   "La décision de la commission interne du parti n’a pas été cherchée.",
   "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
  ],

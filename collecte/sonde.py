@@ -66,7 +66,7 @@ def wiki(page, motif, n=5, large=900):
     return out[:n]
 
 
-U = {'olive': 'https://www.franceinfo.fr/politique/le-depute-karl-olive-condamne-a-huit-mois-de-prison-avec-sursis-pour-prise-illegale-d-interets_6904985.html', 'olive2': 'https://www.humanite.fr/politique/macronie/le-depute-karl-olive-condamne-pour-prise-illegale-dinterets', 'falco3': 'https://france3-regions.franceinfo.fr/provence-alpes-cote-d-azur/var/toulon/detournements-de-fonds-publics-15-mois-de-prison-avec-sursis-et-trois-ans-d-ineligibilite-requis-contre-hubert-falco-ex-maire-de-toulon-3468785.html', 'falco4': 'https://france3-regions.franceinfo.fr/provence-alpes-cote-d-azur/var/toulon/l-ancien-maire-de-toulon-hubert-falco-de-nouveau-renvoye-devant-la-justice-pour-detournements-de-fonds-publics-3446508.html', 'foulon2': 'https://www.franceinfo.fr/elections/le-maire-d-arcachon-regrette-d-avoir-insulte-son-adversaire-ecologiste-mais-denonce-un-coup-monte_7877249.html', 'dalon': 'https://www.20minutes.fr/lille/1480787-20141114-ps-calais-gerard-dalongeville-condamne-jette-eponge', 'baupin': 'https://www.franceinfo.fr/politique/affaire/affaire-denis-baupin/denis-baupin-perd-son-proces-en-diffamation-contre-les-medias-et-ses-accusatrices_3406011.html', 'bardella_co': 'https://www.franceinfo.fr/politique/jordan-bardella/propos-antisemites-attribues-a-jordan-bardella-il-ne-peut-pas-plaider-l-erreur-de-jeunesse-martele-le-co-auteur-de-l-enquete-de-mediapart_8301168.html', 'bardella_pl': 'https://www.franceinfo.fr/politique/jordan-bardella/le-president-du-rassemblement-national-jordan-bardella-porte-plainte-pour-faux-et-usage-de-faux-apres-les-accusations-d-antisemitisme-portees-par-mediapart_8279252.html', 'ferrand': 'https://www.franceinfo.fr/faits-divers/le-maire-du-barcares-dans-les-pyrenees-orientales-mis-en-examen-notamment-pour-corruption-et-favoritisme-bientot-libere-sous-caution_6870944.html'}
+U = {'aub_app': 'https://www.franceinfo.fr/faits-divers/effondrement-d-immeubles-a-marseille/effondrements-de-la-rue-d-aubagne-le-parquet-de-marseille-fait-appel-vers-un-nouveau-proces-pour-15-des-16-prevenus_7391008.html', 'aub_jug': 'https://www.franceinfo.fr/faits-divers/effondrement-d-immeubles-a-marseille/proces-de-la-rue-d-aubagne-prison-ferme-pour-trois-proprietaires_7362750.html', 'aub_req': 'https://www.franceinfo.fr/faits-divers/effondrement-d-immeubles-a-marseille/proces-des-effondrements-de-la-rue-d-aubagne-trois-ans-de-prison-ferme-requis-contre-un-ex-adjoint-du-maire-de-marseille_6951083.html', 'arc': 'https://lcp.fr/actualites/insultes-menaces-et-camera-discrete-le-derapage-filme-du-maire-d-arcachon-une-enquete', 'faux': 'https://www.franceinfo.fr/politique/jordan-bardella/ecrits-antisemites-attribues-a-jordan-bardella-le-parquet-de-paris-ouvre-une-enquete-pour-faux-et-usage-de-faux-apres-une-plainte-du-president-du-rn_8310981.html', 'bard': 'https://www.franceinfo.fr/politique/jordan-bardella/propos-antisemites-attribues-a-jordan-bardella/jordan-bardella-continue-de-contester-formellement-les-accusations-de-mediapart-sur-des-ecrits-antisemites-et-assure-n-avoir-jamais-doute-de-sa-strategie-de-defense_8307975.html'}
 
 
 def art(h):
@@ -83,23 +83,6 @@ def art(h):
 @essai
 def textes():
     with ThreadPoolExecutor(6) as x: return dict(zip(U, x.map(art, U.values())))
-
-
-
-R = {'fd': 'https://www.franceinfo.fr/politique/jordan-bardella/', 'aub': 'https://www.franceinfo.fr/faits-divers/effondrement-d-immeubles-a-marseille/', 'mun': 'https://www.franceinfo.fr/elections/municipales/', 'arc': 'https://www.franceinfo.fr/nouvelle-aquitaine/gironde/arcachon/', 'just2': 'https://www.franceinfo.fr/societe/affaire/', 'j3': 'https://www.franceinfo.fr/societe/justice/2.html', 'j4': 'https://www.franceinfo.fr/societe/justice/3.html', 'j5': 'https://www.franceinfo.fr/societe/affaire/2.html', 'police': 'https://www.franceinfo.fr/faits-divers/police/violences-policieres/', 'ent': 'https://www.franceinfo.fr/economie/entreprises/2.html'}
-
-
-@essai
-def listes():
-    def f(h):
-        try: t = texte(telecharger(h, essais=1, delai=40))
-        except Exception as e: return repr(e)[:60]
-        o, vu = [], set()
-        for u, x in re.findall(r'(?s)<a\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>', t):
-            x = propre(html.unescape(re.sub('<[^>]+>', ' ', x)))[:170]
-            if len(x) > 34 and u not in vu and re.search(r'condamn|relax|enqu|class|garde|examen|proc|plainte|Mediapart|messages', x): vu.add(u); o.append([u, x])
-        return o[:40]
-    return {k: f(h) for k, h in R.items()}
 
 
 def lancer(g):

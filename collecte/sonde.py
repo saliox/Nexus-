@@ -63,28 +63,47 @@ def dgc(q, n=5, r=4):
 
 @essai
 def jeux():
-    Q2 = {'apl': 'accessibilité potentielle localisée médecins généralistes', 'sae': 'statistique annuelle des établissements de santé lits maternité', 'prison': 'établissements pénitentiaires densité carcérale statistiques', 'gaspar': 'GASPAR catastrophe naturelle communes', 'irep': 'registre des émissions polluantes installations', 'taxe': 'fiscalité locale des particuliers taux communes', 'agfpn': 'fonds paritaire dialogue social organisations syndicales', 'audience': 'audience syndicale représentativité résultats', 'cabinets': 'cabinets ministériels effectifs rémunérations', 'armes': "exportations d'armement", 'elections': 'données des élections agrégées', 'eurasile': "demandes d'asile titres de séjour statistiques annuelles", 'tam': "aides d'État bénéficiaires transparence", 'fr2030': 'France 2030 lauréats projets', 'relance': 'France Relance bénéficiaires industrie', 'pac': 'bénéficiaires aides PAC', 'acpr': 'sanctions ACPR', 'anj': 'autorité nationale des jeux', 'asn': 'événements significatifs installations nucléaires', 'urgences': 'fermeture services urgences', 'dons': 'dons partis politiques', 'bnvd': 'ventes de pesticides département', 'sncf': 'régularité mensuelle TGV', 'lieux': 'France services liste', 'pompiers': 'interventions des services incendie', 'justice': 'délais de traitement des affaires tribunaux'}
-    with ThreadPoolExecutor(6) as x: return dict(zip(Q2, x.map(lambda q: tenter({'x': lambda: dgc(q)})['x'], Q2.values())))
+    Q2 = ['accessibilité médecins', 'médecins généralistes communes', 'maternités', 'prisons', 'établissements pénitentiaires', 'personnes détenues', 'catastrophes naturelles', 'GASPAR', 'émissions polluantes', 'taxe foncière taux', 'fiscalité locale particuliers', 'représentativité syndicale', 'cabinets ministériels', 'asile', 'titres de séjour', "aides d'Etat", 'France 2030', 'plan de relance', 'jeux argent opérateurs', 'nucléaire', 'urgences', 'magistrats', 'justice délais', 'dépenses communication gouvernement', 'publicité', 'logements vacants', 'passoires DPE communes', 'autoroutes', 'participations État', 'salaires fonction publique', 'hauts fonctionnaires', 'rémunération dirigeants', 'logement ministres', 'véhicules', 'gens du voyage', 'SDF hébergement', 'expulsions locatives', 'surendettement', 'pauvreté communes', 'RSA', 'fraude fiscale', 'fraude sociale', 'contrôle fiscal', 'amendes', 'radars', 'vidéoprotection', 'police municipale effectifs', 'armes']
+    with ThreadPoolExecutor(6) as x: return dict(zip(Q2, x.map(lambda q: tenter({'x': lambda: dgc(q, 5, 2)})['x'], Q2)))
 
 
 @essai
-def directs():
+def drees():
+    B = 'https://data.drees.solidarites-sante.gouv.fr/api/explore/v2.1/catalog/datasets?limit=12&where='
+    return tenter({q: (lambda q=q: [[d['dataset_id'], d['metas']['default']['title'][:90], (d['metas']['default'].get('modified') or '')[:10]] for d in j(B + Q('search("%s")' % q))['results']]) for q in ['accessibilité potentielle', 'urgences', 'maternité', 'lits', 'médecins', 'hospitalière']})
+
+
+@essai
+def elec():
+    d = j('https://www.data.gouv.fr/api/1/datasets/6481e741d4cf002ec0efec9d/'); return [[r['title'], r['format'], (r.get('filesize') or 0) // 1000000, r['url'], (r.get('description') or '')[:300]] for r in d['resources']]
+
+
+@essai
+def eurostat():
+    def e(code, q): 
+        x = j('https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/%s?format=JSON&lang=FR&%s' % (code, q)); return [x['label'][:90], x['size'], x['id'], {k: list(v['category']['label'].items())[:6] for k, v in x['dimension'].items()}, list(x['value'].items())[:4]]
+    return tenter({k: (lambda c=c, q=q: e(c, q)) for k, (c, q) in {'asile': ('migr_asyappctza', 'geo=FR&lastTimePeriod=3'), 'sejour': ('migr_resfirst', 'geo=FR&citizen=TOTAL&duration=TOTAL&lastTimePeriod=3'), 'immi': ('migr_imm8', 'geo=FR&sex=T&age=TOTAL&lastTimePeriod=2'), 'homicide': ('crim_off_cat', 'geo=FR&iccs=ICCS0101&lastTimePeriod=3'), 'prison': ('crim_pris_cap', 'geo=FR&lastTimePeriod=3'), 'juges': ('crim_just_job', 'geo=FR&lastTimePeriod=2'), 'medecins': ('hlth_rs_prs2', 'geo=FR&lastTimePeriod=2'), 'lits': ('hlth_rs_bds1', 'geo=FR&lastTimePeriod=2'), 'gini': ('ilc_di12', 'geo=FR&lastTimePeriod=2'), 'pauvrete': ('ilc_li02', 'geo=FR&sex=T&age=TOTAL&lastTimePeriod=2'), 'femmes': ('earn_gr_gpgr2', 'geo=FR&lastTimePeriod=2'), 'elec': ('nrg_pc_204', 'geo=FR&lastTimePeriod=2')}.items()})
+
+
+@essai
+def divers():
     def t(u, n=600):
         b = telecharger(u, essais=1, delai=60); return len(b), texte(b[:n * 3])[:n]
     return tenter({
-        'jorf': lambda: re.findall(r'href="([^"]+)"[^\n]*?(\d+[KMG]|\s\d+)\s*\n', texte(telecharger('https://echanges.dila.gouv.fr/OPENDATA/JORF/', delai=60)))[-6:],
-        'drees': lambda: t('https://data.drees.solidarites-sante.gouv.fr/api/explore/v2.1/catalog/datasets?limit=60&select=dataset_id,metas', 200),
-        'dreesl': lambda: [[d['dataset_id'], d['metas']['default']['title'][:90]] for d in j('https://data.drees.solidarites-sante.gouv.fr/api/explore/v2.1/catalog/datasets?limit=100')['results']],
-        'georisques': lambda: t('https://www.georisques.gouv.fr/api/v1/gaspar/catnat?code_insee=61006&page=1&page_size=3'),
-        'georisques2': lambda: t('https://georisques.gouv.fr/api/v1/installations_classees?code_insee=61006&page=1&page_size=2'),
-        'agfpn': lambda: liens('https://www.agfpn.fr/', 'rapport|publi|compte|subvention'),
-        'acpr': lambda: liens('https://acpr.banque-france.fr/fr/sanctions', 'sanction|décision|commission'),
-        'cc_membres': lambda: lu('https://www.conseil-constitutionnel.fr/les-membres/tous-les-membres')[:1500],
-        'cc_membres2': lambda: lu('https://www.conseil-constitutionnel.fr/les-membres')[:1500],
-        'ape': lambda: liens('https://www.economie.gouv.fr/agence-participations-etat', 'participation|rapport|portefeuille'),
-        'an_ind': lambda: liens('https://www.assemblee-nationale.fr/dyn/synthese/fonctionnement-assemblee-nationale', 'indemnit|budget|statut|moyens'),
-        'eurostat': lambda: t('https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/migr_asyappctza?format=JSON&geo=FR&geo=DE&citizen=TOTAL&sex=T&age=TOTAL&asyl_app=FRST&applicant=FRST&sinceTimePeriod=2015', 700),
-    })
+        'justice_det': lambda: liens('https://www.justice.gouv.fr/documentation/etudes-et-statistiques', 'détenu|pénitent|écrou'),
+        'justice_det2': lambda: liens('https://www.justice.gouv.fr/documentation/etudes-et-statistiques/mesure-incarceration', 'incarc|écrou|détenu'),
+        'acpr': lambda: liens('https://acpr.banque-france.fr/fr/reglementation/recueil-de-jurisprudence', 'décision|sanction|procédure'),
+        'acpr2': lambda: liens('https://acpr.banque-france.fr/', 'sanction'),
+        'anj': lambda: liens('https://anj.fr/', 'sanction'),
+        'asnr': lambda: liens('https://www.asnr.fr/controle/installations-nucleaires', 'événement|incident|inspection|centrale'),
+        'armes': lambda: liens('https://www.defense.gouv.fr/dga/actualites', 'export'),
+        'cc_anciens': lambda: liens('https://www.conseil-constitutionnel.fr/les-membres', 'membres|président|nommé|depuis'),
+        'cc_liste': lambda: liens('https://www.conseil-constitutionnel.fr/le-conseil-constitutionnel/les-membres', 'membres|président|nommé|depuis'),
+        'indem': lambda: lu('https://www.assemblee-nationale.fr/dyn/synthese/deputes-groupes-parlementaires/la-situation-materielle-du-depute')[:5000],
+        'indem_s': lambda: liens('https://www.senat.fr/connaitre-le-senat/role-et-fonctionnement.html', 'indemnit|budget|situation'),
+        'elus_ind': lambda: liens('https://www.collectivites-locales.gouv.fr/collectivites-locales-elus/regime-indemnitaire-des-elus', 'indemn|barème|montant'),
+        'telepac': lambda: t('https://www1.telepac.agriculture.gouv.fr/telepac/tbp/feader/afficher.action', 300),
+        'tam': lambda: t('https://webgate.ec.europa.eu/competition/transparency/public/search/home', 300)})
 
 def lancer(g):
     t = time.time()

@@ -57,33 +57,34 @@ def liens(h, motif):
     except Exception as e: return repr(e)[:100]
     L = [[u, propre(html.unescape(re.sub('<[^>]+>', ' ', x)))[:140]] for u, x in re.findall(r'(?s)<a\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>', t)]
     return [x for x in L if re.search(motif, x[0] + ' ' + x[1], re.I) and len(x[1]) > 25][:7]
-def wiki(page, motif, n=5, large=900):
-    """Paragraphes d'un article qui parlent de l'affaire, avec les adresses citées : sert seulement à trouver les sources à lire."""
-    x = j('https://fr.wikipedia.org/w/api.php?action=parse&prop=wikitext&redirects=1&format=json&page=' + Q(page)); t = x['parse']['wikitext']['*']; out = []
-    for p in t.split('\n'):
-        if re.search(motif, p, re.I) and len(p) > 80:
-            u = re.findall(r'(?:url|lire en ligne)\s*=\s*(https?://[^\s|}\]]+)', p) + re.findall(r'\[(https?://[^\s\]]+)', p); s = re.sub(r'<ref[^>]*/>|<ref.*?</ref>', '', p); s = re.sub(r'\{\{[^{}]*\}\}', '', s); out.append([propre(re.sub(r"\[\[(?:[^|\]]*\|)?([^\]]*)\]\]|'''?", r'\1', s))[:large], u[:6]])
-    return out[:n]
-
-
-U = {'aub_app': 'https://www.franceinfo.fr/faits-divers/effondrement-d-immeubles-a-marseille/effondrements-de-la-rue-d-aubagne-le-parquet-de-marseille-fait-appel-vers-un-nouveau-proces-pour-15-des-16-prevenus_7391008.html', 'aub_jug': 'https://www.franceinfo.fr/faits-divers/effondrement-d-immeubles-a-marseille/proces-de-la-rue-d-aubagne-prison-ferme-pour-trois-proprietaires_7362750.html', 'aub_req': 'https://www.franceinfo.fr/faits-divers/effondrement-d-immeubles-a-marseille/proces-des-effondrements-de-la-rue-d-aubagne-trois-ans-de-prison-ferme-requis-contre-un-ex-adjoint-du-maire-de-marseille_6951083.html', 'arc': 'https://lcp.fr/actualites/insultes-menaces-et-camera-discrete-le-derapage-filme-du-maire-d-arcachon-une-enquete', 'faux': 'https://www.franceinfo.fr/politique/jordan-bardella/ecrits-antisemites-attribues-a-jordan-bardella-le-parquet-de-paris-ouvre-une-enquete-pour-faux-et-usage-de-faux-apres-une-plainte-du-president-du-rn_8310981.html', 'bard': 'https://www.franceinfo.fr/politique/jordan-bardella/propos-antisemites-attribues-a-jordan-bardella/jordan-bardella-continue-de-contester-formellement-les-accusations-de-mediapart-sur-des-ecrits-antisemites-et-assure-n-avoir-jamais-doute-de-sa-strategie-de-defense_8307975.html'}
-
-
-def art(h):
-    try:
-        b = telecharger(h, essais=1, delai=60)
-        if b[:4] == b'%PDF' or b'%PDF' in b[:20]: return lu(h)
-        if b[:2] == b'\x1f\x8b': b = gzip.decompress(b)
-        t = re.sub(r'(?s)<(script|style|nav|footer|aside|svg)\b.*?</\1>', ' ', texte(b)); i = t.find('<h1'); t = t[max(i, 0):]; x = ' | '.join(x for x in (propre(html.unescape(re.sub('<[^>]+>', ' ', x))) for x in re.findall(r'(?s)<(?:p|h1|h2|li|time)\b[^>]*>(.*?)</(?:p|h1|h2|li|time)>', t)) if len(x) > 9)
-        d = re.search(r'"datePublished"\s*:\s*"([^"]+)', texte(b)); return (d.group(1) if d else '?') + ' ' + (x[:4600] if 'conseil-etat' not in h else x[-7000:])
-    except Exception as e: return repr(e)[:120]
-
+def dgc(q, n=5, r=4):
+    return [[d[0][:90], d[1], d[2], d[3], [[x[0][:45], x[1], x[2], x[3]] for x in d[4][:r]]] for d in dg(q, n)]
 
 
 @essai
-def textes():
-    with ThreadPoolExecutor(6) as x: return dict(zip(U, x.map(art, U.values())))
+def jeux():
+    Q2 = {'apl': 'accessibilité potentielle localisée médecins généralistes', 'sae': 'statistique annuelle des établissements de santé lits maternité', 'prison': 'établissements pénitentiaires densité carcérale statistiques', 'gaspar': 'GASPAR catastrophe naturelle communes', 'irep': 'registre des émissions polluantes installations', 'taxe': 'fiscalité locale des particuliers taux communes', 'agfpn': 'fonds paritaire dialogue social organisations syndicales', 'audience': 'audience syndicale représentativité résultats', 'cabinets': 'cabinets ministériels effectifs rémunérations', 'armes': "exportations d'armement", 'elections': 'données des élections agrégées', 'eurasile': "demandes d'asile titres de séjour statistiques annuelles", 'tam': "aides d'État bénéficiaires transparence", 'fr2030': 'France 2030 lauréats projets', 'relance': 'France Relance bénéficiaires industrie', 'pac': 'bénéficiaires aides PAC', 'acpr': 'sanctions ACPR', 'anj': 'autorité nationale des jeux', 'asn': 'événements significatifs installations nucléaires', 'urgences': 'fermeture services urgences', 'dons': 'dons partis politiques', 'bnvd': 'ventes de pesticides département', 'sncf': 'régularité mensuelle TGV', 'lieux': 'France services liste', 'pompiers': 'interventions des services incendie', 'justice': 'délais de traitement des affaires tribunaux'}
+    with ThreadPoolExecutor(6) as x: return dict(zip(Q2, x.map(lambda q: tenter({'x': lambda: dgc(q)})['x'], Q2.values())))
 
+
+@essai
+def directs():
+    def t(u, n=600):
+        b = telecharger(u, essais=1, delai=60); return len(b), texte(b[:n * 3])[:n]
+    return tenter({
+        'jorf': lambda: re.findall(r'href="([^"]+)"[^\n]*?(\d+[KMG]|\s\d+)\s*\n', texte(telecharger('https://echanges.dila.gouv.fr/OPENDATA/JORF/', delai=60)))[-6:],
+        'drees': lambda: t('https://data.drees.solidarites-sante.gouv.fr/api/explore/v2.1/catalog/datasets?limit=60&select=dataset_id,metas', 200),
+        'dreesl': lambda: [[d['dataset_id'], d['metas']['default']['title'][:90]] for d in j('https://data.drees.solidarites-sante.gouv.fr/api/explore/v2.1/catalog/datasets?limit=100')['results']],
+        'georisques': lambda: t('https://www.georisques.gouv.fr/api/v1/gaspar/catnat?code_insee=61006&page=1&page_size=3'),
+        'georisques2': lambda: t('https://georisques.gouv.fr/api/v1/installations_classees?code_insee=61006&page=1&page_size=2'),
+        'agfpn': lambda: liens('https://www.agfpn.fr/', 'rapport|publi|compte|subvention'),
+        'acpr': lambda: liens('https://acpr.banque-france.fr/fr/sanctions', 'sanction|décision|commission'),
+        'cc_membres': lambda: lu('https://www.conseil-constitutionnel.fr/les-membres/tous-les-membres')[:1500],
+        'cc_membres2': lambda: lu('https://www.conseil-constitutionnel.fr/les-membres')[:1500],
+        'ape': lambda: liens('https://www.economie.gouv.fr/agence-participations-etat', 'participation|rapport|portefeuille'),
+        'an_ind': lambda: liens('https://www.assemblee-nationale.fr/dyn/synthese/fonctionnement-assemblee-nationale', 'indemnit|budget|statut|moyens'),
+        'eurostat': lambda: t('https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/migr_asyappctza?format=JSON&geo=FR&geo=DE&citizen=TOTAL&sex=T&age=TOTAL&asyl_app=FRST&applicant=FRST&sinceTimePeriod=2015', 700),
+    })
 
 def lancer(g):
     t = time.time()

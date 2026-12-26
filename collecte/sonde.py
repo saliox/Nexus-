@@ -88,24 +88,10 @@ def csvt(u, n=1500, lu_=9000):
 
 
 
-def mod(n):
-    import importlib, sys
-    sys.path.insert(0, 'collecte'); return importlib.import_module(n)
-
-
-
 @essai
-def lieux():
-    import sys; sys.path.insert(0, 'collecte')
-    from tableur import Classeur
-    w = Classeur(telecharger('https://www.justice.gouv.fr/sites/default/files/2026-11/statistique_etablissements_personnes_ecrouees_01112026.xlsx', delai=90)); return {n: [[str(c)[:26] for c in l[:7]] for l in w.lignes(n)] for n in ('Tab20', 'Tab23') if n in w.noms()}
-
-
-@essai
-def gros():
-    def un(n, f):
-        d = time.time(); r = mod(n).collecter(None); return [r.notes, round(time.time() - d), f(r)]
-    return tenter({'route': lambda: un('route', lambda r: [r.annexes['cache']['T'], r.annexes['cache']['C'].get('14258'), r.annexes['cache']['C'].get('61006')]), 'onu': lambda: un('onu', lambda r: [{k: v for k, v in r.annexes['cache'].items() if k not in ('L',)}, [t for t in r.annexes['cache']['L'] if t[4] in 'NA' and t[0] >= '2022'][:230]])})
+def verif():
+    U = ['https://www.brut.media/fr/articles/municipales-la-victoire-du-rn-a-montargis-annulee-par-la-justice', 'https://www.politis.fr/articles/2026/09/le-rn-defait-a-montargis/', 'https://www.maire-info.com/article.php?id=31129', 'https://info.fr/tag/doxing/', 'https://disclose.ngo/fr/article/travail-force-en-chine-decathlon-reconnait-ses-defaillances-en-toute-discretion', 'https://disclose.ngo/fr/article/decathlon-profite-du-travail-force-des-ouighours-en-chine', 'https://disclose.ngo/fr/article/decathlon-la-fabrique-des-forcats-du-textile-au-bangladesh', 'https://disclose.ngo/fr/article/pfas-dans-lagriculture-ces-usines-qui-epandent-leurs-dechets-toxiques-dans-les-champs', 'https://disclose.ngo/fr/article/des-lycees-francais-envoient-leurs-eleves-aider-larmee-en-israel', 'https://disclose.ngo/fr/article/arcelormittal-le-charbon-qui-arrive-a-dunkerque-provoque-des-ravages-au-mozambique', 'https://www.franceinfo.fr/elections/municipales/le-conseil-d-etat-annule-l-election-municipale-de-vars-dans-les-hautes-alpes-a-cause-d-un-deepfake_8318343.html']
+    return tenter({u: (lambda u=u: art(u, 14000)) for u in U})
 
 
 def lancer(g):
@@ -119,4 +105,4 @@ def lancer(g):
 with ThreadPoolExecutor(7) as x: list(x.map(lancer, P))
 open('sonde.json', 'w').write('{}'); print(json.dumps(S, ensure_ascii=False, indent=1, default=str))
 #
-# envoi 108 1798268955
+# envoi 109 1798269047

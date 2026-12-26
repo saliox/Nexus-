@@ -27,7 +27,7 @@ def lieux(w):
         zone = next((re.sub(r'^Champ\s*:\s*', '', l[0]) for l in L[:i] if l and l[0].startswith('Champ')), '')
         for l in L[i + 1:]:
             if len(l) <= d or not l[0] or nombre(l[d]) is None or nombre(l[p]) is None: continue
-            if l[0].lower().startswith('total'): continue
+            if l[0].lower().startswith(('total', 'direction')) or l[1].lower().startswith('total'): continue
             e = E.setdefault(l[0], {'zone': zone, 'Q': {}}); q = e['Q'].setdefault(l[1], [0, 0]); q[0] += nombre(l[p]); q[1] += nombre(l[d]); tot[0] += nombre(l[p]); tot[1] += nombre(l[d])
     return E, tot
 

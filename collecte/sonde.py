@@ -81,55 +81,64 @@ def art(h, n=6500):
     except Exception as e: return repr(e)[:120]
 
 
-@essai
-def textes_():
-    U = ['https://www.publicsenat.fr/actualites/politique/soumission-chimique-lancien-senateur-joel-guerriau-condamne-a-4-ans-de-prison-va-faire-appel', 'https://www.actu-juridique.fr/penal/la-version-ubuesque-de-lex-senateur-j-guerriau-ecartee-4-ans-de-prison-dont-18-mois-ferme/', 'https://www.dhnet.be/dernieres-depeches/2026/11/24/mort-de-nahel-la-justice-confirme-en-appel-le-renvoi-du-policier-pour-meurtre-BGLS2WMQK5FZXIWQDTEYIPHZKY/', 'https://www.infosyvelines.fr/articles/poissy-policier-qui-tue-olivio-gomes-condamne-huit-ans', 'https://www.cours-appel.justice.fr/sites/default/files/2026-03/20260305_CP_Affaire_NAHEL.pdf', 'https://www.publicsenat.fr/actualites/politique/soiree-macron-a-las-vegas-fin-des-investigations-vers-une-mise-hors-de-cause-de', 'https://www.sudradio.fr/societe/lavocat-juan-branco-accuse-de-viols-obtient-un-non-lieu']
-    return tenter({u: (lambda u=u: art(u, 5000)) for u in U})
+FI = 'https://www.franceinfo.fr/recherche/?request=%s'
+def cherche(q, cle, base=FI):
+    time.sleep(1.2)
+    try: t = texte(telecharger(base % Q(q), essais=2, delai=40))
+    except Exception as e: return repr(e)[:80]
+    o = {}
+    for h, x in re.findall(r'(?s)<a\b[^>]*href="([^"#]+)"[^>]*>(.*?)</a>', t):
+        x = propre(html.unescape(re.sub('<[^>]+>', ' ', x)))
+        if len(x) > 25 and re.search(cle, x, re.I): o[h] = x[:200]
+    return [[x, h] for h, x in o.items()][:10]
 
 
 @essai
-def cherche():
-    B = {'franceinfo': 'https://www.franceinfo.fr/recherche/?request=%s', '20min': 'https://www.20minutes.fr/search?q=%s', 'senat': 'https://www.publicsenat.fr/recherche?recherche=%s', 'e1': 'https://www.europe1.fr/recherche?q=%s', 'aj': 'https://www.actu-juridique.fr/?s=%s', 'cdj': 'https://www.leclubdesjuristes.com/?s=%s', 'gf': 'https://www.lagazettefrance.fr/recherche?q=%s', 'lcp': 'https://lcp.fr/recherche?search=%s', 'dalloz': 'https://www.dalloz-actualite.fr/search?keys=%s', 'moniteur': 'https://www.maire-info.com/recherche?q=%s'}
-    N = {'Griset': 'Alain Griset', 'Lagarde': 'Jean-Christophe Lagarde', 'nicaud': 'Muriel Pénicaud', 'Abad': 'Damien Abad', 'Olive': 'Karl Olive', 'Dussopt': 'Olivier Dussopt', 'Laporte': 'Bernard Laporte', 'Avia': 'Laetitia Avia', 'Cambad': 'Jean-Christophe Cambadélis', 'Elimas': 'Nathalie Elimas', 'Lansade': 'Marc-Etienne Lansade', 'Jacobelli': 'Laurent Jacobelli', 'Schiappa': 'fonds Marianne', 'Ciotti': 'Eric Ciotti enquête', 'Bechter': 'Jean-Pierre Bechter', 'Benbassa': 'Esther Benbassa', 'Moudenc': 'Jean-Luc Moudenc', 'Durov': 'Pavel Durov', 'Foulon': 'Yves Foulon', 'Bridey': 'Jean-Jacques Bridey', 'Mélenchon': 'Lachaud Bompard condamnation perquisition'}
+def suites():
+    Qs = [('Ciotti port de Nice cartes enquête', 'ciotti'), ('Pavel Durov', 'durov'), ('Cédric Chouviat', 'chouviat'), ('Théo Luhaka', 'th[ée]o'), ('Zineb Redouane', 'redouane'), ('Adama Traoré', 'traor'), ('Steve Maia Caniço', 'steve'), ('Olivio Gomes', 'gomes'), ('Nahel policier assises', 'nahel'), ('Valeurs actuelles rachat', 'valeurs actuelles'), ('Challenges LVMH rachat', 'challenges'), ("L'Opinion LVMH", 'opinion'), ('Paris Match LVMH', 'paris match'), ('Le Parisien vente Bolloré', 'parisien'), ('Marianne vente Kretinsky', 'marianne'), ('BFM CMA CGM', 'cma'), ('Alexis Kohler non-lieu', 'kohler'), ('Lactalis salmonelle Craon', 'lactalis|craon'), ('Eric Piolle fête des Tuiles', 'piolle'), ('Prisma Media vente', 'prisma'), ('M6 vente groupe', 'm6'), ('Europe 1 Lagardère Bolloré propriétaire', 'europe 1|lagard'), ('La Provence CMA CGM', 'provence')]
+    return {q: cherche(q, c) for q, c in Qs}
+
+
+@essai
+def pages_():
+    U = ['https://www.franceinfo.fr/politique/les-republicains/la-metropole-de-nice-dirigee-par-eric-ciotti-a-ete-perquisitionnee_6909293.html', 'https://xn--avote-xra.fr/medias', 'https://presidentielle-france.fr/medias/', 'https://lucideinfo.fr/proprietaires', 'https://www.vie-publique.fr/eclairage/18662-notre-dame-des-landes-la-fin-du-projet-daeroport', 'https://www.lagazettefrance.fr/article/eric-ciotti-entendu-dans-une-enquete-sur-des-soupcons-de-fichage', 'https://www.lagazettefrance.fr/article/le-fondateur-de-telegram-pavel-durov-a-quitte-temporairement-la-france-pour-dubai', 'https://www.lagazettefrance.fr/article/le-fondateur-de-telegram-pavel-durov-a-reconnu-devant-les-juges-la-gravite-des-faits-reproches-a-la-messagerie']
+    return tenter({u: (lambda u=u: art(u, 9000)) for u in U})
+
+
+@essai
+def liens_medias():
+    o = {}
+    for u in ('https://xn--avote-xra.fr/medias', 'https://presidentielle-france.fr/medias/', 'https://lucideinfo.fr/proprietaires'):
+        try:
+            t = texte(telecharger(u, essais=1, delai=60)); o[u] = [[propre(html.unescape(re.sub('<[^>]+>', ' ', x)))[:120], h] for h, x in re.findall(r'(?s)<a\b[^>]*href="(https?://[^"]+)"[^>]*>(.*?)</a>', t)][:200]
+        except Exception as e: o[u] = repr(e)[:100]
+    return o
+
+
+@essai
+def durov_ciotti():
+    o = {}
+    for q, c in (('Ciotti port de Nice cartes enquête', '6909293|2988506'), ('Pavel Durov', '7324476|7020596')):
+        t = texte(telecharger(FI % Q(q), delai=40))
+        for h in dict.fromkeys(re.findall(r'href="([^"#]+)"', t)):
+            if re.search(c, h): h = h if h.startswith('http') else 'https://www.franceinfo.fr' + h; o[h] = art(h, 3500)
+    return o
+
+
+@essai
+def acheteurs():
     R = {}
-    def un(b):
-        o = {}
-        for nom, q in N.items():
-            u = B[b] % Q(q)
-            if not permis(u): return {'robots': 'refus'}
-            try:
-                t = texte(telecharger(u, essais=1, delai=40)); L = []
-                for h, x in re.findall(r'(?s)<a\b[^>]*href="([^"#]+)"[^>]*>(.*?)</a>', t):
-                    x = propre(html.unescape(re.sub('<[^>]+>', ' ', x)))
-                    if len(x) > 25 and nom.lower() in x.lower() and re.search(r'condamn|relax|appel|cassation|juge|proc[èe]s|non-lieu|justice|class|examen|enqu', x, re.I): L.append([x[:170], h[-110:]])
-                o[nom] = L[:9]
-            except Exception as e: o[nom] = repr(e)[:70]
-            time.sleep(1)
-        return o
-    with ThreadPoolExecutor(8) as p: R = dict(zip(B, p.map(un, B)))
+    for s in ['010000000', '010203040', '111111111', '130001902', '130005978', '130005986', '130013725', '130014103', '130014111', '130014152', '130015340', '130015357', '130015373', '130015381', '130015399', '130015407', '130015423', '130015431', '130015480', '130016405', '130016421', '130016512', '130016918', '130023450', '150000222', '150000255', '150000263', '150000289', '150000792', '150000800', '150000818', '150001055', '150001063', '150001360', '150001618', '151000023', '151000031', '152000428', '152000469', '153000039', '154000053', '157000084', '157000308', '180014045', '200041309', '213303159', '219500016', '617227202', '635900034', '645520164', 'nullnull', 'nullnull2']:
+        time.sleep(.25)
+        try: x = j('https://recherche-entreprises.api.gouv.fr/search?q=%s&page=1&per_page=1' % s)['results']; R[s] = x[0].get('nom_complet') if x and x[0]['siren'] == s else None
+        except Exception as e: R[s] = repr(e)[:60]
     return R
 
 
 @essai
-def liens_():
-    import controle as C
+def annexe_po():
     from pathlib import Path
-    ou = {}
-    for nom, d in C.documents():
-        for u in C.adresses(d): ou.setdefault(u, []).append(nom)
-    H = {}
-    for u in ou: H.setdefault(u.split('/')[2], []).append(u)
-    def hote(L):
-        o = []
-        for u in L:
-            try:
-                with C.urlopen(C.Request(u, headers=C.UA), timeout=25) as r: r.read(1); f = r.geturl(); s = 'déplacé' if u.rstrip('/').count('/') > 2 and f.rstrip('/').count('/') <= 2 else 'ok'
-            except C.HTTPError as e: s = e.code
-            except Exception as e: s = type(e).__name__
-            o.append([s, u]); time.sleep(.5)
-        return o
-    with ThreadPoolExecutor(40) as p: T = [x for L in p.map(hote, H.values()) for x in L]
-    return {'n': len(T), 'bilan': Counter(str(s) for s, u in T).most_common(), 'pb': [[s, u, ou[u][:2]] for s, u in T if s in (404, 410, 'déplacé')]}
+    d = json.loads((Path(__file__).resolve().parents[1] / 'redaction' / 'referendums.json').read_text()); u = d['sources']['po']['url']; return [u, art(u, 9000)]
 
 
 def lancer(g):
@@ -143,4 +152,4 @@ def lancer(g):
 with ThreadPoolExecutor(7) as x: list(x.map(lancer, P))
 open('sonde.json', 'w').write('{}'); print(json.dumps(S, ensure_ascii=False, indent=1, default=str))
 #
-# envoi 112 1798291964
+# envoi 113 1798292270

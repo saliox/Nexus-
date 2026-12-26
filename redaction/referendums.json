@@ -57,14 +57,6 @@
    "lecture": "entier",
    "consulte_le": "2026-12-24"
   },
-  "wref": {
-   "titre": "Référendum en France, liste depuis 1793",
-   "editeur": "Wikipédia",
-   "url": "https://fr.wikipedia.org/wiki/R%C3%A9f%C3%A9rendum_en_France",
-   "nature": "media",
-   "lecture": "extrait",
-   "consulte_le": "2026-12-24"
-  },
   "an46": {
    "titre": "1945-1946, référendums pour une nouvelle Constitution",
    "editeur": "Assemblée nationale",
@@ -169,26 +161,10 @@
    "lecture": "entier",
    "consulte_le": "2026-12-24"
   },
-  "wloc": {
-   "titre": "Résultats des consultations et référendums locaux",
-   "editeur": "Wikipédia",
-   "url": "https://fr.wikipedia.org/wiki/R%C3%A9sultats_des_consultations_et_r%C3%A9f%C3%A9rendums_locaux_en_France",
-   "nature": "media",
-   "lecture": "extrait",
-   "consulte_le": "2026-12-24"
-  },
   "f24": {
    "titre": "Notre-Dame-des-Landes : le « oui » s’impose",
    "editeur": "France 24",
    "url": "https://www.france24.com/fr/20160626-notre-dame-landes-environnement-referendum-aeroport-resultats-ayrault-valls",
-   "nature": "media",
-   "lecture": "extrait",
-   "consulte_le": "2026-12-24"
-  },
-  "wndl": {
-   "titre": "Projet d’aéroport du Grand Ouest",
-   "editeur": "Wikipédia",
-   "url": "https://fr.wikipedia.org/wiki/Projet_d%27a%C3%A9roport_du_Grand_Ouest",
    "nature": "media",
    "lecture": "extrait",
    "consulte_le": "2026-12-24"
@@ -224,6 +200,14 @@
    "nature": "officiel",
    "lecture": "entier",
    "consulte_le": "2026-12-24"
+  },
+  "ndl": {
+   "titre": "Abandon de l’aéroport : les annonces d’Édouard Philippe sur Notre-Dame-des-Landes",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/politique/gouvernement-d-edouard-philippe/abandon-de-l-aeroport-evacuation-de-la-zad-ce-qu-il-faut-retenir-des-annonces-d-edouard-philippe-sur-notre-dame-des-landes_2566121.html",
+   "nature": "media",
+   "lecture": "extrait",
+   "consulte_le": "2026-12-26"
   }
  },
  "nationaux": [
@@ -481,8 +465,7 @@
    67.6,
    [
     "po",
-    "an46",
-    "wref"
+    "an46"
    ]
   ],
   [
@@ -491,8 +474,7 @@
    47.2,
    79.6,
    [
-    "po",
-    "wref"
+    "po"
    ]
   ],
   [
@@ -502,8 +484,7 @@
    79.1,
    [
     "po",
-    "an46",
-    "wref"
+    "an46"
    ]
   ],
   [
@@ -513,8 +494,7 @@
    79.1,
    [
     "po",
-    "an46",
-    "wref"
+    "an46"
    ]
   ],
   [
@@ -523,8 +503,7 @@
    82.4,
    83.5,
    [
-    "po",
-    "wref"
+    "po"
    ]
   ],
   [
@@ -533,8 +512,7 @@
    96.9,
    79.7,
    [
-    "po",
-    "wref"
+    "po"
    ]
   ],
   [
@@ -543,8 +521,7 @@
    92.1,
    79.7,
    [
-    "po",
-    "wref"
+    "po"
    ]
   ],
   [
@@ -553,8 +530,7 @@
    99.7,
    18.8,
    [
-    "po",
-    "wref"
+    "po"
    ]
   ],
   [
@@ -563,8 +539,7 @@
    99.9,
    43.3,
    [
-    "po",
-    "wref"
+    "po"
    ]
   ],
   [
@@ -573,8 +548,7 @@
    99.7,
    51.2,
    [
-    "po",
-    "wref"
+    "po"
    ]
   ],
   [
@@ -583,8 +557,7 @@
    99.9,
    43.1,
    [
-    "po",
-    "wref"
+    "po"
    ]
   ],
   [
@@ -593,8 +566,7 @@
    95.6,
    13.7,
    [
-    "po",
-    "wref"
+    "po"
    ]
   ],
   [
@@ -603,8 +575,7 @@
    63.8,
    3.8,
    [
-    "po",
-    "wref"
+    "po"
    ]
   ],
   [
@@ -613,8 +584,7 @@
    99.3,
    26.7,
    [
-    "po",
-    "wref"
+    "po"
    ]
   ]
  ],
@@ -663,7 +633,7 @@
    "Le gouvernement abandonne quand même le projet le 17 janvier 2018.",
    [
     "f24",
-    "wndl"
+    "ndl"
    ]
   ],
   [
@@ -674,8 +644,7 @@
    35.9576,
    "Le projet est rejeté : il fallait l’accord des deux départements, et le Haut-Rhin a voté non à 55,7 %.",
    [
-    "als",
-    "wloc"
+    "als"
    ]
   ],
   [

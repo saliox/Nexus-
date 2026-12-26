@@ -663,6 +663,16 @@
      ]
     },
     {
+     "d": "2026-11-24",
+     "nom": "Adolescent tué à Nanterre en juin 2023",
+     "issue": "Un policier renvoyé aux assises, pourvoi annoncé",
+     "t": "La cour d’appel de Versailles retient le meurtre. En mars, elle avait choisi une qualification moins lourde, annulée ensuite par la Cour de cassation. L’avocat du policier soutient que le tir était légitime. Le second policier a obtenu un non-lieu.",
+     "s": [
+      39,
+      40
+     ]
+    },
+    {
      "d": "2026-11-20",
      "nom": "Producteur de musique frappé à Paris en 2020",
      "issue": "Trois policiers condamnés définitivement",
@@ -681,6 +691,16 @@
      ]
     },
     {
+     "d": "2026-11-18",
+     "nom": "Automobiliste tué à Poissy en octobre 2020",
+     "issue": "Un policier condamné en appel, pourvoi formé",
+     "t": "Huit ans de réclusion pour meurtre, contre dix en première instance, et interdiction définitive d’être policier. Il dit avoir agi en légitime défense. Le jury a jugé l’usage de l’arme non nécessaire.",
+     "s": [
+      41,
+      42
+     ]
+    },
+    {
      "d": "2026-11-03",
      "nom": "Deux frères mineurs frappés à Paris en 2019",
      "issue": "Un policier condamné en première instance",
@@ -690,12 +710,67 @@
      ]
     },
     {
+     "d": "2026-10-26",
+     "nom": "Livreur mort après son interpellation à Paris en janvier 2020",
+     "issue": "Procès de trois policiers reporté à juin 2027",
+     "t": "Ils sont poursuivis pour homicide involontaire. La famille demande que l’affaire soit jugée comme des violences volontaires. Le tribunal a estimé qu’il fallait trois jours d’audience au lieu de deux après-midi.",
+     "s": [
+      43
+     ]
+    },
+    {
      "d": "2026-03-17",
      "nom": "Restaurant parisien évacué pendant les « gilets jaunes »",
      "issue": "Neuf policiers condamnés en première instance",
      "t": "Le 1er décembre 2018, des manifestants pacifiques réfugiés dans un restaurant ont été frappés. Le tribunal a écarté la légitime défense et l’ordre reçu. Peines de 6 à 24 mois de prison avec sursis, sans interdiction de porter une arme. Un appel éventuel n’a pas été vérifié.",
      "s": [
       33
+     ]
+    },
+    {
+     "d": "2026-02",
+     "nom": "Homme mort à la gendarmerie de Persan en juillet 2016",
+     "issue": "Non-lieu définitif pour les gendarmes",
+     "t": "Les juges, la cour d’appel puis la Cour de cassation ont écarté un procès. La Cour européenne des droits de l’homme va examiner la façon dont l’enquête a été menée, pas la culpabilité des gendarmes.",
+     "s": [
+      44
+     ]
+    },
+    {
+     "d": "2024-11-28",
+     "nom": "Femme de 80 ans morte à Marseille en décembre 2018",
+     "issue": "Un CRS mis en examen, suite non connue",
+     "t": "Elle avait reçu une grenade lacrymogène à sa fenêtre pendant une manifestation. Le policier est mis en examen pour homicide involontaire depuis septembre 2024. Une expertise de 2020 avait conclu à un tir dans les règles. Une contre-expertise indépendante l’a contredite.",
+     "s": [
+      49
+     ]
+    },
+    {
+     "d": "2024-09-20",
+     "nom": "Jeune homme noyé à Nantes pendant la Fête de la musique 2019",
+     "issue": "Commissaire relaxé, décision définitive",
+     "t": "Le tribunal de Rennes a reconnu un lien entre l’action de la police et la chute dans la Loire, mais aucune faute caractérisée du commissaire. Le parquet n’a pas fait appel.",
+     "s": [
+      45,
+      46
+     ]
+    },
+    {
+     "d": "2024-01-19",
+     "nom": "Homme grièvement blessé à Aulnay-sous-Bois en février 2017",
+     "issue": "Trois policiers condamnés par la cour d’assises",
+     "t": "Trois à douze mois de prison avec sursis pour violences volontaires, avec interdiction d’exercer sur la voie publique pendant deux à cinq ans. Un appel éventuel n’a pas été vérifié.",
+     "s": [
+      47
+     ]
+    },
+    {
+     "d": "2023-11-15",
+     "nom": "Homme interpellé en bord de Seine en avril 2020",
+     "issue": "Six policiers relaxés en appel des faits de violence",
+     "t": "Ils avaient été condamnés en première instance, jusqu’à un an de prison. La cour d’appel de Paris les a relaxés des violences et a confirmé la condamnation de l’un d’eux pour injure raciste. L’avocat du plaignant a annoncé un pourvoi en cassation.",
+     "s": [
+      48
      ]
     }
    ]
@@ -1271,6 +1346,116 @@
    "date": "2026-12-10",
    "nature": "media",
    "lecture": "lu en entier",
+   "consulte_le": "2026-12-26"
+  },
+  {
+   "n": 39,
+   "titre": "La cour d’appel de Versailles confirme le renvoi du policier devant les assises pour meurtre",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/faits-divers/adolescent-tue-par-un-policier-a-nanterre/mort-de-nahel-merzouk-en-2023-la-cour-d-appel-de-versailles-confirme-le-renvoi-du-policier-devant-les-assises-pour-meurtre_8295785.html",
+   "date": "2026-11-24",
+   "nature": "media",
+   "lecture": "lu en partie",
+   "consulte_le": "2026-12-26"
+  },
+  {
+   "n": 40,
+   "titre": "Communiqué du 5 mars 2026 sur l’affaire de Nanterre",
+   "editeur": "Cour d’appel de Versailles",
+   "url": "https://www.cours-appel.justice.fr/sites/default/files/2026-03/20260305_CP_Affaire_NAHEL.pdf",
+   "date": "2026-03-05",
+   "nature": "justice",
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-26"
+  },
+  {
+   "n": 41,
+   "titre": "Un policier condamné en appel à huit ans de prison pour un meurtre commis à Poissy en 2020",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/faits-divers/police/violences-policieres/un-policier-condamne-en-appel-a-huit-ans-de-prison-pour-le-meurtre-d-olivio-gomes-en-2020_8288852.html",
+   "date": "2026-11-18",
+   "nature": "media",
+   "lecture": "lu en partie",
+   "consulte_le": "2026-12-26"
+  },
+  {
+   "n": 42,
+   "titre": "Le policier condamné en appel se pourvoit en cassation",
+   "editeur": "France 3 Paris Île-de-France",
+   "url": "https://france3-regions.franceinfo.fr/paris-ile-de-france/yvelines/tres-difficile-pour-la-famille-le-policier-condamne-en-appel-pour-le-meurtre-d-olivio-gomes-se-pourvoit-en-cassation-3460583.html",
+   "date": "2026-12-04",
+   "nature": "media",
+   "lecture": "lu en partie",
+   "consulte_le": "2026-12-26"
+  },
+  {
+   "n": 43,
+   "titre": "Le procès de trois policiers jugés pour la mort d’un livreur renvoyé à juin 2027",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/faits-divers/justice-proces/le-proces-de-trois-policiers-juges-pour-la-mort-de-cedric-chouviat-renvoye-au-mois-de-juin-2027_8254462.html",
+   "date": "2026-10-26",
+   "nature": "media",
+   "lecture": "lu en partie",
+   "consulte_le": "2026-12-26"
+  },
+  {
+   "n": 44,
+   "titre": "Mort à la gendarmerie de Persan : la Cour européenne des droits de l’homme va examiner le dossier",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/faits-divers/adama-traore/dix-ans-apres-la-mort-d-adama-traore-la-cour-europeenne-des-droits-de-l-homme-va-reexaminer-le-dossier_8341478.html",
+   "date": "2026-12-23",
+   "nature": "media",
+   "lecture": "lu en partie",
+   "consulte_le": "2026-12-26"
+  },
+  {
+   "n": 45,
+   "titre": "Nantes : pas de procès en appel après la relaxe du commissaire",
+   "editeur": "France 3 Pays de la Loire",
+   "url": "https://france3-regions.francetvinfo.fr/pays-de-la-loire/loire-atlantique/nantes/mort-de-steve-a-nantes-il-n-y-aura-pas-de-proces-en-appel-3038060.html",
+   "date": "2024-09-26",
+   "nature": "media",
+   "lecture": "lu en partie",
+   "consulte_le": "2026-12-26"
+  },
+  {
+   "n": 46,
+   "titre": "Nantes : ce que le tribunal a jugé sur la noyade de 2019",
+   "editeur": "France 3 Bretagne",
+   "url": "https://france3-regions.francetvinfo.fr/bretagne/ille-et-vilaine/rennes/mort-de-steve-maia-canico-la-question-n-est-pas-celle-de-la-responsabilite-mais-de-la-culpabilite-analyse-l-avocate-de-la-famille-3035474.html",
+   "date": "2024-09-20",
+   "nature": "media",
+   "lecture": "lu en partie",
+   "consulte_le": "2026-12-26"
+  },
+  {
+   "n": 47,
+   "titre": "Aulnay-sous-Bois : trois policiers condamnés à des peines avec sursis",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/faits-divers/arrestation-violente-a-aulnay-sous-bois/affaire-theo-luhaka-les-trois-policiers-condamnes-a-des-peines-de-trois-a-douze-mois-de-prison-avec-sursis-pour-la-violente-interpellation-du-jeune-homme_6313650.html",
+   "date": "2024-01-19",
+   "nature": "media",
+   "lecture": "lu en partie",
+   "consulte_le": "2026-12-26"
+  },
+  {
+   "n": 48,
+   "titre": "Des policiers relaxés de faits de violence lors d’une interpellation",
+   "editeur": "France 3 Paris Île-de-France",
+   "url": "https://france3-regions.francetvinfo.fr/paris-ile-de-france/hauts-de-seine/violences-policieres-un-bicot-comme-ca-ca-nage-pas-des-policiers-relaxes-de-faits-de-violence-lors-d-une-interpellation-2873423.html",
+   "date": "2023-11-15",
+   "nature": "media",
+   "lecture": "lu en partie",
+   "consulte_le": "2026-12-26"
+  },
+  {
+   "n": 49,
+   "titre": "Marseille : le CRS auteur du tir de grenade mis en examen",
+   "editeur": "France 3 Provence",
+   "url": "https://france3-regions.francetvinfo.fr/provence-alpes-cote-d-azur/bouches-du-rhone/marseille/mort-de-zineb-redouane-le-crs-auteur-du-tir-de-grenade-lacrymogene-mis-en-examen-pour-homicide-involontaire-3067927.html",
+   "date": "2024-11-28",
+   "nature": "media",
+   "lecture": "lu en partie",
    "consulte_le": "2026-12-26"
   }
  ]

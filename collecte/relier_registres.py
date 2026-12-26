@@ -140,5 +140,5 @@ def medias_possedes(F, R):
             for y in aval[x]:
                 if F[y]['t'] == 'media': M.add(y)
                 if y not in vus and p < 5: vus.add(y); file.append((y, p + 1))
-        out[id] = sorted(([m, F[m]['n']] for m in M), key=lambda m: norm(m[1]))
+        out[id] = sorted(([m, F[m]['n'] + (' (arrêté)' if '(disparu)' in (F[m].get('s') or '') else '')] for m in M), key=lambda m: norm(m[1]))
     return out

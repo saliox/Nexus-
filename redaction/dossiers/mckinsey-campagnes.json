@@ -1,5 +1,5 @@
 {
- "verifie_le": "2026-12-24",
+ "verifie_le": "2026-12-26",
  "relu": false,
  "accord_editeur": "2026-12-23",
  "formations": [
@@ -45,19 +45,14 @@
    "t": "L’enquête préliminaire vise McKinsey pour blanchiment aggravé de fraude fiscale. La somme saisie représente 96 % du préjudice évalué par le parquet.",
    "s": [
     2,
-    3
+    3,
+    4
    ]
   },
   {
    "t": "Tout part d’un rapport du Sénat de mars 2022 : les contrats entre l’État et des cabinets de conseil avaient plus que doublé entre 2018 et 2021.",
    "s": [
     1
-   ]
-  },
-  {
-   "t": "Selon le parquet, cette saisie couvre 96 % du préjudice fiscal estimé. L’enquête se poursuit.",
-   "s": [
-    4
    ]
   }
  ],
@@ -110,10 +105,18 @@
    "type": "personne"
   }
  ],
- "reponses": [],
+ "reponses": [
+  {
+   "de": "Emmanuel Macron",
+   "t": "A dit le 25 novembre 2022 ne pas croire être au cœur de l’enquête.",
+   "s": [
+    2
+   ]
+  }
+ ],
  "limites": [
   "Aucune des trois enquêtes n’a conduit à un procès dans les sources lues.",
-  "La réponse de McKinsey et celle d’Emmanuel Macron n’ont pas été retrouvées dans ces sources.",
+  "La réponse de McKinsey n’a pas été retrouvée dans ces sources.",
   "L’article 67 de la Constitution protège un président de toute poursuite pendant son mandat : cela ne dit rien du fond.",
   "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
  ],

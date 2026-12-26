@@ -1,5 +1,5 @@
 {
- "verifie_le": "2026-12-23",
+ "verifie_le": "2026-12-26",
  "relu": false,
  "accord_editeur": "2026-12-23",
  "formations": [
@@ -21,7 +21,8 @@
    "t": "Le tribunal l’avait relaxé en octobre 2022. Il a annoncé ne pas se pourvoir en cassation.",
    "s": [
     2,
-    3
+    3,
+    6
    ]
   }
  ],
@@ -66,7 +67,8 @@
    "d": "2023-09-14",
    "t": "Éric Piolle annonce qu’il ne se pourvoit pas en cassation.",
    "s": [
-    3
+    3,
+    6
    ]
   }
  ],
@@ -130,7 +132,7 @@
    "url": "https://grenoble.fr/uploads/Externe/36/1733_516_CP-Pourvoi-en-cassation.pdf",
    "date": "2023-09-14",
    "primaire": true,
-   "lecture": "lu en entier",
+   "lecture": "lu en entier le 23 décembre 2026, retiré depuis du site de la Ville",
    "consulte_le": "2026-12-23"
   },
   {
@@ -152,6 +154,16 @@
    "primaire": true,
    "lecture": "extrait consulté",
    "consulte_le": "2026-12-23"
+  },
+  {
+   "n": 6,
+   "titre": "Éric Piolle face à son opposition, qui réclame sa démission",
+   "editeur": "LyonMag",
+   "url": "https://www.lyonmag.com/article/132686/grenoble-eric-piolle-mal-a-l-aise-face-a-son-opposition-qui-reclame-sa-demission",
+   "date": "2023-09-27",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-26"
   }
  ],
  "preuve": "Recoupé par des sources indépendantes"

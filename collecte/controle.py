@@ -48,6 +48,13 @@ def a_reverifier(docs, jour):
         if age > delai: yield {'titre': f"À revérifier : {d.get('titre', nom)}", 'texte': f"`redaction/{nom}` a été vérifié le {d['verifie_le']}, il y a {age} jours. Délai prévu : {delai} jours.\n\nChercher une décision postérieure et la réponse des intéressés."}
 
 
+def echues(docs, jour):
+    """Une audience ou un jugement annoncé dans un dossier, dont la date est passée sans nouvelle vérification."""
+    for nom, d in docs:
+        for c in d.get('chronologie', []) if isinstance(d.get('chronologie'), list) else []:
+            if len(c['d']) == 10 and d.get('verifie_le', '9') < c['d'] < jour.isoformat(): yield {'titre': f"Date passée : {d.get('titre', nom)}", 'texte': f"`redaction/{nom}` annonçait pour le {c['d']} : {c['t']}\n\nChercher ce qui s’est passé, puis mettre à jour la procédure, la chronologie et les réponses."}; break
+
+
 def silencieuses(sources, jour):
     for s in sources:
         le = s.get('releve')
@@ -62,6 +69,6 @@ if __name__ == '__main__':
     for u, noms in sorted(ou.items()):
         if (e := etat(u)) in ('mort', 'déplacé'): P.append({'titre': f'Lien {e} : {u[:180]}', 'texte': f"Cité dans : {', '.join(sorted(noms))}.\n\nRetrouver le document ou une archive, puis corriger la source."})
     E = json.loads((R / 'donnees' / 'etat.json').read_text(encoding='utf-8'))
-    S = E.get('sources', []); P += [*a_reverifier(docs, date.today()), *silencieuses(S.values() if isinstance(S, dict) else S, date.today())]
+    S = E.get('sources', []); P += [*a_reverifier(docs, date.today()), *echues(docs, date.today()), *silencieuses(S.values() if isinstance(S, dict) else S, date.today())]
     print(f'{len(ou)} adresses, {len(docs)} documents, {len(P)} problème(s)', file=sys.stderr)
     for p in P: print(json.dumps(p, ensure_ascii=False))

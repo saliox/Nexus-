@@ -316,7 +316,14 @@ class Deuxieme(unittest.TestCase):
     def test_medias(self):
         T = {'personnes': 'Nom\trangChallenges2024\tmilliardaireForbes2024\nA B\t3\tx\n', 'medias': 'Nom\tType\tPeriodicite\tEchelle\tPrix\tDisparu\nJournal\tPresse\t\t\t\t\n', 'organisations': 'nom\tcommentaire\nHolding\t\n',
              'personne-media': 'id\torigine\tqualificatif\tvaleur\tcible\n', 'personne-organisation': 'id\torigine\tqualificatif\tvaleur\tcible\tcommentaire\n1\tA B\tégal à\t100.00%\tHolding\t\n', 'organisation-organisation': 'id\torigine\tqualificatif\tvaleur\tcible\tcommentaire\n', 'organisation-media': 'id\torigine\tqualificatif\tvaleur\tcible\n1\tHolding\tégal à\t27.50%\tJournal\n2\tInconnue\tégal à\t1%\tJournal\n'}
-        r = medias.collecter(T.__getitem__); self.assertEqual([x[:3] + [x[5]] for x in r.relations], [['prop-a-b', 'propriete', 'groupe-holding', '100 %'], ['groupe-holding', 'propriete', 'media-journal', '27,50 %']]); self.assertEqual(len(r.notes), 1)
+        X = {'carte': 'c', 'sources': {'c': {'editeur': 'Carte', 'url': 'https://exemple.fr/carte'}, 'v': {'editeur': 'Vente', 'url': 'https://exemple.fr/vente'}}, 'rangs': {}, 'milliardaires_etrangers': [], 'personnes': [], 'organisations': {}, 'medias': [], 'retires': {}, 'finis': [], 'liens': [], 'disparus': {}, 'vus': ['Journal'], 'acteurs_non_vus': []}
+        lire = lambda r: [x[:3] + [x[5]] for x in r.relations]
+        r = medias.collecter(T.__getitem__, X); self.assertEqual(lire(r), [['prop-a-b', 'propriete', 'groupe-holding', '100 %'], ['groupe-holding', 'propriete', 'media-journal', '27,50 %']]); self.assertIn('Un lien de propriété sans acteur', r.notes[0])
+        r = medias.collecter(T.__getitem__, {**X, 'vus': []}); self.assertEqual(lire(r)[1][3], '27,50 % (en 2024)')  # absent de la carte récente : la date est dite
+        r = medias.collecter(T.__getitem__, {**X, 'rangs': {'C D': 7}, 'personnes': ['C D'], 'retires': {'v': ['A B']}, 'liens': [['C D', 'Holding', '100 %', 'v']], 'disparus': {'Journal': 'v'}})
+        self.assertEqual(lire(r), [['groupe-holding', 'propriete', 'media-journal', '27,50 %'], ['prop-c-d', 'propriete', 'groupe-holding', '100 %']]); self.assertEqual(r.relations[1][6], 'https://exemple.fr/vente'); self.assertNotIn('prop-a-b', r.fiches)
+        self.assertIn('7e fortune de France en 2025', r.fiches['prop-c-d']['s']); self.assertIn('(disparu)', r.fiches['media-journal']['s'])
+        with self.assertRaises(ValueError): medias.collecter(T.__getitem__, {**X, 'vus': ['Jornal']})
 
     def test_partis(self):
         c = 'Nom_du_parti;Unite_monetaire;Exercice;Aide_publique_1ere_fraction;Aide_publique_2nde_fraction;Dons_de_personne_physique;Total_des_produits_I_+_III_+_V;Total_des_charges_II_+_IV_+VI_+_VII_+_VIII_+_IX\nPARTI FICTIF;EUR;2024;10;5;3;20;18\n'
@@ -363,6 +370,8 @@ class Deuxieme(unittest.TestCase):
         docs = [('a', {'titre': 'A', 'verifie_le': '2026-01-01', 'procedure': 'Sanction contestée en appel'}), ('b', {'titre': 'B', 'verifie_le': '2026-01-01', 'procedure': 'Condamnation définitive'})]
         self.assertEqual([p['titre'] for p in controle.a_reverifier(docs, date(2026, 2, 15))], ['À revérifier : A'])
         self.assertEqual(len(list(controle.a_reverifier(docs, date(2026, 8, 1)))), 2)
+        annonce = [('c', {'titre': 'C', 'verifie_le': '2026-01-01', 'chronologie': [{'d': '2025-12-01', 't': 'Faits.'}, {'d': '2026-02-01', 't': 'Jugement prévu.'}]})]
+        self.assertEqual([len(list(controle.echues(annonce, date(2026, *j)))) for j in ((2, 1), (2, 2))], [0, 1])  # le lendemain de la date annoncée
         self.assertEqual(len(list(controle.silencieuses([{'titre': 'S', 'releve': '2026-01-01T03:00Z'}, {'titre': 'T', 'releve': '2026-02-14T03:00Z'}], date(2026, 2, 15)))), 1)
         self.assertEqual(sorted(controle.adresses({'sources': [{'url': 'https://a.fr/x'}], 'k': {'url': 'http://b.fr'}})), ['https://a.fr/x'])
 

@@ -38,6 +38,7 @@ for l in x['lois']:
 # référendums : une source par ligne, et les voix proclamées redonnent les pourcentages publiés par le Conseil constitutionnel
 x = json.loads((R / 'redaction' / 'referendums.json').read_text(encoding='utf-8')); S = set(x['sources'])
 for s in x['sources'].values(): exige(s['url'].startswith('https://') and s.get('consulte_le') and s.get('nature') in ('officiel', 'media', 'etude'), f"referendums.json : source incomplète : {s['titre']}")
+exige({k for m in re.findall(r"liens\(\[([^\]]*)\]", (R / 'app' / 'referendums.js').read_text(encoding='utf-8')) for k in re.findall(r"'(\w+)'", m)} <= set(x['sources']), 'referendums.js cite une source absente de referendums.json')
 for l in [(y['t'], y['s']) for n in x['nationaux'] for y in n['suite']] + [(a[1], a[4]) for a in x['avant']] + [(f'{t[1]}, {t[2]}', t[6]) for t in x['territoires']]: exige(l[1] and set(l[1]) <= S, f'referendums.json : ligne sans source : {l[0][:60]}')
 if (D / 'referendums.json').exists():
     publie = {'1961-01-08': 74.99, '1962-04-08': 90.81, '1962-10-28': 62.25, '1969-04-27': 47.59, '1972-04-23': 68.32, '1988-11-06': 79.99, '1992-09-20': 51.04, '2000-09-24': 73.21, '2005-05-29': 45.33}
@@ -74,6 +75,11 @@ for p in sorted((R / 'redaction' / 'dossiers').glob('*.json')):
         exige(a.get('type') != 'personne' or not re.search(r'^(?:siren|media|parti|gouv|groupe)-|-rattachement-', a['id']), f"{p.name} : {a['nom']} est une organisation classée comme une personne")
         exige(a.get('type') != 'personne' or d.get('accord_editeur'), f"{p.name} : {a['nom']} est une personne physique, accord de l’éditeur requis")
     for s in d['sources']: exige(s['url'].startswith('https://') and s.get('consulte_le'), f"{p.name} : source {s['n']} incomplète")
+# Wikipédia aide à trouver un document, elle ne le remplace pas
+for p in (R / 'redaction').rglob('*.json'): exige('wikipedia.org' not in p.read_text(encoding='utf-8'), f'{p.name} : Wikipédia citée comme source')
+x = json.loads((R / 'redaction' / 'medias.json').read_text(encoding='utf-8'))
+for s in x['sources'].values(): exige(s['url'].startswith('https://') and s.get('consulte_le') and s.get('editeur') and s.get('titre'), f"medias.json : source incomplète : {s.get('titre')}")
+exige(all(l[3] in x['sources'] for l in x['liens']) and set(x['retires']) <= set(x['sources']) and set(x['disparus'].values()) <= set(x['sources']), 'medias.json : changement sans source')
 # pages rédigées à la main : chaque phrase a une source lue et datée, et un chiffre dit « officiel » vient d'une source officielle
 def sourcees(nom, X):
     S = {s['n']: s for s in X['sources']}

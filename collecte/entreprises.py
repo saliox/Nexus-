@@ -9,8 +9,8 @@ API = 'https://recherche-entreprises.api.gouv.fr/search?'
 SOURCE = {'titre': 'Dirigeants inscrits au registre national des entreprises', 'editeur': 'Annuaire des entreprises, données INPI et Insee', 'licence': 'Licence Ouverte 2.0', 'url': 'https://annuaire-entreprises.data.gouv.fr/', 'frequence': 'chaque personne est relue tous les quinze jours'}
 PAR_PASSAGE, RELECTURES, FRAICHEUR = 1300, 180, 10  # la première collecte dure trente minutes ; ensuite, les plus anciennes sont relues par petits lots
 # Propriétaires de médias : la société repère donne le mois de naissance, jamais le nom seul.
-REPERES = {'prop-bernard-arnault': ('ARNAULT', 'BERNARD', '775670417'), 'prop-vincent-bollore': ('BOLLORE', 'VINCENT', '056801046'), 'prop-rodolphe-saade': ('SAADE', 'RODOLPHE', '562024422'), 'prop-xavier-niel': ('NIEL', 'XAVIER', '520230590'),
-           'prop-arnaud-lagardere': ('LAGARDERE', 'ARNAUD', 'LAGARDERE SA'), 'prop-nicolas-beytout': ('BEYTOUT', 'NICOLAS', 'BEY MEDIAS'), 'prop-matthieu-pigasse': ('PIGASSE', 'MATTHIEU', 'COMBAT HOLDING'), 'prop-patrick-drahi': ('DRAHI', 'PATRICK', 'ALTICE'),
+REPERES = {'prop-pierre-edouard-sterin': ('STERIN', 'PIERRE-EDOUARD', 'OTIUM CAPITAL'), 'prop-bernard-arnault': ('ARNAULT', 'BERNARD', '775670417'), 'prop-vincent-bollore': ('BOLLORE', 'VINCENT', '056801046'), 'prop-rodolphe-saade': ('SAADE', 'RODOLPHE', '562024422'), 'prop-xavier-niel': ('NIEL', 'XAVIER', '520230590'),
+           'prop-arnaud-lagardere': ('LAGARDERE', 'ARNAUD', 'LAGARDERE SA'), 'prop-matthieu-pigasse': ('PIGASSE', 'MATTHIEU', 'COMBAT HOLDING'), 'prop-patrick-drahi': ('DRAHI', 'PATRICK', 'ALTICE'),
            'prop-alain-weill': ('WEILL', 'ALAIN', 'L EXPRESS'), 'prop-daniel-kretinsky': ('KRETINSKY', 'DANIEL', 'CMI FRANCE'), 'prop-philippe-hersant': ('HERSANT', 'PHILIPPE', 'GROUPE HERSANT MEDIA'), 'prop-yves-de-chaisemartin': ('DE CHAISEMARTIN', 'YVES', 'MARIANNE'), 'prop-christian-latouche': ('LATOUCHE', 'CHRISTIAN', 'FIDUCIAL')}
 EXCLUES = re.compile(r'^(1|65|92|93)')  # entreprises individuelles, sociétés civiles, associations
 

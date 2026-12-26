@@ -1,0 +1,577 @@
+{
+ "dit": "Corrections de la carte « Médias français, qui possède quoi ». Le fichier réutilisable s’arrête à décembre 2024 ; la carte de décembre 2025 n’existe qu’en image. Elle a été lue à la main, puis complétée par les ventes de 2026.",
+ "carte": "carte25",
+ "sources": {
+  "carte25": {
+   "titre": "Médias français, qui possède quoi ? Carte, version 21.1, décembre 2025",
+   "editeur": "Le Monde diplomatique et Acrimed",
+   "url": "https://www.acrimed.org/Medias-francais-qui-possede-quoi",
+   "date": "2026-01-21",
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-26"
+  },
+  "lvmh": {
+   "titre": "LVMH annonce l’acquisition des Éditions Croque Futur",
+   "editeur": "LVMH",
+   "url": "https://www.lvmh.com/fr/publications/lvmh-acquires-les-editions-croque-futur",
+   "date": "2025-12-30",
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-26"
+  },
+  "temps": {
+   "titre": "Challenges, Sciences et Avenir et La Recherche passent aux mains de LVMH",
+   "editeur": "Le Temps",
+   "url": "https://www.letemps.ch/economie/les-magazines-challenges-sciences-et-avenir-et-la-recherche-passent-aux-mains-de-lvmh",
+   "date": "2025-12-30",
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-26"
+  },
+  "unify": {
+   "titre": "Unify Group finalise le rachat de Sciences et Avenir et de La Recherche",
+   "editeur": "CB News",
+   "url": "https://www.cbnews.fr/medias/unify-group-finalise-rachat-sciences-avenir-recherche",
+   "date": "2026-12-01",
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-26"
+  },
+  "valeurs": {
+   "titre": "La vente de Valeurs actuelles à un trio d’investisseurs finalisée",
+   "editeur": "CB News, avec AFP",
+   "url": "https://www.cbnews.fr/medias/vente-valeurs-actuelles-trio-investisseurs-dont-pierre-edouard-sterin-finalisee",
+   "date": "2025-12-02",
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-26"
+  },
+  "bauer": {
+   "titre": "Bauer Media Group, nouveau propriétaire de Télé 7 Jours",
+   "editeur": "CB News",
+   "url": "https://www.cbnews.fr/medias/bauer-media-group-nouveau-proprietaire-tele-7-jours",
+   "date": "2026-01",
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-26"
+  },
+  "prisma": {
+   "titre": "Louis Hachette Group : vente du pôle luxe de Prisma Media, entrée de Vivendi au capital",
+   "editeur": "Louis Hachette Group",
+   "url": "https://www.louishachettegroup.com/en/press-releases-lhg/louis-hachette-group-announces-the-sale-of-prisma-medias-luxury-division-and-vivendis-acquisition-of-a-stake-in-prisma-group/",
+   "date": "2026-03-31",
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-26"
+  },
+  "tnt": {
+   "titre": "Clap de fin pour C8 et NRJ 12 sur la TNT",
+   "editeur": "CB News",
+   "url": "https://www.cbnews.fr/medias/clap-fin-c8-nrj-12-tnt-maintenant",
+   "date": "2025-03",
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-26"
+  },
+  "bollore": {
+   "titre": "Prisma Media prévoit de supprimer 40 % de ses postes",
+   "editeur": "L’Essentiel de l’Éco",
+   "url": "https://lessentieldeleco.fr/9718-prisma-media-touche-106-millions-et-prevoit-de-supprimer-40-de-ses-postes/",
+   "date": "2026-12-11",
+   "lecture": "lu en partie",
+   "consulte_le": "2026-12-26"
+  }
+ },
+ "rangs": {
+  "Bernard Arnault": 2,
+  "Famille Dassault": 5,
+  "Rodolphe Saadé": 6,
+  "Xavier Niel": 7,
+  "François Pinault": 9,
+  "Vincent Bolloré": 15,
+  "Patrick Drahi": 19,
+  "Ariane de Rothschild": 22,
+  "Famille Bouygues": 26,
+  "Christian Latouche": 59,
+  "Pierre-Édouard Stérin": 81,
+  "Claude Perdriel": 233,
+  "Alain Weill": 300
+ },
+ "milliardaires_etrangers": [
+  "Daniel Křetínský"
+ ],
+ "personnes": [
+  "Pierre-Édouard Stérin",
+  "Benjamin La Combe",
+  "Alexis Caude"
+ ],
+ "organisations": {
+  "Louis Hachette Group": "Né de la scission de Vivendi fin 2024.",
+  "Otium Capital": "Société d’investissement de Pierre-Édouard Stérin.",
+  "Unify Group": "Nouveau nom de Reworld Media.",
+  "Bauer Media Group": "Groupe allemand de presse."
+ },
+ "medias": [
+  [
+   "T18",
+   "Télévision",
+   "National"
+  ],
+  [
+   "RMC Life",
+   "Télévision",
+   "National"
+  ],
+  [
+   "Brut",
+   "Média en ligne",
+   "National"
+  ],
+  [
+   "Cerfia",
+   "Média en ligne",
+   "National"
+  ],
+  [
+   "Vieux",
+   "Presse",
+   "National"
+  ],
+  [
+   "Ici Paris",
+   "Presse",
+   "National"
+  ],
+  [
+   "France Dimanche",
+   "Presse",
+   "National"
+  ],
+  [
+   "La Recherche",
+   "Presse",
+   "National"
+  ]
+ ],
+ "retires": {
+  "temps": [
+   "Groupe Perdriel",
+   "Les éditions Croque Futur",
+   "Renault",
+   "Nicolas Beytout",
+   "Ken Fisher",
+   "Famille Bettencourt"
+  ],
+  "valeurs": [
+   "Privinvest",
+   "Akram Safa",
+   "Iskandar Safa"
+  ],
+  "carte25": [
+   "Berlys Media",
+   "Madison Cox",
+   "Hima Groupe",
+   "Jean Christophe Tortora",
+   "Altice Média",
+   "Ayant droit de Bernard Tapie"
+  ]
+ },
+ "finis": [
+  [
+   "Vivendi",
+   "Groupe Canal+"
+  ],
+  [
+   "Vivendi",
+   "Lagardère SA"
+  ],
+  [
+   "Vivendi",
+   "Prisma Media"
+  ],
+  [
+   "Bernard Arnault",
+   "Groupe L’Opinion"
+  ],
+  [
+   "Claude Perdriel",
+   "Groupe L’Opinion"
+  ],
+  [
+   "Groupe Valmonde",
+   "Mieux vivre votre argent"
+  ],
+  [
+   "Groupe Dassault",
+   "La Lettre de l’Expansion"
+  ],
+  [
+   "Czech Media Invest",
+   "Télé 7 Jours"
+  ]
+ ],
+ "liens": [
+  [
+   "LVMH",
+   "Challenges",
+   "100 %",
+   "lvmh"
+  ],
+  [
+   "LVMH",
+   "Groupe L’Opinion",
+   "100 %",
+   "temps"
+  ],
+  [
+   "Unify Group",
+   "Sciences & Avenir",
+   "100 %",
+   "unify"
+  ],
+  [
+   "Unify Group",
+   "La Recherche",
+   "100 %",
+   "unify"
+  ],
+  [
+   "Claude Perdriel",
+   "L’histoire",
+   "contrôle",
+   "carte25"
+  ],
+  [
+   "Groupe Les Échos - Le Parisien",
+   "Mieux vivre votre argent",
+   "100 %",
+   "carte25"
+  ],
+  [
+   "Groupe Les Échos - Le Parisien",
+   "La Lettre de l’Expansion",
+   "100 %",
+   "carte25"
+  ],
+  [
+   "Pierre-Édouard Stérin",
+   "Otium Capital",
+   "100 %",
+   "carte25"
+  ],
+  [
+   "Otium Capital",
+   "Groupe Valmonde",
+   "une part du capital",
+   "valeurs"
+  ],
+  [
+   "Benjamin La Combe",
+   "Groupe Valmonde",
+   "une part du capital",
+   "valeurs"
+  ],
+  [
+   "Alexis Caude",
+   "Groupe Valmonde",
+   "une part du capital",
+   "valeurs"
+  ],
+  [
+   "Pierre-Édouard Stérin",
+   "Cerfia",
+   "contrôle",
+   "carte25"
+  ],
+  [
+   "Bolloré",
+   "Louis Hachette Group",
+   "31 %",
+   "carte25"
+  ],
+  [
+   "Bolloré",
+   "Groupe Canal+",
+   "31 %",
+   "carte25"
+  ],
+  [
+   "Louis Hachette Group",
+   "Lagardère SA",
+   "67 %",
+   "carte25"
+  ],
+  [
+   "Louis Hachette Group",
+   "Prisma Media",
+   "contrôle",
+   "prisma"
+  ],
+  [
+   "Vivendi",
+   "Prisma Media",
+   "14 %",
+   "prisma"
+  ],
+  [
+   "Prisma Media",
+   "Ici Paris",
+   "100 %",
+   "carte25"
+  ],
+  [
+   "Prisma Media",
+   "France Dimanche",
+   "100 %",
+   "carte25"
+  ],
+  [
+   "Bauer Media Group",
+   "Télé 7 Jours",
+   "100 %",
+   "bauer"
+  ],
+  [
+   "Czech Media Invest",
+   "T18",
+   "100 %",
+   "carte25"
+  ],
+  [
+   "Czech Media Invest",
+   "Vieux",
+   "100 %",
+   "carte25"
+  ],
+  [
+   "CMA CGM",
+   "Brut",
+   "100 %",
+   "carte25"
+  ],
+  [
+   "CMA CGM",
+   "RMC Life",
+   "100 %",
+   "carte25"
+  ],
+  [
+   "NJJ",
+   "Le Monde libre",
+   "80 %",
+   "carte25"
+  ],
+  [
+   "Groupe La Provence",
+   "Corse Matin",
+   "65 %",
+   "carte25"
+  ],
+  [
+   "Groupe Télégramme",
+   "Tébéo",
+   "51 %",
+   "carte25"
+  ],
+  [
+   "Groupe Télégramme",
+   "Tébésud",
+   "51 %",
+   "carte25"
+  ],
+  [
+   "Artémis",
+   "Point de vue",
+   "contrôle",
+   "carte25"
+  ],
+  [
+   "Bolloré",
+   "Vivendi",
+   "29,3 %",
+   "bollore"
+  ]
+ ],
+ "disparus": {
+  "C8": "tnt",
+  "NRJ 12": "tnt"
+ },
+ "vus": [
+  "Courrier international",
+  "Télérama",
+  "Le Monde",
+  "M le magazine du Monde",
+  "La Vie",
+  "Prier",
+  "Le Monde diplomatique",
+  "Manière de voir",
+  "HuffPost",
+  "L’Obs",
+  "Radio Nova",
+  "Les Inrockuptibles",
+  "Nice-Matin",
+  "Var-Matin",
+  "Monaco-Matin",
+  "France Guyane",
+  "France Antilles",
+  "Paris-Turf",
+  "Les Échos",
+  "Les Échos Week-End",
+  "Le Parisien",
+  "Aujourd’hui en France",
+  "Le Parisien Week-End",
+  "Historia",
+  "Investir",
+  "Mieux vivre votre argent",
+  "La Lettre de l’Expansion",
+  "Radio Classique",
+  "Challenges",
+  "Sciences & Avenir",
+  "Paris Match",
+  "L’Opinion",
+  "L’Agefi hebdo",
+  "L’histoire",
+  "Radio France International",
+  "France 24",
+  "Monte Carlo Doualiya",
+  "TV5 Monde",
+  "France 2",
+  "France 3",
+  "France 4",
+  "France 5",
+  "La Première",
+  "France Info",
+  "France Musique",
+  "France Inter",
+  "France Culture",
+  "FIP",
+  "Mouv’",
+  "France Bleu",
+  "La Chaîne parlementaire",
+  "Public Sénat",
+  "Arte",
+  "Le Figaro",
+  "Figaro Magazine",
+  "Gala",
+  "Le Particulier",
+  "Libération",
+  "i24 News",
+  "L’Express",
+  "Europe 1",
+  "Europe 2",
+  "RFM",
+  "Le JDNews",
+  "Le Journal du dimanche",
+  "Voici",
+  "Télé-Loisirs",
+  "Femme Actuelle",
+  "Geo",
+  "Capital",
+  "Harvard Business Review",
+  "Canal +",
+  "CStar",
+  "CNews",
+  "France Catholique",
+  "Point de vue",
+  "Le Point",
+  "Valeurs actuelles",
+  "Slate.fr",
+  "Chérie FM",
+  "NRJ",
+  "Nostalgie",
+  "Rire et Chansons",
+  "La Dépêche du midi",
+  "La Nouvelle République des Pyrénées",
+  "Le Petit Bleu",
+  "Midi libre",
+  "Centre Presse Aveyron",
+  "L’Indépendant",
+  "Paris-Normandie",
+  "20 Minutes",
+  "Nord éclair",
+  "La Voix du Nord",
+  "Courrier picard",
+  "L’Aisne Nouvelle",
+  "L’Est-éclair - Libération Champagne",
+  "L’Union - L’Ardennais",
+  "Nord Littoral",
+  "Le Télégramme",
+  "Tébéo",
+  "Tébésud",
+  "La Croix",
+  "Notre temps",
+  "Pèlerin",
+  "Sud Ouest",
+  "Charente Libre",
+  "Dordogne Libre",
+  "L’Eclair",
+  "La République des Pyrénées",
+  "Sud Radio",
+  "Lyon Capitale",
+  "TV Tours",
+  "Centre Presse",
+  "Nouvelle République du Centre-Ouest",
+  "La République du Centre",
+  "La Montagne",
+  "Le Populaire du centre",
+  "Le Journal du centre",
+  "Le Berry républicain",
+  "L’Yonne Républicaine",
+  "L’Echo Républicain",
+  "Le Journal de la Haute-Marne",
+  "Le Progrès",
+  "Le Journal de Saône-et-Loire",
+  "L’Est républicain",
+  "DNA",
+  "Le Républicain lorrain",
+  "Vosges Matin",
+  "L’Alsace",
+  "Le Bien public",
+  "Vaucluse Matin",
+  "Le Dauphiné libéré",
+  "Numerama",
+  "Frandroid",
+  "La Provence",
+  "Corse Matin",
+  "M6",
+  "W9",
+  "6ter",
+  "RTL",
+  "RTL2",
+  "Fun Radio",
+  "Gulli",
+  "BFM TV",
+  "BFM Business",
+  "RMC",
+  "RMC Story",
+  "RMC Découverte",
+  "La Tribune",
+  "La Tribune dimanche",
+  "TF1",
+  "TMC",
+  "TFX",
+  "TF1 Séries Films",
+  "LCI",
+  "Loopsider",
+  "Franc-Tireur",
+  "Elle",
+  "Marianne"
+ ],
+ "acteurs_non_vus": [
+  "Arnaud Lagardère",
+  "Qatar Investment Authority",
+  "Yves de Chaisemartin",
+  "Sofiouest",
+  "Groupe Cadjee",
+  "Abdoul Cadjee",
+  "Groupe Jeandot",
+  "Famille Jeandot",
+  "Famille Montagnat",
+  "Charles Lavoix",
+  "Franck Julien",
+  "Edi Invest",
+  "Georges Ghosn",
+  "Ghosn Capital",
+  "Philippe Hersant",
+  "Éditions Suisses Holding",
+  "Groupe Filanosa",
+  "Groupe Hersant Média",
+  "ESH Médias",
+  "Province de Liège",
+  "Publifin",
+  "Nethys"
+ ]
+}

@@ -51,6 +51,7 @@ def sceau(mod):
         if f in F: continue
         F.add(f); noms = {n.split(' as ')[0].strip() for l in re.findall(r'^import (.+)$', f.read_text(encoding='utf-8'), re.M) for n in l.split(',')} | set(re.findall(r'^from (\w+) import', f.read_text(encoding='utf-8'), re.M))
         reste += [ici / f'{n}.py' for n in noms if (ici / f'{n}.py').exists()]
+    F |= {t for f in list(F) for n in re.findall(r"'redaction' / '([\w-]+\.json)'", f.read_text(encoding='utf-8')) if (t := RACINE / 'redaction' / n).exists()}  # un texte rédigé que le collecteur applique
     return hashlib.sha1(b''.join(f.read_bytes() for f in sorted(F))).hexdigest()[:12]
 
 

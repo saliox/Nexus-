@@ -81,64 +81,51 @@ def art(h, n=6500):
     except Exception as e: return repr(e)[:120]
 
 
-FI = 'https://www.franceinfo.fr/recherche/?request=%s'
-def cherche(q, cle, base=FI):
-    time.sleep(1.2)
-    try: t = texte(telecharger(base % Q(q), essais=2, delai=40))
-    except Exception as e: return repr(e)[:80]
+@essai
+def carte_medias():
     o = {}
-    for h, x in re.findall(r'(?s)<a\b[^>]*href="([^"#]+)"[^>]*>(.*?)</a>', t):
-        x = propre(html.unescape(re.sub('<[^>]+>', ' ', x)))
-        if len(x) > 25 and re.search(cle, x, re.I): o[h] = x[:200]
-    return [[x, h] for h, x in o.items()][:10]
-
-
-@essai
-def suites():
-    Qs = [('Ciotti port de Nice cartes enquête', 'ciotti'), ('Pavel Durov', 'durov'), ('Cédric Chouviat', 'chouviat'), ('Théo Luhaka', 'th[ée]o'), ('Zineb Redouane', 'redouane'), ('Adama Traoré', 'traor'), ('Steve Maia Caniço', 'steve'), ('Olivio Gomes', 'gomes'), ('Nahel policier assises', 'nahel'), ('Valeurs actuelles rachat', 'valeurs actuelles'), ('Challenges LVMH rachat', 'challenges'), ("L'Opinion LVMH", 'opinion'), ('Paris Match LVMH', 'paris match'), ('Le Parisien vente Bolloré', 'parisien'), ('Marianne vente Kretinsky', 'marianne'), ('BFM CMA CGM', 'cma'), ('Alexis Kohler non-lieu', 'kohler'), ('Lactalis salmonelle Craon', 'lactalis|craon'), ('Eric Piolle fête des Tuiles', 'piolle'), ('Prisma Media vente', 'prisma'), ('M6 vente groupe', 'm6'), ('Europe 1 Lagardère Bolloré propriétaire', 'europe 1|lagard'), ('La Provence CMA CGM', 'provence')]
-    return {q: cherche(q, c) for q, c in Qs}
-
-
-@essai
-def pages_():
-    U = ['https://www.franceinfo.fr/politique/les-republicains/la-metropole-de-nice-dirigee-par-eric-ciotti-a-ete-perquisitionnee_6909293.html', 'https://xn--avote-xra.fr/medias', 'https://presidentielle-france.fr/medias/', 'https://lucideinfo.fr/proprietaires', 'https://www.vie-publique.fr/eclairage/18662-notre-dame-des-landes-la-fin-du-projet-daeroport', 'https://www.lagazettefrance.fr/article/eric-ciotti-entendu-dans-une-enquete-sur-des-soupcons-de-fichage', 'https://www.lagazettefrance.fr/article/le-fondateur-de-telegram-pavel-durov-a-quitte-temporairement-la-france-pour-dubai', 'https://www.lagazettefrance.fr/article/le-fondateur-de-telegram-pavel-durov-a-reconnu-devant-les-juges-la-gravite-des-faits-reproches-a-la-messagerie']
-    return tenter({u: (lambda u=u: art(u, 9000)) for u in U})
-
-
-@essai
-def liens_medias():
-    o = {}
-    for u in ('https://xn--avote-xra.fr/medias', 'https://presidentielle-france.fr/medias/', 'https://lucideinfo.fr/proprietaires'):
-        try:
-            t = texte(telecharger(u, essais=1, delai=60)); o[u] = [[propre(html.unescape(re.sub('<[^>]+>', ' ', x)))[:120], h] for h, x in re.findall(r'(?s)<a\b[^>]*href="(https?://[^"]+)"[^>]*>(.*?)</a>', t)][:200]
+    for u in ('https://api.github.com/repos/mdiplo/Medias_francais/commits?per_page=8', 'https://api.github.com/repos/mdiplo/Medias_francais/contents/', 'https://api.github.com/repos/mdiplo/Medias_francais/branches'):
+        try: x = json.loads(texte(telecharger(u, essais=1, delai=40))); o[u] = [[c.get('name') or c['commit']['message'][:120], (c.get('commit') or {}).get('committer', {}).get('date') or c.get('size')] for c in x]
         except Exception as e: o[u] = repr(e)[:100]
+    for n in ('README.md',):
+        try: o[n] = texte(telecharger('https://raw.githubusercontent.com/mdiplo/Medias_francais/master/' + n))[:4000]
+        except Exception as e: o[n] = repr(e)[:100]
+    try:
+        t = texte(telecharger('https://www.acrimed.org/Medias-francais-qui-possede-quoi', delai=60)); o['acrimed'] = propre(html.unescape(re.sub('<[^>]+>', ' ', re.sub(r'(?s)<(script|style).*?</\\1>', ' ', t))))[:7000]; o['liens'] = [h for h in dict.fromkeys(re.findall(r'(?:href|src)="([^"]+)"', t)) if re.search(r'pdf|png|jpg|git|tsv|csv|diplomatique|carte', h)][:60]
+    except Exception as e: o['acrimed'] = repr(e)[:100]
     return o
 
 
 @essai
-def durov_ciotti():
+def articles():
+    U = ['https://www.letemps.ch/economie/les-magazines-challenges-sciences-et-avenir-et-la-recherche-passent-aux-mains-de-lvmh', 'https://www.lvmh.com/fr/publications/lvmh-acquires-les-editions-croque-futur', 'https://www.cbnews.fr/medias/unify-group-finalise-rachat-sciences-avenir-recherche', 'https://www.cbnews.fr/medias/vente-valeurs-actuelles-trio-investisseurs-dont-pierre-edouard-sterin-finalisee', 'https://www.cbnews.fr/node/98944', 'https://www.louishachettegroup.com/en/press-releases-lhg/louis-hachette-group-announces-the-sale-of-prisma-medias-luxury-division-and-vivendis-acquisition-of-a-stake-in-prisma-group/',
+         'https://www.cbnews.fr/node/99464', 'https://www.pressenza.com/fr/2026/08/medias-francais-qui-possede-quoi-2/', 'https://www.arcom.fr/presse/television-numerique-terrestre-nationale-les-resultats-de-la-preselection', 'https://www.europe1.fr/node/173726',
+         'https://france3-regions.franceinfo.fr/auvergne-rhone-alpes/isere/grenoble/allez-vous-demissionner-un-conseil-municipal-sous-tension-a-grenoble-apres-la-condamnation-d-eric-piolle-pour-favoritisme-2845724.html']
+    return tenter({u: (lambda u=u: art(u, 5000)) for u in U})
+
+
+@essai
+def franceinfo():
+    """Les adresses complètes viennent de la recherche du site."""
     o = {}
-    for q, c in (('Ciotti port de Nice cartes enquête', '6909293|2988506'), ('Pavel Durov', '7324476|7020596')):
-        t = texte(telecharger(FI % Q(q), delai=40))
-        for h in dict.fromkeys(re.findall(r'href="([^"#]+)"', t)):
-            if re.search(c, h): h = h if h.startswith('http') else 'https://www.franceinfo.fr' + h; o[h] = art(h, 3500)
+    for q, c in (('Ciotti port de Nice cartes enquête', '6909293'), ('Alexis Kohler non-lieu', '8206445'), ('Lactalis salmonelle Craon', '2876294'), ('Eric Piolle fête des Tuiles', '2845724|2835206|2834930'), ('Cédric Chouviat', '8254462'), ('Théo Luhaka', '6313650'), ('Zineb Redouane', '3067927'), ('Olivio Gomes', '3460583|8288852'), ('Nahel policier assises', '8295785'), ('Elimas', '7317459'), ('Olivier Dussopt', '3104731'), ('Notre-Dame-des-Landes abandon Édouard Philippe', 'abandon|landes')):
+        time.sleep(1)
+        try: t = texte(telecharger('https://www.franceinfo.fr/recherche/?request=%s' % Q(q), delai=40))
+        except Exception as e: o[q] = repr(e)[:80]; continue
+        for h in list(dict.fromkeys(x for x in re.findall(r'href="([^"#]+)"', t) if re.search(c, x) and 'recherche' not in x))[:3]:
+            h = h if h.startswith('http') else 'https://www.franceinfo.fr' + h
+            try: o[h] = art(h, 3800)
+            except Exception as e: o[h] = repr(e)[:80]
     return o
 
 
 @essai
-def acheteurs():
-    R = {}
-    for s in ['010000000', '010203040', '111111111', '130001902', '130005978', '130005986', '130013725', '130014103', '130014111', '130014152', '130015340', '130015357', '130015373', '130015381', '130015399', '130015407', '130015423', '130015431', '130015480', '130016405', '130016421', '130016512', '130016918', '130023450', '150000222', '150000255', '150000263', '150000289', '150000792', '150000800', '150000818', '150001055', '150001063', '150001360', '150001618', '151000023', '151000031', '152000428', '152000469', '153000039', '154000053', '157000084', '157000308', '180014045', '200041309', '213303159', '219500016', '617227202', '635900034', '645520164', 'nullnull', 'nullnull2']:
-        time.sleep(.25)
-        try: x = j('https://recherche-entreprises.api.gouv.fr/search?q=%s&page=1&per_page=1' % s)['results']; R[s] = x[0].get('nom_complet') if x and x[0]['siren'] == s else None
-        except Exception as e: R[s] = repr(e)[:60]
-    return R
-
-
-@essai
-def annexe_po():
-    from pathlib import Path
-    d = json.loads((Path(__file__).resolve().parents[1] / 'redaction' / 'referendums.json').read_text()); u = d['sources']['po']['url']; return [u, art(u, 9000)]
+def ndl():
+    o = {}
+    for u in ('https://www.gouvernement.fr/partage/9874-declaration-du-premier-ministre-sur-notre-dame-des-landes', 'https://www.vie-publique.fr/discours/204720-declaration-de-m-edouard-philippe-premier-ministre-sur-la-decision-daban', 'https://www.vie-publique.fr/recherche?search_api_fulltext=notre-dame-des-landes+abandon', 'https://www.vie-publique.fr/eclairage/18662-notre-dame-des-landes'):
+        try: t = texte(telecharger(u, essais=1, delai=40)); o[u] = [propre(html.unescape(re.sub('<[^>]+>', ' ', re.sub(r'(?s)<(script|style).*?</\\1>', ' ', t))))[:1500], [h for h in dict.fromkeys(re.findall(r'href="([^"]+)"', t)) if 'landes' in h][:12]]
+        except Exception as e: o[u] = repr(e)[:80]
+    return o
 
 
 def lancer(g):
@@ -152,4 +139,4 @@ def lancer(g):
 with ThreadPoolExecutor(7) as x: list(x.map(lancer, P))
 open('sonde.json', 'w').write('{}'); print(json.dumps(S, ensure_ascii=False, indent=1, default=str))
 #
-# envoi 113 1798292270
+# envoi 114 1798292430

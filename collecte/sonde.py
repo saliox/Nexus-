@@ -76,85 +76,85 @@ def art(h, n=6500):
 
 
 
-def rech(m):
-    q = Q(m)
-    def f(u, mo):
-        try: t = texte(telecharger(u, essais=1, delai=40))
-        except Exception as e: return repr(e)[:60]
-        vu, o = set(), []
-        for a, x in re.findall(r'(?s)<a\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>', t):
-            x = propre(html.unescape(re.sub('<[^>]+>', ' ', x)))
-            if len(x) > 30 and a not in vu and re.search(mo, x + ' ' + a, re.I): vu.add(a); o.append([urllib.parse.urljoin(u, a), x[:110]])
-        return o[:7]
-    mo = '|'.join(re.escape(norm(w))[:9] for w in m.split() if len(w) > 4)
-    return {'fig': f('https://recherche.lefigaro.fr/recherche/%s/' % q, mo), 'club': f('https://www.leclubdesjuristes.com/?s=' + q, mo), 'ps': f('https://www.publicsenat.fr/recherche?q=' + q, mo), 'rep': f('https://reporterre.net/spip.php?page=recherche&recherche=' + q, mo), 'lcp': f('https://lcp.fr/recherche?keys=' + q, mo), 'eur': f('https://www.europe1.fr/recherche?q=' + q, mo)}
+def rs(i, m=None):
+    d = j('https://www.data.gouv.fr/api/1/datasets/%s/' % i); return [d['title'], d['last_update'][:10], [[r['title'][:110], r['url'], (r.get('created_at') or '')[:10], (r.get('description') or '')[:140]] for r in d['resources'] if not m or re.search(m, r['title'] + r['url'], re.I)][:40]]
 
 
+def csvt(u, n=1500, lu_=9000):
+    with urlopen(Request(u, headers=UA), timeout=60) as r: b = r.read(lu_)
+    if b[:2] == b'\x1f\x8b':
+        import zlib; b = zlib.decompressobj(31).decompress(b)
+    return b[:n].decode('utf-8', 'replace')
 
 
 @essai
-def cherche():
-    M = ['Erik Tegnér Frontières condamné avocats', 'Degallaix Valenciennes condamné', 'Montesquiou sénateur fraude fiscale', 'Solère procès trafic influence', 'Alliot-Marie non-lieu', 'Kaltenbach corruption cassation', 'Villeneuve-Saint-Georges policiers municipaux', 'Noisiel policiers Flavel', 'Kader Arif condamné', 'Blackcore ingérence', 'Imerys Glomel', 'Ineos décarbonation Ademe', 'Thales Birmanie radars', 'Mariani Dialogue franco-russe', 'Gaston Flosse condamné', 'Orpea condamné anciens dirigeants', 'Decathlon Ouïghours', 'Huchon condamné', 'Dassault corruption électorale', 'Falco métropole jugement']
+def jeux():
+    return tenter({'route': lambda: rs('53698f4ca3a729239d2036df', '(carac|usager).*20(0[5-9]|1\d|2\d)'), 'fibre': lambda: rs('547d8d7ac751df405d090fcb'), 'mci': lambda: rs('5e836644ca07c8558d91a6fc', 'commune|comm'), 'artif': lambda: rs('6a01b9280dd2d45907e5fc61'), 'ope10': lambda: rs('6aff8f9f691a726ea34282ce'), 'mef10': lambda: rs('67884f043b74bb8c78133b70'), 'int10': lambda: rs('615bff9d37ed2400bdee8aa1'), 'cult10': lambda: rs('5ed720621bca55ea7d179ef6'), 'edu10': lambda: rs('5f0d2ddd9878699fefd05ffd'),
+      'dix': lambda: [[d['title'], (d.get('organization') or {}).get('name'), d['last_update'][:10], d['id']] for q in ('dix plus hautes rémunérations', 'dix rémunérations les plus élevées', '10 plus hautes rémunérations') for d in (j('https://www.data.gouv.fr/api/1/datasets/?page_size=20&q=' + Q(q)).get('data') or [])],
+      'has': lambda: [[d['title'], d['last_update'][:10], d['id']] for d in j('https://www.data.gouv.fr/api/1/datasets/?page_size=60&organization=534fff7ba3a7292c64a77e15')['data']],
+      'lovac': lambda: csvt('https://static.data.gouv.fr/resources/logements-vacants-du-parc-prive-en-france-et-par-commune-departement-region/20260625-163627/lovac-opendata-communes26.csv', 900),
+      'ehpad': lambda: rs('5fc113baffccb502d3fe204e'), 'finess': lambda: rs('53699569a3a729239d2046eb')})
+
+
+@essai
+def prison():
+    import importlib.util, sys
+    b = telecharger('https://www.justice.gouv.fr/sites/default/files/2026-11/statistique_etablissements_personnes_ecrouees_01112026.xlsx', delai=90)
+    sys.path.insert(0, 'collecte')
+    from tableur import Classeur
+    w = Classeur(b); return {n: [[str(c)[:40] for c in l[:16]] for l in list(w.lignes(n))[:14]] for n in w.noms()}
+
+
+@essai
+def carbu():
+    B = 'https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/'
+    return tenter({'flux': lambda: j(B + 'prix-des-carburants-en-france-flux-instantane-v2/records?limit=2'), 'exp': lambda: csvt(B + 'prix-des-carburants-en-france-flux-instantane-v2/exports/csv?limit=3', 2500), 'quot': lambda: j(B + 'prix-carburants-quotidien/records?limit=2'), 'hist': lambda: [[d['dataset_id'], d['metas']['default']['title'], d['metas']['default'].get('modified')] for d in j(B + '?limit=60&where=' + Q('search("carburants")'))['results']]})
+
+
+@essai
+def hygiene():
+    B = 'https://dgal.opendatasoft.com/api/explore/v2.1/catalog/datasets/export_alimconfiance/'
+    return tenter({'r': lambda: j(B + 'records?limit=2'), 'act': lambda: j(B + 'records?select=app_libelle_activite_etablissement,count(*)&group_by=app_libelle_activite_etablissement&limit=60'), 'dates': lambda: j(B + 'records?select=min(date_inspection),max(date_inspection),count(*)&limit=1'), 'types': lambda: j(B + 'records?select=synthese_eval_sanit,count(*)&group_by=synthese_eval_sanit&limit=20')})
+
+
+@essai
+def trains():
+    B = 'https://ressources.data.sncf.com/api/explore/v2.1/catalog/datasets/'
+    return {k: j(B + k + '/records?limit=2&order_by=' + Q('date desc')) for k in ('regularite-mensuelle-ter', 'regularite-mensuelle-intercites', 'regularite-mensuelle-tgv-aqst', 'ponctualite-mensuelle-transilien', 'reglarite-mensuelle-tgv-nationale')}
+
+
+@essai
+def euro():
+    B = 'https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/'
+    def dim(k, q=''):
+        x = j(B + k + '?format=JSON&lang=FR&geo=FR&sinceTimePeriod=2024' + q); return [x['label'], x.get('updated'), x['id'], x['size'], {d: list(x['dimension'][d]['category']['label'].items())[:26] for d in x['id'] if d not in ('citizen', 'c_birth')}]
+    return tenter({k: (lambda k=k: dim(k)) for k in ('migr_resfirst', 'migr_asyappctza', 'migr_asydcfsta', 'migr_eiord', 'migr_eirtn', 'migr_acq', 'migr_pop3ctb', 'migr_pop1ctz', 'migr_imm1ctz', 'hsw_n2_02', 'hsw_n2_01')})
+
+
+@essai
+def articles():
+    N = {'cnews': 'https://www.franceinfo.fr/economie/medias/la-chaine-cnews-ecope-de-deux-amendes-d-un-total-de-650-000-euros-pour-des-sequences-sur-la-guerre-en-ukraine-et-sur-gaza_8328966.html'}
+    U = []
+    for r, m in (('politique/elections/municipales/', "annul|Conseil d'|tribunal|ingérence|fraude|irrégul"), ('economie/medias/', 'Fedorova|CNews.*amende|amendes'), ('societe/justice/', 'maire|député|sénat|ministre|président|parti|condamn')):
+        for p in ('', '2.html', '3.html'):
+            try: x = texte(telecharger('https://www.franceinfo.fr/' + r + p, essais=1, delai=50))
+            except Exception: break
+            for u, y in re.findall(r'(?s)<a\b[^>]*href="([^"]+_\d{6,8}\.html)"[^>]*>(.*?)</a>', x):
+                y = propre(html.unescape(re.sub('<[^>]+>', ' ', y))); u = urllib.parse.urljoin('https://www.franceinfo.fr/', u)
+                if len(y) > 25 and re.search(m, y, re.I) and u not in [z[0] for z in U]: U.append([u, y[:170]])
+            time.sleep(1.3)
     o = {}
-    for m in M: o[m] = rech(m); time.sleep(.5)
-    return o
-
-
-def liste_(r, mo):
-    time.sleep(1.3)
-    try: t = texte(telecharger('https://www.franceinfo.fr/' + Q(r), essais=1, delai=50))
-    except Exception as e: return repr(e)[:50]
-    vu, o = set(), []
-    for u, x in re.findall(r'(?s)<a\b[^>]*href="([^"]+_\d{6,8}\.html)"[^>]*>(.*?)</a>', t):
-        x = propre(html.unescape(re.sub('<[^>]+>', ' ', x)))
-        if u not in vu and len(x) > 25 and re.search(mo, x, re.I): vu.add(u); o.append([u, x[:130]])
-    return o[:9]
+    for u, y in [z for z in U if re.search("municipales|Fedorova|CNews", z[1])][:22]:
+        try: o[u] = art(u, 5000)
+        except Exception as e: o[u] = repr(e)[:80]
+        time.sleep(1.3)
+    return {'liste': U, 'lus': o}
 
 
 @essai
-def rubriques():
-    R = [('politique/laurent-degallaix/', '.'), ('economie/medias/frontieres/', '.'), ('economie/medias/', 'Frontières|Tegn|CNews|Arcom|Bolloré'), ('faits-divers/police/violences-policieres/', '.'), ('faits-divers/police/', 'condamn|jug|IGPN|mis en examen'), ('internet/desinformation/', '.'), ('vrai-ou-fake/', 'ingérence|Viginum'), ('politique/elections/municipales/', 'ingérence|annul|fraude|enquête'), ('elections/municipales/', 'annul|fraude|Conseil'), ('politique/thierry-solere/', '.'), ('politique/michele-alliot-marie/', '.'), ('sante/ehpad/', 'Orpea|Emeis|condamn|enquête'), ('economie/emploi/metiers/armee-et-securite/', 'police|gendarm'), ('monde/israel-palestine/colonies/', '.'), ('politique/kader-arif/', '.'), ('sante/affaires/', '.'), ('environnement/crise-climatique/', 'justice|condamn|lobby'), ('politique/gouvernement-de-sebastien-lecornu/', 'enquête|conflit|HATVP|soup')]
-    return {r: liste_(r, m) for r, m in R}
-
-
-@essai
-def suites():
-    U = ['https://disclose.ngo/fr/article/derriere-les-parfums-de-loreal-le-travail-des-enfants-en-egypte', 'https://disclose.ngo/fr/article/arcelormittal-derriere-lacier-made-in-france-les-terres-volees-du-liberia', 'https://disclose.ngo/fr/article/reconnaissance-faciale-illegale-la-police-prise-en-flagrant-delit', 'https://disclose.ngo/fr/article/le-gouvernement-detourne-les-aides-de-lademe-pour-financer-lun-des-plus-gros-pollueurs-de-france', 'https://disclose.ngo/fr/article/thales-a-fourni-des-radars-de-surveillance-a-larmee-birmane-en-plein-massacre-des-rohingya-2', 'https://splann.org/erik-tegner-plainte/', 'https://splann.org/impact-glomel-imerys/', 'https://splann.org/enqu%C3%AAte/lycees-agricoles/financements-publics-conseil-regional-bretagne/']
-    return {u: art(u, 16000) for u in U}
-
-
-@essai
-def deca():
-    t = texte(telecharger('https://disclose.ngo/fr/investigations/decathlon-champion-de-lexploitation')); L = sorted(set(re.findall(r'href="([^"]*/fr/article/[^"]+)"', t))); return [L[:20], [art(urllib.parse.urljoin('https://disclose.ngo', u), 9000) for u in L if 'decathlon' in u.lower()][:3]]
-
-
-@essai
-def basta():
-    t = texte(telecharger('https://basta.media/')); L = sorted(set(re.findall(r'href="([^"]+)"', t))); K = [urllib.parse.urljoin('https://basta.media/', u) for u in L if re.search('Datapolice|nemesis|Alice-Cordier', u, re.I)]; return {u: art(u, 9000) for u in K[:3]}
-
-
-def pg(u, n=9000):
-    b = telecharger(u, essais=1, delai=60); return propre(html.unescape(re.sub(r'<[^>]+>', ' ', re.sub(r'(?s)<(script|style|nav|footer)\b.*?</\1>', ' ', texte(b)))))[:n]
-
-
-@essai
-def donnees():
-    def ann():
-        t = propre(html.unescape(re.sub(r'<[^>]+>', ' ', re.sub(r'(?s)<(script|style)\b.*?</\1>', ' ', texte(telecharger('https://www.senat.fr/rap/r24-808-1/r24-808-1_mono.html', delai=90)))))); i = t.rfind('Annexe 12 : Exemples'); return [t[i:i + 1600]] + [t[m.start() - 260:m.start() + 520] for m in re.finditer(r'(?:Selon les informations transmises|a (?:perçu|bénéficié|reçu)|ont bénéficié)[^.]{0,200}(?:millions|milliard)', t)][:40]
-    def prison():
-        t = texte(telecharger('https://www.justice.gouv.fr/documentation/etudes-et-statistiques/statistiques-mensuelles-population-detenue-ecrouee-11')); L = re.findall(r'href="([^"]+)"', t); return [propre(re.sub('<[^>]+>', ' ', t))[:900], [u for u in L if re.search('pdf|ods|xls|csv', u)][:20], [u for u in L if 'mensuelle' in u][:20]]
-    def onu():
-        u = 'https://digitallibrary.un.org/record/4060887/files/2026_10_15_votes_ga.csv?version=1'
-        with urlopen(Request(u, headers=UA), timeout=120) as r: b = r.read(1500000); return [r.headers.get('Content-Length'), b[:900].decode('utf-8', 'replace')]
-    def csvt(u, n=1500):
-        with urlopen(Request(u, headers=UA), timeout=60) as r: b = r.read(6000); return (gzip.decompress(b) if b[:2] == b'\x1f\x8b' else b)[:n].decode('utf-8', 'replace')
-    B = 'https://static.data.gouv.fr/resources/'
-    return tenter({'senat': ann, 'prison': prison, 'onu': onu, 'caract25': lambda: csvt(B + 'bases-de-donnees-annuelles-des-accidents-corporels-de-la-circulation-routiere-annees-de-2005-a-2025/20261030-141517/caract-2025.csv'), 'usag25': lambda: csvt(B + 'bases-de-donnees-annuelles-des-accidents-corporels-de-la-circulation-routiere-annees-de-2005-a-2025/20261030-141441/usagers-2025.csv'), 'caract19': lambda: csvt(B + 'base-de-donnees-accidents-corporels-de-la-circulation/20201105-104400/caracteristiques-2019.csv', 700), 'usag19': lambda: csvt(B + 'base-de-donnees-accidents-corporels-de-la-circulation/20201105-104232/usagers-2019.csv', 700),
-      'route2': lambda: [r[:4] for r in rs('53698f4ca3a729239d2036df', '202[1-3]|carcteristiques')[2]], 'ehpad': lambda: csvt(B + 'prix-hebergement-et-tarifs-dependance-des-ehpad-donnees-brutes/20260212-054051/cnsa-export-prix-ehpad-2025-brute.csv', 3500), 'ehpad12': lambda: csvt(B + 'prix-hebergement-et-tarifs-dependance-des-ehpad-donnees-brutes/20260212-054037/cnsa-export-prix-ehpad-202512-brute.csv', 1200),
-      'fibre': lambda: rs('547d8d7ac751df405d090fcb')[:2] + [rs('547d8d7ac751df405d090fcb')[2][:14]], 'mci': lambda: [r for r in rs('5e836644ca07c8558d91a6fc')[2] if re.search('commune', r[0] + r[3], re.I)][:10], 'artif': lambda: rs('6a01b9280dd2d45907e5fc61'), 'ope10': lambda: rs('6aff8f9f691a726ea34282ce'), 'mef10': lambda: rs('67884f043b74bb8c78133b70'), 'int10': lambda: rs('615bff9d37ed2400bdee8aa1'), 'cult10': lambda: rs('5ed720621bca55ea7d179ef6'),
-      'has': lambda: [[d['title'], d['last_update'][:10], d['id']] for d in j('https://www.data.gouv.fr/api/1/datasets/?page_size=60&sort=-last_update&organization=53ac2ef9a3a729718ef06c26')['data']] , 'hasorg': lambda: [[o['name'], o['id']] for o in j('https://www.data.gouv.fr/api/1/organizations/?page_size=5&q=' + Q('Haute Autorité de santé'))['data']],
-      'air': lambda: [[d['title'], (d.get('organization') or {}).get('name'), d['last_update'][:10], d['id']] for q in ('pollution air ineris', 'exposition particules fines', 'indicateurs annuels air commune') for d in (j('https://www.data.gouv.fr/api/1/datasets/?page_size=6&q=' + Q(q)).get('data') or [])],
-      'hicp': lambda: (lambda x: [x['id'], x['size'], list(x['dimension']['unit']['category']['label'].items()), [k + ' ' + v for k, v in x['dimension'][x['id'][2]]['category']['label'].items()][:400]])(j('https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?format=JSON&lang=FR&geo=FR&sinceTimePeriod=2026-11'))})
+def club():
+    U = ['https://www.leclubdesjuristes.com/en-bref/violences-policieres-de-noisiel-ouverture-du-proces-de-trois-policiers-19071/', 'https://www.franceinfo.fr/faits-divers/police/violences-policieres/', 'https://www.mediacites.fr/', 'https://splann.org/', 'https://disclose.ngo/fr/articles']
+    return {u: art(u, 5000) for u in U[:1]}
 
 
 def lancer(g):
@@ -168,4 +168,4 @@ def lancer(g):
 with ThreadPoolExecutor(7) as x: list(x.map(lancer, P))
 open('sonde.json', 'w').write('{}'); print(json.dumps(S, ensure_ascii=False, indent=1, default=str))
 #
-# envoi 103 1798267944
+# envoi 104 1798268189

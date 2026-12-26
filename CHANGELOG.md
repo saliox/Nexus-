@@ -1,5 +1,19 @@
 # Versions
 
+## 26 décembre 2026
+
+- Ma commune gagne sept parties : prix des carburants, contrôles d'hygiène, accidents de la route, logements vides, terres construites, fibre et prix des maisons de retraite.
+- Qu'est-ce qui augmente ? L'évolution de 59 prix depuis la date de ton choix.
+- Les trains sont-ils à l'heure ? Trains supprimés et en retard, par région, par ligne de TGV et par ligne d'Île-de-France.
+- L'immigration en chiffres : titres de séjour, asile, obligations de quitter la France, départs, naturalisations.
+- Les accidents de la route, année par année, mois par mois et par département.
+- Comment la France vote à l'ONU : 5 730 votes depuis 1946, les pays qui votent comme elle, et chaque vote depuis 2012.
+- Les aides aux grandes entreprises, d'après la commission d'enquête du Sénat de 2025.
+- Prison par prison : le nombre de places et de personnes détenues dans chaque établissement.
+- Menu : une rubrique « Vie quotidienne ».
+- Nouveaux dossiers et compléments : voir « Quoi de neuf ? ».
+- La mise à jour de la nuit est partie seule, à 6 h 49, et a réussi.
+
 ## 25 décembre 2026, soir
 
 - Qui est nommé, et où ? 10 000 nominations par décret et 11 000 mouvements dans les cabinets des ministres, lus dans le Journal officiel depuis mai 2012, puis complétés chaque jour.

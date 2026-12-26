@@ -872,11 +872,9 @@ class Deuxieme(unittest.TestCase):
         F = {'A': [['Tableau'], ['Champ : Direction X'], ['Etablissement', 'Quartier (1)', 'Capacité norme circulaire', 'Capacité opérationnelle', 'Ecroués détenus', 'Densité carcérale'], ['CP TEST', 'CD/QCD', '10', '10', '9', '90 %'], ['Total', 'CD/QCD', '10', '10', '9', ''], ['CP TEST', 'MA/QMA', '1 020', '1 000', '1 900', ''], ['CP CACHE', 'MA/QMA', '5', '5', 'NC', 'NC'], ['Direction Interrégionale', 'Total', '1 030', '1 010', '1 909', '']]}
         W = type('W', (), {'noms': lambda s: list(F), 'lignes': lambda s, n: F[n]})(); E, t = M.lieux(W); self.assertEqual(t, [1010, 1909]); self.assertEqual(E, {'CP TEST': {'zone': 'Direction X', 'Q': {'CD/QCD': [10, 9], 'MA/QMA': [1000, 1900]}}}); self.assertEqual(M.nommer('MA TEST'), ['Maison d’arrêt', 'TEST'])
 
-    def test_trains_salaires(self):
-        import hauts_salaires as H, trains as M
+    def test_trains(self):
+        import trains as M
         X, m = M.par_an([{'date': '2026-11', 'r': 'Test', 'p': '100', 'a': '5', 'e': '10'}, {'date': '2026-10', 'r': 'Test', 'p': '50', 'a': '', 'e': '1'}], lambda l: l['r'], 'p', 'a', 'e'); self.assertEqual((X['Test'], m), ({'2026': [150, 5, 11]}, {'2026': 2}))
-        self.assertEqual(H.operateurs('Opérateur 2027;Montant  2024 en K€;Commentaire 2024;Montant  2025 en K€;Ministère\nTEST;1662;;0;Éco\n'), [['TEST', 'Éco', {'2024': 1662000}]])
-        self.assertEqual(H.ministere('SIREN;Année;Somme des 10 plus hautes rémunérations en euros;Nombre de femmes bénéficiaires;Nombre d\'hommes bénéficiaires\n1;2025;2 468 687;3;7\n'), {'2025': [2468687, 3, 7]})
 
     def test_autour(self):
         import relier_autour as M

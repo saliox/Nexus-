@@ -7,7 +7,7 @@ from commun import Recolte, iso, norm, propre, slug, telecharger, texte
 
 PAGE = 'https://www.tribunal-de-paris.justice.fr/75/convention-judiciaire-dinteret-public-cjip'
 SOURCE = {'titre': 'Conventions judiciaires d’intérêt public', 'editeur': 'Parquet national financier, tribunal judiciaire de Paris', 'licence': 'Document public', 'url': PAGE, 'frequence': 'hebdomadaire'}
-VERSION = 3
+VERSION = 4
 TEMOINS = {'HSBC': 267531000, 'PAPREC': 17538990, 'AREVA ORANO': 4800000, 'COLAS RAIL ASIA': 29745974, "MC DONALD'S": 508_000_000}  # montants relus à la main : si la lecture automatique se trompe, aucun montant n'est publié
 NOMBRE = r'(\d{1,3}(?:[\s.\u202f\xa0]\d{3})+|\d{4,})(?:,\d{1,2})?\s*(?:€|euros?|EUR)'
 
@@ -54,7 +54,7 @@ def collecter(cache=None):
     L = conventions(texte(telecharger(PAGE)))
     if len(L) < 20: raise ValueError(f'Volume anormal : {len(L)} conventions')
     for nom, u, cp in L:
-        if u not in cache or len(cache[u]) < 7:
+        if u not in cache or len(cache[u]) < 7 or cache[u][6] != VERSION:
             try: cache[u] = lire(nom, u, cp); time.sleep(.5)
             except Exception as e: print('convention illisible :', nom, type(e).__name__); cache.pop(u, None)
     justes = [abs((cache[u][5] or 0) / TEMOINS[nom] - 1) < .01 for nom, u, _ in L if nom in TEMOINS and u in cache and not (nom == 'HSBC' and (cache[u][3] or '') < '2020')]; fiable = len(justes) >= 3 and all(justes)

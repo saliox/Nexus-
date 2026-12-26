@@ -1,7 +1,7 @@
 // « Ma commune », suite : carburants, hygiène, route, logements vides, terres bétonnées, fibre et Ehpad. Chargé avec la page de la commune.
 import { esc, nb, jour, barres } from './outils.js';
 const dec = (v, n = 1) => v.toLocaleString('fr-FR', { maximumFractionDigits: n }), pc = v => `${dec(v)}\u00a0%`, prix = v => `${v.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 3 })}\u00a0€`, s = (n, un, des) => `${nb(n)} ${n > 1 ? des : un}`;
-const NOM = ['Gazole', 'Sans-plomb 95 E10', 'Sans-plomb 98', 'Superéthanol E85', 'GPL', 'Sans-plomb 95'], beau = t => t === t.toUpperCase() ? t.toLowerCase().replace(/(^|[\s'’(-])(\p{L})/gu, (_, a, b) => a + b.toUpperCase()) : t;
+const NOM = ['Gazole', 'Sans-plomb 95 E10', 'Sans-plomb 98', 'Superéthanol E85', 'GPL', 'Sans-plomb 95'], beau = t => (t === t.toUpperCase() ? t.toLowerCase().replace(/(^|[\s'’(-])(\p{L})/gu, (_, a, b) => a + b.toUpperCase()) : t).replace(/([\s'’-])(De|Du|Des|La|Le|Les|Et|Sur|En|Aux|Au|D|L)(?=[\s'’-])/g, (_, a, b) => a + b.toLowerCase()).replace(/\b([dlDL])['’]\s*/g, '$1’');
 
 function carburants([n, L], X, d, src) {
   const M = X.M[d] || X.M.fr;
@@ -26,12 +26,12 @@ function route(V, X, pop, src) {
     <p class="note">Accidents survenus dans la commune, y compris ceux de gens de passage. Une route nationale ou une autoroute augmente ce nombre.</p><p class="src">Source : ${src}. <a href="#/route">La route en France</a></p></section>`;
 }
 
-function maisons(V, X, S, Y, F, Z, src) {
+function maisons(V, X, S, Y, F, Z, [sV, sS, sF]) {
   const part = V && V[0] / V[2] * 100, an = S && [S[0] / 10, S[1] / (Y.fin - 2021)], ha = v => v / 1e4, surf = v => ha(v) >= 1 ? `${dec(ha(v), ha(v) < 10 ? 1 : 0)} hectare${ha(v) >= 2 ? 's' : ''}` : `${nb(Math.round(v))} m²`;
   if (!V && !S && !F) return '';
   return `<section id="terrain"><h2 tabindex="-1">Logements vides, terres et fibre</h2>${V ? `<h3>Logements vides</h3><p><b>${nb(V[0])}</b> logements privés étaient vides en ${X.ans[1]}, soit ${pc(part)} du parc privé, contre ${pc(X.part)} en France.${V[1] ? ` ${nb(V[1])} le sont depuis plus de deux ans.` : ''}</p>${barres([['Ici', part], ['France', X.part]], pc, 'Lieu')}<p class="note">Un logement peut être vide entre deux locataires, en travaux, ou à vendre.</p>` : ''}
     ${S ? `<h3>Terres construites</h3><p>${S[1] ? `Depuis 2021, <b>${surf(S[1])}</b> de champs, de forêts ou de terrains naturels ont été construits${S[2] + S[3] ? `, surtout pour ${S[2] >= S[3] ? 'des logements' : 'des entreprises'}` : ''}.` : 'Depuis 2021, aucune terre agricole ou naturelle n’a été construite.'} ${S[0] ? `De 2011 à 2021 : ${surf(S[0])}.` : ''}</p>${an[0] && S[1] ? `<p>Par an, c’est ${an[1] < an[0] * .95 ? 'moins' : an[1] > an[0] * 1.05 ? 'plus' : 'autant'} qu’avant 2021. La loi Climat d’août 2021 a fixé un objectif national : diviser ce rythme par deux en dix ans.</p>` : ''}` : ''}
-    ${F ? `<h3>Fibre</h3><p><b>${pc(F[1] / F[0] * 100)}</b> des logements et locaux peuvent avoir la fibre, contre ${pc(Z.part)} en France au ${jour(Z.date)}.</p>` : ''}<p class="src">Source : ${src}</p></section>`;
+    ${F ? `<h3>Fibre</h3><p><b>${pc(F[1] / F[0] * 100)}</b> des logements et locaux peuvent avoir la fibre, contre ${pc(Z.part)} en France au ${jour(Z.date)}.</p>` : ''}<p class="src">Source : ${[V && sV, S && sS, F && sF].filter(Boolean).join(' ; ')}</p></section>`;
 }
 
 function ehpad(L, X, src) {
@@ -43,6 +43,6 @@ function ehpad(L, X, src) {
 /** Rend les morceaux de page pour une commune. */
 export async function autour(o, c, d, pop) {
   const rien = () => null, [X, L] = await Promise.all([o.lire('autour.json').catch(rien), o.lire(`communes/autour/${d}.json`).catch(rien)]), V = L?.[c]; if (!X || !V) return null;
-  const [q, h, r, v, e] = await Promise.all([['carburants'], ['hygiene'], ['route'], ['vacants', 'sols', 'fibre'], ['ehpad']].map(k => o.releve(k)));
+  const [q, h, r, e, ...v] = await Promise.all(['carburants', 'hygiene', 'route', 'ehpad', 'vacants', 'sols', 'fibre'].map(k => o.releve([k])));
   return { carburants: V[0] && X.carburants ? carburants(V[0], X.carburants, d, q) : '', hygiene: V[1] && X.hygiene ? hygiene(V[1], X.hygiene, h) : '', route: V[2] && X.route ? route(V[2], X.route, pop, r) : '', terrain: maisons(X.vacants && V[3], X.vacants, X.sols && V[4], X.sols, X.fibre && V[5], X.fibre, v), ehpad: V[6] && X.ehpad ? ehpad(V[6], X.ehpad, e) : '' };
 }

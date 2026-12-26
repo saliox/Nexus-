@@ -1,0 +1,103 @@
+{
+ "verifie_le": "2026-12-26",
+ "relu": false,
+ "titre": "Carrefour : de fausses ventes pour toucher l’argent des promotions",
+ "domaine": "Consommation",
+ "date": "2026-10-15",
+ "accroche": "Des gérants de magasins auraient encaissé des remises pour des produits jamais vendus.",
+ "procedure": "Information judiciaire en Alsace, un gérant mis en examen",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "Complément d’enquête a consulté 77 tickets de caisse de ventes inventées. Le but : toucher les remises que les marques paient à chaque produit vendu en promotion. À Illzach, un gérant est mis en examen pour escroquerie.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Un des tickets montre 20 347 bouteilles d’eau passées en caisse en quelques minutes.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "À Illzach, le gérant est soupçonné d’avoir détourné 1,5 million d’euros. Il a globalement reconnu les faits, mais conteste le blanchiment.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Une association de grandes marques a interrogé ses membres. Sur 55 réponses, 17 disent avoir vu des remboursements anormaux.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Des gérants justifient cette pratique par la faible rentabilité de leur magasin.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2024",
+   "t": "Une marque alerte Carrefour.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-05-13",
+   "t": "Mise en examen du gérant d’Illzach.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-10-15",
+   "t": "Diffusion de l’enquête.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "siren-652014051",
+   "nom": "Carrefour",
+   "role": "Enseigne des magasins concernés, tenus par des gérants indépendants.",
+   "etape": "aucune procédure",
+   "type": "organisation"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Carrefour",
+   "t": "Condamne fermement ces faits dans un courrier à ses gérants. Annonce des sanctions et des signalements à la justice.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Une seule source a été lue.",
+  "Les gérants ne sont pas nommés : ce sont des particuliers.",
+  "Carrefour n’est pas mis en cause par la justice dans cette affaire, selon l’article.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Des magasins Carrefour soupçonnés de détourner l’argent des promotions",
+   "editeur": "France Télévisions, Complément d’enquête",
+   "url": "https://www.franceinfo.fr/economie/enquete-francetv-ce-genre-de-montant-en-caisse-n-existe-pas-comment-des-magasins-carrefour-sont-soupconnes-de-detourner-l-argent-des-promotions_8237773.html",
+   "date": "2026-10-15",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-26"
+  }
+ ]
+}

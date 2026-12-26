@@ -1,0 +1,110 @@
+{
+ "verifie_le": "2026-12-26",
+ "relu": false,
+ "titre": "Prothèses de hernies : des patients dénoncent des douleurs graves et mal reconnues",
+ "domaine": "Santé",
+ "date": "2026-10-30",
+ "accroche": "L’Agence du médicament a placé ces implants sous surveillance renforcée.",
+ "procedure": "Plainte avec constitution de partie civile en septembre 2026, après un premier classement",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "Environ 250 000 personnes sont opérées d’une hernie chaque année, le plus souvent avec un filet en plastique. Des patients parlent de douleurs invalidantes et d’un manque d’information. Les chirurgiens jugent ces prothèses sûres pour la grande majorité.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Selon les sociétés de chirurgie, 5 à 10 % des patients ont des douleurs durables. Elles empêchent de vivre normalement dans 1 à 5 % des cas.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "L’Agence du médicament recevait moins de trente signalements par an. Leur nombre a été multiplié par quatre en 2025.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Un médecin de santé publique juge ce chiffre anormalement bas : les chirurgiens signalent rarement ces effets.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Le patient doit recevoir une carte qui indique le modèle posé. Beaucoup disent ne pas l’avoir eue.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2025-06",
+   "t": "Réunion de l’Agence du médicament avec des patients.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-09",
+   "t": "Nouvelle plainte d’une famille.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-10-30",
+   "t": "Publication de l’enquête.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "siren-180036113",
+   "nom": "Agence nationale de sécurité du médicament",
+   "role": "Surveille ces implants.",
+   "etape": "autorité",
+   "type": "institution"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Sociétés françaises de chirurgie",
+   "t": "Estiment que la douleur vient surtout de l’opération elle-même, et non du filet.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "de": "Un chirurgien du CHU de Dijon",
+   "t": "Dit que les prothèses font bien plus de bien que de mal, sans nier les effets indésirables.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Une seule source a été lue.",
+  "Ce dossier n’est pas un avis médical. Un patient inquiet doit en parler à son médecin avant toute décision.",
+  "Les patients ne sont pas nommés.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Enquête sur les prothèses de hernies",
+   "editeur": "Radio France, cellule investigation",
+   "url": "https://www.franceinfo.fr/enquetes-franceinfo/un-scandale-de-sante-publique-qui-emerge-apres-la-mort-du-comedien-arnaud-denis-enquete-sur-les-protheses-de-hernies_8259347.html",
+   "date": "2026-10-30",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-26"
+  }
+ ]
+}

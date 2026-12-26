@@ -1,0 +1,119 @@
+{
+ "verifie_le": "2026-12-26",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "Gouvernements d’Emmanuel Macron"
+ ],
+ "titre": "Jeux vidéo à l’école : Matignon a passé outre l’avis du ministère de la Santé",
+ "domaine": "Services publics",
+ "date": "2026-05-07",
+ "accroche": "Une stratégie nationale prévoit de promouvoir la compétition de jeux vidéo auprès des élèves.",
+ "procedure": "Aucune procédure ; enquête de presse",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "Selon Radio France, les services du Premier ministre ont validé en avril 2026 un plan pour faire entrer la compétition de jeux vidéo dans les parcours éducatifs. Le ministère de la Santé et la mission contre les addictions s’y opposaient.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Ils alertaient sur le manque d’activité physique, les troubles du sommeil et les risques d’addiction. Aucune de leurs demandes n’a été retenue.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Ils n’étaient pas présents à la réunion du 14 janvier 2026 où les choix ont été faits.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Le plan s’appuie sur un essai mené dans une vingtaine de collèges et lycées de l’académie de Versailles. L’État y a mis deux millions d’euros.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "La thèse qui évalue cet essai est payée par une entreprise du secteur, membre du lobby du jeu vidéo. L’entreprise dit utiliser l’argent public reçu.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Le responsable scientifique, lui aussi lié à ce lobby, juge les premiers résultats décevants : aucun progrès mesuré sur la mémoire.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2022",
+   "t": "Lancement de l’essai à Versailles.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-01-14",
+   "t": "Réunion d’arbitrage.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-04-08",
+   "t": "Validation par Matignon, selon Radio France.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-05-07",
+   "t": "Publication de l’enquête.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA643210",
+   "nom": "Sébastien Lecornu",
+   "role": "Premier ministre au moment de la décision.",
+   "etape": "aucune procédure",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Cabinet du Premier ministre",
+   "t": "Affirme que la stratégie n’est pas arrêtée, et qu’il n’est pas question de mettre les jeux vidéo au programme.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Une seule source a été lue.",
+  "La version finale du plan, si elle a été publiée depuis, n’a pas été retrouvée.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Les dessous d’un arbitrage de Matignon qui pose question",
+   "editeur": "Radio France, cellule investigation",
+   "url": "https://www.franceinfo.fr/enquetes-franceinfo/les-jeux-video-integres-au-parcours-scolaire-les-dessous-d-un-arbitrage-de-matignon-qui-pose-question_7987550.html",
+   "date": "2026-05-07",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-26"
+  }
+ ]
+}

@@ -1,0 +1,96 @@
+{
+ "verifie_le": "2026-12-26",
+ "relu": false,
+ "titre": "Soft2bet : 127 sites de jeux interdits en France liés à une même entreprise",
+ "domaine": "Consommation",
+ "date": "2026-07-09",
+ "accroche": "Des casinos en ligne illégaux attirent des joueurs français, y compris ceux qui ont demandé à être exclus.",
+ "procedure": "Enquête de presse ; aucune procédure connue",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "France 2 et Investigate Europe ont relié une entreprise installée à Chypre à 127 sites de jeux interdits en France. Près de 600 millions d’euros en seraient remontés en quatre ans.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Un joueur surendetté a perdu 4 000 € en trois jours sur l’un de ces sites. Il avait pourtant demandé à être interdit de jeu sur les sites légaux.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Le site ne vérifiait pas l’identité, et ne limitait pas le nombre de paris.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "L’Autorité nationale des jeux dit qu’elle n’avait pas repéré cette entreprise. Dès qu’un site est bloqué, une copie apparaît.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Après les questions des journalistes, il n’était plus possible de créer un compte depuis la France sur beaucoup de ces sites.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2020",
+   "t": "Lancement du site Frumzi.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-07-09",
+   "t": "Publication de l’enquête.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-soft2bet",
+   "nom": "Soft2bet",
+   "role": "Entreprise de jeux en ligne, installée à Chypre.",
+   "etape": "aucune procédure",
+   "type": "organisation"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Soft2bet",
+   "t": "Dit prendre très au sérieux le respect des règles et les pratiques responsables.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Une seule source a été lue.",
+  "Les documents internes cités n’ont pas été vus.",
+  "En cas de problème avec le jeu, une aide gratuite existe : joueurs-info-service.fr.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Les méthodes troubles de Soft2bet",
+   "editeur": "France 2, avec Investigate Europe",
+   "url": "https://www.franceinfo.fr/faits-divers/jeux-casino/les-methodes-troubles-de-soft2bet-geant-des-jeux-en-ligne_8100656.html",
+   "date": "2026-07-09",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-26"
+  }
+ ]
+}

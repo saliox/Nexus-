@@ -1,0 +1,109 @@
+{
+ "verifie_le": "2026-12-26",
+ "relu": false,
+ "titre": "Saint-Malo : pics d’ammoniac et particules fines, l’usine Timac soupçonnée",
+ "domaine": "Environnement",
+ "date": "2026-10-14",
+ "accroche": "La ville sera sous surveillance renforcée à partir du 1er janvier 2027.",
+ "procedure": "Condamnation civile en 2024, appel en cours ; origine des pics récents non établie",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "Des pics d’ammoniac, jusqu’à dix fois la moyenne, reviennent la nuit à Saint-Malo. Les associations soupçonnent l’usine d’engrais Timac Agro, du groupe Roullier. L’organisme qui surveille l’air dit ne pas en avoir la preuve.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "En 2018, la préfecture avait relevé des rejets très supérieurs aux limites. Elle a ensuite infligé deux amendes, de 1 500 et 5 000 €.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Un expert nommé par la justice a jugé que des odeurs et des mousses sur les toits pouvaient venir de l’usine.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "En 2024, le tribunal de Brest a condamné Timac Agro à verser 25 000 € à trois associations, pour des dépassements entre 2018 et 2021. L’entreprise a fait appel.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "L’observatoire régional de la santé estime que 38 décès auraient pu être évités en deux ans à Saint-Malo, avec moins de particules fines. Celles-ci viennent aussi du trafic et du chauffage.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2018",
+   "t": "La préfecture met l’usine en demeure.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2024",
+   "t": "Condamnation à Brest.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-09",
+   "t": "Nouveaux pics d’ammoniac.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2027-01-01",
+   "t": "Début de la surveillance renforcée.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "siren-632050191",
+   "nom": "Timac Agro",
+   "role": "Exploite l’usine d’engrais.",
+   "etape": "responsabilité retenue, recours possible",
+   "type": "organisation"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Timac Agro",
+   "t": "A présenté des mesures conformes en septembre 2026 et engagé des travaux pour réduire ses rejets.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Une seule source a été lue.",
+  "La date du procès en appel n’a pas été trouvée.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Comment l’ammoniac et les particules fines polluent l’air de Saint-Malo",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/environnement/pollution/pollution-de-l-air/enquete-franceinfo-les-industriels-sont-tout-puissants-ici-comment-l-ammoniac-et-les-particules-fines-polluent-l-air-et-la-vie-des-habitants-de-saint-malo_8226484.html",
+   "date": "2026-10-14",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-26"
+  }
+ ]
+}

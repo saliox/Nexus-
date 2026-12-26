@@ -1,0 +1,170 @@
+{
+ "verifie_le": "2026-12-26",
+ "relu": false,
+ "titre": "Decathlon : travail forcé en Chine et salaires au plus bas au Bangladesh",
+ "domaine": "Travail",
+ "date": "2025-04-03",
+ "accroche": "Un an d’enquête sur les usines qui fabriquent pour l’enseigne.",
+ "procedure": "Enquête de presse ; aucune procédure connue",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "Disclose et Cash Investigation affirment qu’un des plus gros fournisseurs chinois de Decathlon exploite des Ouïghours, une minorité musulmane persécutée. Au Bangladesh, l’enseigne aurait recherché les usines aux salaires les plus faibles.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Le fournisseur chinois, le groupe Jifa, est le deuxième de Decathlon pour le textile en Chine. Une ouvrière de 12 ans y a été filmée à l’été 2024.",
+   "s": [
+    1,
+    3
+   ]
+  },
+  {
+   "t": "En public, Decathlon a démenti. En interne, l’entreprise a reconnu que la présence de cette enfant était contraire à ses règles. Elle a commandé un contrôle, puis réduit le nombre d’usines de ce fournisseur.",
+   "s": [
+    3
+   ]
+  },
+  {
+   "t": "L’ONU avait alerté l’entreprise dès 2021. Début 2025, elle disait ne pas avoir reçu de réponse détaillée.",
+   "s": [
+    4
+   ]
+  },
+  {
+   "t": "Au Bangladesh, une grille interne de 64 critères valorise un salaire minimum inférieur à la moyenne.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "t": "Le média cite des usines clandestines et l’embauche d’adolescents chez des fournisseurs.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "t": "Une autre enquête relie des chaussures Quechua à un vendeur de cuir brésilien condamné plusieurs fois pour déforestation illégale.",
+   "s": [
+    5
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2021",
+   "t": "Première alerte de l’ONU.",
+   "s": [
+    4
+   ]
+  },
+  {
+   "d": "2025-02-04",
+   "t": "Enquête sur le Bangladesh.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2025-02-06",
+   "t": "Enquête sur la Chine.",
+   "s": [
+    1,
+    3
+   ]
+  },
+  {
+   "d": "2025-03-19",
+   "t": "Decathlon annonce à ses salariés une réduction du nombre d’usines.",
+   "s": [
+    3
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "siren-306138900",
+   "nom": "Decathlon",
+   "role": "Donneur d’ordre.",
+   "etape": "aucune procédure",
+   "type": "organisation"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Decathlon, sur la Chine",
+   "t": "Dit que tout son coton vient de sources plus responsables. Nie avoir travaillé avec la filiale du groupe installée au Xinjiang.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "de": "Decathlon, sur le Bangladesh",
+   "t": "Reconnaît des écarts sur le temps de travail et les salaires, et dit les avoir corrigés. Affirme que ses contrôles n’ont trouvé aucun enfant au travail.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "limites": [
+  "Toutes ces enquêtes viennent du même média et de ses partenaires.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Decathlon profite du travail forcé des Ouïghours en Chine",
+   "editeur": "Disclose et Cash Investigation",
+   "url": "https://disclose.ngo/fr/article/decathlon-profite-du-travail-force-des-ouighours-en-chine",
+   "date": "2025-02-06",
+   "primaire": false,
+   "lecture": "lu en partie",
+   "consulte_le": "2026-12-26"
+  },
+  {
+   "n": 2,
+   "titre": "Decathlon, la fabrique des forçats du textile au Bangladesh",
+   "editeur": "Disclose",
+   "url": "https://disclose.ngo/fr/article/decathlon-la-fabrique-des-forcats-du-textile-au-bangladesh",
+   "date": "2025-02-04",
+   "primaire": false,
+   "lecture": "lu en grande partie",
+   "consulte_le": "2026-12-26"
+  },
+  {
+   "n": 3,
+   "titre": "Decathlon reconnaît ses défaillances, en toute discrétion",
+   "editeur": "Disclose",
+   "url": "https://disclose.ngo/fr/article/travail-force-en-chine-decathlon-reconnait-ses-defaillances-en-toute-discretion",
+   "date": "2025-04-03",
+   "primaire": false,
+   "lecture": "lu en partie",
+   "consulte_le": "2026-12-26"
+  },
+  {
+   "n": 4,
+   "titre": "Enquête vidéo sur le travail forcé des Ouïghours",
+   "editeur": "Disclose",
+   "url": "https://disclose.ngo/fr/article/decathlon-enquete-video-sur-le-travail-force-des-ouighours-en-chine",
+   "date": "2025-02-06",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-26"
+  },
+  {
+   "n": 5,
+   "titre": "Les chaussures Quechua fabriquées par des sous-traitants liés à la déforestation",
+   "editeur": "Disclose et Follow the Money",
+   "url": "https://disclose.ngo/fr/article/decathlon-les-chaussures-quechua-fabriquees-par-des-sous-traitants-lies-a-la-deforestation-au-bresil",
+   "date": "2025-02-08",
+   "primaire": false,
+   "lecture": "lu en partie",
+   "consulte_le": "2026-12-26"
+  }
+ ]
+}

@@ -1,0 +1,171 @@
+{
+ "verifie_le": "2026-12-26",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "La France insoumise"
+ ],
+ "titre": "Municipales 2026 : une opération étrangère contre des candidats insoumis",
+ "domaine": "Vie politique",
+ "date": "2026-10-14",
+ "accroche": "De faux sites accusaient trois candidats, notamment de violences sexuelles inventées.",
+ "procedure": "Enquête du parquet de Paris en cours ; recours électoral rejeté à Toulouse, appel annoncé",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "Le service de l’État Viginum a établi en juin 2026 qu’une campagne coordonnée avait visé La France insoumise. Il juge probable le rôle d’une société israélienne, Blackcore, sans pouvoir dire qui l’a payée.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Sébastien Delogu, à Marseille, était accusé de viol par un faux blog. François Piquemal, à Toulouse, l’était d’agressions sur des enfants par une fausse page d’association. Ces accusations étaient inventées. David Guiraud, à Roubaix, a aussi été visé.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Un faux site réclamait une France « plus musulmane » et affichait 108 candidats de gauche. Un autre compte, se disant catholique, le dénonçait : les deux semblent venir des mêmes auteurs.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Au moins 138 faux comptes Facebook ont servi à gonfler ces contenus.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Les autorités estiment que l’effet sur le vote a été faible.",
+   "s": [
+    3
+   ]
+  },
+  {
+   "t": "Le tribunal administratif de Toulouse a reconnu l’opération, mais il a refusé d’annuler l’élection.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2026-03-09",
+   "t": "Le Monde révèle le faux blog.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-05",
+   "t": "Le parquet de Paris ouvre une enquête.",
+   "s": [
+    4
+   ]
+  },
+  {
+   "d": "2026-06-11",
+   "t": "Publication du rapport de Viginum.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-10-14",
+   "t": "Le tribunal de Toulouse rejette le recours.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2026-11-17",
+   "t": "La France insoumise annonce saisir le Conseil d’État.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA793464",
+   "nom": "Sébastien Delogu",
+   "role": "Visé par un faux blog.",
+   "etape": "partie plaignante",
+   "type": "personne"
+  },
+  {
+   "id": "an-PA793756",
+   "nom": "François Piquemal",
+   "role": "Visé par une fausse page ; a contesté l’élection de Toulouse.",
+   "etape": "partie plaignante",
+   "type": "personne"
+  },
+  {
+   "id": "an-PA794478",
+   "nom": "David Guiraud",
+   "role": "Visé par deux pages Facebook.",
+   "etape": "partie plaignante",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "La France insoumise",
+   "t": "Accuse des organismes proches du gouvernement israélien. Le rapport officiel, lui, ne désigne aucun commanditaire.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "limites": [
+  "Le rapport de Viginum n’a pas été lu directement : il est cité d’après la presse.",
+  "La réponse de la société Blackcore n’a pas été trouvée dans les articles lus.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Anatomie d’une opération d’ingérence contre La France insoumise",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/politique/faux-sites-accusations-trompeuses-contre-des-candidats-anatomie-d-une-operation-d-ingerence-contre-la-france-insoumise-pendant-les-municipales_8061275.html",
+   "date": "2026-06-16",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-26"
+  },
+  {
+   "n": 2,
+   "titre": "Les avocats de La France insoumise annoncent saisir le Conseil d’État",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/societe/justice/les-avocats-de-la-france-insoumise-annoncent-saisir-le-conseil-d-etat-dans-l-affaire-des-ingerences-etrangeres-aux-elections-municipales-a-toulouse_8288102.html",
+   "date": "2026-11-18",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-26"
+  },
+  {
+   "n": 3,
+   "titre": "Enquête sur la tentative de déstabilisation",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/politique/soupcons-d-ingerences-venues-d-israel-enquete-sur-la-tentative-de-destabilisation-qui-aurait-vise-des-candidats-lfi-aux-municipales_8031809.html",
+   "date": "2026-05-27",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-26"
+  },
+  {
+   "n": 4,
+   "titre": "Comment LFI a été visée par une opération d’ingérence étrangère inédite",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/politique/j-etais-candidat-aux-municipales-et-je-me-retrouve-dans-le-bureau-des-legendes-comment-lfi-a-ete-visee-par-une-operation-d-ingerence-etrangere-inedite_8033882.html",
+   "date": "2026-05-29",
+   "primaire": false,
+   "lecture": "lu en partie",
+   "consulte_le": "2026-12-26"
+  }
+ ]
+}

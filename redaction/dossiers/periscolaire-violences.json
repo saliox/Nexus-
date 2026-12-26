@@ -1,0 +1,111 @@
+{
+ "verifie_le": "2026-12-26",
+ "relu": false,
+ "titre": "Périscolaire : des enfants victimes de violences dans plusieurs grandes villes",
+ "domaine": "Services publics",
+ "date": "2026-09-04",
+ "accroche": "Les vingt plus grandes villes ont été interrogées : 239 animateurs suspendus.",
+ "procedure": "Plusieurs procédures distinctes, à des stades différents",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "Radio France a demandé aux vingt plus grandes villes combien d’animateurs elles avaient suspendus. Réponse : 239, dont 165 à Paris, sur 55 000 agents. Nice n’a pas voulu répondre.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Une association de parents a réuni 587 témoignages dans 73 départements depuis 2021.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "À Marseille, la ville a reçu 143 alertes en un an, dont 56 sur le périscolaire. Treize animateurs ont été suspendus.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "En 2018, l’État a permis d’avoir un animateur pour quatorze enfants en maternelle, au lieu de dix. En 2022, il a abaissé à 16 ans l’âge minimum pour commencer la formation.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "En Savoie, un animateur a été reconnu coupable d’attouchements en avril 2026.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2018",
+   "t": "Assouplissement du nombre d’animateurs.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2022",
+   "t": "Formation possible dès 16 ans.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-09-04",
+   "t": "Publication de l’enquête.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "siren-217500016",
+   "nom": "Ville de Paris",
+   "role": "165 suspensions déclarées.",
+   "etape": "aucune procédure",
+   "type": "institution"
+  },
+  {
+   "id": "nom-ville-de-marseille",
+   "nom": "Ville de Marseille",
+   "role": "13 suspensions déclarées.",
+   "etape": "aucune procédure",
+   "type": "organisation"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Ville de Marseille",
+   "t": "Se dit responsable de la sécurité des enfants. Elle a saisi le procureur pour une quarantaine de situations.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Une seule source a été lue, en grande partie.",
+  "Une suspension n’est pas une condamnation.",
+  "Huit villes n’ont pas pu donner de chiffres pour les associations qu’elles emploient. Un nombre élevé peut aussi vouloir dire que la ville signale mieux.",
+  "Les animateurs, les enfants et les parents ne sont pas nommés.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Enquête sur les origines d’un scandale",
+   "editeur": "Radio France, cellule investigation",
+   "url": "https://www.franceinfo.fr/enquetes-franceinfo/enquete-periscolaire-enquete-sur-les-origines-d-un-scandale_8175932.html",
+   "date": "2026-09-04",
+   "primaire": false,
+   "lecture": "lu en grande partie",
+   "consulte_le": "2026-12-26"
+  }
+ ]
+}

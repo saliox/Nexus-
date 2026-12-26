@@ -1,0 +1,127 @@
+{
+ "verifie_le": "2026-12-26",
+ "relu": false,
+ "formations": [
+  "Gouvernements d’Emmanuel Macron"
+ ],
+ "titre": "Des lycéens français en voyage scolaire sur des bases de l’armée israélienne",
+ "domaine": "Services publics",
+ "date": "2026-12-18",
+ "accroche": "Ces lycées privés sont sous contrat avec l’État. Le ministre a ouvert une enquête.",
+ "procedure": "Enquête de l’inspection générale de l’Éducation nationale en cours",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "Selon Disclose, plus de 150 élèves de terminale sont allés aider l’armée israélienne depuis octobre 2023, pendant un voyage scolaire. Le ministre de l’Éducation a annoncé une enquête le 18 décembre 2026.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Les élèves ont plié des uniformes, préparé des colis ou travaillé sur des pièces de char. Une photo montre un élève visant avec un fusil d’assaut.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Le programme s’appelle Bac bleu blanc. Il est organisé par l’Agence juive, une organisation israélienne, et existe depuis 2003. Des enseignants payés par l’État accompagnent les élèves.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Depuis octobre 2023, le ministère des Affaires étrangères déconseille de se rendre en Israël, sauf raison impérative.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Un lycée n’a pas besoin d’autorisation pour un voyage à l’étranger. Il doit seulement le déclarer, sans en préciser le contenu.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2003",
+   "t": "Création du programme.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2024-12-16",
+   "t": "Des élèves sont photographiés sur une base.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-12-16",
+   "t": "Publication de l’enquête.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-12-18",
+   "t": "Le ministre annonce une enquête.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-ministere-education-nationale",
+   "nom": "Ministère de l’Éducation nationale",
+   "role": "A ouvert une enquête interne.",
+   "etape": "autorité",
+   "type": "institution"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Un directeur de lycée parisien",
+   "t": "Dit avoir agi dans les règles, avec un projet éducatif.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "de": "Rectorat de Paris",
+   "t": "Dit avoir vivement déconseillé le seul voyage qui lui avait été signalé en 2025, pour des raisons de sécurité.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "de": "Le fondateur du programme",
+   "t": "N’a pas répondu au média.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Une seule source a été lue.",
+  "Les lycées et les élèves ne sont pas nommés, comme dans l’article.",
+  "Le résultat de l’enquête administrative n’est pas connu.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Des lycées français envoient leurs élèves aider l’armée israélienne",
+   "editeur": "Disclose",
+   "url": "https://disclose.ngo/fr/article/des-lycees-francais-envoient-leurs-eleves-aider-larmee-en-israel",
+   "date": "2026-12-16",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-26"
+  }
+ ]
+}

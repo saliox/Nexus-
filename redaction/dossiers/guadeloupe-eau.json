@@ -1,0 +1,95 @@
+{
+ "verifie_le": "2026-12-26",
+ "relu": false,
+ "titre": "Guadeloupe : 80 000 personnes sans eau chaque jour, de l’eau revendue au noir",
+ "domaine": "Eau et alimentation",
+ "date": "2026-09-15",
+ "accroche": "Les tuyaux perdent 70 % de l’eau produite. Des camions en livrent au prix fort.",
+ "procedure": "Enquête ouverte sur des vols d’eau ; 230 plaintes d’habitants",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "Chaque jour, 80 000 habitants n’ont pas d’eau au robinet. Pendant ce temps, de l’eau volée sur le réseau serait revendue à des hôtels, des restaurants et des particuliers. La justice enquête.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Un habitant paie 80 € le mètre cube à un vendeur clandestin, contre 2,32 € au tarif public.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Au rythme actuel des travaux, il faudrait 208 ans pour refaire le réseau, selon la Cour des comptes. L’État et la région prévoient 320 millions d’euros.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Un sous-traitant du service public a proposé de l’eau sans facture aux journalistes.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "L’eau est parfois coupée car trop polluée. À Gourbeyre, elle l’a été un mois entier en 2025 à cause du chlordécone, un pesticide.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2025",
+   "t": "Un mois sans eau à Gourbeyre.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-09-15",
+   "t": "Diffusion de l’enquête.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-smgeag",
+   "nom": "Syndicat mixte de gestion de l’eau de Guadeloupe (SMGEAG)",
+   "role": "Gère l’eau et l’assainissement.",
+   "etape": "aucune procédure",
+   "type": "institution"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Le président du syndicat de l’eau",
+   "t": "N’exclut rien. Dit mettre en place des procédures, mais manquer de moyens pour agir.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Une seule source a été lue.",
+  "Le nombre de plaintes est celui donné par le reportage.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Enquête sur le scandale des robinets à sec",
+   "editeur": "France 2",
+   "url": "https://www.franceinfo.fr/france/guadeloupe/eau-detournee-pour-des-hotels-et-particuliers-80-000-personnes-sans-eau-potable-enquete-sur-le-scandale-des-robinets-a-sec-en-guadeloupe_8192612.html",
+   "date": "2026-09-15",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-26"
+  }
+ ]
+}

@@ -1,13 +1,19 @@
 {
- "verifie_le": "2026-12-24",
+ "verifie_le": "2026-12-26",
  "relu": false,
- "titre": "TikTok : une enquête sur l’algorithme et les contenus qui poussent au suicide",
+ "titre": "TikTok : 1,9 milliard d’euros d’amende européenne, et une enquête en France",
  "domaine": "Santé",
- "date": "2025-11-04",
+ "date": "2026-12-17",
  "accroche": "Un député a saisi la justice après une commission d’enquête.",
- "procedure": "Enquête préliminaire en cours",
+ "procedure": "Sanction européenne en décembre 2026 ; enquête préliminaire en cours à Paris",
  "preuve": "Source primaire consultée",
  "resume": [
+  {
+   "t": "Le 17 décembre 2026, la Commission européenne a infligé 1,91 milliard d’euros d’amende à TikTok. Elle lui reproche une conception qui rend dépendant, surtout les mineurs.",
+   "s": [
+    2
+   ]
+  },
   {
    "t": "Le parquet de Paris a annoncé le 4 novembre 2025 une enquête sur TikTok.",
    "s": [
@@ -22,6 +28,12 @@
   }
  ],
  "faits": [
+  {
+   "t": "TikTok a trois mois pour payer, et doit présenter un plan pour corriger ce défaut. C’est la plus lourde amende prononcée avec ce règlement européen sur les services numériques.",
+   "s": [
+    2
+   ]
+  },
   {
    "t": "Il dénonçait une modération insuffisante, un accès trop facile pour les mineurs et un algorithme qui peut enfermer des personnes fragiles dans des contenus dangereux.",
    "s": [
@@ -43,6 +55,13 @@
  ],
  "chronologie": [
   {
+   "d": "2024-02",
+   "t": "La Commission européenne ouvre sa procédure.",
+   "s": [
+    2
+   ]
+  },
+  {
    "d": "2025-09-11",
    "t": "Le député saisit la justice.",
    "s": [
@@ -54,6 +73,13 @@
    "t": "Le parquet annonce l’enquête.",
    "s": [
     1
+   ]
+  },
+  {
+   "d": "2026-12-17",
+   "t": "Amende européenne de 1,91 milliard d’euros.",
+   "s": [
+    2
    ]
   }
  ],
@@ -68,6 +94,7 @@
  ],
  "reponses": [],
  "limites": [
+  "La réponse de TikTok à l’amende n’a pas été trouvée dans l’article lu.",
   "La réponse de TikTok n’a pas été retrouvée.",
   "La suite depuis novembre 2025 n’a pas été vérifiée.",
   "Si tu as des idées noires, le 3114 répond gratuitement à toute heure.",
@@ -83,6 +110,16 @@
    "primaire": true,
    "lecture": "lu en entier",
    "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 2,
+   "titre": "DSA : l’UE condamne TikTok à 1,9 milliard d’euros d’amende",
+   "editeur": "Le Club des juristes",
+   "url": "https://www.leclubdesjuristes.com/en-bref/dsa-lue-condamne-tiktok-a-19-milliard-deuros-damende-19137/",
+   "date": "2026-12-17",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-26"
   }
  ]
 }

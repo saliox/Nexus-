@@ -1,0 +1,109 @@
+{
+ "verifie_le": "2026-12-26",
+ "relu": false,
+ "titre": "Alsace : 29 500 tonnes de déchets abandonnées, Locacil condamnée en première instance",
+ "domaine": "Environnement",
+ "date": "2026-09-02",
+ "accroche": "Le tribunal de Strasbourg a écarté le délit d’écocide, faute de preuve d’une pollution volontaire.",
+ "procedure": "Condamnation en première instance le 2 septembre 2026 ; recours éventuel non connu",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "La société Locacil recyclait des câbles électriques à Feldkirch, dans le Haut-Rhin. Le tribunal l’a condamnée, avec son gérant, pour une gestion irrégulière de déchets qui a gravement abîmé l’environnement.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Des montagnes de câbles broyés ont débordé du site. Un cours d’eau qui alimente deux étangs a été pollué par des microplastiques et des métaux lourds.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "En décembre 2025, les inspecteurs de l’État ont constaté qu’environ 29 500 tonnes de déchets et de produits étaient toujours là.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "La société et le gérant ont 42 mois pour remettre le site en état, sous peine de 300 € par jour de retard. Le gérant a été condamné à 18 mois de prison avec sursis.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Le tribunal a accordé 404 000 € à l’Agence de la transition écologique et 38 400 € à Alsace Nature.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Ils étaient jugés pour écocide, un délit créé en 2021. Il faut prouver que la pollution était volontaire : le tribunal a retenu un délit moins grave.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2023",
+   "t": "Le maire de Feldkirch porte plainte.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2025-12-05",
+   "t": "Rapport des inspecteurs.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-09-02",
+   "t": "Jugement à Strasbourg.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-locacil",
+   "nom": "Locacil",
+   "role": "Exploitait le site de Feldkirch.",
+   "etape": "condamnation non définitive",
+   "type": "organisation"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Locacil",
+   "t": "Sa position n’est pas rapportée dans la source lue.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Une seule source a été lue : l’analyse d’un cabinet d’avocats spécialisé en droit public.",
+  "Le gérant, chef d’une petite entreprise, n’est pas nommé.",
+  "Nexus n’a pas trouvé si un appel a été formé.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Caractérisation du délit d’écocide : la difficile appréciation de l’élément intentionnel",
+   "editeur": "Seban avocats",
+   "url": "https://www.seban-associes.avocat.fr/caracterisation-du-delit-decocide-la-difficile-appreciation-de-lelement-intentionnel/",
+   "date": "2026-09-10",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-26"
+  }
+ ]
+}

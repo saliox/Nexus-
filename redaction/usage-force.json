@@ -1,5 +1,5 @@
 {
- "verifie_le": "2026-12-25",
+ "verifie_le": "2026-12-26",
  "relu": false,
  "cadre": [
   {
@@ -645,6 +645,24 @@
    ],
    "decisions": [
     {
+     "d": "2026-12-14",
+     "nom": "Homme frappé à Noisiel en mars 2026",
+     "issue": "Policiers jugés, décision non connue",
+     "t": "Le parquet a demandé un à deux ans de prison avec sursis. Des vidéos contredisent le récit des agents. L’un d’eux est aussi jugé pour un faux procès-verbal. Le principal prévenu nie toute violence.",
+     "s": [
+      37
+     ]
+    },
+    {
+     "d": "2026-12-10",
+     "nom": "Police municipale de Villeneuve-Saint-Georges",
+     "issue": "Sept agents jugés, décision non connue",
+     "t": "Six personnes disent avoir reçu des coups, des décharges électriques ou des insultes racistes début 2026. La défense dénonce un règlement de comptes politique contre la mairie.",
+     "s": [
+      38
+     ]
+    },
+    {
      "d": "2026-11-20",
      "nom": "Producteur de musique frappé à Paris en 2020",
      "issue": "Trois policiers condamnés définitivement",
@@ -1234,6 +1252,26 @@
    "nature": "media",
    "lecture": "lu en entier",
    "consulte_le": "2026-12-25"
+  },
+  {
+   "n": 37,
+   "titre": "Un à deux ans de prison avec sursis requis contre des policiers jugés pour l’interpellation de Flavel",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/faits-divers/police/violences-policieres/vous-etes-tellement-dans-le-deni-un-a-deux-ans-de-prison-avec-sursis-requis-contre-des-policiers-juges-pour-des-violences-lors-de-l-interpellation-de-flavel-a-noisiel_8329488.html",
+   "date": "2026-12-15",
+   "nature": "media",
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-26"
+  },
+  {
+   "n": 38,
+   "titre": "Sept policiers municipaux de Villeneuve-Saint-Georges jugés pour violences aggravées",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/faits-divers/justice-proces/sept-policiers-municipaux-de-villeneuve-saint-georges-juges-pour-violences-aggravees_8322999.html",
+   "date": "2026-12-10",
+   "nature": "media",
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-26"
   }
  ]
 }

@@ -1,0 +1,113 @@
+{
+ "verifie_le": "2026-12-26",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "Gouvernements d’Emmanuel Macron"
+ ],
+ "titre": "Reconnaissance faciale : la police l’utilise lors de contrôles, hors de la loi",
+ "domaine": "Données personnelles",
+ "date": "2026-07-06",
+ "accroche": "Des policiers comparent des visages à un fichier de 9 millions de photos, alors que c’est interdit dans la rue.",
+ "procedure": "Aucune procédure connue ; pratique déclarée illégale par le ministre",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "Disclose et France 2 ont filmé un contrôle à Paris où un policier compare un visage au fichier des antécédents judiciaires. Un mois plus tôt, le ministre de l’Intérieur avait dit que cette pratique était illégale.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "La reconnaissance faciale n’est permise que pour une enquête sur un crime ou un délit, avec le contrôle d’un magistrat.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Un policier dit s’en servir tous les jours. Il risque jusqu’à cinq ans de prison et 300 000 € d’amende.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Plusieurs agents relient cette habitude à la recherche de chiffres, notamment pour les amendes. Celles-ci sont passées de 57 300 en 2019 à 499 900 en 2024.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Des erreurs ont eu lieu. Une femme a passé 30 jours en rétention après avoir été confondue avec une autre.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2026-04-01",
+   "t": "Le ministre dénonce cette pratique au Sénat.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-05-19",
+   "t": "Contrôle filmé à Paris.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-07-06",
+   "t": "Publication de l’enquête.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA759834",
+   "nom": "Laurent Nunez",
+   "role": "Ministre de l’Intérieur.",
+   "etape": "aucune procédure",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Laurent Nunez",
+   "t": "Dit que la technique n’est pas légale et qu’il la dénonce.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "de": "Ministère de l’Intérieur",
+   "t": "N’a pas répondu sur le contrôle filmé.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Une seule source a été lue.",
+  "Le nombre de contrôles concernés n’est pas connu.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "La police prise en flagrant délit",
+   "editeur": "Disclose et France 2",
+   "url": "https://disclose.ngo/fr/article/reconnaissance-faciale-illegale-la-police-prise-en-flagrant-delit",
+   "date": "2026-07-06",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-26"
+  }
+ ]
+}

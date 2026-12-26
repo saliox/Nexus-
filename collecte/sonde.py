@@ -88,49 +88,26 @@ def csvt(u, n=1500, lu_=9000):
 
 
 
-@essai
-def pages_():
-    U = ['https://www.va-infos.fr/2026/12/11/laurent-degallaix-arrive-devant-la-cour-dappel-de-douai-ce-lundi-14-et-mardi-15-decembre/', 'https://www.va-infos.fr/2026/12/16/1-an-de-prison-avec-sursis-et-2-ans-dineligibilite-requis-contre-laurent-degallaix-a-la-cour-dappel-de-douai/', 'https://info.fr/valenciennes-tribunal-administratif-lille-demission-office-laurent-degallaix/', 'https://info.fr/prise-illegale-interets-hcl-carole-burillon-elue-aulas-condamnee/', 'https://www.lagazettefrance.fr/article/intox-sur-garrido-et-corbiere-proces-requis-contre-lagarde-pour-escroquerie-en-bande-organisee', 'https://www.parlons-politique.fr/analyses-opinions/fausse-accusation-contre-garrido-et-corbiere-le-proces-devra-etablir-le-role-de-chacun-au-dela-des-rivalites-electorales_29982/', 'https://www.sudradio.fr/societe/intox-sur-garrido-et-corbiere-proces-ordonne-contre-lagarde-son-ancien-chauffeur-et-un-ex-policier/', 'https://www.franceinfo.fr/politique/rn/', 'https://www.franceinfo.fr/france/centre-val-de-loire/loiret/', 'https://www.lesaf.org/']
-    def l(u):
-        t = texte(telecharger(u, essais=1, delai=50)); return [art(u, 9000), [[x, propre(html.unescape(re.sub('<[^>]+>', ' ', y)))[:150]] for x, y in re.findall(r'(?s)<a[^>]*href="([^"]+)"[^>]*>(.*?)</a>', t) if re.search('moutouh|montargis|prefet|lagarde|degallaix', x, re.I)][:14]]
-    return tenter({u: (lambda u=u: l(u)) for u in U})
+def mod(n):
+    import importlib, sys
+    sys.path.insert(0, 'collecte'); return importlib.import_module(n)
 
 
 @essai
-def infos():
-    o = {}
-    for r, m in (('france/centre-val-de-loire/loiret/', 'Moutouh|préfet|Montargis'), ('politique/rn/', 'Moutouh|préfet|enquête|condamn|Montargis'), ('faits-divers/police/violences-policieres/', '.'), ('faits-divers/police/violences-policieres/2.html', '.'), ('politique/les-republicains/', 'enquête|condamn|jug|mis en examen|soup'), ('politique/lfi/', 'enquête|condamn|mis en examen|soup'), ('politique/reconquete/', 'enquête|condamn|jug|soup'), ('politique/edouard-philippe/', 'enquête|soup|perquis|juge'), ('politique/bruno-retailleau/', 'enquête|soup|plainte'), ('societe/education/', 'Bétharram|violences|enquête'), ('sante/hopital/', 'enquête|condamn|scandale'), ('economie/entreprises/', 'enquête|condamn|amende|fraude|justice'), ('economie/fraude/', '.')):
-        try:
-            x = texte(telecharger('https://www.franceinfo.fr/' + r, essais=1, delai=50)); L = []
-            for u, y in re.findall(r'(?s)<a\b[^>]*href="([^"]+_\d{6,8}\.html)"[^>]*>(.*?)</a>', x):
-                y = propre(html.unescape(re.sub('<[^>]+>', ' ', y)))
-                if len(y) > 25 and re.search(m, y, re.I) and u not in [z[0] for z in L]: L.append([u, y[:190]])
-            o[r] = L[:16]
-        except Exception as e: o[r] = repr(e)[:60]
-        time.sleep(1.3)
-    lus = {}
-    for u, y in [z for k in ('france/centre-val-de-loire/loiret/', 'politique/rn/') for z in o.get(k) or [] if isinstance(z, list) and re.search('Moutouh|préfet|Montargis', z[1], re.I)][:6] + [z for k in ('faits-divers/police/violences-policieres/', 'faits-divers/police/violences-policieres/2.html') for z in o.get(k) or [] if isinstance(z, list) and re.search('condamn|relax|jug|Noisiel|Villeneuve', z[1], re.I)][:8]:
-        try: lus[u] = art(urllib.parse.urljoin('https://www.franceinfo.fr/', u), 6000)
-        except Exception as e: lus[u] = repr(e)[:60]
-        time.sleep(1.3)
-    return [o, lus]
+def entetes():
+    B = 'https://static.data.gouv.fr/resources/'
+    return tenter({'arcep': lambda: csvt('https://data.arcep.fr/fixe/maconnexioninternet/statistiques/last/commune/commune_techno.csv', 900), 'arcep2': lambda: csvt('https://data.arcep.fr/fixe/maconnexioninternet/statistiques/last/commune/commune.csv', 600), 'arcep3': lambda: csvt('https://data.arcep.fr/fixe/maconnexioninternet/statistiques/last/commune/commune_debit_filaire.csv', 600),
+      'finess': lambda: csvt(B + 'finess-extraction-du-fichier-des-etablissements/20260512-091308/etalab-cs1100502-stock-20260512-0339.csv', 1300), 'lovac': lambda: [csvt([x for x in rs('61816c6e23197bb34835228e')[2] if x[0].startswith('Lovac_opendata_Communes')][0][1], 700), [x[:2] for x in rs('61816c6e23197bb34835228e')[2]]], 'conso': lambda: csvt(B + 'consommation-despaces-naturels-agricoles-et-forestiers-du-1er-janvier-2011-au-1er-janvier-2025/20260724-142909/conso-com.csv', 4200, 12000)[1500:],
+      'interieur10': lambda: csvt(B + 'dix-plus-hautes-remunerations-brutes-du-ministere-de-linterieur/20240717-115926/dgafp-l2019-828-art-37-somme-des-10-plus-hautes-remunerations-2018-2023-pour-publication.csv', 900), 'ope': lambda: csvt('https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/plf-2027-pap-operateurs-les-10-plus-hautes-remunerations/exports/csv?use_labels=true', 3000)[-900:]})
 
 
 @essai
-def tech():
-    E = 'https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/'
-    def coicop():
-        x = j(E + 'prc_hicp_minr?format=JSON&lang=FR&geo=FR&unit=I25&sinceTimePeriod=2026-11'); k = x['dimension']['coicop18']['category']; v = x['value']; return [[c, k['label'][c][:70]] for c, i in k['index'].items() if str(i) in v and (len(c) in (6, 7) or c[:3] == 'TOT')]
-    def hist():
-        x = j(E + 'prc_hicp_minr?format=JSON&lang=FR&geo=FR&unit=I25&coicop18=CP01113&sinceTimePeriod=2015-01'); return [list(x['dimension']['time']['category']['index'])[:3], len(x['value']), list(x['value'].items())[:3]]
-    def arc():
-        t = texte(telecharger('https://data.arcep.fr/fixe/maconnexioninternet/statistiques/last/commune/')); return re.findall(r'href="([^"]+)"', t)[-25:]
-    def travail():
-        x = j(E + 'hsw_n2_02?format=JSON&lang=FR&geo=FR&unit=NR&nace_r2=TOTAL&sinceTimePeriod=2010'); return [list(x['dimension']['time']['category']['index']), x['value']]
-    def undlpage():
-        t = texte(telecharger('https://digitallibrary.un.org/record/4060887', essais=1, delai=60)); return re.findall(r'href="([^"]*votes_ga[^"]*)"', t)[:5]
-    return tenter({'coicop': coicop, 'hist': hist, 'arcep': arc, 'travail': travail, 'undl': undlpage, 'finess': lambda: rs('53699569a3a729239d2046eb'), 'lovac': lambda: [x for x in rs('61816c6e23197bb34835228e')[2] if 'commune' in x[1].lower()][:4],
-      'res': lambda: [[k, j(E + 'migr_resfirst?format=JSON&lang=FR&geo=FR&unit=PER&citizen=TOTAL&duration=TOTAL&reason=%s' % k)['value']] for k in ('TOTAL', 'FAM', 'EDUC', 'EMP', 'OTH')]})
+def essais_():
+    def un(n, f):
+        d = time.time(); r = mod(n).collecter() if n == 'carburants' else mod(n).collecter(None); return [r.notes, round(time.time() - d), f(r)]
+    return tenter({'carburants': lambda: un('carburants', lambda r: [r.annexes['M']['fr'], r.annexes['M'].get('14'), r.annexes['C'].get('14258'), r.annexes['C'].get('61006')]), 'hygiene': lambda: un('hygiene', lambda r: [r.annexes['cache']['F'], r.annexes['cache']['C'].get('14258'), list(r.annexes['cache']['K'].items())[:4], sum(map(len, r.annexes['cache']['K'].values()))]),
+      'trains': lambda: un('trains', lambda r: [r.annexes['cache']['ter'][0]['Normandie'], r.annexes['cache']['ter'][1], r.annexes['cache']['tgv'][0][''], r.annexes['cache']['ic'][0][''], list(r.annexes['cache']['tgv'][0])[:12], list(r.annexes['cache']['idf'].items())[:2]]), 'immigration': lambda: un('immigration', lambda r: r.annexes['cache']), 'prisons_lieux': lambda: un('prisons_lieux', lambda r: [r.annexes['cache']['L'][:6], r.annexes['cache']['suite'][-3:], [x for x in r.annexes['cache']['L'] if 'ARGENTAN' in x[1] or 'CAEN' in x[1]]]),
+      'prix': lambda: un('prix', lambda r: [r.annexes['cache']['mois'], {c: v[:4] + v[-2:] for c, v in r.annexes['cache']['S'].items()}])})
 
 
 def lancer(g):
@@ -144,4 +121,4 @@ def lancer(g):
 with ThreadPoolExecutor(7) as x: list(x.map(lancer, P))
 open('sonde.json', 'w').write('{}'); print(json.dumps(S, ensure_ascii=False, indent=1, default=str))
 #
-# envoi 106 1798268523
+# envoi 107 1798268690

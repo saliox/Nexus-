@@ -81,51 +81,57 @@ def art(h, n=6500):
     except Exception as e: return repr(e)[:120]
 
 
-@essai
-def carte_medias():
-    o = {}
-    for u in ('https://api.github.com/repos/mdiplo/Medias_francais/commits?per_page=8', 'https://api.github.com/repos/mdiplo/Medias_francais/contents/', 'https://api.github.com/repos/mdiplo/Medias_francais/branches'):
-        try: x = json.loads(texte(telecharger(u, essais=1, delai=40))); o[u] = [[c.get('name') or c['commit']['message'][:120], (c.get('commit') or {}).get('committer', {}).get('date') or c.get('size')] for c in x]
-        except Exception as e: o[u] = repr(e)[:100]
-    for n in ('README.md',):
-        try: o[n] = texte(telecharger('https://raw.githubusercontent.com/mdiplo/Medias_francais/master/' + n))[:4000]
-        except Exception as e: o[n] = repr(e)[:100]
-    try:
-        t = texte(telecharger('https://www.acrimed.org/Medias-francais-qui-possede-quoi', delai=60)); o['acrimed'] = propre(html.unescape(re.sub('<[^>]+>', ' ', re.sub(r'(?s)<(script|style).*?</\\1>', ' ', t))))[:7000]; o['liens'] = [h for h in dict.fromkeys(re.findall(r'(?:href|src)="([^"]+)"', t)) if re.search(r'pdf|png|jpg|git|tsv|csv|diplomatique|carte', h)][:60]
-    except Exception as e: o['acrimed'] = repr(e)[:100]
+def resultats(q, cle, base='https://www.franceinfo.fr/recherche/?request=%s', site='https://www.franceinfo.fr'):
+    time.sleep(1); t = texte(telecharger(base % Q(q), essais=2, delai=40)); o = {}
+    for h, x in re.findall(r'(?s)<a\b[^>]*href="([^"#]+)"[^>]*>(.*?)</a>', t):
+        x = propre(html.unescape(re.sub('<[^>]+>', ' ', x)))
+        if len(x) > 25 and re.search(cle, x, re.I) and 'request=' not in h: o[h if h.startswith('http') else site + h] = x[:180]
     return o
 
 
 @essai
-def articles():
-    U = ['https://www.letemps.ch/economie/les-magazines-challenges-sciences-et-avenir-et-la-recherche-passent-aux-mains-de-lvmh', 'https://www.lvmh.com/fr/publications/lvmh-acquires-les-editions-croque-futur', 'https://www.cbnews.fr/medias/unify-group-finalise-rachat-sciences-avenir-recherche', 'https://www.cbnews.fr/medias/vente-valeurs-actuelles-trio-investisseurs-dont-pierre-edouard-sterin-finalisee', 'https://www.cbnews.fr/node/98944', 'https://www.louishachettegroup.com/en/press-releases-lhg/louis-hachette-group-announces-the-sale-of-prisma-medias-luxury-division-and-vivendis-acquisition-of-a-stake-in-prisma-group/',
-         'https://www.cbnews.fr/node/99464', 'https://www.pressenza.com/fr/2026/08/medias-francais-qui-possede-quoi-2/', 'https://www.arcom.fr/presse/television-numerique-terrestre-nationale-les-resultats-de-la-preselection', 'https://www.europe1.fr/node/173726',
-         'https://france3-regions.franceinfo.fr/auvergne-rhone-alpes/isere/grenoble/allez-vous-demissionner-un-conseil-municipal-sous-tension-a-grenoble-apres-la-condamnation-d-eric-piolle-pour-favoritisme-2845724.html']
-    return tenter({u: (lambda u=u: art(u, 5000)) for u in U})
+def recherche():
+    o = {}
+    for q, c in (('C8 NRJ 12 fin de diffusion TNT', 'c8|nrj'), ('C8 dernier jour antenne février 2025', 'c8'), ('Chérie 25 RMC Life', 'rmc life|ch.rie'), ('Télé 7 Jours CMI France vente', 'télé 7'), ('Brut CMA CGM rachat', 'brut'), ('T18 chaîne Kretinsky', 't18'), ('Novo19 Ouest-France', 'novo'), ('Notre-Dame-des-Landes projet abandonné Premier ministre annonce', 'landes'), ('abandon aéroport Notre-Dame-des-Landes 17 janvier 2018', 'landes'), ('Piolle cassation pourvoi Fête des Tuiles', 'piolle')):
+        try: o[q] = resultats(q, c)
+        except Exception as e: o[q] = repr(e)[:80]
+    for q, c in (('Télé 7 Jours', 'télé 7'), ('Chérie 25 RMC Life', 'rmc life|ch.rie'), ('Brut CMA', 'brut'), ('C8 NRJ12', 'c8|nrj')):
+        for b in ('https://www.cbnews.fr/recherche?search_api_fulltext=%s', 'https://www.cbnews.fr/search/node?keys=%s'):
+            try: o['cb ' + b[24:34] + q] = resultats(q, c, b, 'https://www.cbnews.fr')
+            except Exception as e: o['cb ' + b[24:34] + q] = repr(e)[:80]
+    return o
 
 
 @essai
-def franceinfo():
-    """Les adresses complètes viennent de la recherche du site."""
+def lus():
     o = {}
-    for q, c in (('Ciotti port de Nice cartes enquête', '6909293'), ('Alexis Kohler non-lieu', '8206445'), ('Lactalis salmonelle Craon', '2876294'), ('Eric Piolle fête des Tuiles', '2845724|2835206|2834930'), ('Cédric Chouviat', '8254462'), ('Théo Luhaka', '6313650'), ('Zineb Redouane', '3067927'), ('Olivio Gomes', '3460583|8288852'), ('Nahel policier assises', '8295785'), ('Elimas', '7317459'), ('Olivier Dussopt', '3104731'), ('Notre-Dame-des-Landes abandon Édouard Philippe', 'abandon|landes')):
-        time.sleep(1)
-        try: t = texte(telecharger('https://www.franceinfo.fr/recherche/?request=%s' % Q(q), delai=40))
-        except Exception as e: o[q] = repr(e)[:80]; continue
-        for h in list(dict.fromkeys(x for x in re.findall(r'href="([^"#]+)"', t) if re.search(c, x) and 'recherche' not in x))[:3]:
-            h = h if h.startswith('http') else 'https://www.franceinfo.fr' + h
-            try: o[h] = art(h, 3800)
+    for q, c in (('C8 NRJ 12 fin de diffusion TNT', 'c8|nrj'), ('Chérie 25 RMC Life', 'rmc life|ch.rie'), ('Brut CMA CGM rachat', 'brut'), ('T18 chaîne Kretinsky', 't18'), ('Notre-Dame-des-Landes projet abandonné Premier ministre annonce', 'aband|renonc|projet'), ('Piolle cassation pourvoi Fête des Tuiles', 'cassation|pourv')):
+        try: R = resultats(q, c)
+        except Exception: continue
+        for h in list(R)[:3]:
+            try: o[h] = art(h, 1500)
             except Exception as e: o[h] = repr(e)[:80]
     return o
 
 
 @essai
-def ndl():
-    o = {}
-    for u in ('https://www.gouvernement.fr/partage/9874-declaration-du-premier-ministre-sur-notre-dame-des-landes', 'https://www.vie-publique.fr/discours/204720-declaration-de-m-edouard-philippe-premier-ministre-sur-la-decision-daban', 'https://www.vie-publique.fr/recherche?search_api_fulltext=notre-dame-des-landes+abandon', 'https://www.vie-publique.fr/eclairage/18662-notre-dame-des-landes'):
-        try: t = texte(telecharger(u, essais=1, delai=40)); o[u] = [propre(html.unescape(re.sub('<[^>]+>', ' ', re.sub(r'(?s)<(script|style).*?</\\1>', ' ', t))))[:1500], [h for h in dict.fromkeys(re.findall(r'href="([^"]+)"', t)) if 'landes' in h][:12]]
-        except Exception as e: o[u] = repr(e)[:80]
-    return o
+def annexe():
+    t = art('https://www.pressesdesciencespo.fr/resources/titles/27246100996600/extras/Referendum_Annexes237.pdf', 400000)
+    i = t.find('1793'); return [len(t), t[max(0, i - 1500):i + 6500]]
+
+
+@essai
+def alsace():
+    from commun import telecharger as T
+    x = json.loads(texte(T('https://www.data.gouv.fr/api/1/datasets/referendum-du-7-avril-2013-alsace-resultats-572264/')))
+    o = [[r['title'], r['url'], r['format']] for r in x['resources']]; out = [o]
+    for t, u, f in o:
+        if f in ('csv', 'txt'): out.append(texte(T(u))[:1500])
+        elif f in ('xls', 'xlsx'):
+            try:
+                import tableur; out.append(str(tableur.lire(T(u)))[:3000])
+            except Exception as e: out.append(repr(e)[:200])
+    return out
 
 
 def lancer(g):
@@ -139,4 +145,4 @@ def lancer(g):
 with ThreadPoolExecutor(7) as x: list(x.map(lancer, P))
 open('sonde.json', 'w').write('{}'); print(json.dumps(S, ensure_ascii=False, indent=1, default=str))
 #
-# envoi 114 1798292430
+# envoi 115 1798292608

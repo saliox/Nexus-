@@ -87,74 +87,58 @@ def csvt(u, n=1500, lu_=9000):
     return b[:n].decode('utf-8', 'replace')
 
 
+
+LIENS = {'8018957': 'https://www.franceinfo.fr/enquetes-franceinfo/karim-bouamrane-soupcon-d-emploi-de-complaisance-en-seine-saint-denis_8018957.html', '8061467': 'https://www.franceinfo.fr/replay-radio/le-choix-franceinfo/a-saint-denis-les-delicates-interventions-de-bally-bagayoko-en-faveur-de-deux-freres-condamnes-pour-trafic-de-drogue_8061467.html', '8237773': 'https://www.franceinfo.fr/economie/enquete-francetv-ce-genre-de-montant-en-caisse-n-existe-pas-comment-des-magasins-carrefour-sont-soupconnes-de-detourner-l-argent-des-promotions_8237773.html', '8259347': 'https://www.franceinfo.fr/enquetes-franceinfo/un-scandale-de-sante-publique-qui-emerge-apres-la-mort-du-comedien-arnaud-denis-enquete-sur-les-protheses-de-hernies_8259347.html', '8175932': 'https://www.franceinfo.fr/enquetes-franceinfo/enquete-periscolaire-enquete-sur-les-origines-d-un-scandale_8175932.html', '7987550': 'https://www.franceinfo.fr/enquetes-franceinfo/les-jeux-video-integres-au-parcours-scolaire-les-dessous-d-un-arbitrage-de-matignon-qui-pose-question_7987550.html', '8100656': 'https://www.franceinfo.fr/faits-divers/jeux-casino/les-methodes-troubles-de-soft2bet-geant-des-jeux-en-ligne_8100656.html', '8226484': 'https://www.franceinfo.fr/environnement/pollution/pollution-de-l-air/enquete-franceinfo-les-industriels-sont-tout-puissants-ici-comment-l-ammoniac-et-les-particules-fines-polluent-l-air-et-la-vie-des-habitants-de-saint-malo_8226484.html', '8195957': 'https://www.franceinfo.fr/enquetes-franceinfo/info-radio-france-c-est-une-bombe-a-retardement-comment-le-rn-a-laisse-en-place-un-depute-soupconne-de-detournements-d-argent-public_8195957.html', '8313234': 'https://www.franceinfo.fr/enquetes-franceinfo/enquete-matthieu-pigasse-les-reseaux-du-banquier-de-gauche-au-pays-de-trump_8313234.html', '8066567': 'https://www.franceinfo.fr/culture/cinema/enquete-comment-le-milliardaire-d-extreme-droite-pierre-edouard-sterin-s-est-lance-dans-le-cinema-en-toute-discretion_8066567.html', '8192612': 'https://www.franceinfo.fr/france/guadeloupe/eau-detournee-pour-des-hotels-et-particuliers-80-000-personnes-sans-eau-potable-enquete-sur-le-scandale-des-robinets-a-sec-en-guadeloupe_8192612.html', '8333577': 'https://www.franceinfo.fr/societe/justice/le-maire-de-noisy-le-sec-en-garde-a-vue-pour-apologie-du-terrorisme-apres-avoir-nomme-une-place-du-nom-d-un-militant-propalestinien_8333577.html', '8293574': 'https://www.franceinfo.fr/france/centre-val-de-loire/loiret/prefet-soupconne-de-fuites-vers-le-rn-il-doit-etre-mis-a-pied-estime-la-depute-ecologiste-sandrine-rousseau_8293574.html', '8109245': 'https://www.franceinfo.fr/enquetes-franceinfo/enquete-scandale-du-logiciel-espion-pegasus-de-nouvelles-preuves-contre-le-maroc_8109245.html', '8061275': 'https://www.franceinfo.fr/politique/faux-sites-accusations-trompeuses-contre-des-candidats-anatomie-d-une-operation-d-ingerence-contre-la-france-insoumise-pendant-les-municipales_8061275.html'}
+
+F = 'https://www.franceinfo.fr/'
 @essai
-def jeux():
-    return tenter({'route': lambda: rs('53698f4ca3a729239d2036df', '(carac|usager).*20(0[5-9]|1\d|2\d)'), 'fibre': lambda: rs('547d8d7ac751df405d090fcb'), 'mci': lambda: rs('5e836644ca07c8558d91a6fc', 'commune|comm'), 'artif': lambda: rs('6a01b9280dd2d45907e5fc61'), 'ope10': lambda: rs('6aff8f9f691a726ea34282ce'), 'mef10': lambda: rs('67884f043b74bb8c78133b70'), 'int10': lambda: rs('615bff9d37ed2400bdee8aa1'), 'cult10': lambda: rs('5ed720621bca55ea7d179ef6'), 'edu10': lambda: rs('5f0d2ddd9878699fefd05ffd'),
-      'dix': lambda: [[d['title'], (d.get('organization') or {}).get('name'), d['last_update'][:10], d['id']] for q in ('dix plus hautes rémunérations', 'dix rémunérations les plus élevées', '10 plus hautes rémunérations') for d in (j('https://www.data.gouv.fr/api/1/datasets/?page_size=20&q=' + Q(q)).get('data') or [])],
-      'has': lambda: [[d['title'], d['last_update'][:10], d['id']] for d in j('https://www.data.gouv.fr/api/1/datasets/?page_size=60&organization=534fff7ba3a7292c64a77e15')['data']],
-      'lovac': lambda: csvt('https://static.data.gouv.fr/resources/logements-vacants-du-parc-prive-en-france-et-par-commune-departement-region/20260625-163627/lovac-opendata-communes26.csv', 900),
-      'ehpad': lambda: rs('5fc113baffccb502d3fe204e'), 'finess': lambda: rs('53699569a3a729239d2046eb')})
-
-
-@essai
-def prison():
-    import importlib.util, sys
-    b = telecharger('https://www.justice.gouv.fr/sites/default/files/2026-11/statistique_etablissements_personnes_ecrouees_01112026.xlsx', delai=90)
-    sys.path.insert(0, 'collecte')
-    from tableur import Classeur
-    w = Classeur(b); return {n: [[str(c)[:40] for c in l[:16]] for l in list(w.lignes(n))[:14]] for n in w.noms()}
-
-
-@essai
-def carbu():
-    B = 'https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/'
-    return tenter({'flux': lambda: j(B + 'prix-des-carburants-en-france-flux-instantane-v2/records?limit=2'), 'exp': lambda: csvt(B + 'prix-des-carburants-en-france-flux-instantane-v2/exports/csv?limit=3', 2500), 'quot': lambda: j(B + 'prix-carburants-quotidien/records?limit=2'), 'hist': lambda: [[d['dataset_id'], d['metas']['default']['title'], d['metas']['default'].get('modified')] for d in j(B + '?limit=60&where=' + Q('search("carburants")'))['results']]})
-
-
-@essai
-def hygiene():
-    B = 'https://dgal.opendatasoft.com/api/explore/v2.1/catalog/datasets/export_alimconfiance/'
-    return tenter({'r': lambda: j(B + 'records?limit=2'), 'act': lambda: j(B + 'records?select=app_libelle_activite_etablissement,count(*)&group_by=app_libelle_activite_etablissement&limit=60'), 'dates': lambda: j(B + 'records?select=min(date_inspection),max(date_inspection),count(*)&limit=1'), 'types': lambda: j(B + 'records?select=synthese_eval_sanit,count(*)&group_by=synthese_eval_sanit&limit=20')})
-
-
-@essai
-def trains():
-    B = 'https://ressources.data.sncf.com/api/explore/v2.1/catalog/datasets/'
-    return {k: j(B + k + '/records?limit=2&order_by=' + Q('date desc')) for k in ('regularite-mensuelle-ter', 'regularite-mensuelle-intercites', 'regularite-mensuelle-tgv-aqst', 'ponctualite-mensuelle-transilien', 'reglarite-mensuelle-tgv-nationale')}
-
-
-@essai
-def euro():
-    B = 'https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/'
-    def dim(k, q=''):
-        x = j(B + k + '?format=JSON&lang=FR&geo=FR&sinceTimePeriod=2024' + q); return [x['label'], x.get('updated'), x['id'], x['size'], {d: list(x['dimension'][d]['category']['label'].items())[:26] for d in x['id'] if d not in ('citizen', 'c_birth')}]
-    return tenter({k: (lambda k=k: dim(k)) for k in ('migr_resfirst', 'migr_asyappctza', 'migr_asydcfsta', 'migr_eiord', 'migr_eirtn', 'migr_acq', 'migr_pop3ctb', 'migr_pop1ctz', 'migr_imm1ctz', 'hsw_n2_02', 'hsw_n2_01')})
-
-
-@essai
-def articles():
-    N = {'cnews': 'https://www.franceinfo.fr/economie/medias/la-chaine-cnews-ecope-de-deux-amendes-d-un-total-de-650-000-euros-pour-des-sequences-sur-la-guerre-en-ukraine-et-sur-gaza_8328966.html'}
-    U = []
-    for r, m in (('politique/elections/municipales/', "annul|Conseil d'|tribunal|ingérence|fraude|irrégul"), ('economie/medias/', 'Fedorova|CNews.*amende|amendes'), ('societe/justice/', 'maire|député|sénat|ministre|président|parti|condamn')):
-        for p in ('', '2.html', '3.html'):
-            try: x = texte(telecharger('https://www.franceinfo.fr/' + r + p, essais=1, delai=50))
-            except Exception: break
-            for u, y in re.findall(r'(?s)<a\b[^>]*href="([^"]+_\d{6,8}\.html)"[^>]*>(.*?)</a>', x):
-                y = propre(html.unescape(re.sub('<[^>]+>', ' ', y))); u = urllib.parse.urljoin('https://www.franceinfo.fr/', u)
-                if len(y) > 25 and re.search(m, y, re.I) and u not in [z[0] for z in U]: U.append([u, y[:170]])
-            time.sleep(1.3)
+def longs():
+    U = ['enquetes-franceinfo/karim-bouamrane-soupcon-d-emploi-de-complaisance-en-seine-saint-denis_8018957.html', 'x_8061467.html', 'x_8237773.html', 'x_8259347.html', 'x_8175932.html', 'x_7987550.html', 'x_8100656.html', 'x_8226484.html', 'x_8195957.html', 'x_8313234.html', 'x_8066567.html', 'x_8192612.html', 'x_8333577.html', 'x_8293574.html', 'x_8109245.html', 'x_8061275.html']
+    import json as J
     o = {}
-    for u, y in [z for z in U if re.search("municipales|Fedorova|CNews", z[1])][:22]:
-        try: o[u] = art(u, 5000)
-        except Exception as e: o[u] = repr(e)[:80]
-        time.sleep(1.3)
-    return {'liste': U, 'lus': o}
+    for u in U:
+        n = re.search(r'_(\d+)\.html', u)[1]; o[n] = None
+        v = LIENS.get(n) or F + u
+        try: o[n] = art(v, 17000)
+        except Exception as e: o[n] = repr(e)[:80]
+        time.sleep(1.4)
+    return o
 
 
 @essai
-def club():
-    U = ['https://www.leclubdesjuristes.com/en-bref/violences-policieres-de-noisiel-ouverture-du-proces-de-trois-policiers-19071/', 'https://www.franceinfo.fr/faits-divers/police/violences-policieres/', 'https://www.mediacites.fr/', 'https://splann.org/', 'https://disclose.ngo/fr/articles']
-    return {u: art(u, 5000) for u in U[:1]}
+def web():
+    U = ['https://info.fr/tag/prise-illegale-dinterets/', 'https://www.sudradio.fr/societe/intox-sur-garrido-et-corbiere-proces-ordonne-contre-lagarde-son-ancien-chauffeur-et-un-ex-policier', 'https://www.europe1.fr/node/235116', 'https://www.boursedirect.fr/fr/actualites/categorie/politique/intox-sur-garrido-et-corbiere-proces-ordonne-contre-lagarde-son-ancien-chauffeur-et-un-ex-policier-afp-2661fe7190d959ddea247f04f1eef8b3f12b103c', 'https://mediaterranee.com/1952026-erik-tegner-condamne-pour-avoir-expose-des-avocats-specialises-en-immigration.html', 'https://www.amnesty.fr/chronique/france-avocats-pris-pour-cibles/', 'https://www.politis.fr/articles/2026/05/valenciennes-a-peine-reelu-le-maire-aussitot-condamne/', 'https://www.va-infos.fr/?s=Degallaix', 'https://www.mediacites.fr/?s=Degallaix', 'https://www.franceinfo.fr/politique/', 'https://www.leclubdesjuristes.com/?s=Degallaix', 'https://www.leclubdesjuristes.com/?s=Tegn%C3%A9r', 'https://france3-regions.franceinfo.fr/recherche?q=Degallaix']
+    def l(u):
+        t = texte(telecharger(u, essais=1, delai=50)); return [art(u, 5500), [x for x in sorted(set(re.findall(r'href="([^"]+)"', t))) if re.search('degallaix|valenciennes|lagarde|tegn|burillon|condamn', x, re.I)][:15]]
+    return tenter({u: (lambda u=u: l(u)) for u in U})
+
+
+@essai
+def colonnes():
+    return tenter({'conso': lambda: csvt('https://static.data.gouv.fr/resources/consommation-despaces-naturels-agricoles-et-forestiers-du-1er-janvier-2011-au-1er-janvier-2025/20260724-142909/conso-com.csv', 3500), 'arcep': lambda: texte(telecharger('https://data.arcep.fr/fixe/maconnexioninternet/statistiques/last/commune/'))[:1800], 'ope10': lambda: csvt('https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/plf-2027-pap-operateurs-les-10-plus-hautes-remunerations/exports/csv?use_labels=true', 1600), 'mef10': lambda: csvt('https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/mef-somme-des-10-plus-hautes-remunerations/exports/csv?use_labels=true', 1200), 'edu10': lambda: csvt('https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-dix-plus-hautes-remunerations/exports/csv?use_labels=true', 1500), 'sup10': lambda: rs('5f0d1fc8ff462cdb2a6dcf0a')[2][:3], 'cult10': lambda: csvt('https://static.data.gouv.fr/resources/somme-des-dix-plus-hautes-remunerations-directement-versees-par-le-ministere-de-la-culture/20250827-131033/somme-des-dix-plus-hautes-remunerations-directement-versees-par-le-ministere-de-.csv', 1200),
+      'dixmin': lambda: [[d['title'][:120], (d.get('organization') or {}).get('name'), d['last_update'][:10], d['id']] for q in ('somme des dix plus hautes rémunérations ministère', 'dix plus hautes rémunérations armées', 'dix plus hautes rémunérations justice', 'dix plus hautes rémunérations transition écologique', 'dix plus hautes rémunérations ministère agriculture', 'dix plus hautes rémunérations ville de Paris', 'dix plus hautes rémunérations région', 'dix plus hautes rémunérations affaires étrangères') for d in (j('https://www.data.gouv.fr/api/1/datasets/?page_size=12&q=' + Q(q)).get('data') or []) if 'minist' in ((d.get('organization') or {}).get('name') or '').lower() or 'premier' in ((d.get('organization') or {}).get('name') or '').lower()],
+      'carbunat': lambda: j('https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/prix-des-carburants-en-france-flux-instantane-v2/records?select=' + Q('avg(gazole_prix) as g, avg(e10_prix) as e, avg(sp98_prix) as s, avg(e85_prix) as x, avg(gplc_prix) as p, count(*) as n') + '&limit=1'), 'finess': lambda: [[d['title'][:120], (d.get('organization') or {}).get('name'), d['last_update'][:10], d['id']] for d in j('https://www.data.gouv.fr/api/1/datasets/?page_size=8&q=' + Q('FINESS extraction établissements'))['data']]})
+
+
+@essai
+def undl():
+    import csv as C, collections
+    u = 'https://digitallibrary.un.org/record/4060887/files/2026_10_15_votes_ga.csv?version=1'; n = 0; V = collections.Counter(); T = collections.Counter(); ex = []
+    with urlopen(Request(u, headers=UA), timeout=200) as r:
+        L = C.DictReader(io.TextIOWrapper(r, 'utf-8', 'replace', newline=''))
+        for l in L:
+            n += 1
+            if l['ms_code'] == 'FRA':
+                V[l['date'][:4]] += 1; T[l['ms_vote']] += 1
+                if l['date'] >= '2025-12': ex.append([l['date'], l['resolution'], l['title'][:200], l['subjects'][:120], l['ms_vote'], l['total_yes'], l['total_no'], l['total_abstentions']])
+    return [n, sorted(V.items())[-12:], T, ex[-25:]]
+
+
+@essai
+def senat2():
+    t = propre(html.unescape(re.sub(r'<[^>]+>', ' ', re.sub(r'(?s)<(script|style)\b.*?</\1>', ' ', texte(telecharger('https://www.senat.fr/rap/r24-808-1/r24-808-1_mono.html', delai=90))))))
+    M = ['211 milliards', '108 milliards', 'Google', 'Microsoft', 'TotalEnergies', 'LVMH', 'Carrefour', 'Lactalis', 'ExxonMobil', 'Lidl', 'Kering', 'Accor', 'Vencorex', 'allègements? de cotisations[^.]{0,80}Auchan', 'Sanofi', 'IBM', 'CMA CGM', 'EDF', 'Orange', 'Renault', 'Stellantis', 'Vinci', 'Danone', "L'Oréal", 'Air Liquide']
+    return {m: [t[max(0, x.start() - 220):x.start() + 380] for x in list(re.finditer(m + r"[^.]{0,260}millions?" if len(m) < 16 and 'milliards' not in m else m, t))[:5]] for m in M}
 
 
 def lancer(g):
@@ -168,4 +152,4 @@ def lancer(g):
 with ThreadPoolExecutor(7) as x: list(x.map(lancer, P))
 open('sonde.json', 'w').write('{}'); print(json.dumps(S, ensure_ascii=False, indent=1, default=str))
 #
-# envoi 104 1798268189
+# envoi 105 1798268348

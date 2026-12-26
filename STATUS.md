@@ -45,7 +45,7 @@
 
 - Affaires visant des responsables politiques : 159 dossiers citant une personne, publiés avec l'accord du propriétaire. Le 23 décembre 2026, il a aussi donné un accord général pour les suivantes, « du moment que c'est sourcé et vérifié ». Chaque nouvelle affaire lui est signalée. L'accord au cas par cas reste nécessaire pour un policier ou un gendarme.
 - Programmes et votes : ajouter les programmes de 2027 quand ils seront publiés, avec les mêmes sujets pour tous.
-- Mise à jour planifiée : partie seule le 26 décembre à 5 h 49 UTC et réussie en 28 minutes, avec les 48 créneaux par jour. GitHub en saute encore : la minuterie du relais reste à régler (Wait timer de l'environnement « relais », 120 minutes).
+- Mise à jour planifiée : elle marche. Le 26 décembre, elle est partie seule à 5 h 49 UTC et a réussi en 28 minutes. Entre le 25 décembre à 14 h 19 et le 26 à 5 h 49 UTC, cinq passages sont partis, pour 48 créneaux par jour. GitHub en saute donc la plupart, et les retards vont jusqu'à 3 h 15 au moins (créneau de 23 h 53 au plus tard, parti à 3 h 08). Quatre passages n'avaient rien à faire et se sont arrêtés aussitôt. Le relais indépendant reste utile en secours : sa minuterie est à régler (Wait timer de l'environnement « relais », 120 minutes).
 - AMF : site fermé pour maintenance du 23 décembre 18 h au 28 décembre 9 h, selon sa page d'accueil. La collecte repart seule ensuite. À contrôler le 28.
 
 ## Prochaines actions

@@ -1,4 +1,4 @@
-"""Complète « Ma commune » (carburants, hygiène, accidents, logements vides, terres bétonnées, fibre, Ehpad) et prépare les pages prix, immigration, trains, ONU, route et hauts salaires."""
+"""Complète « Ma commune » (carburants, hygiène, accidents, logements vides, terres bétonnées, fibre, Ehpad) et prépare les pages prix, immigration, trains, ONU et route."""
 import json
 from collections import defaultdict
 from pathlib import Path
@@ -68,7 +68,7 @@ def autour(rec, ecrire):
 
 
 def pages(rec, ecrire):
-    for k, f in (('prix', 'prix.json'), ('immigration', 'immigration.json'), ('trains', 'trains.json'), ('hauts_salaires', 'hauts-salaires.json')):
+    for k, f in (('prix', 'prix.json'), ('immigration', 'immigration.json'), ('trains', 'trains.json')):
         if X := annexe(rec, k): ecrire(f, {a: b for a, b in X.items() if a not in ('version', 'le')})
     if O := annexe(rec, 'onu'):
         T = json.loads((RED / 'onu.json').read_text(encoding='utf-8')); K = sorted(((k.lower(), v) for k, v in T['titres'].items()), key=lambda k: -len(k[0]))

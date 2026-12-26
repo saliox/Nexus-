@@ -6,7 +6,7 @@ from commun import Recolte, frais, telecharger, texte
 
 D = 'https://www.data.gouv.fr/api/1/datasets/61816c6e23197bb34835228e/'
 SOURCE = {'titre': 'Logements vacants du parc privé (LOVAC)', 'editeur': 'Ministère chargé du Logement et Cerema', 'licence': 'Licence Ouverte 2.0', 'url': 'https://www.data.gouv.fr/datasets/61816c6e23197bb34835228e/', 'frequence': 'annuelle'}
-VERSION, JOURS = 1, 30
+VERSION, JOURS = 2, 30
 
 
 def nb(x):
@@ -26,7 +26,7 @@ def lire(t):
 def collecter(cache=None):
     r = Recolte()
     if not frais(cache, VERSION, JOURS):
-        u = next(x['url'] for x in json.loads(telecharger(D))['resources'] if 'commune' in (x['title'] + x['url']).lower() and x['url'].endswith('.csv')); C, A = lire(texte(telecharger(u, delai=120)))
+        u = next(x['url'] for x in json.loads(telecharger(D))['resources'] if re.search(r'communes?\d*\.csv$', x['url'].rsplit('/', 1)[-1].lower())); C, A = lire(texte(telecharger(u, delai=120)))
         if len(C) < 15000: raise ValueError(f'{len(C)} communes')
         cache = {'version': VERSION, 'le': date.today().isoformat(), 'ans': A, 'C': C}
     r.annexes['cache'] = cache; r.notes.append(f"{len(cache['C'])} communes, années {cache['ans'][0]} à {cache['ans'][1]}"); return r

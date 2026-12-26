@@ -1,5 +1,16 @@
 # Versions
 
+## 26 décembre 2026, audit complet
+
+- Contrôle de tout le site : 116 rubriques et 652 fiches ouvertes en trois largeurs, 5 608 liens internes, 676 liens vers les sources, 248 dossiers. Corrections détaillées sur la page « Corrections ».
+- Propriétaires de médias : édition de décembre 2025, complétée par les ventes de 2026, chacune avec sa source (`redaction/medias.json`).
+- Usage de la force : huit décisions de justice ajoutées, onze sources.
+- Dossiers mis à jour : Guerriau, Laporte et Altrad, Durov, Ciotti, Fedorova, McKinsey, Balkany, Kohler, Lactalis, Piolle, perquisition de La France insoumise.
+- Nouvelle alerte : quand une date annoncée dans un dossier est passée, le dossier le dit, et le contrôle mensuel ouvre un ticket.
+- Nouveau contrôle : Wikipédia ne peut plus servir de source, et chaque changement de propriétaire doit avoir la sienne.
+- Marchés publics : quand le fichier ne donne pas le nom de l'acheteur, la fiche le dit.
+- Affichage : titres des dossiers au bon niveau pour les lecteurs d'écran, un débordement sur téléphone, doubles points, caractères mal codés.
+
 ## 26 décembre 2026
 
 - Ma commune gagne sept parties : prix des carburants, contrôles d'hygiène, accidents de la route, logements vides, terres construites, fibre et prix des maisons de retraite.

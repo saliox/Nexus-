@@ -1,5 +1,5 @@
 {
- "verifie_le": "2026-12-23",
+ "verifie_le": "2026-12-26",
  "relu": false,
  "accord_editeur": "2026-12-23",
  "formations": [
@@ -102,11 +102,19 @@
    "qualite": "Première adjointe au maire de Levallois-Perret"
   }
  ],
- "reponses": [],
+ "reponses": [
+  {
+   "de": "Patrick et Isabelle Balkany",
+   "t": "Contestent les montants retenus et disent n’avoir jamais détourné d’argent public. L’avocat d’Isabelle Balkany a jugé la peine de mai 2020 disproportionnée.",
+   "s": [
+    5,
+    6
+   ]
+  }
+ ],
  "limites": [
   "La culpabilité est définitive. Nexus n’a pas cherché si les peines fixées en 2023 ont fait l’objet d’un nouveau pourvoi.",
   "Un membre de leur famille a aussi été condamné. Il n’exerce pas de mandat et n’est pas nommé ici.",
-  "La position des intéressés n’a pas été relevée dans les sources lues.",
   "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
  ],
  "sources": [

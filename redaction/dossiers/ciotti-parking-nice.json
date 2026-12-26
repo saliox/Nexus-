@@ -1,5 +1,5 @@
 {
- "verifie_le": "2026-12-24",
+ "verifie_le": "2026-12-26",
  "relu": false,
  "accord_editeur": "2026-12-23",
  "formations": [
@@ -10,7 +10,7 @@
  "date": "2024-05-31",
  "accroche": "Des cartes de parking du port auraient été détournées. Il n’est pas mis en examen, à notre connaissance.",
  "procedure": "Enquête préliminaire, suite inconnue",
- "preuve": "Une seule source",
+ "preuve": "Recoupé par des sources indépendantes",
  "resume": [
   {
    "t": "Le 31 mai 2024, le parquet de Nice a ouvert une enquête pour détournement de fonds publics sur la campagne d’Éric Ciotti aux législatives de 2022. Il était alors député Les Républicains.",
@@ -53,6 +53,13 @@
    "s": [
     1
    ]
+  },
+  {
+   "d": "2024-11-20",
+   "t": "Perquisition au port de Nice. Les policiers saisissent des ordinateurs.",
+   "s": [
+    2
+   ]
   }
  ],
  "acteurs": [
@@ -71,11 +78,18 @@
    "type": "organisation"
   }
  ],
- "reponses": [],
+ "reponses": [
+  {
+   "de": "Éric Ciotti",
+   "t": "Dénonce une manipulation politique. Il se dit totalement serein.",
+   "s": [
+    2
+   ]
+  }
+ ],
  "limites": [
   "Une enquête ne dit pas que les faits sont établis.",
-  "La suite depuis mai 2024 n’a pas été retrouvée.",
-  "Une seule source a été lue. La réponse d’Éric Ciotti n’a pas été retrouvée.",
+  "La suite depuis novembre 2024 n’a pas été retrouvée.",
   "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
  ],
  "sources": [
@@ -88,6 +102,16 @@
    "primaire": false,
    "lecture": "lu en entier",
    "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 2,
+   "titre": "Une perquisition au port de Nice dans l’enquête visant Éric Ciotti",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/alpes-maritimes/nice-la-permanence-du-depute-eric-ciotti-a-ete-perquisitionnee-dans-le-cadre-d-une-enquete-pour-detournement-de-fonds-publics_6909293.html",
+   "date": "2024-11-20",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-26"
   }
  ]
 }

@@ -1,5 +1,5 @@
 {
- "verifie_le": "2026-12-25",
+ "verifie_le": "2026-12-26",
  "relu": false,
  "accord_editeur": "2026-12-23",
  "titre": "Xenia Fedorova : une enquête sur une influence étrangère non déclarée",
@@ -68,9 +68,16 @@
    "type": "personne"
   }
  ],
- "reponses": [],
+ "reponses": [
+  {
+   "de": "Xenia Fedorova",
+   "t": "Son avocat estime que son activité de journaliste ne l’oblige pas à s’inscrire auprès de la Haute Autorité.",
+   "s": [
+    1
+   ]
+  }
+ ],
  "limites": [
-  "Sa réaction n’a pas été retrouvée.",
   "Une enquête ne dit pas que les faits sont établis.",
   "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
  ],

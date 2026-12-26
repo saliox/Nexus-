@@ -73,5 +73,5 @@ def pages(rec, ecrire):
     if O := annexe(rec, 'onu'):
         T = json.loads((RED / 'onu.json').read_text(encoding='utf-8')); K = sorted(((k.lower(), v) for k, v in T['titres'].items()), key=lambda k: -len(k[0]))
         fr = lambda t: next((v for k, v in K if t.lower().startswith(k)), None)
-        ecrire('onu.json', {k: O[k] for k in ('ans', 'themes', 'avec', 'debut', 'fin', 'n')}); ecrire('onu-votes.json', [[*l, fr(l[2])] for l in O['L']])
+        ecrire('onu.json', {**{k: O[k] for k in ('ans', 'themes', 'avec', 'debut', 'fin', 'n')}, 'notes': T.get('notes', [])}); ecrire('onu-votes.json', [[*l, fr(l[2])] for l in O['L']])
     if P := annexe(rec, 'prisons_lieux'): ecrire('prisons-lieux.json', {k: P[k] for k in ('date', 'places', 'detenus', 'suite', 'L')})

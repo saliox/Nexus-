@@ -877,6 +877,7 @@ class Deuxieme(unittest.TestCase):
         h = '<div class="fr-callout__text"><p><strong>17/07/2026</strong> - Convention judiciaire d’intérêt public validée le 20 juillet 2026 par la vice-présidente du tribunal judiciaire de Saint-Pierre (974) et conclue entre la substitute du procureur de la République et la Société Exemple.</p></div><a href="https://a/CJIP_EX.pdf">Télécharger la convention <span>PDF – 2 Mo</span></a><a href="https://a/CP%20EX.pdf">Communiqué</a>' + '<div class="fr-callout__text"><p>Convention judiciaire validée le 1er juin 2024 et conclue entre le procureur de la République et la GAEC Dupont</p></div><a href="https://a/CJIP_GAEC.pdf">x</a>'
         L = C.conventions(h); self.assertEqual(len(L), 2); self.assertEqual(len(L[0]['pdf']), 2)
         x = C.lire(L[0]); self.assertEqual(x[:4], ['CJIP_EX', 'Société Exemple', '2026-07-20', 'Saint-Pierre (974)'])
+        self.assertEqual([C.titre(t) for t in ('20/07/2026 - Ordonnance de validation - X', 'Communiqué de presse', 'Amende d\'intérêt public', 'CJIP_X.pdf')], ['Décision du juge', 'Communiqué du parquet', 'Avis d’amende', 'Document'])
         self.assertIsNone(C.lire(L[1]))  # une exploitation agricole porte souvent un nom de famille
         self.assertEqual(K.montants('verser une amende d’intérêt public d’un montant de 12 millions d’euros.'), [12_000_000])
         self.assertEqual(K.montants('une amende d’intérêt public de 508 482 964 euros'), [508_482_964])

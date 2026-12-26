@@ -7,10 +7,10 @@ from commun import Recolte, iso, norm, propre, slug, telecharger, texte
 
 PAGE = 'https://www.tribunal-de-paris.justice.fr/75/convention-judiciaire-dinteret-public-cjip'
 SOURCE = {'titre': 'Conventions judiciaires d’intérêt public', 'editeur': 'Parquet national financier, tribunal judiciaire de Paris', 'licence': 'Document public', 'url': PAGE, 'frequence': 'hebdomadaire'}
-VERSION = 4
+VERSION = 5
 TEMOINS = {'HSBC': 267531000, 'PAPREC': 17538990, 'AREVA ORANO': 4800000, 'COLAS RAIL ASIA': 29745974, "MC DONALD'S": 508_000_000}  # montants relus à la main : si la lecture automatique se trompe, aucun montant n'est publié
 VRAIS = {'AIRBUS 2': 'AIRBUS', 'CACIB': 'Crédit agricole CIB', "MC DONALD'S": 'McDonald’s', 'BOLLORE': 'Bolloré', 'CREDIT SUISSE AG': 'Crédit suisse', 'SOCIETE GENERALE': 'Société générale'}
-NOMBRE = r'(\d{1,3}(?:[\s.\u202f\xa0]\d{3})+|\d{4,})(?:,\d{1,2})?\s*(?:€|euros?|EUR)'
+NOMBRE = r'(\d{1,3}(?:[\s.\u202f\xa0]\d{3})+|\d{4,})(?:,\d{1,2})?\s*(?:€|(?:d.)?euros?|EUR)'
 
 
 def pdf(url):

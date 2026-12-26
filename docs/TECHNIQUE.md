@@ -74,3 +74,7 @@ Avant chaque envoi qui touche `app/`, `pages/` ou `index.html` : `node tests/coq
 - Une fonction de `construire.py` ne doit pas porter le nom d'un module importé : `test_noms_uniques` le vérifie.
 - Le blocage des sondages (`sondages.SILENCES`) doit suivre `calendrier.tours` de `redaction/presidentielle.json` : un test le vérifie.
 - `dossiers.json` porte les formations (`f`), les étapes (`e`), les noms (`q`) et la collection (`c`) pour les filtres de la page.
+- 26 décembre : `eurostat.py` est un outil commun (`tableau`) pour `prix.py` et `immigration.py`. `ehpad.py` réunit le dernier fichier de l'année d'avant et le plus récent : chaque fichier repart de zéro en janvier. `vacants.py` choisit le fichier des communes d'après son nom, pas d'après l'adresse. `cjip.py` relit tout quand `VERSION` change, et ne publie les montants que si les témoins relus à la main sont justes.
+- `cjip_env.py` lit l'encadré officiel de chaque convention. La phrase affichée vient de `redaction/conventions-environnement.json`, écrite à la main. Les exploitations agricoles (GAEC, EARL, SCEA) sont écartées : elles portent souvent le nom d'une famille.
+- `redaction/onu.json` : titres traduits, et notes de contexte avec leur source pour les votes que le titre rend trompeurs.
+- Les paramètres d'adresse qui servent de clé passent par `Object.hasOwn`. L'attaque simulée du 26 décembre a trouvé cinq textes non protégés dans les nouvelles pages, corrigés avant la mise en ligne.

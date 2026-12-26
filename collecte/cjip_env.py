@@ -37,6 +37,10 @@ def lire(x):
     return [cle, propre(nom[1]) if nom else None, next((k for k in d if k), None) or (j and f'{j[3]}-{j[2]}-{j[1]}'), f'{tj[1].strip().title() if tj[1].isupper() else tj[1].strip()} ({tj[2]})' if tj else None, None, P]
 
 
+def titre(t):
+    return next((v for k, v in (('ommuniqu', 'Communiqué du parquet'), ('rdonnance', 'Décision du juge'), ('mende', 'Avis d’amende'), ('onvention', 'Convention signée')) if k in t), 'Document')
+
+
 def collecter(cache=None):
     r = Recolte()
     if not frais(cache, VERSION, JOURS):
@@ -57,6 +61,6 @@ def collecter(cache=None):
         if not nom: print('convention sans nom :', cle); continue
         n += 1; id, eid = 'cjipe-' + slug(cle), f.get('id') or 'nom-' + slug(nom)
         r.fiche(eid, 'organisation', nom, s='Signataire d’une convention judiciaire sur l’environnement')
-        r.fiche(id, 'decision', f'Convention judiciaire : {nom}', s=f'Convention judiciaire sur l’environnement{f", tribunal de {tj}" if tj else ""}', genre='cjipe', date=le, total=f.get('montant') or m or 0, fait=f.get('fait'), liens=[[re.sub(r'\s*PDF\s*–.*$', '', re.sub(r'^Télécharger\s*', '', t))[:120], u] for t, u in P])
+        r.fiche(id, 'decision', f'Convention judiciaire : {nom}', s=f'Convention judiciaire sur l’environnement{f", tribunal de {tj}" if tj else ""}', genre='cjipe', date=le, total=f.get('montant') or m or 0, fait=f.get('fait'), liens=[[titre(t), u] for t, u in P])
         r.relation(eid, 'convention', id, le, None, str(f.get('montant') or m or ''), P[0][1])
     r.annexes['cache'] = cache; r.notes.append(f'{n} conventions. Les exploitations agricoles ne sont pas nommées.'); return r

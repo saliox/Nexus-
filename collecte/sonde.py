@@ -57,32 +57,79 @@ def liens(h, motif):
     except Exception as e: return repr(e)[:100]
     L = [[u, propre(html.unescape(re.sub('<[^>]+>', ' ', x)))[:140]] for u, x in re.findall(r'(?s)<a\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>', t)]
     return [x for x in L if re.search(motif, x[0] + ' ' + x[1], re.I) and len(x[1]) > 25][:7]
-@essai
-def env():
-    import cjip_env as C, cjip as K
-    L = C.conventions(texte(telecharger(C.PAGE))); R = []
-    def un(x):
-        cp = next((u for t, u in x['pdf'] if re.search('ommuniqu', t)), None); cv = x['pdf'][0][1]; o = {'t': x['texte'], 'p': [[t[:90], u.rsplit('/', 1)[-1]] for t, u in x['pdf']]}
-        try: a = K.pdf(cp) if cp else ''; o['cp'] = re.sub(r'\s+', ' ', a)[:2100]; o['m'] = K.montants(a)[:4]
-        except Exception as e: o['cp'] = repr(e)[:80]
-        if len(o['cp']) < 300:
-            try: a = re.sub(r'\s+', ' ', K.pdf(cv)); o['cv'] = a[:300] + ' [...] ' + ' // '.join(a[max(0, m.start() - 160):m.start() + 260] for m in list(re.finditer(r"amende d.int[ée]r[êe]t public", a, re.I))[:4]); o['m2'] = K.montants(a)[:4]
-            except Exception as e: o['cv'] = repr(e)[:80]
-        return o
-    with ThreadPoolExecutor(6) as p: return list(p.map(un, L))
+from urllib.robotparser import RobotFileParser
+ROB = {}
+def permis(u):
+    h = '/'.join(u.split('/')[:3])
+    if h not in ROB:
+        p = RobotFileParser()
+        try: p.parse(texte(telecharger(h + '/robots.txt', essais=1, delai=30)).splitlines())
+        except Exception: p.parse(['User-agent: *', 'Allow: /'])
+        ROB[h] = p
+    return ROB[h].can_fetch('*', u)
+
+
+def art(h, n=6500):
+    time.sleep(.6)
+    try:
+        if not permis(h): return 'robots'
+        b = telecharger(h, essais=1, delai=60)
+        if b'%PDF' in b[:20]: return lu(h)
+        if b[:2] == b'\x1f\x8b': b = gzip.decompress(b)
+        t = re.sub(r'(?s)<(script|style|nav|footer|aside|svg)\b.*?</\1>', ' ', texte(b)); i = t.find('<h1'); t = t[max(i, 0):]; x = ' | '.join(x for x in (propre(html.unescape(re.sub('<[^>]+>', ' ', x))) for x in re.findall(r'(?s)<(?:p|h1|h2|li|time)\b[^>]*>(.*?)</(?:p|h1|h2|li|time)>', t)) if len(x) > 9)
+        d = re.search(r'"datePublished"\s*:\s*"([^"]+)', texte(b)); return (d.group(1) if d else '?') + ' ' + x[:n]
+    except Exception as e: return repr(e)[:120]
 
 
 @essai
-def pnf():
-    import cjip as C
-    L = C.conventions(texte(telecharger(C.PAGE))); R = []
-    def un(x):
-        nom, u, cp = x; o = [nom]
-        for d in (cp, u):
-            try: a = re.sub(r'\s+', ' ', C.pdf(d)); o.append([len(a), [a[max(0, m.start() - 40):m.start() + 230] for m in list(re.finditer(r"amende d.int[ée]r[êe]t public", a, re.I))[:3]]])
-            except Exception as e: o.append(repr(e)[:80])
+def textes_():
+    U = ['https://www.publicsenat.fr/actualites/politique/soumission-chimique-lancien-senateur-joel-guerriau-condamne-a-4-ans-de-prison-va-faire-appel', 'https://www.actu-juridique.fr/penal/la-version-ubuesque-de-lex-senateur-j-guerriau-ecartee-4-ans-de-prison-dont-18-mois-ferme/', 'https://www.dhnet.be/dernieres-depeches/2026/11/24/mort-de-nahel-la-justice-confirme-en-appel-le-renvoi-du-policier-pour-meurtre-BGLS2WMQK5FZXIWQDTEYIPHZKY/', 'https://www.infosyvelines.fr/articles/poissy-policier-qui-tue-olivio-gomes-condamne-huit-ans', 'https://www.cours-appel.justice.fr/sites/default/files/2026-03/20260305_CP_Affaire_NAHEL.pdf', 'https://www.publicsenat.fr/actualites/politique/soiree-macron-a-las-vegas-fin-des-investigations-vers-une-mise-hors-de-cause-de', 'https://www.sudradio.fr/societe/lavocat-juan-branco-accuse-de-viols-obtient-un-non-lieu']
+    return tenter({u: (lambda u=u: art(u, 5000)) for u in U})
+
+
+@essai
+def cherche():
+    B = {'franceinfo': 'https://www.franceinfo.fr/recherche/?request=%s', '20min': 'https://www.20minutes.fr/search?q=%s', 'senat': 'https://www.publicsenat.fr/recherche?recherche=%s', 'e1': 'https://www.europe1.fr/recherche?q=%s', 'aj': 'https://www.actu-juridique.fr/?s=%s', 'cdj': 'https://www.leclubdesjuristes.com/?s=%s', 'gf': 'https://www.lagazettefrance.fr/recherche?q=%s', 'lcp': 'https://lcp.fr/recherche?search=%s', 'dalloz': 'https://www.dalloz-actualite.fr/search?keys=%s', 'moniteur': 'https://www.maire-info.com/recherche?q=%s'}
+    N = {'Griset': 'Alain Griset', 'Lagarde': 'Jean-Christophe Lagarde', 'nicaud': 'Muriel Pénicaud', 'Abad': 'Damien Abad', 'Olive': 'Karl Olive', 'Dussopt': 'Olivier Dussopt', 'Laporte': 'Bernard Laporte', 'Avia': 'Laetitia Avia', 'Cambad': 'Jean-Christophe Cambadélis', 'Elimas': 'Nathalie Elimas', 'Lansade': 'Marc-Etienne Lansade', 'Jacobelli': 'Laurent Jacobelli', 'Schiappa': 'fonds Marianne', 'Ciotti': 'Eric Ciotti enquête', 'Bechter': 'Jean-Pierre Bechter', 'Benbassa': 'Esther Benbassa', 'Moudenc': 'Jean-Luc Moudenc', 'Durov': 'Pavel Durov', 'Foulon': 'Yves Foulon', 'Bridey': 'Jean-Jacques Bridey', 'Mélenchon': 'Lachaud Bompard condamnation perquisition'}
+    R = {}
+    def un(b):
+        o = {}
+        for nom, q in N.items():
+            u = B[b] % Q(q)
+            if not permis(u): return {'robots': 'refus'}
+            try:
+                t = texte(telecharger(u, essais=1, delai=40)); L = []
+                for h, x in re.findall(r'(?s)<a\b[^>]*href="([^"#]+)"[^>]*>(.*?)</a>', t):
+                    x = propre(html.unescape(re.sub('<[^>]+>', ' ', x)))
+                    if len(x) > 25 and nom.lower() in x.lower() and re.search(r'condamn|relax|appel|cassation|juge|proc[èe]s|non-lieu|justice|class|examen|enqu', x, re.I): L.append([x[:170], h[-110:]])
+                o[nom] = L[:9]
+            except Exception as e: o[nom] = repr(e)[:70]
+            time.sleep(1)
         return o
-    with ThreadPoolExecutor(5) as p: return list(p.map(un, L))
+    with ThreadPoolExecutor(8) as p: R = dict(zip(B, p.map(un, B)))
+    return R
+
+
+@essai
+def liens_():
+    import controle as C
+    from pathlib import Path
+    ou = {}
+    for nom, d in C.documents():
+        for u in C.adresses(d): ou.setdefault(u, []).append(nom)
+    H = {}
+    for u in ou: H.setdefault(u.split('/')[2], []).append(u)
+    def hote(L):
+        o = []
+        for u in L:
+            try:
+                with C.urlopen(C.Request(u, headers=C.UA), timeout=25) as r: r.read(1); f = r.geturl(); s = 'déplacé' if u.rstrip('/').count('/') > 2 and f.rstrip('/').count('/') <= 2 else 'ok'
+            except C.HTTPError as e: s = e.code
+            except Exception as e: s = type(e).__name__
+            o.append([s, u]); time.sleep(.5)
+        return o
+    with ThreadPoolExecutor(40) as p: T = [x for L in p.map(hote, H.values()) for x in L]
+    return {'n': len(T), 'bilan': Counter(str(s) for s, u in T).most_common(), 'pb': [[s, u, ou[u][:2]] for s, u in T if s in (404, 410, 'déplacé')]}
 
 
 def lancer(g):
@@ -96,4 +143,4 @@ def lancer(g):
 with ThreadPoolExecutor(7) as x: list(x.map(lancer, P))
 open('sonde.json', 'w').write('{}'); print(json.dumps(S, ensure_ascii=False, indent=1, default=str))
 #
-# envoi 111 1798271808
+# envoi 112 1798291964

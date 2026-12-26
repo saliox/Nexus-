@@ -90,31 +90,29 @@ def resultats(q, cle, base='https://www.franceinfo.fr/recherche/?request=%s', si
 
 
 @essai
-def articles():
-    U = ['https://www.cbnews.fr/medias/clap-fin-c8-nrj-12-tnt-maintenant', 'https://www.cbnews.fr/medias/bauer-media-group-nouveau-proprietaire-tele-7-jours', 'https://www.ozap.com/actu/une-etape-majeure-dans-la-strategie-du-groupe-prisma-media-tele-loisirs-capital-a-rachete-les-magazines-people-ici-paris-et-france-dimanche/652711', 'https://lessentieldeleco.fr/9718-prisma-media-touche-106-millions-et-prevoit-de-supprimer-40-de-ses-postes/', 'https://www.grenoble.fr/uploads/Externe/36/1733_516_CP-Pourvoi-en-cassation.pdf', 'https://www.publicsenat.fr/actualites/culture/fin-de-c8-et-de-nrj-12-que-va-t-il-se-passer-sur-les-chaines-a-partir-du-28-fevrier']
-    return tenter({u: (lambda u=u: art(u, 3500)) for u in U})
+def alsace():
+    import subprocess, sys
+    p = subprocess.run([sys.executable, '-m', 'pip', 'install', '--target', '/tmp/xl', 'xlrd'], capture_output=True, text=True); sys.path.insert(0, '/tmp/xl')
+    try: import xlrd
+    except ImportError: return p.stderr[-600:]
+    w = xlrd.open_workbook(file_contents=telecharger('https://static.data.gouv.fr/resources/referendum-du-7-avril-2013-alsace-resultats-572264/e79edcd2-e863-4517-9ceb-1085e2d249f8/20140507-044742/cb5f907d61ecd1036720dd4be906ddb46431e90a88e3259b145759eb0bfdec.xls'))
+    return [[s.name, s.nrows, [s.row_values(i) for i in range(min(8, s.nrows))]] for s in w.sheets()]
 
 
 @essai
-def police():
+def recherche():
     o = {}
-    for q, c in (('Adama Traoré Cour européenne', 'cour europ.enne|non-lieu'), ('Steve Maia Caniço commissaire relaxé', 'relax'), ('commissaire Chassaing relaxe Steve', 'relax'), ('policier relaxé violences', 'relax'), ('policier acquitté cour d assises tir', 'acquitt'), ('Mort de Rémi Fraisse État', 'fraisse'), ('Souheil El Khalfaoui Marseille policier', 'souheil|khalfaoui'), ('Alhoussein Camara policier Angoulême', 'camara'), ('Pont-Neuf policier tir assises', 'pont-neuf')):
+    for q, c in (('référendum Alsace Haut-Rhin non collectivité unique 2013', 'alsace|haut-rhin'), ('Eric Piolle renonce pourvoi cassation', 'piolle'), ('Piolle ne se pourvoira pas en cassation', 'piolle'), ('Unis pour Grenoble Piolle favoritisme définitif', 'piolle')):
         try: R = resultats(q, c)
         except Exception as e: o[q] = repr(e)[:80]; continue
         o[q] = [[t, h] for h, t in R.items()][:8]
-        for h in list(R)[:2]:
-            try: o[h] = art(h, 2600)
+        for h in list(R)[:3]:
+            try: o[h] = art(h, 9000)
             except Exception as e: o[h] = repr(e)[:80]
+    for u in ('https://www.placegrenet.fr/?s=piolle+pourvoi+cassation', 'https://www.lyoncapitale.fr/?s=piolle+cassation', 'https://www.grenoble.fr/recherche?q=pourvoi+cassation'):
+        try: t = texte(telecharger(u, essais=1, delai=40)); o[u] = [[propre(html.unescape(re.sub('<[^>]+>', ' ', x)))[:160], h] for h, x in re.findall(r'(?s)<a[^>]*href="([^"#]+)"[^>]*>(.*?)</a>', t) if re.search('piolle|pourvoi|cassation', h + x, re.I)][:15]
+        except Exception as e: o[u] = repr(e)[:80]
     return o
-
-
-@essai
-def alsace():
-    import subprocess, sys
-    subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', '--break-system-packages', 'xlrd'], check=False)
-    import xlrd
-    w = xlrd.open_workbook(file_contents=telecharger('https://static.data.gouv.fr/resources/referendum-du-7-avril-2013-alsace-resultats-572264/e79edcd2-e863-4517-9ceb-1085e2d249f8/20140507-044742/cb5f907d61ecd1036720dd4be906ddb46431e90a88e3259b145759eb0bfdec.xls'))
-    return [[s.name, s.nrows, [s.row_values(i) for i in range(min(8, s.nrows))]] for s in w.sheets()]
 
 
 def lancer(g):
@@ -128,4 +126,4 @@ def lancer(g):
 with ThreadPoolExecutor(7) as x: list(x.map(lancer, P))
 open('sonde.json', 'w').write('{}'); print(json.dumps(S, ensure_ascii=False, indent=1, default=str))
 #
-# envoi 116 1798292730
+# envoi 117 1798292872

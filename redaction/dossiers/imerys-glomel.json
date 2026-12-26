@@ -1,0 +1,115 @@
+{
+ "verifie_le": "2026-12-26",
+ "relu": false,
+ "titre": "Mine d’Imerys à Glomel : pollutions et salariés malades",
+ "domaine": "Environnement",
+ "date": "2026-10-15",
+ "accroche": "Le média breton Splann a révélé des rejets toxiques, puis l’exposition des salariés à des poussières.",
+ "procedure": "Enquête du parquet de Saint-Brieuc en cours, plusieurs plaintes",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "La plus grande mine d’andalousite d’Europe, dans les Côtes-d’Armor, est visée par une enquête judiciaire. Elle porte sur des déversements de produits et sur la santé au travail.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "En 2021, environ 3 000 litres de produits chimiques ont été déversés illégalement dans un atelier, selon Splann, qui a publié une vidéo.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "En février 2026, 15 millions de litres d’eau polluée ont rejoint un affluent de l’Ellé, à 6 km d’un captage d’eau potable.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "En septembre, le média a montré que des salariés respiraient des poussières pouvant causer des cancers. Un ancien intérimaire a porté plainte.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Après un accident chimique qui a touché six personnes, la préfecture a exigé la sécurisation complète du site avant toute réouverture.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "En octobre 2026, le conseil régional a réclamé un respect strict du droit. Les groupes LR se sont abstenus, le RN a voté contre.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2024",
+   "t": "Première enquête de Splann.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-03",
+   "t": "Le procureur annonce une enquête.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-07",
+   "t": "Plainte d’Eau et rivières de Bretagne.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-10",
+   "t": "Plainte du maire de Glomel.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "siren-414635367",
+   "nom": "Imerys Refractory Minerals Glomel",
+   "role": "Exploite la mine.",
+   "etape": "enquête",
+   "type": "organisation"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Imerys",
+   "t": "Reconnaît une certaine opacité dans sa communication. Promet plus de transparence et ouvre ses réunions de suivi.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Une seule source a été lue : le bilan publié par le média qui a mené l’enquête.",
+  "Aucune responsabilité n’a été jugée.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Le cas de la mine Imerys de Glomel",
+   "editeur": "Splann",
+   "url": "https://splann.org/impact-glomel-imerys/",
+   "date": "2026-12-25",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-26"
+  }
+ ]
+}

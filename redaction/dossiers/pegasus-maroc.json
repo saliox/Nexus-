@@ -1,0 +1,109 @@
+{
+ "verifie_le": "2026-12-26",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "titre": "Pegasus : sept ministres français visés par un logiciel espion",
+ "domaine": "Numérique",
+ "date": "2026-07-16",
+ "accroche": "La justice enquête depuis 2021. Le Maroc est soupçonné et nie.",
+ "procedure": "Information judiciaire en cours ; deux témoins assistés, aucune mise en examen",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "Des traces du logiciel espion Pegasus ont été trouvées dans les téléphones de sept ministres ou anciens ministres français. En juillet 2026, une enquête de presse a apporté de nouveaux éléments contre le Maroc, qui a toujours nié l’utiliser.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Les sept téléphones sont ceux de Sébastien Lecornu, Florence Parly, Jean-Michel Blanquer, Jacqueline Gourault, François de Rugy, Julien Denormandie et Emmanuelle Wargon.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Une note du renseignement français de novembre 2022 affirme que le Maroc et les Émirats arabes unis utilisaient ce type de produits depuis au moins 2017.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Un ancien agent marocain raconte la mise en place du logiciel en 2017.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Le juge n’a obtenu l’aide ni du Maroc ni d’Israël.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "La France avait elle-même discuté jusqu’en 2021 de l’achat de ce logiciel. Emmanuel Macron aurait refusé.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2021-07",
+   "t": "Premières révélations de la presse internationale.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-02",
+   "t": "Deux anciens responsables de la société NSO sont entendus comme témoins assistés.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-07-16",
+   "t": "Nouvelles révélations.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA643210",
+   "nom": "Sébastien Lecornu",
+   "role": "Téléphone visé, selon le renseignement français.",
+   "etape": "aucune procédure",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Royaume du Maroc",
+   "t": "Nie depuis 2021. N’a pas répondu aux nouvelles questions. Ses plaintes contre des médias français ont été jugées irrecevables.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Une seule source a été lue.",
+  "Selon l’article, les traces techniques ne suffisent pas à prouver devant un juge la responsabilité du Maroc.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "De nouvelles preuves contre le Maroc",
+   "editeur": "Radio France, avec Forbidden Stories",
+   "url": "https://www.franceinfo.fr/enquetes-franceinfo/enquete-scandale-du-logiciel-espion-pegasus-de-nouvelles-preuves-contre-le-maroc_8109245.html",
+   "date": "2026-07-16",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-26"
+  }
+ ]
+}

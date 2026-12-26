@@ -1,0 +1,96 @@
+{
+ "verifie_le": "2026-12-26",
+ "relu": false,
+ "titre": "Polluants éternels : des usines épandent leurs boues dans les champs",
+ "domaine": "Eau et alimentation",
+ "date": "2026-02-26",
+ "accroche": "Un quart des cent sites qui rejettent le plus de PFAS alimentent l’agriculture en engrais.",
+ "procedure": "Enquête de presse ; aucune condamnation connue",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "Des boues issues du traitement des eaux servent d’engrais. Disclose et France 3 ont découvert que beaucoup viennent d’usines qui rejettent des PFAS, des substances très résistantes. Des milliers d’hectares sont concernés.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Certaines de ces substances sont liées à des cancers et à des troubles hormonaux.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Dans les Ardennes, un couple de maraîchers a fermé son exploitation en janvier 2026. Ses légumes contenaient des taux record. Les boues venaient d’une ancienne papeterie.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "En 2023, les stations d’épuration publiques ont produit plus de 1,1 million de tonnes de boues. Le volume venant des usines n’est pas connu.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2026-01",
+   "t": "Fermeture d’une exploitation dans les Ardennes.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-02-26",
+   "t": "Publication de l’enquête.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-etat-francais",
+   "nom": "État français",
+   "role": "Autorise l’épandage et demande davantage de contrôles.",
+   "etape": "autorité",
+   "type": "institution"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Un industriel du Rhône",
+   "t": "Réfute toute infraction. Dit fabriquer selon des règles précises.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "de": "Ministère de la Transition écologique",
+   "t": "N’a pas répondu aux journalistes.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Une seule source a été lue.",
+  "Toutes les boues ne sont pas polluées, rappelle un chercheur cité : il faut repérer celles qui le sont.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "PFAS dans l’agriculture : ces usines qui épandent leurs déchets toxiques",
+   "editeur": "Disclose et France 3",
+   "url": "https://disclose.ngo/fr/article/pfas-dans-lagriculture-ces-usines-qui-epandent-leurs-dechets-toxiques-dans-les-champs",
+   "date": "2026-02-26",
+   "primaire": false,
+   "lecture": "lu en grande partie",
+   "consulte_le": "2026-12-26"
+  }
+ ]
+}

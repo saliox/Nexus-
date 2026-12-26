@@ -1,5 +1,5 @@
 {
- "verifie_le": "2026-12-25",
+ "verifie_le": "2026-12-26",
  "relu": false,
  "titre": "Polluants éternels près de Lyon : près de 200 habitants attaquent Arkema et Daikin",
  "domaine": "Environnement",
@@ -33,6 +33,12 @@
    "s": [
     3
    ]
+  },
+  {
+   "t": "Arkema dit avoir réduit ses rejets dans le Rhône de plus de 99 %. En décembre 2026, Mediapart écrit que l’usine utilise encore une eau souterraine très polluée, ce que l’État saurait depuis 2022.",
+   "s": [
+    4
+   ]
   }
  ],
  "chronologie": [
@@ -55,6 +61,13 @@
    "t": "La préfecture autorise un nouveau gaz chez Daikin.",
    "s": [
     3
+   ]
+  },
+  {
+   "d": "2026-12-22",
+   "t": "Mediapart publie de nouveaux documents sur Arkema.",
+   "s": [
+    4
    ]
   }
  ],
@@ -125,6 +138,16 @@
    "primaire": false,
    "lecture": "lu en entier",
    "consulte_le": "2026-12-25"
+  },
+  {
+   "n": 4,
+   "titre": "PFAS : Arkema rejette encore des polluants dans l’air et dans le Rhône",
+   "editeur": "Mediacités, avec Mediapart",
+   "url": "https://www.mediacites.fr/enquete/lyon/2026/12/22/pfas-arkema-rejette-encore-des-polluants-dans-lair-et-dans-le-rhone/",
+   "date": "2026-12-22",
+   "primaire": false,
+   "lecture": "début de l’article, le reste est payant",
+   "consulte_le": "2026-12-26"
   }
  ]
 }

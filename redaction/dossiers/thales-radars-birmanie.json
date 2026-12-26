@@ -1,0 +1,122 @@
+{
+ "verifie_le": "2026-12-26",
+ "relu": false,
+ "titre": "Thales : six radars livrés à l’armée birmane malgré l’embargo",
+ "domaine": "Sanctions internationales",
+ "date": "2026-05-17",
+ "accroche": "Les livraisons ont eu lieu entre 2017 et 2020, pendant la répression contre les Rohingya.",
+ "procedure": "Enquête de presse ; aucune procédure connue",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "Selon des documents internes obtenus par Disclose et Info Birmanie, Thales a vendu pour 16 millions d’euros de radars côtiers à l’armée birmane. L’Union européenne interdit de fournir des équipements pouvant servir à réprimer la population.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "L’embargo date de 2013. En 2018, il a été étendu aux biens civils destinés à l’armée.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Ces radars peuvent suivre jusqu’à 1 000 cibles en mer. L’État birman persécute la minorité rohingya, dont beaucoup fuient par la mer.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Des juristes consultés par le média voient un risque de violation de l’embargo.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "L’État français est le principal actionnaire de Thales. Les ministères qui auraient autorisé la vente n’ont pas voulu commenter.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Début 2021, Thales a réclamé une dernière facture de 9 millions d’euros au pouvoir militaire.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2013",
+   "t": "Embargo européen.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2017",
+   "t": "Première livraison.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2018",
+   "t": "L’embargo est durci.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2020",
+   "t": "Dernière livraison.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-05-17",
+   "t": "Publication de l’enquête.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "siren-552059024",
+   "nom": "Thales",
+   "role": "Fabricant et vendeur des radars.",
+   "etape": "aucune procédure",
+   "type": "organisation"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Thales",
+   "t": "Assure avoir toujours respecté les sanctions. Dit que ces radars sont conçus pour des besoins civils, et non militaires.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Une seule source a été lue.",
+  "Aucun juge n’a dit si cette vente violait l’embargo.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Thales a fourni des radars de surveillance à l’armée birmane",
+   "editeur": "Disclose et Info Birmanie",
+   "url": "https://disclose.ngo/fr/article/thales-a-fourni-des-radars-de-surveillance-a-larmee-birmane-en-plein-massacre-des-rohingya-2",
+   "date": "2026-05-17",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-26"
+  }
+ ]
+}

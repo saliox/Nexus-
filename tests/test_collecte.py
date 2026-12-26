@@ -832,6 +832,58 @@ class Deuxieme(unittest.TestCase):
         with tempfile.TemporaryDirectory() as t:  # ce qui est publié suffit à tout reprendre
             t = pathlib.Path(t); M.publier({'C': C, 'D': D, 'lu': '20261220-010000'}, lambda k, v: ((t / k).parent.mkdir(exist_ok=True), (t / k).write_text(json.dumps(v)))); X = M.relire(t); self.assertEqual((X['C'], X['D'], X['lu']), (C, D, '20261220-010000'))
 
+    def test_carburants(self):
+        import carburants as M
+        t = 'cp;adresse;ville;prix_nom;prix_valeur;prix_maj;com_arm_code\n14000;1 rue A;X;Gazole;1.9;2026-12-20T08:00;14118\n14000;1 rue A;X;E10;1.8;2026-12-21T08:00;14118\n14000;2 rue B;X;Gazole;1.7;2026-12-20T08:00;14118\n14000;3 rue C;X;Gazole;17.1;2026-12-20T08:00;14118\n14000;4 rue D;X;Gazole;1.5;2026-01-01T08:00;14118\n97100;5 rue E;Y;Gazole;1.6;2026-12-20T08:00;97105\n'
+        C = M.lire(t, '2026-12-22'); self.assertEqual([x[0] for x in C['14118']], ['2 rue B', '1 rue A']); self.assertEqual(C['14118'][1][1:], [[1.9, 1.8, None, None, None, None], '2026-12-21'])  # faute de frappe et prix trop ancien écartés
+        X = M.moyennes(C); self.assertEqual((X['14'][0], X['fr'][0], X['971'][0]), (1.8, 1.8, 1.6))  # l'outre-mer, où l'État fixe les prix, n'entre pas dans la moyenne
+
+    def test_hygiene(self):
+        import hygiene as M
+        t = 'code_commune;synthese_eval_sanit;date_inspection;type_activite;app_libelle_activite_etablissement;libelle_etablissement;siret\n14118;Satisfaisant;2026-10-01;R;Restaurants;CHEZ PAUL FICTIF;1\n14118;A améliorer;2026-10-01;C;Restauration collective;CANTINE A;2\n14118;Satisfaisant;2026-11-01;C;Restauration collective;CANTINE A;2\n14118;A corriger de manière urgente;2026-11-01;C;Restauration collective;CANTINE B;3\n'
+        C, K, F, D = M.lire(t); self.assertEqual(C['14118'], {'restaurants': [0, 1, 0, 0], 'cantines': [0, 1, 1, 1]}); self.assertEqual(K, {'14118': [['CANTINE B', 3, '2026-11-01']]}); self.assertNotIn('FICTIF', json.dumps([C, K, F]))  # une cantine corrigée sort de la liste, un commerçant n'est jamais nommé
+
+    def test_route(self):
+        import route as M
+        self.assertEqual(M.fichiers([{'title': 'Caract_2025.csv', 'url': 'a'}, {'title': 'Usagers_2025.csv', 'url': 'b'}, {'title': 'carcteristiques-2021.csv', 'url': 'c'}, {'title': 'usagers_2016.csv', 'url': 'd'}]), {2025: {'c': 'a', 'u': 'b'}})
+        C, T = M.lire('Num_Acc;mois;com\n1;5;1004\n2;6;14118\n', 'Num_Acc;grav;catu\n1;2;3\n1; 3;1\n2;4;1\n9;2;1\n'); self.assertEqual(C, {'01004': [1, 1, 1], '14118': [1, 0, 0]}); self.assertEqual(T[:4], [2, 1, 1, 1]); self.assertEqual(T[4][4], 1)
+
+    def test_territoire(self):
+        import ehpad, fibre, sols, vacants
+        C, A = vacants.lire('CODGEO_26;pp_vacant_26;pp_vacant_plus_2ans_26;ff_pp_total_25;pp_vacant_20\n01001;16;s;361;20\n01002;s;s;90;s\n'); self.assertEqual((C, A), ({'01001': [16, None, 361, 20]}, [2020, 2026]))
+        self.assertEqual(sols.lire('idcom,naf11art21,naf21art22,naf21art25,art21hab25,art21act25,surfcom2025\n1001,30,2,40,10,5,1000\n'), ({'01001': [30, 40, 10, 5, 1000]}, 2025))
+        self.assertEqual(fibre.lire('code_insee;nbr;type;elig_ftth;date\n1001;108;all;97;2026-09-30\n1001;8;pro;7;2026-09-30\n'), ({'01001': [108, 97]}, '2026-09-30'))
+        l = lambda f, c, d: ';'.join(['structureet', f, '', 'EHPAD X', '', '', '', '', '', '', '', '', c, d] + [''] * 14); self.assertEqual({k: v[1] for k, v in ehpad.lieux(l('1', '451', '01') + '\n' + l('2', '105', '9A') + '\n' + l('3', '1', '01'), {'1', '2'}).items()}, {'1': '01451', '2': '97105'})
+        self.assertEqual(ehpad.prix('finessEt;prixHebPermCs;prixHebPermCd;prixHebPermCsa;TARIF_GIR_56;DATE_MAJ\n10002228;100,5;92;;5,89;2025-12-03 10:45\n10002229;;;72,81;;\n10002230;3;;;;\n'), {'010002228': [100.5, 5.89, '2025-12-03'], '010002229': [72.81, None, '']})
+
+    def test_eurostat(self):
+        import eurostat
+        x = {'id': ['r', 'time'], 'size': [2, 2], 'dimension': {'r': {'category': {'index': {'B': 1, 'A': 0}}}, 'time': {'category': {'index': {'2024': 0, '2025': 1}}}}, 'value': {'1': 5, '2': 7}}
+        self.assertEqual(list(eurostat.lignes(x)), [({'r': 'A', 'time': '2025'}, 5), ({'r': 'B', 'time': '2024'}, 7)])
+
+    def test_onu(self):
+        import onu as M
+        h = 'undl_id,ms_code,ms_vote,date,resolution,draft,title,subjects,total_yes,total_no,total_abstentions\n'; l = lambda i, c, v, s='NUCLEAR WEAPONS': f'{i},{c},{v},2025-12-05,A/RES/80/{i},,"Texte {i} : resolution / adopted by the General Assembly",{s},146.0,6.0,23.0\n'
+        n, T, V = M.lire(io.StringIO(h + l(1, 'FRA', 'N') + l(1, 'USA', 'N') + l(1, 'XXX', 'Y') + l(2, 'FRA', 'X') + l(3, 'FRA', 'Y', 'PALESTINE QUESTION') + l(3, 'USA', 'N')))
+        self.assertEqual((n, T['1'][2:8], V['3']), (6, ['Texte 1', 2, 'N', 146, 6, 23], {'FRA': 'Y', 'USA': 'N'})); X = M.resumer(T, V); self.assertEqual(X['ans'], {'2025': [1, 1, 0]}); self.assertEqual(X['themes'], [['Proche-Orient', 1, 0, 0], ['Armes nucléaires', 0, 1, 0]])
+
+    def test_prisons_lieux(self):
+        import prisons_lieux as M
+        F = {'A': [['Tableau'], ['Champ : Direction X'], ['Etablissement', 'Quartier (1)', 'Capacité norme circulaire', 'Capacité opérationnelle', 'Ecroués détenus', 'Densité carcérale'], ['CP TEST', 'CD/QCD', '10', '10', '9', '90 %'], ['Total', 'CD/QCD', '10', '10', '9', ''], ['CP TEST', 'MA/QMA', '1 020', '1 000', '1 900', ''], ['CP CACHE', 'MA/QMA', '5', '5', 'NC', 'NC'], ['Direction Interrégionale', 'Total', '1 030', '1 010', '1 909', '']]}
+        W = type('W', (), {'noms': lambda s: list(F), 'lignes': lambda s, n: F[n]})(); E, t = M.lieux(W); self.assertEqual(t, [1010, 1909]); self.assertEqual(E, {'CP TEST': {'zone': 'Direction X', 'Q': {'CD/QCD': [10, 9], 'MA/QMA': [1000, 1900]}}}); self.assertEqual(M.nommer('MA TEST'), ['Maison d’arrêt', 'TEST'])
+
+    def test_trains_salaires(self):
+        import hauts_salaires as H, trains as M
+        X, m = M.par_an([{'date': '2026-11', 'r': 'Test', 'p': '100', 'a': '5', 'e': '10'}, {'date': '2026-10', 'r': 'Test', 'p': '50', 'a': '', 'e': '1'}], lambda l: l['r'], 'p', 'a', 'e'); self.assertEqual((X['Test'], m), ({'2026': [150, 5, 11]}, {'2026': 2}))
+        self.assertEqual(H.operateurs('Opérateur 2027;Montant  2024 en K€;Commentaire 2024;Montant  2025 en K€;Ministère\nTEST;1662;;0;Éco\n'), [['TEST', 'Éco', {'2024': 1662000}]])
+        self.assertEqual(H.ministere('SIREN;Année;Somme des 10 plus hautes rémunérations en euros;Nombre de femmes bénéficiaires;Nombre d\'hommes bénéficiaires\n1;2025;2 468 687;3;7\n'), {'2025': [2468687, 3, 7]})
+
+    def test_autour(self):
+        import relier_autour as M
+        S = {}; c = lambda x: {'annexes': {'cache': x}}
+        M.autour({'carburants': {'annexes': {'C': {'75101': [['r', [1.9] + [None] * 5, 'd']], '75102': [['s', [1.8] + [None] * 5, 'd']]}, 'M': {}, 'le': 'd', 'n': 2}}, 'fibre': c({'date': 'd', 'C': {'75056': [100, 90]}}), 'vacants': c({'ans': [2020, 2026], 'C': {'14118': [10, 5, 100, 8]}})}, S.__setitem__)
+        x = S['communes/autour/75.json']['75056']; self.assertEqual((x[0][0], x[0][1][0][0], x[5], x[6]), (2, 's', [100, 90], None)); self.assertEqual(S['autour.json']['vacants']['part'], 10.0)
+
     def test_noms_uniques(self):
         import construire, types as T
         texte = (RACINE_COLLECTE / 'construire.py').read_text(encoding='utf-8'); mods = {n.split(' as ')[-1].strip() for l in texte.split('\n') if l.startswith('import ') for n in l[7:].split(',') if '.' not in n}

@@ -1,0 +1,139 @@
+{
+ "verifie_le": "2026-12-26",
+ "relu": false,
+ "titre": "ArcelorMittal : terres détruites au Liberia, pollution au Mozambique",
+ "domaine": "Environnement",
+ "date": "2026-10-12",
+ "accroche": "Deux enquêtes remontent la piste du fer et du charbon brûlés dans les usines françaises.",
+ "procedure": "Amendes au Liberia ; aucune procédure connue en France",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "L’acier fabriqué à Dunkerque et à Fos-sur-Mer dépend de mines africaines. Au Liberia, des agriculteurs disent avoir perdu leurs terres sans être indemnisés. L’État libérien a sanctionné ArcelorMittal pour pollution de l’eau.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Entre janvier 2020 et août 2026, 12,7 millions de tonnes de minerai libérien sont parties vers la France.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "En mai 2026, des médiateurs nommés par le gouvernement ont compté 694 agriculteurs en attente de réparation.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Une étude faite pour l’État libérien a trouvé du plomb dans les 37 échantillons d’eau. Elle ne prouve pas que la mine en est la cause, selon un géologue interrogé.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "En août 2026, les autorités ont relevé des rejets de la mine dans l’eau. L’amende est de 500 000 dollars. D’autres, pour 295 000 dollars, avaient été prononcées depuis 2022.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Au Mozambique, 79 000 tonnes de charbon livrées à Dunkerque en août 2025 venaient d’un port relié à la mine de Moatize. Les habitants y subissent les poussières et les explosions.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "t": "Depuis 2021, le groupe a obtenu au moins 244 millions d’euros d’aides publiques françaises pour produire un acier moins polluant. Le projet a été réduit et repoussé à 2029.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2005",
+   "t": "ArcelorMittal s’installe au Liberia.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-04-14",
+   "t": "Enquête sur le charbon du Mozambique.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2026-10-12",
+   "t": "Enquête sur le fer du Liberia.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "siren-562094425",
+   "nom": "ArcelorMittal France",
+   "role": "Filiale française du groupe, dont les usines reçoivent ces matières.",
+   "etape": "aucune procédure",
+   "type": "organisation"
+  },
+  {
+   "id": "nom-arcelormittal-groupe",
+   "nom": "ArcelorMittal (groupe, Luxembourg)",
+   "role": "Exploite la mine du Liberia.",
+   "etape": "sanction administrative",
+   "type": "organisation"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "ArcelorMittal",
+   "t": "Assure que toutes les personnes à indemniser l’ont été. Dit surveiller l’eau régulièrement, sans donner les résultats.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "de": "ArcelorMittal, sur le Mozambique",
+   "t": "Dit n’avoir relevé aucun risque chez ce fournisseur.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "limites": [
+  "Deux enquêtes du même média ont été lues.",
+  "L’exploitant de la mine du Mozambique est une autre société.",
+  "Un groupe n’est pas automatiquement responsable de chaque filiale : les faits du Liberia concernent la mine locale.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Derrière l’acier « made in France », les terres volées du Liberia",
+   "editeur": "Disclose",
+   "url": "https://disclose.ngo/fr/article/arcelormittal-derriere-lacier-made-in-france-les-terres-volees-du-liberia",
+   "date": "2026-10-12",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-26"
+  },
+  {
+   "n": 2,
+   "titre": "Le charbon qui arrive à Dunkerque provoque des ravages au Mozambique",
+   "editeur": "Disclose et Socialter",
+   "url": "https://disclose.ngo/fr/article/arcelormittal-le-charbon-qui-arrive-a-dunkerque-provoque-des-ravages-au-mozambique",
+   "date": "2026-04-14",
+   "primaire": false,
+   "lecture": "lu en partie",
+   "consulte_le": "2026-12-26"
+  }
+ ]
+}

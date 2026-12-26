@@ -1,0 +1,82 @@
+{
+ "verifie_le": "2026-12-26",
+ "relu": false,
+ "titre": "Lycées agricoles bretons : 53 millions d’euros au privé en dix ans",
+ "domaine": "Marchés et aides publics",
+ "date": "2025-11-25",
+ "accroche": "La loi n’oblige pas la région à verser ces aides.",
+ "procedure": "Aucune procédure ; ces aides sont légales",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "Splann a additionné les aides facultatives de la région Bretagne à 28 lycées agricoles privés : 53 millions d’euros en dix ans, soit 5 800 € par élève. Les lycées publics, eux, manquent d’élèves et de moyens.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "En Bretagne, 60 % des élèves de l’enseignement agricole sont dans un lycée privé et 18 % dans le public. Les autres sont en maison familiale rurale.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "La région doit financer les lycées publics. Pour le privé, c’est un choix.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Le public accueille pourtant 41 % des élèves qui préparent un diplôme permettant de s’installer comme agriculteur.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2025-11-25",
+   "t": "Publication de l’enquête.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "siren-233500016",
+   "nom": "Région Bretagne",
+   "role": "Verse les aides.",
+   "etape": "aucune procédure",
+   "type": "organisation"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Région Bretagne",
+   "t": "Indique 61 millions d’euros pour le public entre 2018 et 2024, contre 42,7 millions pour le privé et les maisons familiales.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Une seule source a été lue. Le total a été calculé par le média, à partir des tableaux de la région.",
+  "Les deux chiffres ne couvrent pas les mêmes années ni les mêmes établissements.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "En Bretagne, tapis rouge pour les lycées agricoles privés",
+   "editeur": "Splann",
+   "url": "https://splann.org/enqu%C3%AAte/lycees-agricoles/financements-publics-conseil-regional-bretagne/",
+   "date": "2025-11-25",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-26"
+  }
+ ]
+}

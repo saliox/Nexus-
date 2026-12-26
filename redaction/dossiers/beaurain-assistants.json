@@ -1,5 +1,5 @@
 {
- "verifie_le": "2026-12-25",
+ "verifie_le": "2026-12-26",
  "relu": false,
  "accord_editeur": "2026-12-23",
  "formations": [
@@ -39,13 +39,39 @@
    ]
   },
   {
-   "t": "Selon Radio France, le parti l’a investi en 2024 et en 2026 malgré des alertes internes.",
+   "t": "Deux assistants disent avoir alerté le groupe RN en janvier et février 2024. Marine Le Pen a reçu le député. Il a pourtant été investi de nouveau en 2024.",
    "s": [
-    1
+    2
+   ]
+  },
+  {
+   "t": "Un ancien assistant dit avoir donné une nouvelle alerte en décembre 2025. Le responsable du groupe dit ne pas s’en souvenir.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "t": "En septembre 2024, le déontologue de l’Assemblée avait classé un premier signalement, faute d’éléments suffisants.",
+   "s": [
+    2
    ]
   }
  ],
  "chronologie": [
+  {
+   "d": "2024-01-29",
+   "t": "Deux assistants alertent le groupe RN.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2024-09",
+   "t": "Le déontologue classe un premier signalement.",
+   "s": [
+    2
+   ]
+  },
   {
    "d": "2026-08",
    "t": "Un signalement parvient au parquet.",
@@ -77,6 +103,13 @@
    "s": [
     1
    ]
+  },
+  {
+   "de": "Renaud Labaye, alors secrétaire général du groupe RN",
+   "t": "Confirme avoir été saisi, surtout pour des problèmes d’organisation. Dit que le groupe n’a ni le droit ni les moyens d’enquêter.",
+   "s": [
+    2
+   ]
   }
  ],
  "limites": [
@@ -94,6 +127,16 @@
    "primaire": false,
    "lecture": "lu en entier",
    "consulte_le": "2026-12-25"
+  },
+  {
+   "n": 2,
+   "titre": "Comment le RN a laissé en place un député soupçonné de détournements d’argent public",
+   "editeur": "Radio France, cellule investigation",
+   "url": "https://www.franceinfo.fr/enquetes-franceinfo/info-radio-france-c-est-une-bombe-a-retardement-comment-le-rn-a-laisse-en-place-un-depute-soupconne-de-detournements-d-argent-public_8195957.html",
+   "date": "2026-09-17",
+   "primaire": false,
+   "lecture": "lu en grande partie",
+   "consulte_le": "2026-12-26"
   }
  ]
 }

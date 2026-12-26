@@ -1,0 +1,135 @@
+{
+ "verifie_le": "2026-12-26",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "titre": "Erik Tegnér, patron de Frontières, condamné en première instance pour avoir exposé des avocats",
+ "domaine": "Données personnelles",
+ "date": "2026-06-18",
+ "accroche": "Le magazine avait publié en 2025 les noms d’avocats qui défendent des étrangers.",
+ "procedure": "Condamnation en première instance, appel annoncé",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "Le tribunal de Bobigny a condamné le directeur du magazine Frontières à six mois de prison avec sursis et 10 000 € d’amende. Il doit aussi verser 2 000 € à chacun des dix avocats plaignants. Il a annoncé faire appel.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Un hors-série publié en janvier 2025 donnait le nom, le prénom et la ville d’avocats spécialisés en droit des étrangers. Il les présentait comme responsables de la crise migratoire.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "La peine repose sur une loi de 2021, votée après l’assassinat de Samuel Paty. Elle punit le fait de diffuser des informations qui mettent une personne en danger.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Le magistrat qui présidait le tribunal a ensuite été visé par des menaces racistes en ligne. Il a porté plainte.",
+   "s": [
+    4
+   ]
+  },
+  {
+   "t": "Erik Tegnér poursuit le média breton Splann en diffamation. Le procès est prévu au printemps 2027.",
+   "s": [
+    3
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2025-01-30",
+   "t": "Publication de la liste.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-04-16",
+   "t": "Procès à Bobigny.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2026-06-18",
+   "t": "Condamnation en première instance.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-erik-tegner",
+   "nom": "Erik Tegnér",
+   "role": "Fondateur et directeur de Frontières, chroniqueur sur CNews.",
+   "etape": "condamnation non définitive",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Erik Tegnér",
+   "t": "Dénonce un procès politique et annonce faire appel.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "limites": [
+  "Le jugement n’a pas été lu : il est cité d’après la presse.",
+  "La date du procès en appel n’est pas connue.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Erik Tegnér condamné pour avoir exposé des avocats",
+   "editeur": "Mediaterranée",
+   "url": "https://mediaterranee.com/1952026-erik-tegner-condamne-pour-avoir-expose-des-avocats-specialises-en-immigration.html",
+   "date": "2026-06-19",
+   "primaire": false,
+   "lecture": "lu en partie",
+   "consulte_le": "2026-12-26"
+  },
+  {
+   "n": 2,
+   "titre": "France : les avocats pris pour cibles",
+   "editeur": "Amnesty International",
+   "url": "https://www.amnesty.fr/chronique/france-avocats-pris-pour-cibles/",
+   "date": "2026-08-28",
+   "primaire": false,
+   "lecture": "lu en partie",
+   "consulte_le": "2026-12-26"
+  },
+  {
+   "n": 3,
+   "titre": "Erik Tegnér nous attaque en justice",
+   "editeur": "Splann",
+   "url": "https://splann.org/erik-tegner-plainte/",
+   "date": "2026-12-19",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-26"
+  },
+  {
+   "n": 4,
+   "titre": "Articles sur les menaces contre un juge de Bobigny",
+   "editeur": "info.fr",
+   "url": "https://info.fr/tag/doxing/",
+   "date": "2026-06-21",
+   "primaire": false,
+   "lecture": "résumés lus, pas les articles entiers",
+   "consulte_le": "2026-12-26"
+  }
+ ]
+}

@@ -1,0 +1,163 @@
+{
+ "verifie_le": "2026-12-26",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "Horizons"
+ ],
+ "titre": "Laurent Degallaix condamné en première instance pour une embauche et des pressions",
+ "domaine": "Corruption et probité",
+ "date": "2026-12-15",
+ "accroche": "Le maire de Valenciennes a fait appel. La décision est attendue le 28 janvier 2027.",
+ "procedure": "Condamnation en première instance, appel en cours ; décision attendue le 28 janvier 2027",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "Le 30 avril 2026, le tribunal de Lille a condamné Laurent Degallaix, élu Horizons, à deux ans de prison avec sursis, 20 000 € d’amende et cinq ans d’inéligibilité immédiate. Il a fait appel : cette condamnation n’est pas définitive.",
+   "s": [
+    1,
+    3
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "L’affaire porte sur l’embauche d’une proche dans une société de stationnement de la ville, et sur des pressions pour faire retirer une plainte.",
+   "s": [
+    3
+   ]
+  },
+  {
+   "t": "Au procès en appel, en décembre 2026, l’accusation a demandé une peine plus légère : un an de prison avec sursis et deux ans d’inéligibilité.",
+   "s": [
+    2,
+    4
+   ]
+  },
+  {
+   "t": "L’avocate générale a renoncé à une partie des reproches. Elle dit avoir un doute sur les pressions, et ne retient qu’un seul des deux faits de complicité de prise illégale d’intérêts.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "t": "Une loi de décembre 2025 a rendu ce délit plus étroit. Elle explique en partie cette demande plus légère.",
+   "s": [
+    2,
+    4
+   ]
+  },
+  {
+   "t": "En mai 2026, le préfet l’a démis de ses mandats. Le tribunal administratif a rejeté ses recours en juillet. Selon la presse locale, il reste en fonction en attendant le Conseil d’État.",
+   "s": [
+    1,
+    3
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2026-03-22",
+   "t": "Laurent Degallaix est réélu maire.",
+   "s": [
+    3
+   ]
+  },
+  {
+   "d": "2026-04-30",
+   "t": "Condamnation en première instance.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-07-03",
+   "t": "Le tribunal administratif rejette ses recours contre la perte de ses mandats.",
+   "s": [
+    1,
+    3
+   ]
+  },
+  {
+   "d": "2026-12-15",
+   "t": "Fin du procès en appel à Douai.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2027-01-28",
+   "t": "Date annoncée de la décision.",
+   "s": [
+    2,
+    4
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA702053",
+   "nom": "Laurent Degallaix",
+   "role": "Maire de Valenciennes et président de l’agglomération.",
+   "etape": "condamnation non définitive",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Laurent Degallaix",
+   "t": "A fait appel, et a saisi le Conseil d’État contre la perte de ses mandats.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Sa réponse sur le fond n’a pas été trouvée dans les articles lus.",
+  "Les sources se contredisent sur ses fonctions : un article le dit parti en juillet, la presse locale le dit encore maire en décembre.",
+  "Les autres personnes jugées et les plaignantes ne sont pas nommées.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Laurent Degallaix arrive devant la cour d’appel de Douai",
+   "editeur": "VA-Infos",
+   "url": "https://www.va-infos.fr/2026/12/11/laurent-degallaix-arrive-devant-la-cour-dappel-de-douai-ce-lundi-14-et-mardi-15-decembre/",
+   "date": "2026-12-11",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-26"
+  },
+  {
+   "n": 2,
+   "titre": "1 an de prison avec sursis et 2 ans d’inéligibilité requis",
+   "editeur": "VA-Infos",
+   "url": "https://www.va-infos.fr/2026/12/16/1-an-de-prison-avec-sursis-et-2-ans-dineligibilite-requis-contre-laurent-degallaix-a-la-cour-dappel-de-douai/",
+   "date": "2026-12-16",
+   "primaire": false,
+   "lecture": "lu en partie",
+   "consulte_le": "2026-12-26"
+  },
+  {
+   "n": 3,
+   "titre": "Le tribunal administratif valide la démission d’office",
+   "editeur": "info.fr",
+   "url": "https://info.fr/valenciennes-tribunal-administratif-lille-demission-office-laurent-degallaix/",
+   "date": "2026-07-06",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-26"
+  },
+  {
+   "n": 4,
+   "titre": "Le maire de Valenciennes toujours sous la menace de la prison avec sursis",
+   "editeur": "Mediacités",
+   "url": "https://www.mediacites.fr/justice/lille/2026/12/16/le-maire-de-valenciennes-toujours-sous-la-menace-de-la-prison-avec-sursis-et-dune-peine-dineligibilite/",
+   "date": "2026-12-16",
+   "primaire": false,
+   "lecture": "début de l’article, le reste est payant",
+   "consulte_le": "2026-12-26"
+  }
+ ]
+}

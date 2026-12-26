@@ -1,0 +1,121 @@
+{
+ "verifie_le": "2026-12-26",
+ "relu": false,
+ "accord_editeur": "2026-12-23",
+ "formations": [
+  "Parti socialiste"
+ ],
+ "titre": "Karim Bouamrane : questions sur l’emploi d’une proche au département",
+ "domaine": "Vie politique",
+ "date": "2026-05-22",
+ "accroche": "Radio France s’interroge sur le travail réel d’une chargée de mission du vice-président de Seine-Saint-Denis.",
+ "procedure": "Enquête de presse ; aucune procédure judiciaire connue",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "Le maire socialiste de Saint-Ouen a soutenu l’embauche d’une proche au conseil départemental, dont il est vice-président. Radio France se demande si ce poste correspondait à un vrai travail. L’élu assure que oui.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "L’élu n’a fourni que trois courts messages pour 2024, et trois documents datés de janvier 2025.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "La chargée de mission a occupé des bureaux à la mairie de Saint-Ouen pendant plusieurs mois. Le département dit qu’aucun accord ne prévoyait ce prêt.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "En février 2023, l’Agence française anticorruption avait déjà critiqué ces postes de chargés de mission. Elle y voyait un risque de dépasser le nombre de collaborateurs politiques permis par la loi.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Au printemps 2026, un cadre du département a alerté anonymement la chambre régionale des comptes sur ces emplois. L’alerte n’apporte pas de preuve directe.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2023-02",
+   "t": "Rapport de l’Agence française anticorruption.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2024",
+   "t": "Début du contrat, qui a duré quinze mois.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-05-22",
+   "t": "Publication de l’enquête.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-karim-bouamrane",
+   "nom": "Karim Bouamrane",
+   "role": "Maire de Saint-Ouen, vice-président du département chargé de la culture.",
+   "etape": "aucune procédure",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Karim Bouamrane",
+   "t": "Dit que sa collaboratrice avait une expérience solide en communication. Selon lui, les chargés de mission se déplacent normalement en mairie, sans bureau attitré.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "de": "Conseil départemental",
+   "t": "Répond que la commission de recrutement a vérifié ses compétences.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "de": "L’ancienne chargée de mission",
+   "t": "Dit avoir beaucoup travaillé. Ne souhaite pas répondre aux autres questions.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Une seule source a été lue.",
+  "L’ancienne chargée de mission n’est pas nommée : ce n’est pas une élue.",
+  "La suite donnée à l’alerte par la chambre régionale des comptes n’est pas connue.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Soupçon d’emploi de complaisance en Seine-Saint-Denis",
+   "editeur": "Radio France, cellule investigation",
+   "url": "https://www.franceinfo.fr/enquetes-franceinfo/karim-bouamrane-soupcon-d-emploi-de-complaisance-en-seine-saint-denis_8018957.html",
+   "date": "2026-05-22",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-26"
+  }
+ ]
+}

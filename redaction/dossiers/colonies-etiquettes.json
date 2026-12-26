@@ -1,0 +1,116 @@
+{
+ "verifie_le": "2026-12-26",
+ "relu": false,
+ "titre": "Produits des colonies israéliennes : des étiquettes trompeuses en magasin",
+ "domaine": "Consommation",
+ "date": "2026-11-18",
+ "accroche": "La règle oblige à indiquer qu’un produit vient d’un territoire occupé.",
+ "procedure": "Enquête de presse ; aucune procédure connue",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "France 2 a trouvé en magasin des produits fabriqués dans des colonies en Cisjordanie, mais étiquetés « Israël » ou « Jérusalem ». Le droit français et européen oblige pourtant à le préciser.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Chez Monoprix, des produits au sésame de la marque Achva portent l’adresse « Ariel, Israël ». Ariel est une colonie, et les journalistes y ont vu l’usine.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Un caviste vendait un vin du domaine Psagot comme venant d’Israël. Le vignoble se trouve dans une colonie.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Un avis publié au Journal officiel en 2016 demande que l’étiquette indique le territoire occupé.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "En septembre 2026, la France a annoncé la fin du commerce avec les colonies. Deux mois plus tard, rien n’avait été lancé.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Selon une organisation qui a étudié 30 000 documents d’exportation, les colonies fourniraient jusqu’à 20 % des produits agricoles vendus par Israël à l’Europe.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2016",
+   "t": "Avis officiel sur l’étiquetage.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-09",
+   "t": "La France annonce la fin du commerce avec les colonies.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-11-18",
+   "t": "Diffusion de l’enquête.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "siren-552018020",
+   "nom": "Monoprix",
+   "role": "Vend des produits de la marque Achva.",
+   "etape": "aucune procédure",
+   "type": "organisation"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Achva et Monoprix",
+   "t": "N’ont pas répondu aux journalistes.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "de": "Ambassade d’Israël",
+   "t": "Juge que parler d’étiquettes mensongères est une prise de position politique, qui ne correspond pas à la réalité.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Une seule source a été lue.",
+  "Il n’existe aucun chiffre officiel sur ces ventes.",
+  "L’article ne dit pas si la répression des fraudes a été saisie.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Produits importés des colonies israéliennes",
+   "editeur": "France 2",
+   "url": "https://www.franceinfo.fr/replay-jt/france-2/20-heures/produits-importes-des-colonies-israeliennes-scandale-dans-nos-rayons_8288924.html",
+   "date": "2026-11-18",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-26"
+  }
+ ]
+}

@@ -1,0 +1,102 @@
+{
+ "verifie_le": "2026-12-26",
+ "relu": false,
+ "titre": "Naphtachimie : amende de 1,2 million d’euros pour deux pollutions à Martigues",
+ "domaine": "Environnement",
+ "date": "2026-05-26",
+ "accroche": "En 2018, une fuite a rejeté environ 50 tonnes d’un produit très toxique pour la vie marine.",
+ "procedure": "Convention judiciaire validée le 13 mai 2026 : les poursuites s’arrêtent, ce n’est pas une condamnation",
+ "preuve": "Source primaire consultée",
+ "resume": [
+  {
+   "t": "La société Naphtachimie, qui exploite des usines chimiques à Lavéra, a accepté de payer 1,2 million d’euros. L’accord avec le procureur de Marseille met fin aux poursuites pour deux pollutions, en 2018 et en 2022.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Le 23 juillet 2018, un joint défaillant a laissé partir de l’huile de pyrolyse pendant environ onze heures et demie dans l’anse d’Auguette. Une partie a atteint la mer.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Entre 22 et 30 tonnes ont été ramassées. Le reste était toujours confiné dans l’anse, selon l’exploitant.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "En avril 2022, une canalisation rongée par la corrosion a causé une seconde fuite, estimée à une tonne.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "L’accord prévoit aussi d’indemniser France Nature Environnement et sa fédération régionale, et de tester une dépollution de l’anse par des micro-organismes.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2018-07-23",
+   "t": "Première fuite.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2022-04-12",
+   "t": "Seconde fuite.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-05-13",
+   "t": "Un juge valide l’accord.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "siren-542041421",
+   "nom": "Naphtachimie",
+   "role": "Exploite les installations.",
+   "etape": "convention judiciaire d’intérêt public",
+   "type": "organisation"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Naphtachimie",
+   "t": "A isolé la fuite et posé des barrages flottants dès le lendemain, puis mené la dépollution. A fait des travaux sur la canalisation après 2022.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Une seule source a été lue : le communiqué du parquet de Marseille.",
+  "Une convention judiciaire ne vaut pas reconnaissance de culpabilité.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Convention judiciaire d’intérêt public environnementale, communiqué de presse",
+   "editeur": "Parquet de Marseille",
+   "url": "https://www.ecologie.gouv.fr/sites/default/files/documents/CJIP_NAPHTACHIMIE_CP_20260526.pdf",
+   "date": "2026-05-26",
+   "primaire": true,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-26"
+  }
+ ]
+}

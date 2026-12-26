@@ -1,0 +1,176 @@
+{
+ "verifie_le": "2026-12-26",
+ "note": "Phrases écrites à la main à partir du communiqué du parquet. Les documents sans texte lisible par une machine n’ont ni phrase ni montant.",
+ "faits": {
+  "CJIPE_DSAV_20260717": {
+   "n": "Distillerie de Savanna",
+   "montant": 150000,
+   "fait": "Rejets de vinasses, un résidu de distillerie, au-delà des limites malgré une mise en demeure du préfet. Le milieu marin a été perturbé."
+  },
+  "CJIP_SIDEN_SIAN_NOREADE_20260506": {
+   "n": "Siden-Sian Noréade",
+   "montant": 30000,
+   "fait": "Terrains défrichés sans autorisation, en pleine période de nidification des oiseaux. La société doit replanter une surface équivalente."
+  },
+  "CJIP_CIREST_20260521": {
+   "n": "Communauté intercommunale Réunion Est (Cirest)",
+   "fait": "Stations d’épuration de quatre communes non conformes, et fuites d’eaux usées vers la mer à Sainte-Rose."
+  },
+  "CJIP_STE_EAUX_MINERALES_CHALLES_20260402": {
+   "n": "Société des eaux minérales de Challes",
+   "montant": 2000,
+   "fait": "Deux pollutions d’un cours d’eau en janvier 2023, venues des thermes de Challes-les-Eaux : beaucoup de poissons morts sur 1,7 km. La société verse aussi 116 565 € pour réparer."
+  },
+  "CJIP_MW-ENERGIES_20260120": {
+   "n": "MW Énergies",
+   "montant": 8000,
+   "fait": "Barrage de Cléchet mal entretenu : une passe à poissons était bouchée et le débit de l’eau difficile à contrôler."
+  },
+  "CJIP_NAPHTACHIMIE_20260415": {
+   "n": "Naphtachimie",
+   "montant": 1200000,
+   "fait": "Deux pollutions à l’huile de pyrolyse dans l’anse d’Auguette, à Martigues, en 2018 et 2022.",
+   "id": "siren-542041421"
+  },
+  "CJIP_SODEXO_20260313": {
+   "n": "Sodexo"
+  },
+  "CJIP_Association_plaine_escapade_20251211": {
+   "n": "Association Plaine Escapade",
+   "fait": "Défrichement complet d’une zone naturelle protégée, avec la destruction de plantes propres à La Réunion. L’association a arrêté les travaux dès la demande des enquêteurs."
+  },
+  "CJIPE_CAPB_20251212": {
+   "n": "Communauté d’agglomération Pays basque",
+   "montant": 15000,
+   "fait": "Projet de zone d’activité dans la forêt de Juzan, malgré des enjeux pour la nature signalés par l’État dès 2017."
+  },
+  "CJIP_KLC_SM_CO_20251024": {
+   "n": "KLC SM Co.",
+   "montant": 120000,
+   "fait": "Un navire a rejeté 506 000 litres d’eau de lavage de ses fumées trop près de la côte, à Fos-sur-Mer, en septembre 2023."
+  },
+  "CJIP_MELVIN_NAVIGATION_ENTERPRISE_20251002": {
+   "n": "Melvin Navigation Enterprise",
+   "montant": 180000,
+   "fait": "Un navire a utilisé un carburant trop soufré et rejeté des millions de litres d’eau de lavage de ses fumées trop près de la côte, près de Fos-sur-Mer, en 2023 et 2024."
+  },
+  "CJIP_INGNAZO_MESSINA_20251024": {
+   "n": "Ignazio Messina & C.",
+   "montant": 165000,
+   "fait": "À Marseille, en 2022, un navire a rejeté en mer l’eau de lavage de ses fumées trop près de la côte. Un autre a brûlé à quai un carburant trop soufré."
+  },
+  "CJIP_ASA_ MARSILLARGUES": {
+   "n": "Association syndicale de Marsillargues"
+  },
+  "CJIPE_SAS_MAK_YUEN": {
+   "n": "Salaisons Mak Yuen",
+   "montant": 52000,
+   "fait": "Trop d’eau consommée et rejets trop chargés, malgré une mise en demeure. La station d’épuration publique en a souffert."
+  },
+  "CJIP_La_Clusaz": {
+   "n": "Commune de La Clusaz",
+   "fait": "Depuis 2014, une retenue d’eau était en partie remplie par une source, sans que l’autorisation le prévoie.",
+   "id": "siren-217400803"
+  },
+  "CJIP_SAS_MILLAU_ASSAINISSEMENT_20241231_0": {
+   "n": "Millau Assainissement"
+  },
+  "CJIP_EDSB_20250227": {
+   "n": "Énergie développement services du Briançonnais (EDSB)",
+   "fait": "En avril 2022, la vidange d’un barrage a déversé des boues dans la Cerveyrette et la Durance : des poissons sont morts. L’enquête a montré que la sécurité de l’ouvrage avait été privilégiée."
+  },
+  "CJIP_SAS-ENGIE_PV_MONTANE_3_20241227": {
+   "n": "Engie PV Montane 3"
+  },
+  "CJIP_COMMUNE_VEZINS_DE_LEVEZOU_20241001": {
+   "n": "Commune de Vézins-de-Lévézou"
+  },
+  "CJIP_SARL_BIORECYCLE_20241023": {
+   "n": "Biorecycle"
+  },
+  "CJIPE_Nestle_Waters_20240902": {
+   "n": "Nestlé Waters Supply Est",
+   "id": "nom-nestle-waters-supply-est"
+  },
+  "CJIPE_SMTVD_20240717": {
+   "n": "Syndicat martiniquais de traitement et de valorisation des déchets",
+   "montant": 150000,
+   "fait": "Incendies à répétition sur des sites de déchets, dont certains ont duré plusieurs mois. Plus de 80 victimes doivent être indemnisées."
+  },
+  "CJIP_SC_fromagerie_mont_vallee_20240619.pdf": {
+   "n": "Fromagerie Mont et Vallée"
+  },
+  "CJIP_CIVIS_20240129": {
+   "n": "Communauté intercommunale des villes solidaires (Civis)",
+   "montant": 60000,
+   "fait": "À Cilaos, à La Réunion, au moins quatre captages d’eau ne laissaient pas assez d’eau à la rivière. La situation s’était aggravée après un premier avertissement."
+  },
+  "CJIP_SAS_IMERYS_20240619": {
+   "n": "Imerys Talc Luzenac France",
+   "montant": 90000,
+   "fait": "Infractions environnementales commises « dans un contexte météorologique particulier », selon le parquet. La société verse 80 000 € à trois associations et prévoit 2,9 millions d’euros de travaux."
+  },
+  "CJIP_SA-PERRIN-VERMOT_20240213": {
+   "n": "Perrin Vermot"
+  },
+  "05032024_CJIPE_TJ Cherbourg_MLC": {
+   "n": "Les Maîtres laitiers du Cotentin",
+   "fait": "Pollution de la Douve en août 2018, puis rejets au-delà des limites en 2021 et 2022. La coopérative verse 180 000 € pour restaurer des cours d’eau.",
+   "id": "nom-les-maitres-laitiers-du-cotentin"
+  },
+  "01022024_CJIP_Communaute-communes-Lacs-et-Montagnes-Haut-Doubs": {
+   "n": "Communauté de communes des Lacs et montagnes du Haut-Doubs"
+  },
+  "CJIP_BEL_DOLE_20231212": {
+   "n": "Fromageries Bel Production France",
+   "montant": 20463,
+   "fait": "Déversement, par imprudence ou négligence, d’une substance nuisible dans les eaux, depuis l’usine de Dole."
+  },
+  "CJIP_Veolia_Eau_2021_signée": {
+   "n": "Veolia Eau - Compagnie générale des eaux",
+   "fait": "Deux pollutions d’un ruisseau à Vaulx, en 2020 et 2021, venues d’une station d’épuration. La société verse 120 000 € pour réparer les dégâts écologiques.",
+   "id": "siren-572025526"
+  },
+  "CJIP_INCANA_20230811": {
+   "n": "Incana"
+  },
+  "CJIP_SA_SNCF_Reseau_20231204": {
+   "n": "SNCF Réseau",
+   "id": "siren-412280737"
+  },
+  "CJIP_BAP_20231214": {
+   "n": "BAP"
+  },
+  "CJIP_CAPEV": {
+   "n": "Communauté d’agglomération du Puy-en-Velay"
+  },
+  "CJIP_CERZA": {
+   "n": "Cerza",
+   "fait": "Doute sur l’origine déclarée d’animaux protégés. Le zoo paie 42 000 € d’analyses génétiques. Des amendes sont prévues selon les résultats, de 50 000 € à 1,7 million d’euros."
+  },
+  "CJIP_Lactalis_30032023_SBESACAIM0023060915510": {
+   "n": "Fromagerie de Vercel, groupe Lactalis"
+  },
+  "CJIP_OV_TJ_Besançon_160323": {
+   "n": "Ville de Besançon"
+  },
+  "CJIP_OV_tj_Campbell_20230329": {
+   "n": "Campbell Shipping Company"
+  },
+  "CP_CJIP_SICTOM": {
+   "n": "Sictom Velay-Pilat"
+  },
+  "CP_CJIP_BORIE": {
+   "n": "Établissements Borie"
+  },
+  "CP_parquet_Marseille_CJIP_TUI_CRUISES": {
+   "n": "TUI Cruises"
+  },
+  "CP_CJIP_LLsaunier": {
+   "n": "Immoforet, John Denis Bonnot TP et Naturabress"
+  },
+  "ORDONNANCE VALIDATION CJIP AFF VISSERIE": {
+   "n": "AFF Visserie"
+  }
+ }
+}

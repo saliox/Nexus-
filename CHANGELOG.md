@@ -10,6 +10,8 @@
 - Comment la France vote à l'ONU : 5 730 votes depuis 1946, les pays qui votent comme elle, et chaque vote depuis 2012.
 - Les aides aux grandes entreprises, d'après la commission d'enquête du Sénat de 2025.
 - Prison par prison : le nombre de places et de personnes détenues dans chaque établissement.
+- Pollution : 43 accords signés avec la justice depuis 2022, avec les faits en une phrase quand le document se lit.
+- Correction : le montant des accords signés pour corruption ou fraude ne s'affichait plus. Une ancienne lecture, gardée en mémoire, faisait échouer le contrôle.
 - Menu : une rubrique « Vie quotidienne ».
 - Nouveaux dossiers et compléments : voir « Quoi de neuf ? ».
 - La mise à jour de la nuit est partie seule, à 6 h 49, et a réussi.

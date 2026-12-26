@@ -872,6 +872,20 @@ class Deuxieme(unittest.TestCase):
         F = {'A': [['Tableau'], ['Champ : Direction X'], ['Etablissement', 'Quartier (1)', 'Capacité norme circulaire', 'Capacité opérationnelle', 'Ecroués détenus', 'Densité carcérale'], ['CP TEST', 'CD/QCD', '10', '10', '9', '90 %'], ['Total', 'CD/QCD', '10', '10', '9', ''], ['CP TEST', 'MA/QMA', '1 020', '1 000', '1 900', ''], ['CP CACHE', 'MA/QMA', '5', '5', 'NC', 'NC'], ['Direction Interrégionale', 'Total', '1 030', '1 010', '1 909', '']]}
         W = type('W', (), {'noms': lambda s: list(F), 'lignes': lambda s, n: F[n]})(); E, t = M.lieux(W); self.assertEqual(t, [1010, 1909]); self.assertEqual(E, {'CP TEST': {'zone': 'Direction X', 'Q': {'CD/QCD': [10, 9], 'MA/QMA': [1000, 1900]}}}); self.assertEqual(M.nommer('MA TEST'), ['Maison d’arrêt', 'TEST'])
 
+    def test_conventions_environnement(self):
+        import cjip as K, cjip_env as C
+        h = '<div class="fr-callout__text"><p><strong>17/07/2026</strong> - Convention judiciaire d’intérêt public validée le 20 juillet 2026 par la vice-présidente du tribunal judiciaire de Saint-Pierre (974) et conclue entre la substitute du procureur de la République et la Société Exemple.</p></div><a href="https://a/CJIP_EX.pdf">Télécharger la convention <span>PDF – 2 Mo</span></a><a href="https://a/CP%20EX.pdf">Communiqué</a>' + '<div class="fr-callout__text"><p>Convention judiciaire validée le 1er juin 2024 et conclue entre le procureur de la République et la GAEC Dupont</p></div><a href="https://a/CJIP_GAEC.pdf">x</a>'
+        L = C.conventions(h); self.assertEqual(len(L), 2); self.assertEqual(len(L[0]['pdf']), 2)
+        x = C.lire(L[0]); self.assertEqual(x[:4], ['CJIP_EX', 'Société Exemple', '2026-07-20', 'Saint-Pierre (974)'])
+        self.assertIsNone(C.lire(L[1]))  # une exploitation agricole porte souvent un nom de famille
+        self.assertEqual(K.montants('verser une amende d’intérêt public d’un montant de 12 millions d’euros.'), [12_000_000])
+        self.assertEqual(K.montants('une amende d’intérêt public de 508 482 964 euros'), [508_482_964])
+
+    def test_ehpad_annees(self):
+        import ehpad as E
+        t = '"finessEt";"prixHebPermCs";"prixHebPermCd";"prixHebPermCsa";"TARIF_GIR_56";"DATE_MAJ"\n"010002228";"100,5";"92";;"6,1";"2025-06-01"\n'
+        self.assertEqual(E.prix(t), {'010002228': [100.5, 6.1, '2025-06-01']})
+
     def test_trains(self):
         import trains as M
         X, m = M.par_an([{'date': '2026-11', 'r': 'Test', 'p': '100', 'a': '5', 'e': '10'}, {'date': '2026-10', 'r': 'Test', 'p': '50', 'a': '', 'e': '1'}], lambda l: l['r'], 'p', 'a', 'e'); self.assertEqual((X['Test'], m), ({'2026': [150, 5, 11]}, {'2026': 2}))

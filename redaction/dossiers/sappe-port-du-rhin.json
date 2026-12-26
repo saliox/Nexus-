@@ -1,0 +1,113 @@
+{
+ "verifie_le": "2026-12-26",
+ "relu": false,
+ "titre": "Strasbourg : la société Sappe condamnée en première instance pour des poussières noires",
+ "domaine": "Environnement",
+ "date": "2026-01-13",
+ "accroche": "Elle stockait du coke de pétrole sans autorisation.",
+ "procedure": "Condamnation en première instance le 12 janvier 2026 ; recours éventuel non connu",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "Le tribunal de Strasbourg a condamné la Société anti-pollution et protection de l’environnement (Sappe) à près de 150 000 € d’amendes. Il lui interdit aussi une partie de son activité pendant un an.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "L’entreprise stockait du coke de pétrole et de l’extrait de vinasse, deux produits dangereux pour la santé, sans l’autorisation nécessaire.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Des nuages de poussière noire avaient gêné les salariés des entreprises voisines.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "t": "En mars 2024, une juge avait déjà suspendu ce stockage pour dix mois au plus.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "L’amende principale est de 120 000 €. Le parquet demandait 200 000 €. D’autres contraventions s’ajoutent, dont une pour un rapport sur la qualité de l’air qui n’a pas été transmis.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2024-03-19",
+   "t": "Une juge suspend le stockage de coke.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2025-12-11",
+   "t": "Procès.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-01-12",
+   "t": "Jugement.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-sappe",
+   "nom": "Société anti-pollution et protection de l’environnement (Sappe)",
+   "role": "Stockait les produits au port du Rhin.",
+   "etape": "condamnation non définitive",
+   "type": "organisation"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Sappe",
+   "t": "Son avocat a plaidé que l’entreprise était celle qui avait le plus investi pour éviter ces nuisances.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Les deux articles lus ne disent pas si la société a fait appel.",
+  "L’un date le jugement du 12 janvier, l’autre du 13.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "À Strasbourg, la justice condamne la société Sappe à verser 150 000 euros",
+   "editeur": "Rue89 Strasbourg",
+   "url": "https://www.rue89strasbourg.com/strasbourg-justice-condamne-societe-sappe-376990",
+   "date": "2026-01-12",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-26"
+  },
+  {
+   "n": 2,
+   "titre": "L’entreprise Sappe condamnée pour pollution de l’air",
+   "editeur": "Le Journal des entreprises",
+   "url": "https://www.lejournaldesentreprises.com/breve/lentreprise-sappe-condamnee-pour-pollution-de-lair-2134479",
+   "date": "2026-01-13",
+   "primaire": false,
+   "lecture": "article court, réservé en partie aux abonnés",
+   "consulte_le": "2026-12-26"
+  }
+ ]
+}

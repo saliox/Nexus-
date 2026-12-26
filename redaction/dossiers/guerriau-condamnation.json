@@ -1,12 +1,12 @@
 {
- "verifie_le": "2026-12-24",
+ "verifie_le": "2026-12-26",
  "relu": false,
  "accord_editeur": "2026-12-23",
  "titre": "Joël Guerriau condamné en première instance pour avoir drogué une femme à son insu",
  "domaine": "Vie politique",
  "date": "2026-01-27",
  "accroche": "Quatre ans de prison, dont dix-huit mois ferme.",
- "procedure": "Condamnation en première instance",
+ "procedure": "Condamnation en première instance, appel annoncé",
  "preuve": "Source primaire consultée",
  "resume": [
   {
@@ -19,6 +19,12 @@
    "t": "Il a été jugé coupable d’avoir fait absorber de la MDMA à une femme, à son insu, pour commettre un viol ou une agression sexuelle.",
    "s": [
     1
+   ]
+  },
+  {
+   "t": "Son avocat a annoncé un appel. La condamnation n’est donc pas définitive et il reste présumé innocent.",
+   "s": [
+    2
    ]
   }
  ],
@@ -69,6 +75,13 @@
    "s": [
     1
    ]
+  },
+  {
+   "d": "2026-01-27",
+   "t": "Son avocat annonce un appel après l’audience.",
+   "s": [
+    2
+   ]
   }
  ],
  "acteurs": [
@@ -83,14 +96,15 @@
  "reponses": [
   {
    "de": "Joël Guerriau",
-   "t": "A plaidé un geste d’inadvertance. Le tribunal n’a pas retenu cette version.",
+   "t": "Plaide un geste d’inadvertance. Il a dit au tribunal n’avoir jamais voulu commettre une agression. Le tribunal n’a pas retenu cette version.",
    "s": [
-    1
+    1,
+    2
    ]
   }
  ],
  "limites": [
-  "Un appel éventuel n’a pas été vérifié : la condamnation est présentée comme non définitive par prudence.",
+  "La date du procès en appel n’a pas été trouvée au 26 décembre 2026.",
   "La plaignante n’est pas nommée.",
   "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
  ],
@@ -104,6 +118,16 @@
    "primaire": true,
    "lecture": "lu en entier",
    "consulte_le": "2026-12-24"
+  },
+  {
+   "n": 2,
+   "titre": "L’ancien sénateur Joël Guerriau, condamné à quatre ans de prison, va faire appel",
+   "editeur": "Public Sénat",
+   "url": "https://www.publicsenat.fr/actualites/politique/soumission-chimique-lancien-senateur-joel-guerriau-condamne-a-4-ans-de-prison-va-faire-appel",
+   "date": "2026-01-28",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-26"
   }
  ]
 }

@@ -43,7 +43,7 @@
    ]
   },
   {
-   "t": "En 2023, Lactalis a demandé plus d’un milliard d’euros au laboratoire d’analyses Eurofins, qui rejette la faute sur le groupe.",
+   "t": "En 2023, Lactalis a demandé plus d’un milliard d’euros au laboratoire d’analyses Eurofins. Le laboratoire défend la fiabilité de ses analyses.",
    "s": [
     3,
     4
@@ -136,13 +136,13 @@
   },
   {
    "n": 4,
-   "titre": "Salmonelles à Craon : que répond Eurofins à Lactalis",
-   "editeur": "Réussir Les Marchés",
-   "url": "https://www.reussir.fr/lesmarches/salmonelles-craon-lactalis-assigne-eurofins",
-   "date": "2023-11-22",
+   "titre": "Lait contaminé : Lactalis réclame plus d’un milliard d’euros au laboratoire Eurofins",
+   "editeur": "France 3 Pays de la Loire",
+   "url": "https://france3-regions.francetvinfo.fr/pays-de-la-loire/mayenne/affaire-du-lait-contamine-lactalis-reclame-plus-d-un-milliard-d-euros-au-laboratoire-eurofins-2876294.html",
+   "date": "2023-11-21",
    "primaire": false,
-   "lecture": "extrait consulté",
-   "consulte_le": "2026-12-24"
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-26"
   }
  ]
 }

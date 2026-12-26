@@ -89,9 +89,14 @@ def slug(s):
     return norm(s).replace(' ', '-')[:80]
 
 
+# Caractères de l'ancien codage Windows glissés dans un fichier annoncé en UTF-8 : apostrophes, tirets, œ.
+WINDOWS = {c: bytes([c]).decode('cp1252', 'ignore') or None for c in range(0x80, 0xa0)}
+
+
 def propre(s):
-    """Nettoie un libellé : espaces, retours à la ligne. Le HTML reste du texte inerte."""
-    return re.sub(r'\s+', ' ', str(s)).strip() if s else ''
+    """Nettoie un libellé : espaces, retours à la ligne, caractères mal codés. Le HTML reste du texte inerte."""
+    s = str(s).translate(WINDOWS) if s else ''
+    return re.sub(r' ([,.])(?= |$)|(?<=\() | (?=\))', r'\1', re.sub(r'\s+', ' ', s)).strip()
 
 
 def sans_contact(s):

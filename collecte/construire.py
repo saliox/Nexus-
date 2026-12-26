@@ -7,7 +7,7 @@ from datetime import date
 from pathlib import Path
 
 import carburants, ehpad, fibre, hygiene, immigration, onu, prisons_lieux, prix, route, sols, trains, vacants, relier_autour, acpr, impots_locaux, medecins, nominations, prisons, proximite, relier_proche, sages, votes_passes, application_lois, cedh, eau, ecoles, niches, patrimoine, relier_vie, veille, vie_locale, ademe, agenda, argent_ue, cada, ccomptes, climat, collectivites, communes, egapro, enquetes, finances, insee, logement_social, municipales, operateurs, presidentielles as presidentielles_passees, probite, rappels, relier_argent, relier_france, relier_partis, relier_public, sante, amendements, amendements_senat, amf, arcom, art49, assemblee, associations, bruxelles, cadeaux, campagnes, carte, cjip, cjip_env, cnil, concurrence, conseil, constit, declarations, elections, elus_locaux, entreprises, europe, europe_votes, exception, gouvernement, influence, initiatives, interets, lisible, lobbying, marches, medias, mises_au_point, parole, parrainages, particuliers, partis, petitions, presidentielle, presse, questions, recours, relier, relier_elus, relier_programmes, relier_referendums, relier_registres, relier_textes, reserve, senat, senat_votes, sondages, verifications, votes, delinquance, vote_commune, voisins, relier_communes, relier_lobbying
-from commun import Maintenance, iso, maintenant, norm, propre, slug, titre_nom
+from commun import WINDOWS, Maintenance, iso, maintenant, norm, propre, slug, titre_nom
 
 RACINE = Path(__file__).resolve().parents[1]
 SORTIE, CACHE = RACINE / 'donnees', RACINE / '.cache-collecte'
@@ -61,7 +61,7 @@ def recolter():
     for nom, mod in SOURCES.items():
         f, t = CACHE / f'{nom}.json.gz', time.time()
         e = {'nom': nom, **mod.SOURCE, 'releve': None, 'etat': 'ok', 'notes': []}
-        ancien = json.loads(gzip.decompress(f.read_bytes())) if f.exists() else None; marque = sceau(mod)
+        ancien = json.loads(gzip.decompress(f.read_bytes()).decode().translate(WINDOWS)) if f.exists() else None; marque = sceau(mod)
         if ancien and marque and not REPRISE['complet'] and ancien.get('sceau') == marque and veille.jour(ancien['releve']) == veille.jour(maintenant()) and not (nom in AVEC_RECOLTES and relues):
             e.update(releve=ancien['releve'], notes=ancien['notes'][:5], fiches=len(ancien['fiches']), relations=len(ancien['relations'])); recoltes[nom], etat[nom] = ancien, e
             print(f'{nom:14} déjà lue aujourd’hui à {ancien["releve"][11:16]} UTC'); continue
@@ -70,7 +70,7 @@ def recolter():
             memoire = ancien['annexes'].get('cache') if ancien else None; signal.alarm(LIMITES.get(nom, 240))
             r = (mod.collecter(memoire, recoltes) if nom in AVEC_RECOLTES else mod.collecter(memoire) if nom in AVEC_CACHE else mod.collecter()).etat()
             r['releve'], r['sceau'] = maintenant(), marque
-            r = json.dumps(r, ensure_ascii=False); f.write_bytes(gzip.compress(r.encode())); r = json.loads(r)  # même forme que relue depuis la mémoire : pas de clé numérique ni de tuple
+            r = json.dumps(r, ensure_ascii=False).translate(WINDOWS); f.write_bytes(gzip.compress(r.encode())); r = json.loads(r)  # même forme que relue depuis la mémoire : pas de clé numérique ni de tuple
         except Maintenance as x:
             print(f'{nom} : {x}'); e.update(etat='maintenance', fin=x.fin, erreur=str(x)[:300]); r = ancien
         except (Exception, Depassement) as x:
@@ -205,7 +205,7 @@ def presidentielles(F, R, rec):
         mots = brut.split()
         nom = ' '.join(m for m in mots if m == m.upper()); prenom = ' '.join(m for m in mots if m != m.upper())
         id = trouver(A, F, f'{prenom} {nom}', f'{an}-01-01') or 'cand-' + slug(f'{prenom} {nom}')
-        F.setdefault(id, {'id': id, 't': 'personne', 'n': f'{prenom} {titre_nom(nom)}', 'nom': [titre_nom(nom), prenom]})
+        F.setdefault(id, {'id': id, 't': 'personne', 'n': f'{prenom} {titre_nom(nom)}', 'nom': [titre_nom(nom), prenom], 'liens': [[f'Source : parrainages de {an}, Conseil constitutionnel', parrainages.FICHIERS[int(an)][2]]]})
         return id
     totaux = {}
     for an, L in p['annexes']['totaux'].items():

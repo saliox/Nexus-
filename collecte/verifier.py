@@ -74,6 +74,11 @@ for p in sorted((R / 'redaction' / 'dossiers').glob('*.json')):
         exige(a.get('type') != 'personne' or not re.search(r'^(?:siren|media|parti|gouv|groupe)-|-rattachement-', a['id']), f"{p.name} : {a['nom']} est une organisation classée comme une personne")
         exige(a.get('type') != 'personne' or d.get('accord_editeur'), f"{p.name} : {a['nom']} est une personne physique, accord de l’éditeur requis")
     for s in d['sources']: exige(s['url'].startswith('https://') and s.get('consulte_le'), f"{p.name} : source {s['n']} incomplète")
+# Wikipédia aide à trouver un document, elle ne le remplace pas
+for p in (R / 'redaction').rglob('*.json'): exige('wikipedia.org' not in p.read_text(encoding='utf-8'), f'{p.name} : Wikipédia citée comme source')
+x = json.loads((R / 'redaction' / 'medias.json').read_text(encoding='utf-8'))
+for s in x['sources'].values(): exige(s['url'].startswith('https://') and s.get('consulte_le') and s.get('editeur') and s.get('titre'), f"medias.json : source incomplète : {s.get('titre')}")
+exige(all(l[3] in x['sources'] for l in x['liens']) and set(x['retires']) <= set(x['sources']) and set(x['disparus'].values()) <= set(x['sources']), 'medias.json : changement sans source')
 # pages rédigées à la main : chaque phrase a une source lue et datée, et un chiffre dit « officiel » vient d'une source officielle
 def sourcees(nom, X):
     S = {s['n']: s for s in X['sources']}

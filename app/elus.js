@@ -5,7 +5,7 @@ const va = id => '#/fiche/' + encodeURIComponent(id), cadre = t => `<div class="
 const suite = (L, n, f, quoi) => `<ul class="liste">${L.slice(0, n).map(f).join('')}</ul>${L.length > n ? `<details><summary><b>${quoi} (${nb(L.length - n)})</b></summary><ul class="liste">${L.slice(n).map(f).join('')}</ul></details>` : ''}`;
 const quand = (a, b) => a || b ? [a && (b ? an(a) : `depuis ${an(a)}`), b && (an(a) === an(b) ? '' : an(b))].filter(Boolean).join('–') : '';
 const revenu = s => s?.[0]?.length ? (d => `${euros(d[1])} ${s[1] ? s[1].toLowerCase() : ''} en ${d[0]}`.replace('  ', ' '))(s[0].filter(x => x[1]).at(-1) || s[0].at(-1)) : '';
-const poste = x => `<li class="act"><p><b>${esc(maj(x[0] || x[1]))}</b></p><p class="etiq">${[x[0] && x[1] ? esc(x[1]) : '', quand(x[2], x[3]), revenu(x[4])].filter(Boolean).map(maj).join('. ')}</p></li>`;
+const poste = x => `<li class="act"><p><b>${esc(maj(x[0] || x[1]))}</b></p><p class="etiq">${[x[0] && x[1] ? esc(x[1]) : '', quand(x[2], x[3]), revenu(x[4])].filter(Boolean).map(t => maj(t).replace(/\.$/, '')).join('. ')}</p></li>`;
 
 /* ---------- blocs d'une fiche ---------- */
 export const blocs = {

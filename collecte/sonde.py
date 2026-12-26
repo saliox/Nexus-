@@ -93,21 +93,19 @@ def mod(n):
     sys.path.insert(0, 'collecte'); return importlib.import_module(n)
 
 
+
 @essai
-def entetes():
-    B = 'https://static.data.gouv.fr/resources/'
-    return tenter({'arcep': lambda: csvt('https://data.arcep.fr/fixe/maconnexioninternet/statistiques/last/commune/commune_techno.csv', 900), 'arcep2': lambda: csvt('https://data.arcep.fr/fixe/maconnexioninternet/statistiques/last/commune/commune.csv', 600), 'arcep3': lambda: csvt('https://data.arcep.fr/fixe/maconnexioninternet/statistiques/last/commune/commune_debit_filaire.csv', 600),
-      'finess': lambda: csvt(B + 'finess-extraction-du-fichier-des-etablissements/20260512-091308/etalab-cs1100502-stock-20260512-0339.csv', 1300), 'lovac': lambda: [csvt([x for x in rs('61816c6e23197bb34835228e')[2] if x[0].startswith('Lovac_opendata_Communes')][0][1], 700), [x[:2] for x in rs('61816c6e23197bb34835228e')[2]]], 'conso': lambda: csvt(B + 'consommation-despaces-naturels-agricoles-et-forestiers-du-1er-janvier-2011-au-1er-janvier-2025/20260724-142909/conso-com.csv', 4200, 12000)[1500:],
-      'interieur10': lambda: csvt(B + 'dix-plus-hautes-remunerations-brutes-du-ministere-de-linterieur/20240717-115926/dgafp-l2019-828-art-37-somme-des-10-plus-hautes-remunerations-2018-2023-pour-publication.csv', 900), 'ope': lambda: csvt('https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/plf-2027-pap-operateurs-les-10-plus-hautes-remunerations/exports/csv?use_labels=true', 3000)[-900:]})
+def lieux():
+    import sys; sys.path.insert(0, 'collecte')
+    from tableur import Classeur
+    w = Classeur(telecharger('https://www.justice.gouv.fr/sites/default/files/2026-11/statistique_etablissements_personnes_ecrouees_01112026.xlsx', delai=90)); return {n: [[str(c)[:26] for c in l[:7]] for l in w.lignes(n)] for n in ('Tab20', 'Tab23') if n in w.noms()}
 
 
 @essai
-def essais_():
+def gros():
     def un(n, f):
-        d = time.time(); r = mod(n).collecter() if n == 'carburants' else mod(n).collecter(None); return [r.notes, round(time.time() - d), f(r)]
-    return tenter({'carburants': lambda: un('carburants', lambda r: [r.annexes['M']['fr'], r.annexes['M'].get('14'), r.annexes['C'].get('14258'), r.annexes['C'].get('61006')]), 'hygiene': lambda: un('hygiene', lambda r: [r.annexes['cache']['F'], r.annexes['cache']['C'].get('14258'), list(r.annexes['cache']['K'].items())[:4], sum(map(len, r.annexes['cache']['K'].values()))]),
-      'trains': lambda: un('trains', lambda r: [r.annexes['cache']['ter'][0]['Normandie'], r.annexes['cache']['ter'][1], r.annexes['cache']['tgv'][0][''], r.annexes['cache']['ic'][0][''], list(r.annexes['cache']['tgv'][0])[:12], list(r.annexes['cache']['idf'].items())[:2]]), 'immigration': lambda: un('immigration', lambda r: r.annexes['cache']), 'prisons_lieux': lambda: un('prisons_lieux', lambda r: [r.annexes['cache']['L'][:6], r.annexes['cache']['suite'][-3:], [x for x in r.annexes['cache']['L'] if 'ARGENTAN' in x[1] or 'CAEN' in x[1]]]),
-      'prix': lambda: un('prix', lambda r: [r.annexes['cache']['mois'], {c: v[:4] + v[-2:] for c, v in r.annexes['cache']['S'].items()}])})
+        d = time.time(); r = mod(n).collecter(None); return [r.notes, round(time.time() - d), f(r)]
+    return tenter({'route': lambda: un('route', lambda r: [r.annexes['cache']['T'], r.annexes['cache']['C'].get('14258'), r.annexes['cache']['C'].get('61006')]), 'onu': lambda: un('onu', lambda r: [{k: v for k, v in r.annexes['cache'].items() if k not in ('L',)}, [t for t in r.annexes['cache']['L'] if t[4] in 'NA' and t[0] >= '2022'][:230]])})
 
 
 def lancer(g):
@@ -121,4 +119,4 @@ def lancer(g):
 with ThreadPoolExecutor(7) as x: list(x.map(lancer, P))
 open('sonde.json', 'w').write('{}'); print(json.dumps(S, ensure_ascii=False, indent=1, default=str))
 #
-# envoi 107 1798268690
+# envoi 108 1798268955

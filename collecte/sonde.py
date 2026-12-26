@@ -57,61 +57,32 @@ def liens(h, motif):
     except Exception as e: return repr(e)[:100]
     L = [[u, propre(html.unescape(re.sub('<[^>]+>', ' ', x)))[:140]] for u, x in re.findall(r'(?s)<a\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>', t)]
     return [x for x in L if re.search(motif, x[0] + ' ' + x[1], re.I) and len(x[1]) > 25][:7]
-def art(h, n=6500):
-    time.sleep(.4)
-    try:
-        b = telecharger(h, essais=1, delai=60)
-        if b[:4] == b'%PDF' or b'%PDF' in b[:20]: return lu(h)
-        if b[:2] == b'\x1f\x8b': b = gzip.decompress(b)
-        t = re.sub(r'(?s)<(script|style|nav|footer|aside|svg)\b.*?</\1>', ' ', texte(b)); i = t.find('<h1'); t = t[max(i, 0):]; x = ' | '.join(x for x in (propre(html.unescape(re.sub('<[^>]+>', ' ', x))) for x in re.findall(r'(?s)<(?:p|h1|h2|li|time)\b[^>]*>(.*?)</(?:p|h1|h2|li|time)>', t)) if len(x) > 9)
-        d = re.search(r'"datePublished"\s*:\s*"([^"]+)', texte(b)); return (d.group(1) if d else '?') + ' ' + x[:n]
-    except Exception as e: return repr(e)[:120]
+@essai
+def env():
+    import cjip_env as C, cjip as K
+    L = C.conventions(texte(telecharger(C.PAGE))); R = []
+    def un(x):
+        cp = next((u for t, u in x['pdf'] if re.search('ommuniqu', t)), None); cv = x['pdf'][0][1]; o = {'t': x['texte'], 'p': [[t[:90], u.rsplit('/', 1)[-1]] for t, u in x['pdf']]}
+        try: a = K.pdf(cp) if cp else ''; o['cp'] = re.sub(r'\s+', ' ', a)[:2100]; o['m'] = K.montants(a)[:4]
+        except Exception as e: o['cp'] = repr(e)[:80]
+        if len(o['cp']) < 300:
+            try: a = re.sub(r'\s+', ' ', K.pdf(cv)); o['cv'] = a[:300] + ' [...] ' + ' // '.join(a[max(0, m.start() - 160):m.start() + 260] for m in list(re.finditer(r"amende d.int[ée]r[êe]t public", a, re.I))[:4]); o['m2'] = K.montants(a)[:4]
+            except Exception as e: o['cv'] = repr(e)[:80]
+        return o
+    with ThreadPoolExecutor(6) as p: return list(p.map(un, L))
 
 
 @essai
-def cjipe():
-    U = ['https://www.ecologie.gouv.fr/politiques-publiques/convention-judiciaire-dinteret-public-environnementale', 'https://www.ecologie.gouv.fr/politiques-publiques/convention-judiciaire-dinteret-public-cjip', 'https://www.justice.gouv.fr/documentation/bulletin-officiel/conventions-judiciaires-dinteret-public']; R = {}
-    for u in U:
-        try:
-            t = texte(telecharger(u, essais=2, delai=60)); i = t.find('<h1'); k = t.find('.pdf'); R[u] = [len(t), len(re.findall(r'\.pdf', t)), re.sub(r'\s+', ' ', t[max(0, k - 1500):k + 6000]), [[a, propre(html.unescape(re.sub('<[^>]+>', ' ', b)))[:260]] for a, b in re.findall(r'(?s)<a[^>]+href="([^"]+\.pdf[^"]*)"[^>]*>(.*?)</a>', t)][:140]]
-        except Exception as e: R[u] = repr(e)[:200]
-    return R
-
-
-@essai
-def textes_():
-    U = ['https://www.ecologie.gouv.fr/sites/default/files/documents/CJIP_NAPHTACHIMIE_CP_20260526.pdf', 'https://www.seban-associes.avocat.fr/caracterisation-du-delit-decocide-la-difficile-appreciation-de-lelement-intentionnel/', 'https://www.rue89strasbourg.com/strasbourg-justice-condamne-societe-sappe-376990', 'https://www.rue89strasbourg.com/?s=locacil', 'https://www.eau-et-rivieres.org/pontplaincoat-primel-condamnation', 'https://www.eau-et-rivieres.org/actualites', 'https://www.lejournaldesentreprises.com/breve/lentreprise-sappe-condamnee-pour-pollution-de-lair-2134479', 'https://www.ouest-france.fr/societe/justice/pollution-en-vendee-le-methaniseur-de-coex-condamne-a-15-000-euros-damende-apres-deux-affaires-de-rejets-de-digestat-b9ba81e4-fa1e-11f1-8d3c-6c4c1e8f88a2']
-    return tenter({u: (lambda u=u: art(u, 14000)) for u in U})
-
-
-@essai
-def temoins():
+def pnf():
     import cjip as C
     L = C.conventions(texte(telecharger(C.PAGE))); R = []
-    for nom, u, cp in L:
-        try: R.append([nom, *C.lire(nom, u, cp)[1:6], C.montants(C.pdf(cp) if cp else '')[:5], C.montants(C.pdf(u))[:5]])
-        except Exception as e: R.append([nom, repr(e)[:80]])
-    return R
-
-
-@essai
-def ehpad_():
-    import ehpad as E
-    R = {}
-    L = json.loads(telecharger(E.A + '5fc113baffccb502d3fe204e/'))['resources']; T = {}
-    for x in L:
-        n = x['url'].rsplit('/', 1)[-1]
-        if re.search(r'ehpad-(2025|2026)\d*-brute', n) :
-            try:
-                t = texte(telecharger(x['url'], delai=120)); P = E.prix(t); D = Counter(v[2][:7] for v in P.values()); R[n + ' ' + x['url'].split('/')[-2]] = [t.count('\n'), len(P), len(set(P) - set(T)), D.most_common(6), t[:60]]; T.update(P)
-            except Exception as e: R[n] = repr(e)[:150]
-    R['total'] = len(T); return R
-
-
-@essai
-def vacants_():
-    import vacants as V
-    c = V.collecter().annexes['cache']; return [c['ans'], len(c['C']), c['C'].get('14258'), c['C'].get('14061')]
+    def un(x):
+        nom, u, cp = x; o = [nom]
+        for d in (cp, u):
+            try: a = re.sub(r'\s+', ' ', C.pdf(d)); o.append([len(a), [a[max(0, m.start() - 40):m.start() + 230] for m in list(re.finditer(r"amende d.int[ée]r[êe]t public", a, re.I))[:3]]])
+            except Exception as e: o.append(repr(e)[:80])
+        return o
+    with ThreadPoolExecutor(5) as p: return list(p.map(un, L))
 
 
 def lancer(g):
@@ -125,4 +96,4 @@ def lancer(g):
 with ThreadPoolExecutor(7) as x: list(x.map(lancer, P))
 open('sonde.json', 'w').write('{}'); print(json.dumps(S, ensure_ascii=False, indent=1, default=str))
 #
-# envoi 110 1798271521
+# envoi 111 1798271808

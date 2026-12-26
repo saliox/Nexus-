@@ -90,48 +90,31 @@ def resultats(q, cle, base='https://www.franceinfo.fr/recherche/?request=%s', si
 
 
 @essai
-def recherche():
-    o = {}
-    for q, c in (('C8 NRJ 12 fin de diffusion TNT', 'c8|nrj'), ('C8 dernier jour antenne février 2025', 'c8'), ('Chérie 25 RMC Life', 'rmc life|ch.rie'), ('Télé 7 Jours CMI France vente', 'télé 7'), ('Brut CMA CGM rachat', 'brut'), ('T18 chaîne Kretinsky', 't18'), ('Novo19 Ouest-France', 'novo'), ('Notre-Dame-des-Landes projet abandonné Premier ministre annonce', 'landes'), ('abandon aéroport Notre-Dame-des-Landes 17 janvier 2018', 'landes'), ('Piolle cassation pourvoi Fête des Tuiles', 'piolle')):
-        try: o[q] = resultats(q, c)
-        except Exception as e: o[q] = repr(e)[:80]
-    for q, c in (('Télé 7 Jours', 'télé 7'), ('Chérie 25 RMC Life', 'rmc life|ch.rie'), ('Brut CMA', 'brut'), ('C8 NRJ12', 'c8|nrj')):
-        for b in ('https://www.cbnews.fr/recherche?search_api_fulltext=%s', 'https://www.cbnews.fr/search/node?keys=%s'):
-            try: o['cb ' + b[24:34] + q] = resultats(q, c, b, 'https://www.cbnews.fr')
-            except Exception as e: o['cb ' + b[24:34] + q] = repr(e)[:80]
-    return o
+def articles():
+    U = ['https://www.cbnews.fr/medias/clap-fin-c8-nrj-12-tnt-maintenant', 'https://www.cbnews.fr/medias/bauer-media-group-nouveau-proprietaire-tele-7-jours', 'https://www.ozap.com/actu/une-etape-majeure-dans-la-strategie-du-groupe-prisma-media-tele-loisirs-capital-a-rachete-les-magazines-people-ici-paris-et-france-dimanche/652711', 'https://lessentieldeleco.fr/9718-prisma-media-touche-106-millions-et-prevoit-de-supprimer-40-de-ses-postes/', 'https://www.grenoble.fr/uploads/Externe/36/1733_516_CP-Pourvoi-en-cassation.pdf', 'https://www.publicsenat.fr/actualites/culture/fin-de-c8-et-de-nrj-12-que-va-t-il-se-passer-sur-les-chaines-a-partir-du-28-fevrier']
+    return tenter({u: (lambda u=u: art(u, 3500)) for u in U})
 
 
 @essai
-def lus():
+def police():
     o = {}
-    for q, c in (('C8 NRJ 12 fin de diffusion TNT', 'c8|nrj'), ('Chérie 25 RMC Life', 'rmc life|ch.rie'), ('Brut CMA CGM rachat', 'brut'), ('T18 chaîne Kretinsky', 't18'), ('Notre-Dame-des-Landes projet abandonné Premier ministre annonce', 'aband|renonc|projet'), ('Piolle cassation pourvoi Fête des Tuiles', 'cassation|pourv')):
+    for q, c in (('Adama Traoré Cour européenne', 'cour europ.enne|non-lieu'), ('Steve Maia Caniço commissaire relaxé', 'relax'), ('commissaire Chassaing relaxe Steve', 'relax'), ('policier relaxé violences', 'relax'), ('policier acquitté cour d assises tir', 'acquitt'), ('Mort de Rémi Fraisse État', 'fraisse'), ('Souheil El Khalfaoui Marseille policier', 'souheil|khalfaoui'), ('Alhoussein Camara policier Angoulême', 'camara'), ('Pont-Neuf policier tir assises', 'pont-neuf')):
         try: R = resultats(q, c)
-        except Exception: continue
-        for h in list(R)[:3]:
-            try: o[h] = art(h, 1500)
+        except Exception as e: o[q] = repr(e)[:80]; continue
+        o[q] = [[t, h] for h, t in R.items()][:8]
+        for h in list(R)[:2]:
+            try: o[h] = art(h, 2600)
             except Exception as e: o[h] = repr(e)[:80]
     return o
 
 
 @essai
-def annexe():
-    t = art('https://www.pressesdesciencespo.fr/resources/titles/27246100996600/extras/Referendum_Annexes237.pdf', 400000)
-    i = t.find('1793'); return [len(t), t[max(0, i - 1500):i + 6500]]
-
-
-@essai
 def alsace():
-    from commun import telecharger as T
-    x = json.loads(texte(T('https://www.data.gouv.fr/api/1/datasets/referendum-du-7-avril-2013-alsace-resultats-572264/')))
-    o = [[r['title'], r['url'], r['format']] for r in x['resources']]; out = [o]
-    for t, u, f in o:
-        if f in ('csv', 'txt'): out.append(texte(T(u))[:1500])
-        elif f in ('xls', 'xlsx'):
-            try:
-                import tableur; out.append(str(tableur.lire(T(u)))[:3000])
-            except Exception as e: out.append(repr(e)[:200])
-    return out
+    import subprocess, sys
+    subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', '--break-system-packages', 'xlrd'], check=False)
+    import xlrd
+    w = xlrd.open_workbook(file_contents=telecharger('https://static.data.gouv.fr/resources/referendum-du-7-avril-2013-alsace-resultats-572264/e79edcd2-e863-4517-9ceb-1085e2d249f8/20140507-044742/cb5f907d61ecd1036720dd4be906ddb46431e90a88e3259b145759eb0bfdec.xls'))
+    return [[s.name, s.nrows, [s.row_values(i) for i in range(min(8, s.nrows))]] for s in w.sheets()]
 
 
 def lancer(g):
@@ -145,4 +128,4 @@ def lancer(g):
 with ThreadPoolExecutor(7) as x: list(x.map(lancer, P))
 open('sonde.json', 'w').write('{}'); print(json.dumps(S, ensure_ascii=False, indent=1, default=str))
 #
-# envoi 115 1798292608
+# envoi 116 1798292730

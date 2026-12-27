@@ -84,18 +84,31 @@ def art(h, n=6500):
 
 @essai
 def src():
-    U = ['https://www.air-journal.fr/2024-12-07-favoritisme-a-la-caisse-des-depots-un-an-de-prison-ferme-requis-contre-augustin-de-romanet-5259628.html', 'https://www.agence-francaise-anticorruption.gouv.fr/files/files/CJIP%20LVMH.pdf', 'https://www.dawn.com/news/1896545/frances-ex-spy-chief-found-guilty-of-using-govt-money-to-help-luxury-group', 'https://www.challenges.fr/entreprise/affaire-elf-la-condamnation-de-verwaerde-confirmee_380284', 'https://la1ere.franceinfo.fr/martinique/je-denonce-avec-force-cette-decision-infondee-condamne-a-18-mois-de-prison-avec-sursis-et-cinq-ans-d-ineligibilite-serge-letchimy-fait-appel-1673310.html', 'https://www.huffingtonpost.fr/international/article/chantiers-au-qatar-vinci-convoque-par-la-justice-pour-travail-force-et-traite-d-etres-humains_209916.html']
-    with ThreadPoolExecutor(4) as x: return dict(zip(U, x.map(lambda u: art(u, 5000), U)))
+    U = ['https://www.tribunal-de-paris.justice.fr/sites/default/files/2023-05/2305015_CJIP%20GDE_5.pdf', 'https://www.tribunal-de-paris.justice.fr/sites/default/files/2023-05/230517_CP%20CJIP%20GDE%20pour%20diffusion.pdf', 'https://www.tribunal-de-paris.justice.fr/sites/default/files/2021-12/CJIP%20LVMH.pdf', 'https://www.agence-francaise-anticorruption.gouv.fr/files/files/CJIP%20LVMH_Ordonnance%20de%20validation.pdf']
+    return {u: art(u, 14000) for u in U}
 
 
 @essai
-def rech():
+def fi():
     o = {}
-    for u, m in {'https://www.air-journal.fr/?s=Romanet+condamn%C3%A9': 'romanet', 'https://www.air-journal.fr/?s=Augustin+de+Romanet+sursis': 'romanet', 'https://www.tendanceouest.com/recherche?q=Alain+Lambert': 'lambert|nonant|gde', 'https://www.tendanceouest.com/recherche.html?q=Alain+Lambert': 'lambert|nonant|gde', 'https://www.publicsenat.fr/recherche?q=Alain+Lambert': 'lambert', 'https://www.publicsenat.fr/recherche?q=Tr%C3%A9m%C3%A8ge': 'tremege|tarbes', 'https://www.nicematin.com/recherche?q=Orpea+Biot': 'orpea', 'https://reporterre.net/spip.php?page=recherche&recherche=Nonant-le-Pin': 'nonant|lambert|dechet|decharge', 'https://www.monacomatin.mc/recherche?q=Orpea': 'orpea', 'https://www.connexionfrance.com/search?q=Proglio': 'proglio', 'https://www.montelnews.com/fr/search?q=Proglio': 'proglio', 'https://www.sudradio.fr/?s=Proglio': 'proglio', 'https://www.sudradio.fr/?s=Romanet': 'romanet|caisse', 'https://www.sudradio.fr/?s=Alain+Lambert': 'lambert', 'https://www.24matins.fr/?s=Proglio': 'proglio', 'https://www.24matins.fr/?s=Romanet': 'romanet|caisse', 'https://www.24matins.fr/?s=Orpea+Biot': 'orpea'}.items():
-        try:
-            if not permis(u): o[u] = 'robots'; continue
-            t = texte(telecharger(u, essais=1, delai=30)); o[u] = sorted({x for x in re.findall(r'href="([^"]+)"', t) if re.search(m, x, re.I) and '?s=' not in x and '#' not in x})[:14] or len(t)
-        except Exception as e: o[u] = repr(e)[:70]
+    for q, c in (('Alain Lambert Nonant-le-Pin appel', 'lambert|nonant'), ('Henri Proglio EDF consultants jugement', 'proglio'), ('Caisse des dépôts Romanet Jouyet favoritisme', 'romanet|jouyet|caisse-des-depots'), ('Orpea Biot jugement', 'biot|orpea-l-ex|noy'), ('Gérard Trémège maire de Tarbes', 'tremege|maire-de-tarbes|maire-lr-de-tarbes'), ('Hugues Renson PSG', 'renson'), ('Pierre-Edouard Stérin tribunal', 'sterin'), ('Serge Letchimy', 'letchimy'), ('Didier Raoult mise en examen', 'raoult'), ('Lecornu enquête favoritisme exposition', 'lecornu'), ('Philippe Tabarot enquête', 'tabarot'), ('Orpea délit initié procès', 'orpea'), ('People & Baby plainte', 'people'), ('Lagardère mis en examen', 'lagardere'), ('Rassemblement national Bardella Anticor emploi fictif', 'bardella.*(anticor|emploi|assistant|plainte)'), ('Olivier Bouygues chasse', 'bouygues')):
+        time.sleep(1)
+        try: t = texte(telecharger('https://www.franceinfo.fr/recherche/?request=%s' % Q(q), delai=40))
+        except Exception as e: o[q] = repr(e)[:80]; continue
+        o[q] = [h for h in dict.fromkeys(x for x in re.findall(r'href="([^"#]+)"', t) if re.search(c, x) and 'recherche' not in x and '.html' in x)][:9]
+    return o
+
+
+@essai
+def fb():
+    o = {}
+    for q, c in (('Alain Lambert Nonant appel', 'lambert|nonant'), ('Orpea Biot', 'biot|orpea'), ('Trémège appel', 'tremege'), ('Proglio', 'proglio'), ('Romanet Caisse des dépôts', 'romanet|caisse')):
+        for b in ('https://www.francebleu.fr/recherche?q=', 'https://www.ici.fr/recherche?q=', 'https://france3-regions.franceinfo.fr/recherche?q='):
+            try:
+                u = b + Q(q)
+                if not permis(u): o[u] = 'robots'; continue
+                t = texte(telecharger(u, essais=1, delai=30)); o[u] = [h for h in dict.fromkeys(re.findall(r'href="([^"#]+)"', t)) if re.search(c, h)][:9] or len(t)
+            except Exception as e: o[u] = repr(e)[:60]
     return o
 
 
@@ -110,4 +123,4 @@ def lancer(g):
 with ThreadPoolExecutor(7) as x: list(x.map(lancer, P))
 open('sonde.json', 'w').write('{}'); print(json.dumps(S, ensure_ascii=False, indent=1, default=str))
 #
-# envoi 139 1798397889
+# envoi 140 1798397999

@@ -1,0 +1,206 @@
+{
+ "verifie_le": "2026-12-27",
+ "relu": false,
+ "accord_editeur": "2026-12-27",
+ "titre": "David Lisnard et le camp Macron : les déclarations, date par date",
+ "domaine": "Vie politique",
+ "date": "2026-12-06",
+ "accroche": "Il se disait « prêt à bosser » dans un gouvernement en 2024. Il dit en 2026 ne pas avoir voulu être « ministre macroniste ».",
+ "procedure": "Aucune procédure connue",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "En septembre 2024, David Lisnard raconte sur Sud Radio avoir discuté avec Michel Barnier, le Premier ministre nommé par Emmanuel Macron, d’une entrée au gouvernement. Il dit alors qu’il était « prêt à bosser ». Il n’a pas été nommé.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "En novembre 2026, candidat à la présidentielle, il assure ne pas avoir voulu devenir « ministre macroniste ». Nexus met ces phrases côte à côte, sans dire laquelle retenir.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "En 2024, il ajoutait ne pas chercher de poste. Il disait soutenir ce gouvernement et vouloir que « ça marche ».",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "En 2026, il précise sur BFMTV avoir posé une condition : qu’Emmanuel Macron démissionne dans un an. Le compte rendu de Sud Radio, en 2024, n’en parle pas.",
+   "s": [
+    1,
+    3
+   ]
+  },
+  {
+   "t": "Deux députés du camp présidentiel l’ont rejoint le 6 décembre 2026 : Guillaume Kasbarian, ancien ministre du Logement et de la Fonction publique, et Nicolas Metzdorf, élu de Nouvelle-Calédonie.",
+   "s": [
+    4,
+    5
+   ]
+  },
+  {
+   "t": "Alexandre Portier, ancien ministre délégué chargé de la réussite scolaire, le soutient aussi.",
+   "s": [
+    6
+   ]
+  },
+  {
+   "t": "Bruno Le Maire, ancien ministre de l’Économie, a salué sa candidature le 22 décembre, avec des réserves et sans le rejoindre.",
+   "s": [
+    6
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2024-09-25",
+   "t": "David Lisnard raconte à Sud Radio ses échanges avec Michel Barnier.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-11-22",
+   "t": "Marine Le Pen dit qu’il a « réclamé d’être ministre de Macron ». Il répond le jour même.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2026-12-06",
+   "t": "Deux députés du camp présidentiel le rejoignent.",
+   "s": [
+    4,
+    5
+   ]
+  },
+  {
+   "d": "2026-12-22",
+   "t": "Bruno Le Maire salue sa candidature.",
+   "s": [
+    6
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "cand-david-lisnard",
+   "nom": "David Lisnard",
+   "role": "Auteur des déclarations.",
+   "etape": "aucune procédure",
+   "type": "personne"
+  },
+  {
+   "id": "an-PA719372",
+   "nom": "Guillaume Kasbarian",
+   "role": "Député, soutient David Lisnard.",
+   "etape": "aucune procédure",
+   "type": "personne"
+  },
+  {
+   "id": "an-PA795176",
+   "nom": "Nicolas Metzdorf",
+   "role": "Député, soutient David Lisnard.",
+   "etape": "aucune procédure",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "David Lisnard",
+   "t": "Répond à Marine Le Pen qu’elle raconte « n’importe quoi » à son sujet.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "de": "David Lisnard",
+   "t": "Répond à ceux dont il combat la politique que leur bilan est l’une des raisons d’être de son projet.",
+   "s": [
+    7
+   ]
+  }
+ ],
+ "limites": [
+  "Nexus n’a pas réécouté l’émission de 2024 : il s’appuie sur le compte rendu publié par la radio.",
+  "La liste des soutiens est arrêtée au 27 décembre 2026. Elle n’est pas complète.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Gouvernement : « On n’est plus dans le temps du en même temps »",
+   "editeur": "Sud Radio",
+   "url": "https://www.sudradio.fr/linvite-politique/gouvernement-la-pire-des-erreurs-serait-de-faire-du-en-meme-temps-affirme-david-lisnard",
+   "date": "2024-09-25",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 2,
+   "titre": "Le Pen attaque Lisnard et son projet de « broyer » le code du travail",
+   "editeur": "AFP, sur France 24",
+   "url": "https://www.france24.com/fr/info-en-continu/20261122-le-pen-attaque-lisnard-et-son-projet-de-broyer-le-code-du-travail",
+   "date": "2026-11-22",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 3,
+   "titre": "Marine Le Pen ouvre le feu sur David Lisnard",
+   "editeur": "L’Essentiel de l’Éco",
+   "url": "https://lessentieldeleco.fr/9804-marine-le-pen-ouvre-le-feu-sur-david-lisnard/",
+   "date": "2026-11-29",
+   "primaire": false,
+   "lecture": "lu en partie",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 4,
+   "titre": "L’ancien ministre macroniste Guillaume Kasbarian rallie David Lisnard",
+   "editeur": "Le Journal du dimanche",
+   "url": "https://www.lejdd.fr/politique/presidentielle-lancien-ministre-macroniste-guillaume-kasbarian-rallie-david-lisnard-190623",
+   "date": "2026-12-06",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 5,
+   "titre": "Deux députés macronistes rallient David Lisnard",
+   "editeur": "6Médias avec L’Express, sur Orange",
+   "url": "https://actu.orange.fr/politique/presidentielle-2027-deux-deputes-macronistes-rallient-david-lisnard-un-camouflet-pour-gabriel-attal-l-express-via-6medias-CNT000002ue76D.html",
+   "date": "2026-12-06",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 6,
+   "titre": "Après deux anciens ministres, Bruno Le Maire salue la candidature de David Lisnard",
+   "editeur": "Économie Matin",
+   "url": "https://www.economiematin.fr/david-lisnard-bruno-le-maire-salue-candidature-presidentielle",
+   "date": "2026-12-23",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 7,
+   "titre": "David Lisnard : pour mieux conquérir, l’art de ne pas se laisser rallier",
+   "editeur": "Le Journal du dimanche",
+   "url": "https://www.lejdd.fr/politique/david-lisnard-pour-mieux-conquerir-lart-de-ne-pas-se-laisser-rallier-192321",
+   "date": "2026-12-27",
+   "primaire": false,
+   "lecture": "lu en partie",
+   "consulte_le": "2026-12-27"
+  }
+ ]
+}

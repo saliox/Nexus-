@@ -1,0 +1,247 @@
+{
+ "verifie_le": "2026-12-27",
+ "relu": false,
+ "accord_editeur": "2026-12-27",
+ "titre": "David Lisnard et ELNET : un soutien affiché, sans lien direct prouvé",
+ "domaine": "Vie politique",
+ "date": "2026-12-11",
+ "accroche": "Le média Blast a enquêté sur un réseau favorable à Israël et sur l’entourage du candidat.",
+ "procedure": "Enquête de presse ; aucune procédure connue",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "ELNET est un réseau d’influence qui défend les relations entre l’Europe et Israël. Le 11 décembre 2026, Blast raconte que le directeur de sa branche française a publié un message élogieux sur David Lisnard, candidat à la présidentielle.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Blast décrit un entourage proche d’Israël. Le média précise que l’élément commun qu’il a trouvé entre ELNET et le parti du candidat ne prouve pas de lien direct.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "ELNET a annoncé David Lisnard parmi les orateurs d’un rassemblement le 17 septembre 2025, puis l’a cité parmi les présents à une autre soirée en février 2026.",
+   "s": [
+    2,
+    3
+   ]
+  },
+  {
+   "t": "Blast a corrigé son article le 12 décembre : David Lisnard n’a participé à aucune de ces deux soirées.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Après les attentats de 2015, la ville de Cannes a demandé un audit de sécurité à quatre experts. L’un d’eux était un ancien général israélien.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "David Lisnard juge que la France a eu tort de reconnaître l’État de Palestine. Il a aussi dit qu’il ne reviendrait pas sur cette reconnaissance s’il était élu.",
+   "s": [
+    1,
+    4
+   ]
+  },
+  {
+   "t": "ELNET est aussi un client de l’Ifop. Il a annoncé des sondages faits par cet institut en 2020, en mars 2024 et en mars 2025, seul ou avec son association Agir ensemble.",
+   "s": [
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "t": "Frédéric Dabi, directeur général de l’Ifop, a commenté l’enquête de 2025 et a pris la parole lors de la soirée organisée le même mois.",
+   "s": [
+    7,
+    8
+   ]
+  },
+  {
+   "t": "Rien, dans les documents lus, ne montre que ces commandes aient pesé sur les sondages de la présidentielle.",
+   "s": [
+    1,
+    7,
+    8
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2020-01-23",
+   "t": "ELNET présente un sondage commandé à l’Ifop avec la chaîne i24 News.",
+   "s": [
+    5
+   ]
+  },
+  {
+   "d": "2024-03-10",
+   "t": "Nouvelle enquête de l’Ifop pour ELNET et Agir ensemble.",
+   "s": [
+    6
+   ]
+  },
+  {
+   "d": "2025-03-26",
+   "t": "Soirée d’Agir ensemble au Dôme de Paris.",
+   "s": [
+    7
+   ]
+  },
+  {
+   "d": "2025-09-17",
+   "t": "Rassemblement contre la reconnaissance de l’État de Palestine.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2026-12-11",
+   "t": "Enquête de Blast.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-12-12",
+   "t": "Blast corrige plusieurs points de son article.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "cand-david-lisnard",
+   "nom": "David Lisnard",
+   "role": "Candidat, sujet de l’enquête.",
+   "etape": "aucune procédure",
+   "type": "personne"
+  },
+  {
+   "id": "siren-531006237",
+   "nom": "Elnet France",
+   "role": "Son directeur a salué le candidat.",
+   "etape": "aucune procédure",
+   "type": "organisation"
+  },
+  {
+   "id": "institut-ifop",
+   "nom": "Ifop",
+   "role": "A réalisé des enquêtes pour ELNET.",
+   "etape": "aucune procédure",
+   "type": "organisation"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Équipe de David Lisnard",
+   "t": "N’avait pas répondu à Blast au moment de la publication.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "de": "ELNET",
+   "t": "Se présente comme une organisation apolitique et non partisane.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Un journaliste de BFMTV a écrit sur un réseau social que l’équipe du candidat nie toute relation avec ELNET. Nexus n’a pas trouvé cette réponse dans un article et la signale donc ici, sans en faire une source.",
+  "Le message du directeur d’ELNET a été lu dans l’article de Blast, pas à sa source.",
+  "Commander un sondage ou soutenir un candidat est légal.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "David Lisnard, une campagne sous influence israélienne",
+   "editeur": "Blast",
+   "url": "https://www.blast-info.fr/articles/2026/david-lisnard-une-campagne-sous-influence-israelienne-8qlG6wi2TYeZySdoSTT8-Q",
+   "date": "2026-12-11",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 2,
+   "titre": "Le rassemblement pour la justice et la vérité",
+   "editeur": "ELNET France",
+   "url": "https://elnetwork.fr/chronique/le-rassemblement-pour-la-justice-et-la-verite/",
+   "date": "2025-09-11",
+   "primaire": true,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 3,
+   "titre": "Fermons l’ambassade des mollahs",
+   "editeur": "ELNET France",
+   "url": "https://elnetwork.fr/chronique/fermons-lambassade-des-mollahs-fam/",
+   "date": "2026-02-12",
+   "primaire": true,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 4,
+   "titre": "French presidential candidate under scrutiny over ties to Israel",
+   "editeur": "Middle East Eye",
+   "url": "https://www.middleeasteye.net/news/leading-french-presidential-candidate-criticised-over-israel-ties",
+   "date": "2026-12-14",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 5,
+   "titre": "Débat sur le sondage Ifop commandé par ELNET France et i24 News",
+   "editeur": "ELNET France",
+   "url": "https://elnetwork.fr/analyse/debat-i24-news-sondage-ifop-commande-elnet-france-i24-news/",
+   "date": "2020-01-23",
+   "primaire": true,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 6,
+   "titre": "Sondage Ifop, ELNET France, Agir ensemble",
+   "editeur": "ELNET France",
+   "url": "https://elnetwork.fr/analyse/sondage-ifop-elnet-france-i-agirensemble/",
+   "date": "2024-03-10",
+   "primaire": true,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 7,
+   "titre": "Un sondage révèle l’inquiétude profonde des Français",
+   "editeur": "Le Figaro, repris par ELNET France",
+   "url": "https://elnetwork.fr/fil-info/crises-sociales-instabilite-internationale-progression-de-lislamisme-un-sondage-revele-linquietude-profonde-des-francais/",
+   "date": "2025-03-28",
+   "primaire": false,
+   "lecture": "lu en partie",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 8,
+   "titre": "Instituts de sondage : l’opinion sous influence",
+   "editeur": "Bon Pote",
+   "url": "https://bonpote.com/instituts-de-sondage-opinion-manipulation/",
+   "date": null,
+   "primaire": false,
+   "lecture": "lu en partie",
+   "consulte_le": "2026-12-27"
+  }
+ ]
+}

@@ -83,24 +83,22 @@ def art(h, n=6500):
 
 
 @essai
-def liens():
-    def f(q):
-        L = {}
-        try:
-            t = texte(telecharger('https://www.lagazettefrance.fr/recherche?q=' + Q(q), essais=1, delai=40))
-            for b in re.split(r'(?=<a\b[^>]*href="[^"]*/article/)', t)[1:]:
-                u = re.search(r'/article/([^"?]+)', b).group(1); d = re.search(r'\d\d/\d\d/20\d\d', b[:2500]); L.setdefault(u, d.group(0) if d else '?')
-                if L[u] == '?' and d: L[u] = d.group(0)
-        except Exception as e: L[repr(e)[:50]] = 1
-        time.sleep(.5); return L
-    QS = ['Proglio relaxé', 'Proglio condamné', 'Romanet relaxé', 'Caisse des dépôts relaxés', 'Orpea Biot condamné', 'Biot Ehpad jugement', 'Alain Lambert appel', 'Tarbes Trémège appel', 'Olivier Bouygues condamné chasse', 'Olivier Bouygues Rouzaud', 'Ratenon', 'Renson PSG', 'Thales corruption', 'RN Loustau', 'Al-Khelaïfi', 'Bardella Anticor', 'Brétigny SNCF condamnée', 'Xynthia procès', 'Millas appel', 'député mis en examen 2026', 'ministre mis en examen 2026', 'préfet condamné', 'Ubisoft appel harcèlement', 'affaire Pierucci Alstom', 'Kering fraude fiscale', 'Free amende Cnil', 'France Travail amende Cnil', 'People & Baby crèche', 'Helvet Immo', 'Stérin tribunal', 'Rwanda Cour de cassation Bisesero', 'essais nucléaires Polynésie loi indemnisation']
-    with ThreadPoolExecutor(4) as x: return dict(zip(QS, x.map(f, QS)))
+def src():
+    o = {}
+    for u in ['trafic-d-influence-autour-du-psg-l-ancien-vice-president-macroniste-de-l-assemblee-hugues-renson-mis-en-examen', 'soupcons-de-corruption-le-parquet-national-financier-enquete-sur-les-activites-de-thales-en-azerbaidjan', 'proces-d-olivier-bouygues-pour-chasse-illegale-le-milliardaire-attend-son-jugement', 'soupcons-de-favoritisme-deux-ans-de-prison-avec-sursis-requis-contre-l-ex-pdg-d-edf-henri-proglio', 'soupcons-de-favoritisme-a-la-caisse-des-depots-le-proces-de-six-hommes-dont-le-patron-d-adp-renvoye-au-25-novembre', 'orpea-perquisitions-en-france-et-en-europe-dans-l-enquete-sur-des-soupcons-d-infractions-financieres', 'orpea-deux-ex-dirigeants-en-detention-provisoire-apres-l-ouverture-d-une-information-judiciaire', 'le-president-du-psg-nasser-al-khelaifi-marque-un-point-de-procedure-en-justice', 'premiere-demande-d-indemnisation-d-une-victime-de-l-abbe-pierre', 'vente-de-sous-marins-a-la-malaisie-en-2002-thales-dcni-et-des-ex-dirigeants-risquent-un-proces']:
+        o[u] = art('https://www.lagazettefrance.fr/article/' + u, 5200); time.sleep(12)
+        if '429' in o[u][:60]: break
+    return o
 
 
 @essai
-def src():
-    S = ['affaire-abbe-pierre-la-justice-n-ouvrira-pas-d-enquete-la-non-denonciation-des-faits-est-prescrite', 'affaire-abbe-pierre-un-an-apres-douze-nouvelles-victimes-et-un-fonds-de-reparation', 'anticor-va-demander-qu-un-juge-d-instruction-enquete-pour-detournement-de-fonds-publics-contre-bardella', 'apollonia-sept-ans-ferme-pour-le-couple-au-centre-de-l-enorme-escroquerie-immobiliere', 'arnaud-lagardere-la-chute-de-l-heritier-d-un-empire-francais', 'arnaud-lagardere-reprend-la-tete-de-son-groupe-apres-une-decision-de-justice-en-sa-faveur', 'barbouzeries-au-profit-de-lvmh-bernard-squarcini-condamne-a-deux-ans-ferme', 'condamne-dans-une-affaire-de-marches-publics-le-maire-de-tarbes-bientot-destitue', 'doctolib-condamne-a-4-6-millions-d-euros-d-amende-pour-abus-de-position-dominante', 'drogue-et-frais-de-mandat-braun-pivet-saisit-le-deontologue-du-cas-du-depute-lfi-andy-kerbrat', 'droits-tele-le-president-du-psg-nasser-al-khelaifi-vise-en-france-par-une-enquete-pour-prise-illegale-d-interets', 'enquete-sur-les-campagnes-electorales-du-rn-loustau-poursuivi-chatillon-aussi-presente-a-la-justice', 'harcelement-chez-ubisoft-jusqu-a-trois-ans-avec-sursis-pour-trois-ex-cadres', 'hydroxychloroquine-contre-le-covid-une-etude-fondatrice-de-l-ere-raoult-retractee', 'inondations-de-biot-le-recit-du-chaos-au-proces-d-orpea-et-de-l-ex-maire', 'l-ancien-ministre-alain-lambert-condamne-pour-trafic-d-influence-passif', 'l-ex-pdg-d-edf-henri-proglio-vise-par-une-enquete-pour-corruption-et-abus-de-biens-sociaux', 'la-reunion-un-depute-lfi-condamne-a-six-mois-de-prison-avec-sursis-pour-conduite-en-etat-d-ivresse', 'le-maire-lr-de-tarbes-juge-pour-favoritisme-plaide-des-erreurs', 'lidl-condamne-a-payer-plus-de-23-millions-d-euros-a-carrefour-pour-des-publicites-trompeuses', 'orpea-deux-ex-dirigeants-en-detention-provisoire-apres-l-ouverture-d-une-information-judiciaire', 'orpea-perquisitions-en-france-et-en-europe-dans-l-enquete-sur-des-soupcons-d-infractions-financieres', 'premiere-demande-d-indemnisation-d-une-victime-de-l-abbe-pierre', 'proces-d-olivier-bouygues-pour-chasse-illegale-le-milliardaire-attend-son-jugement', 'soupcons-de-corruption-le-parquet-national-financier-enquete-sur-les-activites-de-thales-en-azerbaidjan', 'soupcons-de-favoritisme-a-la-caisse-des-depots-le-proces-de-six-hommes-dont-le-patron-d-adp-renvoye-au-25-novembre', 'soupcons-de-favoritisme-a-la-caisse-des-depots-proces-de-six-hommes-dont-le-patron-d-adp', 'soupcons-de-favoritisme-deux-ans-de-prison-avec-sursis-requis-contre-l-ex-pdg-d-edf-henri-proglio', 'trafic-d-influence-autour-du-psg-l-ancien-vice-president-macroniste-de-l-assemblee-hugues-renson-mis-en-examen']
-    with ThreadPoolExecutor(5) as x: return dict(zip(S, x.map(lambda u: art('https://www.lagazettefrance.fr/article/' + u, 5200), S)))
+def wik():
+    o = {}
+    for k, (p, m) in {'proglio': ('Henri Proglio', 'relax|condamn|favorit|corruption'), 'romanet': ('Augustin de Romanet', 'favorit|relax|condamn|tribunal'), 'lambert': ('Alain Lambert (homme politique)', 'influence|appel|condamn'), 'lambert2': ('Alain Lambert', 'influence|appel|condamn'), 'tremege': ('Gérard Trémège', 'condamn|appel|Pau'), 'renson': ('Hugues Renson', 'examen|PSG|influence'), 'obouygues': ('Olivier Bouygues', 'chasse|tribunal|condamn|relax'), 'biot': ('Biot (Alpes-Maritimes)', 'Orpea|Ehpad|tribunal|condamn'), 'debras': ('Guilaine Debras', 'condamn|relax'), 'ratenon': ('Jean-Hugues Ratenon', 'condamn|appel|sursis'), 'scorpene': ('Affaire des sous-marins malaisiens', 'proc[eè]s|non-lieu|renvo'), 'scorpene2': ('Classe Scorpène', 'Malaisie.*(examen|juge|proc)')}.items():
+        try:
+            t = j('https://fr.wikipedia.org/w/api.php?action=parse&prop=wikitext&redirects=1&format=json&page=' + Q(p))['parse']['wikitext']['*']; o[k] = [x[:1300] for x in t.split('\n') if re.search(m, x) and len(x) > 90 and 'Catégorie' not in x][-4:]
+        except Exception as e: o[k] = repr(e)[:60]
+    return o
 
 
 def lancer(g):
@@ -114,4 +112,4 @@ def lancer(g):
 with ThreadPoolExecutor(7) as x: list(x.map(lancer, P))
 open('sonde.json', 'w').write('{}'); print(json.dumps(S, ensure_ascii=False, indent=1, default=str))
 #
-# envoi 135 1798397192
+# envoi 136 1798397310

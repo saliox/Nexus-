@@ -1,0 +1,139 @@
+{
+ "verifie_le": "2026-12-27",
+ "relu": false,
+ "titre": "Apollonia : sept ans de prison ferme en première instance pour le couple dirigeant",
+ "domaine": "Banque et finance",
+ "date": "2026-01-15",
+ "accroche": "Environ 750 clients piégés et plus d’un milliard d’euros de dettes.",
+ "procedure": "Condamnation en première instance, appel annoncé",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "La société Apollonia vendait des appartements à crédit à des clients aisés, souvent médecins, en promettant que tout se paierait seul.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Le 15 janvier 2026, le tribunal de Marseille condamne le couple qui la dirigeait à sept ans de prison ferme. Leurs avocats font appel.",
+   "s": [
+    1,
+    3
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Les clients signaient des documents vierges. Ils se sont retrouvés avec 800 000 à 4 millions d’euros de dettes.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Chacun des deux dirigeants doit payer 2,5 millions d’euros d’amende. Vingt millions d’euros de biens sont confisqués.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Des commerciaux et un notaire sont aussi condamnés.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "La société a touché 115 millions d’euros de commissions entre 2004 et 2009.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2004",
+   "t": "Début des ventes en cause.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2025-03-31",
+   "t": "Ouverture du procès à Marseille.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "d": "2025-06-06",
+   "t": "Fin du procès.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-01-15",
+   "t": "Jugement.",
+   "s": [
+    1,
+    3
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-apollonia",
+   "nom": "Apollonia",
+   "role": "Société de conseil en patrimoine jugée avec quatorze personnes. Les articles lus ne précisent pas sa peine.",
+   "etape": "renvoi devant un tribunal",
+   "type": "organisation"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Les avocats du couple",
+   "t": "Ils ont annoncé faire appel dès le jugement.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Les personnes condamnées ne sont pas nommées : elles n’exercent pas de mandat public et ont fait appel.",
+  "Le nombre de victimes varie de 750 à 760 selon les sources.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Apollonia : sept ans ferme pour le couple au centre de l’escroquerie",
+   "editeur": "La Gazette France (AFP)",
+   "url": "https://www.lagazettefrance.fr/article/apollonia-sept-ans-ferme-pour-le-couple-au-centre-de-l-enorme-escroquerie-immobiliere",
+   "date": "2026-01-15",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 2,
+   "titre": "Affaire Apollonia : début d’un procès hors norme",
+   "editeur": "franceinfo",
+   "url": "https://www.francetvinfo.fr/faits-divers/justice-proces/affaire-apollonia-debut-d-un-proces-hors-norme-dans-cette-histoire-d-escroquerie-immobiliere_7162626.html",
+   "date": "2025-03-31",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 3,
+   "titre": "Affaire Apollonia : le couple condamné à sept ans de prison",
+   "editeur": "Midi Libre",
+   "url": "https://www.midilibre.fr/2026/01/15/affaire-apollonia-le-couple-dalesiens-a-la-tete-de-la-plus-grande-escroquerie-immobiliere-en-france-condamne-a-7-ans-de-prison-13163449.php",
+   "date": "2026-01-15",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  }
+ ]
+}

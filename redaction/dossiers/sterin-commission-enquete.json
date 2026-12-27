@@ -1,0 +1,150 @@
+{
+ "verifie_le": "2026-12-27",
+ "relu": false,
+ "accord_editeur": "2026-12-27",
+ "titre": "Pierre-Édouard Stérin jugé en janvier 2027 pour avoir refusé de venir devant les députés",
+ "domaine": "Vie politique",
+ "date": "2026-11-12",
+ "accroche": "Le milliardaire a refusé plusieurs convocations sur son projet politique.",
+ "procedure": "Renvoi devant le tribunal, audience le 19 janvier 2027",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "Pierre-Édouard Stérin finance des causes conservatrices. En mai 2025, il ne s’est pas présenté devant une commission d’enquête de l’Assemblée nationale.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Refuser une telle convocation est un délit. Il doit être jugé à Paris le 19 janvier 2027.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "La commission travaillait sur l’organisation des élections. Elle voulait l’interroger sur son projet, nommé Périclès.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Il se dit prêt à dépenser 150 millions d’euros en dix ans pour peser sur le débat public et soutenir des candidats.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "t": "La peine maximale est de deux ans de prison et 7 500 euros d’amende.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "En juin 2026, il a répondu en visioconférence à une commission du Sénat. La rapporteure juge ses réponses insuffisantes sur l’origine de l’argent.",
+   "s": [
+    3
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2025-05-20",
+   "t": "Dernière absence devant les députés. La justice est ensuite saisie.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "d": "2025-11-13",
+   "t": "Il est entendu par la police.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2026-06-04",
+   "t": "Audition au Sénat en visioconférence.",
+   "s": [
+    3
+   ]
+  },
+  {
+   "d": "2026-11-12",
+   "t": "Le parquet annonce la date du procès.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "d": "2027-01-19",
+   "t": "Audience prévue.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "prop-pierre-edouard-sterin",
+   "nom": "Pierre-Édouard Stérin",
+   "role": "Milliardaire, fondateur de Périclès, convoqué par les députés.",
+   "etape": "renvoi devant un tribunal",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Pierre-Édouard Stérin",
+   "t": "Il invoquait des menaces contre sa sécurité et demandait une visioconférence. Il distingue son fonds caritatif de son projet politique.",
+   "s": [
+    1,
+    3
+   ]
+  }
+ ],
+ "limites": [
+  "LCP compte trois refus, franceinfo deux.",
+  "Le procès porte sur l’absence devant la commission, pas sur le financement de la vie politique.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Le milliardaire Pierre-Édouard Stérin jugé en janvier",
+   "editeur": "LCP",
+   "url": "https://lcp.fr/actualites/le-milliardaire-pierre-edouard-sterin-juge-en-janvier-pour-avoir-seche-plusieurs",
+   "date": "2026-11-12",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 2,
+   "titre": "Pierre-Édouard Stérin sera jugé pour son refus de venir devant les députés",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/societe/justice/pierre-edouard-sterin-milliardaire-proche-de-l-extreme-droite-sera-juge-en-janvier-pour-son-refus-de-venir-devant-les-deputes_8280011.html",
+   "date": "2026-11-12",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 3,
+   "titre": "Audition de Pierre-Édouard Stérin au Sénat",
+   "editeur": "Public Sénat",
+   "url": "https://www.publicsenat.fr/actualites/parlementaire/audition-de-pierre-edouard-sterin-nous-navons-pas-obtenu-de-reponses-sur-la-transparence-de-ses-financements-constate-la-rapporteure-du-senat",
+   "date": "2026-06-04",
+   "primaire": false,
+   "lecture": "lu en grande partie",
+   "consulte_le": "2026-12-27"
+  }
+ ]
+}

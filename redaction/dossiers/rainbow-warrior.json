@@ -1,0 +1,136 @@
+{
+ "verifie_le": "2026-12-27",
+ "relu": false,
+ "formations": [
+  "Présidence de François Mitterrand"
+ ],
+ "titre": "Rainbow Warrior : la France a coulé un bateau de Greenpeace, un mort",
+ "domaine": "Services publics",
+ "date": "1986-07-06",
+ "accroche": "Les services secrets voulaient empêcher une action contre les essais nucléaires.",
+ "procedure": "Règlement entre États en 1986",
+ "preuve": "Source primaire consultée",
+ "resume": [
+  {
+   "t": "Le 10 juillet 1985, des agents français font exploser le navire de Greenpeace dans le port d’Auckland, en Nouvelle-Zélande. Un photographe meurt.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Un an plus tard, l’ONU tranche : la France doit s’excuser et verser 7 millions de dollars à la Nouvelle-Zélande.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Le bateau devait partir protester contre les essais nucléaires en Polynésie.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "t": "Deux agents arrêtés sur place ont été reconnus coupables d’homicide involontaire. Ils ont ensuite été envoyés sur une île française du Pacifique, pour au moins trois ans selon l’accord.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Le ministre de la Défense Charles Hernu a démissionné. Le chef des services secrets a affirmé que François Mitterrand était au courant.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "1985-07-10",
+   "t": "Le navire est coulé.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "d": "1985-09",
+   "t": "Démission du ministre de la Défense.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "1986-07-06",
+   "t": "Décision du secrétaire général de l’ONU.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2015-09-06",
+   "t": "Un des agents présente publiquement ses excuses.",
+   "s": [
+    3
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-etat-francais",
+   "nom": "État français",
+   "role": "A mené l’opération et versé 7 millions de dollars.",
+   "etape": "irrégularité constatée",
+   "type": "institution"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "État français",
+   "t": "Il a d’abord nié, puis reconnu les faits et présenté des excuses.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "limites": [
+  "Les agents ne sont pas nommés.",
+  "Qui a donné l’ordre reste discuté.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Décision du Secrétaire général de l’ONU sur l’affaire du Rainbow Warrior (en anglais)",
+   "editeur": "Nations unies",
+   "url": "https://legal.un.org/riaa/cases/vol_XIX/199-221.pdf",
+   "date": "1986-07-06",
+   "primaire": true,
+   "lecture": "lu en partie",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 2,
+   "titre": "Il y a quarante ans, le Rainbow Warrior était coulé",
+   "editeur": "Outre-mer La 1ère",
+   "url": "https://la1ere.franceinfo.fr/nouvellecaledonie/il-y-a-quarante-ans-le-rainbow-warrior-etait-coule-en-nouvelle-zelande-par-les-services-secrets-francais-1603428.html",
+   "date": "2025-07-10",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 3,
+   "titre": "Trente ans après, l’agent qui a posé la charge s’excuse",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/societe/rainbow-warrior-30-ans-apres-l-agent-qui-a-pose-la-charge-explosive-s-excuse_1706795.html",
+   "date": "2015-09-06",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  }
+ ]
+}

@@ -1,0 +1,119 @@
+{
+ "verifie_le": "2026-12-27",
+ "relu": false,
+ "accord_editeur": "2026-12-27",
+ "formations": [
+  "La République en marche et Renaissance",
+  "Gouvernements d’Emmanuel Macron"
+ ],
+ "titre": "Dîners à l’Assemblée et travaux : la démission de François de Rugy en 2019",
+ "domaine": "Vie politique",
+ "date": "2019-07-16",
+ "accroche": "Des repas privés payés avec l’argent public. Aucune condamnation.",
+ "procedure": "Aucune procédure connue",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "En juillet 2019, Mediapart révèle des dîners fastueux organisés par François de Rugy quand il présidait l’Assemblée nationale.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Il démissionne du gouvernement le 16 juillet 2019 et rembourse des dîners. Aucune condamnation n’a été trouvée.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Les repas ont eu lieu à l’hôtel de Lassay, la résidence du président de l’Assemblée, en 2017 et 2018.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Son logement de fonction de ministre a aussi été rénové pour 63 000 euros.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2017",
+   "t": "Premiers dîners à l’hôtel de Lassay.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2019-07-10",
+   "t": "Révélations de Mediapart.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2019-07-16",
+   "t": "Démission du ministère de la Transition écologique.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2019-09-06",
+   "t": "Il annonce avoir remboursé les dîners.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA332747",
+   "nom": "François de Rugy",
+   "role": "Ancien président de l’Assemblée nationale et ancien ministre.",
+   "etape": "aucune procédure",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "François de Rugy",
+   "t": "Il défend des repas informels liés à ses fonctions, dit avoir remboursé « sans contester » et a annoncé une plainte en diffamation contre Mediapart.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "limites": [
+  "Le résultat de sa plainte en diffamation n’a pas été lu par Nexus.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Dîners, travaux : ce qui est reproché à François de Rugy",
+   "editeur": "franceinfo",
+   "url": "https://www.francetvinfo.fr/politique/la-republique-en-marche/francois-de-rugy/diners-luxueux-travaux-onereux-ce-qui-est-reproche-a-francois-de-rugy-et-comment-se-defend-le-ministre_3531119.html",
+   "date": "2019-07-16",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 2,
+   "titre": "François de Rugy a remboursé les dîners",
+   "editeur": "franceinfo",
+   "url": "https://www.francetvinfo.fr/replay-radio/8h30-fauvelle-dely/francois-de-rugy-a-rembourse-sans-contester-les-diners-a-lassemblee-nationale-et-a-quitte-son-logement-social_3587105.html",
+   "date": "2019-09-06",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  }
+ ]
+}

@@ -1,0 +1,149 @@
+{
+ "verifie_le": "2026-12-27",
+ "relu": false,
+ "formations": [
+  "Présidence de François Mitterrand"
+ ],
+ "titre": "Rwanda : le rôle de la France pendant le génocide de 1994",
+ "domaine": "Services publics",
+ "date": "2026-09-09",
+ "accroche": "Des responsabilités « lourdes et accablantes » selon des historiens. Non-lieu définitif pour les militaires.",
+ "procedure": "Non-lieu confirmé par la Cour de cassation",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "Le génocide a fait 800 000 morts selon l’ONU, surtout des Tutsis. En 2021, une commission d’historiens a jugé la France aveugle face à sa préparation, sans établir de complicité.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Des rescapés accusaient des militaires français d’avoir abandonné des civils à Bisesero. La Cour de cassation a confirmé le non-lieu le 9 septembre 2026.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Le rapport Duclert décrit une France alignée sur le régime rwandais, par la volonté du président François Mitterrand et de son entourage.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Les archives consultées ne montrent pas de volonté de participer au génocide.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "À Bisesero, des centaines de Tutsis ont été tués du 27 au 30 juin 1994, avant l’arrivée des secours français.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "t": "Les juges estiment que les militaires n’avaient pas reçu d’ordre et que la situation restait confuse.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "1994-06-30",
+   "t": "Fin de trois jours de massacres à Bisesero.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2021-03-26",
+   "t": "Le rapport Duclert est remis à Emmanuel Macron.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2023-10",
+   "t": "Premier non-lieu.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2024-12",
+   "t": "Non-lieu confirmé en appel.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2026-09-09",
+   "t": "La Cour de cassation confirme.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-armee-francaise",
+   "nom": "Armée française",
+   "role": "Présente au Rwanda en 1994 avec l’opération Turquoise.",
+   "etape": "non-lieu",
+   "type": "institution"
+  },
+  {
+   "id": "nom-etat-francais",
+   "nom": "État français",
+   "role": "Sa politique au Rwanda est examinée par les historiens.",
+   "etape": "aucune procédure",
+   "type": "institution"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Les avocats des militaires",
+   "t": "Ils parlent d’une décision de « portée historique » qui écarte toute responsabilité pénale.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "de": "La présidence de la République en 2021",
+   "t": "Elle admet une responsabilité politique et morale, pas une complicité.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Un non-lieu porte sur la responsabilité pénale de personnes. Il ne tranche pas le débat historique.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "La France a « failli », selon le rapport Duclert",
+   "editeur": "RFI",
+   "url": "https://www.rfi.fr/fr/afrique/20210326-g%C3%A9nocide-des-tutsi-au-rwanda-la-france-a-failli-selon-le-rapport-duclert",
+   "date": "2021-03-26",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 2,
+   "titre": "La Cour de cassation confirme le non-lieu en faveur de militaires français",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/monde/afrique/rwanda/genocide-au-rwanda/genocide-au-rwanda-la-cour-de-cassation-confirme-le-non-lieu-en-faveur-de-militaires-francais-lors-des-massacres-de-bisesero_8185073.html",
+   "date": "2026-09-09",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  }
+ ]
+}

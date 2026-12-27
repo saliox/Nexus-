@@ -1,0 +1,159 @@
+{
+ "verifie_le": "2026-12-27",
+ "relu": false,
+ "accord_editeur": "2026-12-27",
+ "titre": "Caisse des dépôts : deux anciens patrons et Alain Bauer condamnés en première instance",
+ "domaine": "Marchés et aides publics",
+ "date": "2025-03-05",
+ "accroche": "Des contrats de conseil signés sans mise en concurrence. Pas de détournement, selon le tribunal.",
+ "procedure": "Condamnation en première instance, suite inconnue",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "Le 5 mars 2025, le tribunal de Paris condamne Augustin de Romanet et Jean-Pierre Jouyet, qui ont dirigé la Caisse des dépôts, une grande institution financière publique.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Ils avaient acheté des conseils aux sociétés d’Alain Bauer sans appel à concurrence. Il est condamné lui aussi. Tous sont relaxés pour le détournement de fonds publics.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Augustin de Romanet : huit mois de prison avec sursis et 200 000 euros d’amende. Jean-Pierre Jouyet : 30 000 euros d’amende.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Alain Bauer : douze mois avec sursis, 375 000 euros d’amende et trois ans d’exclusion des marchés publics.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Les contrats visés représentent 650 000 euros sous la direction du premier et 275 000 euros sous celle du second.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "t": "S’y ajoutent 333 596 euros de guides gastronomiques, offerts chaque année aux agents et à des élus.",
+   "s": [
+    2,
+    3
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2014",
+   "t": "Enquête ouverte après un article de Mediapart.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2024-11-25",
+   "t": "Ouverture du procès.",
+   "s": [
+    2,
+    3
+   ]
+  },
+  {
+   "d": "2025-03-05",
+   "t": "Jugement.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-augustin-de-romanet",
+   "nom": "Augustin de Romanet",
+   "role": "Directeur de la Caisse des dépôts de 2007 à 2012, puis patron d’Aéroports de Paris.",
+   "etape": "condamnation non définitive",
+   "type": "personne"
+  },
+  {
+   "id": "an-PA387833",
+   "nom": "Jean-Pierre Jouyet",
+   "role": "Directeur de la Caisse des dépôts de 2012 à 2014, puis secrétaire général de l’Élysée.",
+   "etape": "condamnation non définitive",
+   "type": "personne"
+  },
+  {
+   "id": "nom-alain-bauer",
+   "nom": "Alain Bauer",
+   "role": "Consultant dont les sociétés ont reçu les contrats.",
+   "etape": "condamnation non définitive",
+   "type": "personne"
+  },
+  {
+   "id": "siren-180020026",
+   "nom": "Caisse des dépôts et consignations",
+   "role": "Institution qui a payé les contrats.",
+   "etape": "aucune procédure",
+   "type": "institution"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Augustin de Romanet",
+   "t": "Dans un droit de réponse, il souligne que le tribunal a jugé les prestations réelles et n’a relevé aucun intérêt personnel.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "de": "Jean-Pierre Jouyet",
+   "t": "Il a clamé son innocence pendant l’enquête.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "limites": [
+  "Nexus n’a pas trouvé si un appel a été formé.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Caisse des dépôts : Jean-Pierre Jouyet, Augustin de Romanet et Alain Bauer condamnés",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/faits-divers/justice-proces/caisse-des-depots-les-hauts-fonctionnaires-jean-pierre-jouyet-et-augustin-de-romanet-condamnes-pour-des-contrats-de-complaisance-avec-le-criminologue-alain-bauer_7111860.html",
+   "date": "2025-03-05",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 2,
+   "titre": "Soupçons de favoritisme à la Caisse des dépôts : le procès renvoyé au 25 novembre",
+   "editeur": "La Gazette France (AFP)",
+   "url": "https://www.lagazettefrance.fr/article/soupcons-de-favoritisme-a-la-caisse-des-depots-le-proces-de-six-hommes-dont-le-patron-d-adp-renvoye-au-25-novembre",
+   "date": "2024-03-21",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 3,
+   "titre": "Favoritisme à la Caisse des dépôts : un an de prison ferme requis",
+   "editeur": "Air Journal",
+   "url": "https://www.air-journal.fr/2024-12-07-favoritisme-a-la-caisse-des-depots-un-an-de-prison-ferme-requis-contre-augustin-de-romanet-5259628.html",
+   "date": "2024-12-07",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  }
+ ]
+}

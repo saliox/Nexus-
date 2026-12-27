@@ -1,0 +1,111 @@
+{
+ "verifie_le": "2026-12-27",
+ "relu": false,
+ "titre": "Free : 42 millions d’euros d’amende après le vol de données de 24 millions de contrats",
+ "domaine": "Données personnelles",
+ "date": "2026-01-13",
+ "accroche": "La Cnil reproche une sécurité insuffisante.",
+ "procedure": "Sanction de la Cnil, recours possible",
+ "preuve": "Source primaire consultée",
+ "resume": [
+  {
+   "t": "En octobre 2024, un pirate accède aux données liées à 24 millions de contrats chez Free et Free Mobile, dont des numéros de compte bancaire.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Le 13 janvier 2026, la Cnil inflige 27 millions d’euros à Free Mobile et 15 millions à Free.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "La Cnil a reçu plus de 2 500 plaintes de clients.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Elle juge la protection du réseau interne trop faible et l’information des clients incomplète.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Free Mobile avait aussi gardé trop longtemps les données d’anciens clients.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2024-10",
+   "t": "Vol des données.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-01-13",
+   "t": "Sanctions de la Cnil.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "siren-499247138",
+   "nom": "Free Mobile",
+   "role": "Opérateur mobile sanctionné de 27 millions d’euros.",
+   "etape": "sanction administrative",
+   "type": "organisation"
+  },
+  {
+   "id": "siren-421938861",
+   "nom": "Free",
+   "role": "Fournisseur d’accès sanctionné de 15 millions d’euros.",
+   "etape": "sanction administrative",
+   "type": "organisation"
+  },
+  {
+   "id": "nom-cnil",
+   "nom": "CNIL",
+   "role": "Autorité qui a prononcé les sanctions.",
+   "etape": "autorité",
+   "type": "institution"
+  }
+ ],
+ "reponses": [],
+ "limites": [
+  "Nexus n’a pas trouvé si Free a contesté la sanction devant le Conseil d’État.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Violation de données : sanctions contre Free Mobile et Free",
+   "editeur": "CNIL",
+   "url": "https://www.cnil.fr/fr/sanction-free-2026",
+   "date": "2026-01-14",
+   "primaire": true,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 2,
+   "titre": "Grosse sanction de la CNIL contre Free",
+   "editeur": "Clubic",
+   "url": "https://www.clubic.com/actualite-595087-grosse-sanction-de-la-cnil-contre-free-lourdement-condamne-apres-la-cyberattaque-d-octobre-2024.html",
+   "date": "2026-01-14",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  }
+ ]
+}

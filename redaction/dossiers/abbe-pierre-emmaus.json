@@ -1,0 +1,189 @@
+{
+ "verifie_le": "2026-12-27",
+ "relu": false,
+ "accord_editeur": "2026-12-27",
+ "titre": "Abbé Pierre : 45 accusations de violences sexuelles, aucune enquête possible",
+ "domaine": "Services publics",
+ "date": "2025-07-09",
+ "accroche": "Le mouvement Emmaüs a lui-même publié les témoignages.",
+ "procedure": "Faits prescrits, auteur mort en 2007",
+ "preuve": "Source primaire consultée",
+ "resume": [
+  {
+   "t": "Depuis juillet 2024, des rapports commandés par Emmaüs recensent des accusations de violences sexuelles contre l’abbé Pierre, mort en 2007.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "En juillet 2025, on en comptait 45. Certaines concernent des enfants.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Les faits rapportés vont des années 1950 aux années 2000.",
+   "s": [
+    3
+   ]
+  },
+  {
+   "t": "Le parquet de Paris n’a pas ouvert d’enquête : l’auteur est mort et le silence de ceux qui savaient ne peut plus être jugé.",
+   "s": [
+    3
+   ]
+  },
+  {
+   "t": "Une enquête de Radio France décrit des lettres de menaces envoyées à des personnes qui le dénonçaient.",
+   "s": [
+    4
+   ]
+  },
+  {
+   "t": "Emmaüs et l’Église catholique ont annoncé un fonds de réparation. La Fondation Abbé Pierre a changé de nom.",
+   "s": [
+    1,
+    5
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2024-07-17",
+   "t": "Premier rapport : sept témoignages.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2024-09-06",
+   "t": "Deuxième rapport : dix-sept témoignages de plus.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2025-01-13",
+   "t": "Troisième rapport : neuf de plus.",
+   "s": [
+    6
+   ]
+  },
+  {
+   "d": "2025-02-04",
+   "t": "Le parquet annonce qu’il n’y aura pas d’enquête.",
+   "s": [
+    3
+   ]
+  },
+  {
+   "d": "2025-07-09",
+   "t": "Douze nouvelles victimes et un fonds de réparation.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-abbe-pierre",
+   "nom": "Abbé Pierre",
+   "role": "Prêtre, fondateur d’Emmaüs, mort en 2007.",
+   "etape": "prescription",
+   "type": "personne"
+  },
+  {
+   "id": "siren-350999660",
+   "nom": "Emmaüs France",
+   "role": "A commandé et publié les rapports.",
+   "etape": "aucune procédure",
+   "type": "organisation"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Emmaüs",
+   "t": "Le mouvement a rendu les témoignages publics et qualifié son fondateur de « prédateur ».",
+   "s": [
+    3
+   ]
+  },
+  {
+   "de": "Conférence des évêques de France",
+   "t": "Elle regrette, en la comprenant, la décision de ne pas enquêter.",
+   "s": [
+    3
+   ]
+  }
+ ],
+ "limites": [
+  "L’abbé Pierre n’a jamais été jugé et ne peut plus répondre.",
+  "Les victimes ne sont pas nommées ici.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Un an après, douze nouvelles victimes et un fonds de réparation",
+   "editeur": "La Gazette France (AFP)",
+   "url": "https://www.lagazettefrance.fr/article/affaire-abbe-pierre-un-an-apres-douze-nouvelles-victimes-et-un-fonds-de-reparation",
+   "date": "2025-07-09",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 2,
+   "titre": "Emmaüs rend publics de nouveaux faits graves commis par l’abbé Pierre",
+   "editeur": "Emmaüs France",
+   "url": "https://emmaus-france.org/presses/emmaus-rend-public-de-nouveaux-faits-graves-commis-par-labbe-pierre/",
+   "date": "2024-09-06",
+   "primaire": true,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 3,
+   "titre": "La justice n’ouvrira pas d’enquête",
+   "editeur": "La Gazette France (AFP)",
+   "url": "https://www.lagazettefrance.fr/article/affaire-abbe-pierre-la-justice-n-ouvrira-pas-d-enquete-la-non-denonciation-des-faits-est-prescrite",
+   "date": "2025-02-04",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 4,
+   "titre": "Quand l’abbé Pierre menaçait ceux qui dénonçaient ses agissements",
+   "editeur": "franceinfo",
+   "url": "https://www.francetvinfo.fr/enquetes-franceinfo/enquete-quand-l-abbe-pierre-menacait-ceux-qui-denoncaient-ses-agissements_6770512.html",
+   "date": "2024-09-09",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 5,
+   "titre": "Première demande d’indemnisation d’une victime",
+   "editeur": "La Gazette France (AFP)",
+   "url": "https://www.lagazettefrance.fr/article/premiere-demande-d-indemnisation-d-une-victime-de-l-abbe-pierre",
+   "date": "2025-02-08",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 6,
+   "titre": "Troisième et dernier recueil de témoignages",
+   "editeur": "Emmaüs France",
+   "url": "https://emmaus-france.org/presses/abbe-pierre-troisieme-et-dernier-recueil-de-temoignages/",
+   "date": "2025-01-13",
+   "primaire": true,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  }
+ ]
+}

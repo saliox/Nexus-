@@ -1,0 +1,150 @@
+{
+ "verifie_le": "2026-12-27",
+ "relu": false,
+ "titre": "Crèches People & Baby : plainte pour escroquerie et enfant alcoolisé",
+ "domaine": "Services publics",
+ "date": "2026-05-14",
+ "accroche": "Le groupe parle d’un incident isolé.",
+ "procedure": "Plainte et enquête en cours",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "People & Baby gère des crèches privées. L’association Anticor l’accuse d’escroquerie et de détournement de fonds publics.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "En mars 2026, une enfant a été retrouvée alcoolisée dans une de ses crèches. Une enquête est ouverte contre X.",
+   "s": [
+    2,
+    3
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "La plainte d’Anticor, déposée en novembre 2024, s’appuie sur le livre-enquête « Les Ogres ».",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Anticor reproche aussi aux pouvoirs publics de ne pas avoir réagi au livre.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "En juillet 2022, une mère avait déjà porté plainte pour des gestes violents sur son fils dans une autre crèche.",
+   "s": [
+    4
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2022-06-22",
+   "t": "Mort d’un bébé empoisonné dans une crèche du groupe à Lyon.",
+   "s": [
+    4
+   ]
+  },
+  {
+   "d": "2024-11-08",
+   "t": "Plainte d’Anticor.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-03-17",
+   "t": "Une enfant est retrouvée alcoolisée.",
+   "s": [
+    2,
+    3
+   ]
+  },
+  {
+   "d": "2026-05-14",
+   "t": "L’affaire est rendue publique.",
+   "s": [
+    2,
+    3
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-people-and-baby",
+   "nom": "People & Baby",
+   "role": "Groupe privé de crèches.",
+   "etape": "enquête",
+   "type": "organisation"
+  },
+  {
+   "id": "nom-anticor",
+   "nom": "Anticor",
+   "role": "Association qui a porté plainte.",
+   "etape": "partie plaignante",
+   "type": "organisation"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "People & Baby",
+   "t": "Pour l’enfant alcoolisée, le groupe parle d’un incident isolé.",
+   "s": [
+    2,
+    3
+   ]
+  }
+ ],
+ "limites": [
+  "La suite de la plainte d’Anticor n’a pas été retrouvée.",
+  "La ville et l’âge de l’enfant ne sont pas donnés, pour protéger sa famille.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Le groupe People & Baby visé par une plainte pour escroqueries",
+   "editeur": "20 Minutes",
+   "url": "https://www.20minutes.fr/societe/4120759-20241112-creche-groupe-people-baby-vise-plainte-escroqueries",
+   "date": "2024-11-12",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 2,
+   "titre": "Bébé alcoolisé dans une crèche : le groupe évoque un incident isolé",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/faits-divers/bebe-retrouve-alcoolise-dans-une-creche-il-s-agit-d-un-un-incident-isole-assure-le-groupe-people-baby-gestionnaire-de-l-etablissement_8004059.html",
+   "date": "2026-05-14",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 3,
+   "titre": "Bébé alcoolisé dans une crèche People & Baby",
+   "editeur": "BFMTV",
+   "url": "https://www.bfmtv.com/police-justice/bebe-alcoolise-dans-une-creche-le-groupe-people-baby-assure-qu-il-s-agit-d-un-incident-isole_AD-202605140353.html",
+   "date": "2026-05-14",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 4,
+   "titre": "People & Baby à nouveau face à des soupçons de maltraitance",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/faits-divers/info-franceinfo-elle-etait-en-train-de-secouer-mon-fils-en-pleurs-le-groupe-people-baby-a-nouveau-face-a-des-soupcons-de-maltraitance-dans-une-de-ses-creches_5250568.html",
+   "date": "2022-07-12",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  }
+ ]
+}

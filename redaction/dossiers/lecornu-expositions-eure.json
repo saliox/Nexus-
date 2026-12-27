@@ -1,0 +1,128 @@
+{
+ "verifie_le": "2026-12-27",
+ "relu": false,
+ "accord_editeur": "2026-12-27",
+ "formations": [
+  "La République en marche et Renaissance",
+  "Gouvernements d’Emmanuel Macron"
+ ],
+ "titre": "Deux expositions dans l’Eure : une enquête sur des commandes de Sébastien Lecornu",
+ "domaine": "Marchés et aides publics",
+ "date": "2025-06-10",
+ "accroche": "La justice examine le choix d’un ancien journaliste sans mise en concurrence.",
+ "procedure": "Enquête préliminaire, suite inconnue",
+ "preuve": "Allégation attribuée",
+ "resume": [
+  {
+   "t": "Le parquet national financier enquête sur deux expositions commandées à la société d’un ancien présentateur de télévision.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Sébastien Lecornu a été entendu en 2025 sans être poursuivi. Il est présumé innocent.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "L’enquête vise le favoritisme et la prise illégale d’intérêts. Elle a été révélée par Mediapart.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "France 3 parle de 39 900 et 40 000 euros, RCI de 30 900 et 40 000 euros. Dans les deux cas, c’est au plus le seuil au-delà duquel un appel d’offres est obligatoire.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Selon Mediapart, cité par France 3, le coût total aurait été plus élevé.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2022",
+   "t": "L’exposition sur l’Eure est inaugurée.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2025-04",
+   "t": "Sébastien Lecornu est entendu librement par la police.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2025-06-10",
+   "t": "L’enquête est rendue publique.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA643210",
+   "nom": "Sébastien Lecornu",
+   "role": "Ancien président du département de l’Eure, devenu Premier ministre.",
+   "etape": "enquête",
+   "type": "personne"
+  },
+  {
+   "id": "nom-departement-de-l-eure",
+   "nom": "Département de l’Eure",
+   "role": "A commandé une des expositions.",
+   "etape": "aucune procédure",
+   "type": "institution"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Sébastien Lecornu",
+   "t": "En 2023, il assurait qu’il n’y avait « pas le moindre favoritisme ».",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "La dernière information lue date de juillet 2025.",
+  "Le montant de la première facture diffère d’une source à l’autre.",
+  "L’ancien journaliste n’est pas nommé ici : il n’exerce pas de mandat public.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Sébastien Lecornu a-t-il favorisé un ancien journaliste de TF1 ?",
+   "editeur": "France 3 Régions",
+   "url": "https://france3-regions.franceinfo.fr/normandie/eure/justice-sebastien-lecornu-a-t-il-favorise-un-ancien-journaliste-de-tf1-lors-de-la-commande-d-une-exposition-photo-dans-l-eure-3168216.html",
+   "date": "2025-06-10",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 2,
+   "titre": "De nouvelles révélations embarrassantes pour Sébastien Lecornu",
+   "editeur": "RCI",
+   "url": "https://rci.fm/deuxiles/infos/Politique/De-nouvelles-revelations-embarrassantes-pour-Sebastien-Lecornu",
+   "date": "2025-07",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  }
+ ]
+}

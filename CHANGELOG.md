@@ -1,5 +1,13 @@
 # Versions
 
+## 27 décembre 2026, nouvelles affaires
+
+- 44 dossiers ajoutés, avec les mêmes règles pour tous : l'étape exacte de la procédure, la réponse des intéressés, ce qui n'a pas pu être vérifié.
+- Élus et anciens élus : Serge Letchimy, Fabrice Leggeri, Philippe Tabarot, Sébastien Lecornu (deux dossiers), Gaston Flosse, François de Rugy, Hugues Renson, Gérard Trémège, Jordan Bardella, Jean-Hugues Ratenon, Andy Kerbrat.
+- Issues favorables : non-lieu pour Aurore Bergé, relaxe pour Dominique Boutonnat, classement d'une enquête sur Sébastien Lecornu.
+- Entreprises : Orpea, Vinci, LVMH, Lagardère, Thales, Castel, Apollonia, Helvet Immo, Free, Doctolib, Meta, Lidl, Ubisoft, People & Baby, Alstom.
+- Santé et histoire : IHU de Marseille, Androcur, AZF, Elf, écoutes de l'Élysée, Rainbow Warrior, frégates de Taïwan, essais nucléaires, rôle de la France au Rwanda, abbé Pierre.
+
 ## 27 décembre 2026
 
 - Trois dossiers sur des affirmations très partagées à propos de David Lisnard : la notice du sondage du 1er décembre, l'enquête de Blast sur ELNET, ses déclarations sur le gouvernement Barnier. Chacun donne les éléments contraires et ce qui n'a pas pu être vérifié.

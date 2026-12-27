@@ -1,0 +1,173 @@
+{
+ "verifie_le": "2026-12-27",
+ "relu": false,
+ "accord_editeur": "2026-12-27",
+ "formations": [
+  "Rassemblement national"
+ ],
+ "titre": "Frontex : une enquête vise l’action de Fabrice Leggeri, eurodéputé RN",
+ "domaine": "Services publics",
+ "date": "2026-05-13",
+ "accroche": "Des juges examinent une plainte pour complicité de crimes contre l’humanité. Il n’est pas mis en examen.",
+ "procedure": "Information judiciaire en cours",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "Fabrice Leggeri a dirigé Frontex, l’agence européenne de garde-frontières, de 2015 à 2022. Deux associations l’accusent d’avoir couvert des renvois illégaux de migrants en mer.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Le 18 mars 2026, la cour d’appel de Paris a ordonné d’enquêter. Aucune mise en examen n’est signalée.",
+   "s": [
+    1,
+    2,
+    3
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "La plainte de la Ligue des droits de l’Homme et d’Utopia 56 vise la complicité de crimes contre l’humanité et la complicité de torture.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Le parquet antiterroriste, puis un juge, l’avaient d’abord jugée irrecevable. La cour d’appel a décidé le contraire.",
+   "s": [
+    2,
+    5
+   ]
+  },
+  {
+   "t": "Il avait démissionné en avril 2022, après un rapport de l’office européen antifraude critiquant sa gestion.",
+   "s": [
+    4
+   ]
+  },
+  {
+   "t": "Fabrice Leggeri siège au Parlement européen depuis 2024 avec le Rassemblement national. Les faits examinés sont antérieurs.",
+   "s": [
+    2,
+    3
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2022-04-28",
+   "t": "Démission de la direction de Frontex.",
+   "s": [
+    4
+   ]
+  },
+  {
+   "d": "2024-04-23",
+   "t": "Plainte des deux associations.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-03-18",
+   "t": "La cour d’appel de Paris ordonne une enquête.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "d": "2026-05-13",
+   "t": "L’ouverture effective des investigations est annoncée.",
+   "s": [
+    3
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "pe-256872",
+   "nom": "Fabrice Leggeri",
+   "role": "Ancien directeur de Frontex, visé par la plainte.",
+   "etape": "information judiciaire",
+   "type": "personne"
+  },
+  {
+   "id": "nom-frontex",
+   "nom": "Frontex",
+   "role": "Agence européenne de garde-frontières dont l’action est examinée.",
+   "etape": "aucune procédure",
+   "type": "institution"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "La défense de Fabrice Leggeri",
+   "t": "Elle juge ces investigations automatiques après la décision de la cour, et attend leur résultat pour s’exprimer.",
+   "s": [
+    5
+   ]
+  }
+ ],
+ "limites": [
+  "Une information judiciaire sert à vérifier une plainte. Elle ne dit pas que les faits sont établis.",
+  "Nexus n’a pas lu l’arrêt de la cour d’appel.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Fabrice Leggeri, l’ex-directeur de Frontex poursuivi",
+   "editeur": "Politis",
+   "url": "https://www.politis.fr/articles/2026/03/fabrice-leggeri-lex-directeur-de-frontex-poursuivi/",
+   "date": "2026-03-24",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 2,
+   "titre": "Un juge va enquêter sur l’eurodéputé RN Fabrice Leggeri",
+   "editeur": "Brut (AFP)",
+   "url": "https://www.brut.media/fr/articles/france/justice-faits-divers/un-juge-va-enqueter-sur-l-eurodepute-rn-fabrice-leggeri-pour-complicite-de-crimes-contre-l-humanite",
+   "date": "2026-03-24",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 3,
+   "titre": "Les investigations sur l’eurodéputé RN Fabrice Leggeri officiellement lancées",
+   "editeur": "La Gazette France (AFP)",
+   "url": "https://www.lagazettefrance.fr/article/complicite-de-crimes-contre-l-humanite-les-investigations-sur-l-eurodepute-rn-fabrice-leggeri-officiellement-lancees",
+   "date": "2026-05-13",
+   "primaire": false,
+   "lecture": "titre et résumé lus",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 4,
+   "titre": "Fabrice Leggeri, patron contesté de l’agence Frontex, a présenté sa démission",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/monde/europe/migrants/migrants-fabrice-leggeri-patron-conteste-de-l-agence-frontex-a-presente-sa-demission_5109517.html",
+   "date": "2022-04-29",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 5,
+   "titre": "Les investigations sur l’eurodéputé RN Fabrice Leggeri lancées",
+   "editeur": "Justice Info (AFP)",
+   "url": "https://www.justiceinfo.net/fr?p=159123",
+   "date": "2026-05-13",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  }
+ ]
+}

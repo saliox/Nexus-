@@ -1,0 +1,129 @@
+{
+ "verifie_le": "2026-12-27",
+ "relu": false,
+ "titre": "Publicités trompeuses : Lidl condamné en appel à verser 23 millions d’euros à Carrefour",
+ "domaine": "Consommation",
+ "date": "2026-11-18",
+ "accroche": "Des produits vantés à la télévision étaient introuvables dans beaucoup de magasins.",
+ "procedure": "Condamnation en appel, pourvoi annoncé",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "La cour d’appel de Paris juge que Lidl a trompé les clients avec des publicités télévisées diffusées à partir de 2017.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Les robots de cuisine et aspirateurs en promotion manquaient dans de nombreux magasins. Lidl annonce un pourvoi en cassation.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Lidl doit payer 23,05 millions d’euros à Carrefour. Le premier jugement fixait 1,4 million.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Selon la cour, l’enseigne savait qu’elle ne pourrait pas fournir assez de produits.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Lidl avait déjà été condamné à verser 43 millions d’euros à Intermarché pour des publicités télévisées.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2017",
+   "t": "Début des publicités en cause.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2019",
+   "t": "Carrefour attaque Lidl.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2021",
+   "t": "Première victoire de Carrefour.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2023",
+   "t": "Carrefour perd en appel.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2025",
+   "t": "La Cour de cassation renvoie l’affaire.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-11-18",
+   "t": "Lidl est condamné en appel.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "siren-343262622",
+   "nom": "Lidl",
+   "role": "Enseigne condamnée.",
+   "etape": "condamnation non définitive",
+   "type": "organisation"
+  },
+  {
+   "id": "siren-652014051",
+   "nom": "Carrefour",
+   "role": "Concurrent à l’origine de l’action.",
+   "etape": "partie plaignante",
+   "type": "organisation"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Lidl",
+   "t": "L’enseigne critique une réglementation française qui, selon elle, ne protège que les concurrents.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Il s’agit d’un procès civil entre deux entreprises. Les clients n’ont pas été indemnisés.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Lidl condamné à payer plus de 23 millions d’euros à Carrefour",
+   "editeur": "La Gazette France (AFP)",
+   "url": "https://www.lagazettefrance.fr/article/lidl-condamne-a-payer-plus-de-23-millions-d-euros-a-carrefour-pour-des-publicites-trompeuses",
+   "date": "2026-12-04",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  }
+ ]
+}

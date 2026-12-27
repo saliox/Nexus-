@@ -1,0 +1,108 @@
+{
+ "verifie_le": "2026-12-27",
+ "relu": false,
+ "titre": "Ubisoft : trois anciens cadres condamnés en première instance pour harcèlement",
+ "domaine": "Travail",
+ "date": "2025-07-02",
+ "accroche": "Jusqu’à trois ans de prison avec sursis. L’entreprise n’était pas poursuivie.",
+ "procedure": "Condamnations en première instance, suite inconnue",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "Le 2 juillet 2025, le tribunal de Bobigny condamne trois anciens cadres de l’éditeur de jeux vidéo pour des faits commis entre 2012 et 2020.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "L’affaire avait été révélée à l’été 2020 par Libération et Numerama.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Le plus lourdement condamné reçoit trois ans avec sursis et 30 000 euros d’amende, pour harcèlement et tentative d’agression sexuelle.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "L’ancien numéro deux de l’entreprise reçoit dix-huit mois avec sursis et 45 000 euros d’amende.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Des salariées devaient faire des tâches personnelles pour lui.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Ni Ubisoft, ni son PDG n’étaient poursuivis. Les plaignants le regrettent.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2020",
+   "t": "Révélations de la presse, départs de plusieurs responsables.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2025-06",
+   "t": "Procès à Bobigny.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2025-07-02",
+   "t": "Condamnation des trois anciens cadres.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "siren-501430532",
+   "nom": "Ubisoft",
+   "role": "Entreprise où les faits ont eu lieu, non poursuivie.",
+   "etape": "aucune procédure",
+   "type": "organisation"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Les anciens cadres",
+   "t": "L’un dit avoir manqué de recul. L’ancien numéro deux affirme n’avoir rien su des comportements dénoncés.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Les personnes condamnées ne sont pas nommées : elles n’exercent pas de mandat public.",
+  "Nexus n’a pas trouvé si un appel a été formé.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Harcèlement chez Ubisoft : jusqu’à trois ans avec sursis pour trois ex-cadres",
+   "editeur": "La Gazette France (AFP)",
+   "url": "https://www.lagazettefrance.fr/article/harcelement-chez-ubisoft-jusqu-a-trois-ans-avec-sursis-pour-trois-ex-cadres",
+   "date": "2025-07-02",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  }
+ ]
+}

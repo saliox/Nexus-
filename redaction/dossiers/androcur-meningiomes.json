@@ -1,0 +1,118 @@
+{
+ "verifie_le": "2026-12-27",
+ "relu": false,
+ "titre": "Androcur : des tumeurs au cerveau et des alertes tardives",
+ "domaine": "Santé",
+ "date": "2024-11-05",
+ "accroche": "Une association de patientes a porté plainte contre X.",
+ "procedure": "Plainte déposée, suite inconnue",
+ "preuve": "Allégation attribuée",
+ "resume": [
+  {
+   "t": "L’Androcur, un médicament hormonal du laboratoire Bayer, peut provoquer des tumeurs autour du cerveau, appelées méningiomes.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Des alertes existent depuis 2004. L’association Amavea estime que les patientes ont été prévenues trop tard et a porté plainte en novembre 2024.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Prescrit au départ contre une pilosité excessive, il l’était surtout pour d’autres usages : contraception, acné ou endométriose.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Un médecin de l’Assurance maladie estime ces usages non prévus à 70 ou 75 % des prescriptions.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "En 2008, le laboratoire a demandé à l’agence du médicament de modifier la notice, selon Radio France.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "À Poitiers, un tribunal civil a nommé des experts en 2019, à la demande d’une patiente. Bayer plaidait que les faits étaient trop anciens.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2004",
+   "t": "Un neurochirurgien fait le lien avec des tumeurs.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2008",
+   "t": "Le laboratoire signale le risque à l’agence du médicament.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2024-11-05",
+   "t": "Plainte contre X de l’association Amavea.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "siren-706580149",
+   "nom": "Bayer Healthcare SAS",
+   "role": "Filiale française du laboratoire qui commercialise le médicament.",
+   "etape": "aucune procédure",
+   "type": "organisation"
+  },
+  {
+   "id": "nom-amavea",
+   "nom": "Amavea",
+   "role": "Association de patientes.",
+   "etape": "partie plaignante",
+   "type": "organisation"
+  }
+ ],
+ "reponses": [],
+ "limites": [
+  "La plainte est contre X : elle ne désigne pas de coupable.",
+  "La réponse de Bayer ne figure pas dans l’extrait lu.",
+  "Ne jamais arrêter un traitement sans en parler à un médecin.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Femmes victimes de l’Androcur : dans les coulisses d’un scandale sanitaire",
+   "editeur": "Radio France, franceinfo",
+   "url": "https://www.francetvinfo.fr/sante/medicament/enquete-femmes-victimes-de-l-androcur-dans-les-coulisses-d-un-scandale-sanitaire_6883736.html",
+   "date": "2024-11-08",
+   "primaire": false,
+   "lecture": "lu en grande partie",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 2,
+   "titre": "Androcur : plainte contre le laboratoire Bayer à Poitiers",
+   "editeur": "France 3 Régions",
+   "url": "https://france3-regions.francetvinfo.fr/nouvelle-aquitaine/vienne/poitiers/androcur-plainte-contre-laboratoire-bayer-poitiers-il-y-aura-bien-proces-civil-1705908.html",
+   "date": "2019-07-31",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  }
+ ]
+}

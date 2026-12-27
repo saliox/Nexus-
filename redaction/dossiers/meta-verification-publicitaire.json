@@ -1,0 +1,107 @@
+{
+ "verifie_le": "2026-12-27",
+ "relu": false,
+ "titre": "Meta : 275 millions d’euros d’amende pour avoir bloqué des contrôleurs de publicité",
+ "domaine": "Concurrence",
+ "date": "2026-12-15",
+ "accroche": "Facebook et Instagram choisissaient qui pouvait vérifier leurs publicités.",
+ "procedure": "Sanction de l’Autorité de la concurrence, recours possible",
+ "preuve": "Source primaire consultée",
+ "resume": [
+  {
+   "t": "Le 15 décembre 2026, l’Autorité de la concurrence sanctionne Meta, propriétaire de Facebook et d’Instagram.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Les annonceurs paient des sociétés indépendantes pour vérifier que leurs publicités sont vraiment vues par des personnes. Meta refusait l’accès à l’une d’elles sans règle claire.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "La société écartée, Adloox, avait saisi l’Autorité en 2022.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "L’Autorité juge les pratiques graves et volontaires.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Le marché français concerné pesait 4,18 milliards d’euros en 2025.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "En 2023, Meta avait déjà dû changer ses règles en urgence. Il a ensuite accepté Adloox.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2022",
+   "t": "Adloox saisit l’Autorité.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2023-05",
+   "t": "Mesures d’urgence imposées à Meta.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-12-15",
+   "t": "Amende de 275 millions d’euros.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "hatvp-H151888964",
+   "nom": "Meta Platforms Inc",
+   "role": "Groupe sanctionné.",
+   "etape": "sanction administrative",
+   "type": "organisation"
+  },
+  {
+   "id": "nom-autorite-de-la-concurrence",
+   "nom": "Autorité de la concurrence",
+   "role": "Autorité qui a prononcé la sanction.",
+   "etape": "autorité",
+   "type": "institution"
+  }
+ ],
+ "reponses": [],
+ "limites": [
+  "La réaction de Meta n’a pas été lue par Nexus.",
+  "Une seule source, mais c’est l’autorité qui a pris la décision.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Publicité en ligne : l’Autorité sanctionne Meta à hauteur de 275 millions d’euros",
+   "editeur": "Autorité de la concurrence",
+   "url": "https://www.autoritedelaconcurrence.fr/fr/communiques-de-presse/publicite-en-ligne-lautorite-sanctionne-meta-hauteur-de-275-millions-deuros",
+   "date": "2026-12-15",
+   "primaire": true,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  }
+ ]
+}

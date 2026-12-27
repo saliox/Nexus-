@@ -1,0 +1,190 @@
+{
+ "verifie_le": "2026-12-27",
+ "relu": false,
+ "titre": "Orpea : maltraitance en maison de retraite et argent détourné, deux enquêtes",
+ "domaine": "Santé",
+ "date": "2024-01-26",
+ "accroche": "Un livre a tout déclenché en 2022. D’anciens dirigeants sont mis en examen.",
+ "procedure": "Informations judiciaires en cours, procès annoncé pour des ventes d’actions",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "En janvier 2022, le livre « Les Fossoyeurs » accuse Orpea, géant des maisons de retraite, de maltraiter des résidents et de mal employer l’argent public.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "L’État a porté plainte. Trois anciens dirigeants ont été mis en examen dans une enquête financière. Le groupe est passé sous le contrôle de la Caisse des dépôts.",
+   "s": [
+    1,
+    3,
+    4
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Une première enquête porte sur la maltraitance. Une cinquantaine de plaintes ont été reçues à partir d’avril 2022.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "La seconde porte sur l’abus de confiance, l’abus de biens sociaux et le blanchiment. C’est le groupe lui-même qui a porté plainte contre ses anciens dirigeants.",
+   "s": [
+    1,
+    4
+   ]
+  },
+  {
+   "t": "Des perquisitions ont eu lieu en janvier 2024 en France et dans cinq autres pays.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Après le scandale, l’État a contrôlé les maisons de retraite. En mars 2025, 55 avaient été fermées ou placées sous tutelle, tous groupes confondus.",
+   "s": [
+    5
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2022-01-26",
+   "t": "Parution du livre.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2022-02-14",
+   "t": "Une enquête s’ouvre sur la vente d’actions par l’ancien directeur général.",
+   "s": [
+    6
+   ]
+  },
+  {
+   "d": "2022-03-26",
+   "t": "L’État porte plainte.",
+   "s": [
+    3
+   ]
+  },
+  {
+   "d": "2023-06-29",
+   "t": "Mises en examen ; deux anciens dirigeants placés en détention provisoire.",
+   "s": [
+    4
+   ]
+  },
+  {
+   "d": "2024-01",
+   "t": "Perquisitions dans six pays.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2025-03-25",
+   "t": "Bilan des contrôles : 55 établissements sanctionnés.",
+   "s": [
+    5
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "siren-401251566",
+   "nom": "Emeis (ex-Orpea)",
+   "role": "Groupe privé de maisons de retraite et de cliniques, nouveau nom d’Orpea.",
+   "etape": "information judiciaire",
+   "type": "organisation"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Orpea",
+   "t": "Le groupe dit coopérer avec la justice.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "de": "L’ancien directeur général",
+   "t": "Il nie tout délit d’initié : la vente de ses actions n’avait, selon lui, aucun lien avec le livre.",
+   "s": [
+    6
+   ]
+  }
+ ],
+ "limites": [
+  "Les anciens dirigeants ne sont pas nommés : ils ne sont pas condamnés.",
+  "Un procès pour délit d’initié a été annoncé en septembre 2026 par la presse. Nexus n’a pas pu lire l’article.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Orpea : perquisitions en France et en Europe",
+   "editeur": "La Gazette France (AFP)",
+   "url": "https://www.lagazettefrance.fr/article/orpea-perquisitions-en-france-et-en-europe-dans-l-enquete-sur-des-soupcons-d-infractions-financieres",
+   "date": "2024-01-26",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 2,
+   "titre": "Orpea : deux ex-dirigeants auditionnés par le Sénat",
+   "editeur": "Public Sénat",
+   "url": "https://www.publicsenat.fr/actualites/politique/orpea-deux-ex-dirigeants-auditionnes-par-le-senat-totalement-dans-le-deni",
+   "date": "2022-05-25",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 3,
+   "titre": "Scandale Orpea : l’État saisit la justice",
+   "editeur": "Le Quotidien du médecin",
+   "url": "https://www.lequotidiendumedecin.fr/sante-societe/politique-de-sante/scandale-orpea-letat-saisit-la-justice-et-demande-la-restitution-des-dotations",
+   "date": "2022-03-28",
+   "primaire": false,
+   "lecture": "début de l’article, le reste est payant",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 4,
+   "titre": "Orpea : deux ex-dirigeants en détention provisoire",
+   "editeur": "La Gazette France (AFP)",
+   "url": "https://www.lagazettefrance.fr/article/orpea-deux-ex-dirigeants-en-detention-provisoire-apres-l-ouverture-d-une-information-judiciaire",
+   "date": "2023-07-05",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 5,
+   "titre": "Trois ans après le scandale des Ehpad, 55 établissements sanctionnés",
+   "editeur": "Le Quotidien du médecin",
+   "url": "https://www.lequotidiendumedecin.fr/sante-societe/politique-de-sante/trois-ans-apres-le-scandale-des-ehpad-55-etablissements-ont-ecope-de-sanctions-graves",
+   "date": "2025-03-26",
+   "primaire": false,
+   "lecture": "début de l’article, le reste est payant",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 6,
+   "titre": "L’ancien directeur général d’Orpea visé par une enquête",
+   "editeur": "La Libre Belgique (AFP)",
+   "url": "https://www.lalibre.be/international/europe/2022/02/14/lancien-dg-dorpea-vise-par-une-enquete-pour-delit-dinitie-D74OQSEEGVB73PJE77BRLWM4U4/",
+   "date": "2022-02-14",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  }
+ ]
+}

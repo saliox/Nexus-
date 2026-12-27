@@ -1,0 +1,99 @@
+{
+ "verifie_le": "2026-12-27",
+ "relu": false,
+ "formations": [
+  "Présidence de François Mitterrand"
+ ],
+ "titre": "Écoutes de l’Élysée : des personnalités espionnées sous la présidence de François Mitterrand",
+ "domaine": "Vie politique",
+ "date": "2008-09-30",
+ "accroche": "Sept condamnations, définitives depuis 2008.",
+ "procedure": "Condamnations définitives",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "De 1983 à 1986, une cellule installée à l’Élysée a fait écouter illégalement des téléphones, sous la présidence de François Mitterrand.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Sept personnes ont été condamnées en 2005. La Cour de cassation a confirmé en 2008.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Créée contre le terrorisme, la cellule a surtout cherché à étouffer des affaires gênantes pour le pouvoir. Un journaliste, un écrivain et une actrice ont été écoutés.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "En 2007, la cour d’appel a décidé que les condamnés devaient payer eux-mêmes les dommages et intérêts, pas l’État.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "1983",
+   "t": "Début des écoutes.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "1986",
+   "t": "Fin des écoutes.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2005-11-09",
+   "t": "Condamnation de sept personnes par le tribunal de Paris.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2008-09-30",
+   "t": "La Cour de cassation confirme les condamnations.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-cellule-de-l-elysee",
+   "nom": "Cellule antiterroriste de l’Élysée",
+   "role": "Service présidentiel qui a organisé les écoutes. Ce sont d’anciens responsables qui ont été condamnés.",
+   "etape": "aucune procédure",
+   "type": "institution"
+  }
+ ],
+ "reponses": [],
+ "limites": [
+  "Les personnes condamnées ne sont pas nommées : les faits ont quarante ans.",
+  "François Mitterrand, mort en 1996, n’a jamais été jugé dans cette affaire.",
+  "Une seule source a pu être lue.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Épilogue de l’affaire des écoutes de l’Élysée : condamnations confirmées",
+   "editeur": "La Dépêche (AFP)",
+   "url": "https://www.ladepeche.fr/article/2008/09/30/478491-epilogue-affaire-ecoutes-elysee-condamnations-confirmees.html",
+   "date": "2008-09-30",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  }
+ ]
+}

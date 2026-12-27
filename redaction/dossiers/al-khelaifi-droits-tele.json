@@ -1,0 +1,116 @@
+{
+ "verifie_le": "2026-12-27",
+ "relu": false,
+ "accord_editeur": "2026-12-27",
+ "titre": "Droits télé du football : une enquête vise le président du PSG",
+ "domaine": "Corruption et probité",
+ "date": "2026-09-20",
+ "accroche": "Il présidait à la fois un club et la chaîne candidate. Il conteste.",
+ "procedure": "Enquête préliminaire en cours",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "Nasser Al-Khelaïfi préside le Paris Saint-Germain et beIN, une chaîne qui voulait acheter des matchs de Ligue 1.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Le parquet de Paris enquête sur sa participation à une réunion de 2024 où les clubs discutaient de l’offre de beIN.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "L’enquête, ouverte le 24 avril 2026 après un signalement d’Anticor, porte sur une prise illégale d’intérêts.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "L’offre était de 100 millions d’euros pour un match par semaine. La Ligue l’a acceptée.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Des images de la réunion ont été diffusées par Complément d’enquête et L’Équipe.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2024-07",
+   "t": "Réunion des présidents de clubs en visioconférence.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-04-24",
+   "t": "Ouverture de l’enquête.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-09-20",
+   "t": "Le parquet confirme l’enquête.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-nasser-al-khelaifi",
+   "nom": "Nasser Al-Khelaïfi",
+   "role": "Président du PSG et de beIN Media Group.",
+   "etape": "enquête",
+   "type": "personne"
+  },
+  {
+   "id": "siren-784714222",
+   "nom": "Ligue de football professionnel",
+   "role": "A accepté l’offre de beIN.",
+   "etape": "aucune procédure",
+   "type": "organisation"
+  },
+  {
+   "id": "siren-539007435",
+   "nom": "beIN Sports France",
+   "role": "Chaîne qui a obtenu un match par semaine.",
+   "etape": "aucune procédure",
+   "type": "organisation"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "L’avocat de Nasser Al-Khelaïfi",
+   "t": "Il juge les accusations sans fondement et affirme que son client a toujours agi de façon impartiale.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Une enquête préliminaire ne dit pas que les faits sont établis.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Droits télé : le président du PSG visé par une enquête",
+   "editeur": "La Gazette France (AFP)",
+   "url": "https://www.lagazettefrance.fr/article/droits-tele-le-president-du-psg-nasser-al-khelaifi-vise-en-france-par-une-enquete-pour-prise-illegale-d-interets",
+   "date": "2026-09-20",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  }
+ ]
+}

@@ -1,0 +1,113 @@
+{
+ "verifie_le": "2026-12-27",
+ "relu": false,
+ "accord_editeur": "2026-12-27",
+ "formations": [
+  "La République en marche et Renaissance"
+ ],
+ "titre": "PSG : l’ancien député Hugues Renson mis en examen pour trafic d’influence",
+ "domaine": "Corruption et probité",
+ "date": "2024-09-05",
+ "accroche": "Des places de match auraient été obtenues en échange d’interventions. Il conteste.",
+ "procedure": "Information judiciaire en cours",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "Hugues Renson, vice-président de l’Assemblée nationale jusqu’en 2022, a été mis en examen le 5 septembre 2024.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Les juges le soupçonnent d’avoir aidé le Paris Saint-Germain en échange de places et d’autres avantages. Il conteste tout acte illégal.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "D’après l’enquête, le club lui demandait d’intervenir pour des visas ou des naturalisations. Il demandait et recevait des places de match.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Son nom apparaît aussi dans une autre enquête, sur l’impôt lié au transfert de Neymar en 2017.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "D’autres personnes sont mises en examen, dont un ancien dirigeant du club et des policiers.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2021",
+   "t": "Ouverture de l’enquête sur l’entourage du club.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2022-09",
+   "t": "Un juge d’instruction est saisi.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2024-09-05",
+   "t": "Mise en examen d’Hugues Renson.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA721824",
+   "nom": "Hugues Renson",
+   "role": "Ancien vice-président de l’Assemblée nationale.",
+   "etape": "mise en examen",
+   "type": "personne"
+  },
+  {
+   "id": "nom-paris-saint-germain",
+   "nom": "Paris Saint-Germain",
+   "role": "Club qui aurait fourni les avantages. L’article lu ne signale pas de mise en examen du club.",
+   "etape": "information judiciaire",
+   "type": "organisation"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Hugues Renson",
+   "t": "Il conteste, selon une source proche du dossier. Son avocat n’a pas commenté.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "La dernière information lue date de septembre 2024.",
+  "Les policiers et les autres personnes mises en examen ne sont pas nommés.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Trafic d’influence autour du PSG : Hugues Renson mis en examen",
+   "editeur": "La Gazette France (AFP)",
+   "url": "https://www.lagazettefrance.fr/article/trafic-d-influence-autour-du-psg-l-ancien-vice-president-macroniste-de-l-assemblee-hugues-renson-mis-en-examen",
+   "date": "2024-09-05",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  }
+ ]
+}

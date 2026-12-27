@@ -1,0 +1,188 @@
+{
+ "verifie_le": "2026-12-27",
+ "relu": false,
+ "accord_editeur": "2026-12-27",
+ "titre": "Lagardère : dépenses personnelles et vote du Qatar, deux mises en examen",
+ "domaine": "Corruption et probité",
+ "date": "2025-02-13",
+ "accroche": "Arnaud Lagardère et le président du PSG contestent.",
+ "procedure": "Information judiciaire en cours",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "Arnaud Lagardère est soupçonné d’avoir payé ses dépenses privées avec l’argent de ses sociétés. Il a été mis en examen le 29 avril 2024.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "L’enquête porte aussi sur un vote de 2018. Nasser Al-Khelaïfi, président du PSG, est mis en examen pour complicité dans ce second volet.",
+   "s": [
+    3
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Les juges examinent des dépenses de 2009 à 2022. Un montant de 125 millions d’euros est évoqué.",
+   "s": [
+    2,
+    4
+   ]
+  },
+  {
+   "t": "En 2018, le fonds public du Qatar était actionnaire de Lagardère. La justice cherche à savoir s’il a changé son vote en échange d’avantages.",
+   "s": [
+    3
+   ]
+  },
+  {
+   "t": "L’enquête fait suite à une plainte du fonds Amber Capital et à un signalement de l’Autorité des marchés financiers.",
+   "s": [
+    3
+   ]
+  },
+  {
+   "t": "Arnaud Lagardère a dû quitter la tête du groupe fin avril 2024. Il l’a reprise deux mois plus tard, après une décision de justice en sa faveur.",
+   "s": [
+    5
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2021-04-30",
+   "t": "Ouverture de l’information judiciaire.",
+   "s": [
+    4
+   ]
+  },
+  {
+   "d": "2024-04-29",
+   "t": "Mise en examen d’Arnaud Lagardère.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2024-06-28",
+   "t": "Il redevient PDG. Sa mise en examen est maintenue.",
+   "s": [
+    5
+   ]
+  },
+  {
+   "d": "2025-02-05",
+   "t": "Mise en examen de Nasser Al-Khelaïfi.",
+   "s": [
+    3
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "prop-arnaud-lagardere",
+   "nom": "Arnaud Lagardère",
+   "role": "PDG du groupe Lagardère.",
+   "etape": "mise en examen",
+   "type": "personne"
+  },
+  {
+   "id": "nom-nasser-al-khelaifi",
+   "nom": "Nasser Al-Khelaïfi",
+   "role": "Président du PSG, mis en examen pour complicité.",
+   "etape": "mise en examen",
+   "type": "personne"
+  },
+  {
+   "id": "siren-320366446",
+   "nom": "Lagardère SA",
+   "role": "Groupe de médias, d’édition et de boutiques.",
+   "etape": "information judiciaire",
+   "type": "organisation"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Arnaud Lagardère",
+   "t": "Il conteste les faits.",
+   "s": [
+    6
+   ]
+  },
+  {
+   "de": "Nasser Al-Khelaïfi",
+   "t": "« Je n’ai eu aucune influence dans cette affaire », a-t-il dit aux enquêteurs, selon son entourage.",
+   "s": [
+    3
+   ]
+  }
+ ],
+ "limites": [
+  "La dernière étape lue date de février 2025.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Arnaud Lagardère mis en examen",
+   "editeur": "BFMTV",
+   "url": "https://www.bfmtv.com/police-justice/soupconne-d-abus-de-biens-sociaux-arnaud-lagardere-mis-en-examen-et-place-sous-controle-judiciaire_AD-202404291017.html",
+   "date": "2024-04-29",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 2,
+   "titre": "Le train de vie d’Arnaud Lagardère",
+   "editeur": "La Dépêche",
+   "url": "https://www.ladepeche.fr/2024/05/01/voyages-aux-etats-unis-financement-dune-maison-pour-sa-belle-mere-virees-shopping-de-sa-femme-le-luxueux-train-de-vie-darnaud-lagardere-11923441.php",
+   "date": "2024-05-01",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 3,
+   "titre": "Affaire Lagardère : le président du PSG mis en examen",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/sports/foot/nasser-al-khelaifi/affaire-lagardere-le-president-du-psg-nasser-al-khelaifi-mis-en-examen-pour-complicite-d-abus-de-pouvoir_7072548.html",
+   "date": "2025-02-13",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 4,
+   "titre": "Le parquet financier ouvre une information judiciaire concernant Lagardère",
+   "editeur": "Puremédias",
+   "url": "https://www.ozap.com/actu/le-pnf-ouvre-une-information-judiciaire-concernant-lagardere/606894",
+   "date": "2021-05",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 5,
+   "titre": "Arnaud Lagardère reprend la tête de son groupe",
+   "editeur": "La Gazette France (AFP)",
+   "url": "https://www.lagazettefrance.fr/article/arnaud-lagardere-reprend-la-tete-de-son-groupe-apres-une-decision-de-justice-en-sa-faveur",
+   "date": "2024-06-28",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 6,
+   "titre": "Arnaud Lagardère, la chute de l’héritier d’un empire français",
+   "editeur": "La Gazette France (AFP)",
+   "url": "https://www.lagazettefrance.fr/article/arnaud-lagardere-la-chute-de-l-heritier-d-un-empire-francais",
+   "date": "2024-04-30",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  }
+ ]
+}

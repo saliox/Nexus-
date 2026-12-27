@@ -1,0 +1,157 @@
+{
+ "verifie_le": "2026-12-27",
+ "relu": false,
+ "accord_editeur": "2026-12-27",
+ "formations": [
+  "UMP et Les Républicains"
+ ],
+ "titre": "Tarbes : le maire Gérard Trémège condamné en première instance pour favoritisme",
+ "domaine": "Marchés et aides publics",
+ "date": "2025-12-08",
+ "accroche": "Il a perdu son mandat une semaine plus tard. Il nie toute intention.",
+ "procedure": "Condamnation en première instance, suite inconnue",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "Le 8 décembre 2025, le tribunal de Pau condamne le maire LR de Tarbes pour favoritisme et prise illégale d’intérêts.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "L’inéligibilité s’appliquait tout de suite. Le préfet l’a démis de ses fonctions le 15 décembre.",
+   "s": [
+    2,
+    3
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "La peine : deux ans de prison avec sursis, 75 000 euros d’amende et deux ans d’inéligibilité.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Entre 2009 et 2015, des marchés ont été attribués à des dossiers incomplets, souvent à des prix supérieurs au marché. Des biens de la ville ont été vendus moins cher à des proches.",
+   "s": [
+    1,
+    2,
+    4
+   ]
+  },
+  {
+   "t": "Neuf autres personnes étaient jugées : d’anciens cadres de la ville, un architecte et des entrepreneurs.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2012",
+   "t": "L’enquête démarre après un signalement de citoyens.",
+   "s": [
+    4
+   ]
+  },
+  {
+   "d": "2015",
+   "t": "Mise en examen du maire.",
+   "s": [
+    4
+   ]
+  },
+  {
+   "d": "2025-11-17",
+   "t": "Ouverture du procès à Pau.",
+   "s": [
+    4
+   ]
+  },
+  {
+   "d": "2025-12-08",
+   "t": "Condamnation.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "d": "2025-12-15",
+   "t": "Le préfet met fin à son mandat.",
+   "s": [
+    3
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-gerard-tremege",
+   "nom": "Gérard Trémège",
+   "role": "Maire de Tarbes de 2001 à 2025, ancien député.",
+   "etape": "condamnation non définitive",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Gérard Trémège",
+   "t": "Il reconnaît des erreurs, jamais volontaires, et dit avoir voulu aider des entreprises locales.",
+   "s": [
+    1,
+    4
+   ]
+  }
+ ],
+ "limites": [
+  "Les articles lus ne disent pas s’il a fait appel.",
+  "Les autres personnes jugées ne sont pas nommées.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Condamné dans une affaire de marchés publics, le maire de Tarbes bientôt destitué",
+   "editeur": "La Gazette France (AFP)",
+   "url": "https://www.lagazettefrance.fr/article/condamne-dans-une-affaire-de-marches-publics-le-maire-de-tarbes-bientot-destitue",
+   "date": "2025-12-08",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 2,
+   "titre": "Le maire de Tarbes condamné à deux ans d’inéligibilité",
+   "editeur": "France 3 Régions",
+   "url": "https://france3-regions.franceinfo.fr/occitanie/hautes-pyrenees/tarbes/le-maire-de-tarbes-condamne-a-2-ans-de-prison-avec-sursis-75-000-euros-d-amende-et-2-ans-d-ineligibilite-3262625.html",
+   "date": "2025-12-08",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 3,
+   "titre": "Le maire de Tarbes démis de ses fonctions par le préfet",
+   "editeur": "France 3 Régions",
+   "url": "https://france3-regions.franceinfo.fr/occitanie/hautes-pyrenees/tarbes/condamne-par-la-justice-le-maire-de-tarbes-demis-de-ses-fonctions-par-le-prefet-3266867.html",
+   "date": "2025-12-15",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 4,
+   "titre": "Le maire LR de Tarbes, jugé pour favoritisme, plaide des « erreurs »",
+   "editeur": "La Gazette France (AFP)",
+   "url": "https://www.lagazettefrance.fr/article/le-maire-lr-de-tarbes-juge-pour-favoritisme-plaide-des-erreurs",
+   "date": "2025-11-17",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  }
+ ]
+}

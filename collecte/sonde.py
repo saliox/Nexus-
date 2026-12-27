@@ -83,17 +83,24 @@ def art(h, n=6500):
 
 
 @essai
-def liens():
+def wik():
     o = {}
-    for q, m in {'Proglio': 'proglio', 'Romanet Jouyet': 'caisse-des-depots|romanet|jouyet|bauer', 'Orpea Biot': 'biot|orpea', 'Alain Lambert Nonant': 'lambert|nonant', 'Gérard Trémège': 'tremege|tarbes', 'Olivier Bouygues': 'bouygues', 'Hugues Renson': 'renson', 'Bardella emploi fictif Anticor': 'bardella|anticor', 'Pierre-Edouard Stérin commission enquête': 'sterin', 'Fabrice Leggeri': 'leggeri', 'Letchimy': 'letchimy', 'Lecornu favoritisme': 'lecornu.*(favorit|enquet|expo)', 'Vinci Qatar': 'vinci', 'People Baby crèches': 'people-baby|creche'}.items():
-        L = {}
+    for p, m in {'Henri Proglio': 'consultant|favorit|financier|Tracfin', 'Jean-Pierre Jouyet': 'favorit|condamn|relax', 'Alain Bauer': 'favorit|condamn|relax', 'Augustin de Romanet': '2025|appel', 'Orpea': 'Biot|Grasse|proc[eè]s|initi', 'Biot': 'Orpea|tribunal|noyade', 'Nonant-le-Pin': 'Lambert|condamn|tribunal', 'Guy Dauphin Environnement': 'Lambert|condamn', 'Tarbes': 'maire|Tr[ée]m[èe]ge', 'Pierre-Édouard Stérin': 'proc[eè]s|tribunal|commission', 'Aurore Bergé': 'non-lieu|faux t', 'Dominique Boutonnat': 'relax', 'Jean-Hugues Ratenon': 'appel', 'Sébastien Lecornu': 'favorit|classé|livre|jetons', 'Philippe Tabarot': 'enqu[êe]te|classé|Cannet', 'Andy Kerbrat': 'amende|d[ée]ontolog|frais'}.items():
         try:
-            t = texte(telecharger('https://www.lagazettefrance.fr/recherche?q=' + Q(q), essais=1, delai=40))
-            for b in re.split(r'(?=<a\b[^>]*href="[^"]*/article/)', t)[1:]:
-                u = re.search(r'/article/([^"?]+)', b).group(1); d = re.search(r'\d\d/\d\d/20\d\d', b[:2500])
-                if re.search(m, u) and L.get(u, '?') == '?': L[u] = d.group(0) if d else '?'
-        except Exception as e: L[repr(e)[:50]] = 1
-        o[q] = L; time.sleep(9)
+            t = j('https://fr.wikipedia.org/w/api.php?action=parse&prop=wikitext&redirects=1&format=json&page=' + Q(p))['parse']['wikitext']['*']; L = [x for x in re.split(r'\n+|(?<=</ref>)\s+', t) if re.search(m, x) and len(x) > 90 and 'Catégorie' not in x]; o[p] = [x[:900] for x in L[-9:]]
+        except Exception as e: o[p] = repr(e)[:60]
+        time.sleep(.6)
+    return o
+
+
+@essai
+def rech():
+    o = {}
+    for u, m in {'https://www.air-journal.fr/?s=Romanet+favoritisme': 'romanet', 'https://www.europe1.fr/recherche?q=Romanet+Jouyet': 'romanet|jouyet|caisse', 'https://www.europe1.fr/recherche?q=Proglio': 'proglio', 'https://www.boursorama.com/recherche/?query=Proglio': 'proglio', 'https://www.ladepeche.fr/recherche/?q=Tr%C3%A9m%C3%A8ge+appel': 'tremege|tarbes', 'https://www.publicsenat.fr/recherche?q=Alain+Lambert': 'lambert', 'https://actu.fr/?s=Alain+Lambert+Nonant': 'lambert|nonant', 'https://www.actu-environnement.com/recherche/?q=Nonant-le-Pin': 'nonant|lambert', 'https://www.usinenouvelle.com/recherche?s=Proglio': 'proglio', 'https://www.nicematin.com/recherche?q=Orpea+Biot': 'orpea|biot', 'https://www.lagazettedescommunes.com/?s=Tr%C3%A9m%C3%A8ge': 'tremege|tarbes'}.items():
+        try:
+            if not permis(u): o[u] = 'robots'; continue
+            t = texte(telecharger(u, essais=1, delai=30)); o[u] = sorted({x for x in re.findall(r'href="([^"]+)"', t) if re.search(m, x, re.I)})[:14] or len(t)
+        except Exception as e: o[u] = repr(e)[:70]
     return o
 
 
@@ -108,4 +115,4 @@ def lancer(g):
 with ThreadPoolExecutor(7) as x: list(x.map(lancer, P))
 open('sonde.json', 'w').write('{}'); print(json.dumps(S, ensure_ascii=False, indent=1, default=str))
 #
-# envoi 137 1798397539
+# envoi 138 1798397755

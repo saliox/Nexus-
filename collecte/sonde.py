@@ -83,12 +83,18 @@ def art(h, n=6500):
 
 
 @essai
-def macron():
+def csa():
+    import subprocess, tempfile
     o = {}
-    for u, n in (('https://lvsl.fr/medias-ont-fabrique-candidat-macron/', 9000), ('https://presseetcampagneelectorale.github.io/', 14000), ('https://www.acrimed.org/Retour-sur-le-traitement-mediatique-de-l-election', 9000), ('https://www.monde-diplomatique.fr/2017/05/BENILDE/57494', 15500)):
-        o[u] = art(u, n)
-    try: t = texte(telecharger('https://presseetcampagneelectorale.github.io/', essais=1, delai=40)); o['brut'] = propre(html.unescape(re.sub('<[^>]+>', ' ', re.sub(r'(?s)<(script|style).*?</\\1>', ' ', t))))[:12000]
-    except Exception as e: o['brut'] = repr(e)[:80]
+    u = 'https://banquedesterritoires.fr/sites/default/files/ra/Le%20rapport%20du%20CSA%20sur%20les%20%C3%A9lections%20de%202017%20(14%20Mo)..pdf'
+    try:
+        b = telecharger(u, essais=1, delai=120); f = tempfile.mktemp('.pdf'); open(f, 'wb').write(b)
+        t = subprocess.run(['pdftotext', '-layout', '-f', '1', '-l', '45', f, '-'], capture_output=True, text=True).stdout
+        o['n'] = len(t); o['t'] = re.sub(' {3,}', '   ', re.sub('\\n{2,}', '\\n', t))[:90000]
+    except Exception as e: o['t'] = repr(e)[:200]
+    for v, n in (('https://www.publicsenat.fr/actualites/politique/temps-de-parole-le-csa-pointe-un-desequilibre-en-faveur-de-francois-fillon-56826', 4000), ('https://presseetcampagneelectorale.github.io/about.html', 3000), ('https://presseetcampagneelectorale.github.io/apropos.html', 3000)): o[v] = art(v, n)
+    try: o['liens'] = re.findall('href="([^"]+)"', texte(telecharger('https://presseetcampagneelectorale.github.io/', essais=1, delai=40)))[:60]
+    except Exception as e: o['liens'] = repr(e)[:80]
     return o
 
 
@@ -103,4 +109,4 @@ def lancer(g):
 with ThreadPoolExecutor(7) as x: list(x.map(lancer, P))
 open('sonde.json', 'w').write('{}'); print(json.dumps(S, ensure_ascii=False, indent=1, default=str))
 #
-# envoi 125 1798364272
+# envoi 126 1798364382

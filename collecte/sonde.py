@@ -84,17 +84,18 @@ def art(h, n=6500):
 
 @essai
 def csa():
-    import subprocess, tempfile
-    o = {}
-    u = 'https://banquedesterritoires.fr/sites/default/files/ra/Le%20rapport%20du%20CSA%20sur%20les%20%C3%A9lections%20de%202017%20(14%20Mo)..pdf'
-    try:
-        b = telecharger(u, essais=1, delai=120); f = tempfile.mktemp('.pdf'); open(f, 'wb').write(b)
-        t = subprocess.run(['pdftotext', '-layout', '-f', '1', '-l', '45', f, '-'], capture_output=True, text=True).stdout
-        o['n'] = len(t); o['t'] = re.sub(' {3,}', '   ', re.sub('\\n{2,}', '\\n', t))[:90000]
-    except Exception as e: o['t'] = repr(e)[:200]
-    for v, n in (('https://www.publicsenat.fr/actualites/politique/temps-de-parole-le-csa-pointe-un-desequilibre-en-faveur-de-francois-fillon-56826', 4000), ('https://presseetcampagneelectorale.github.io/about.html', 3000), ('https://presseetcampagneelectorale.github.io/apropos.html', 3000)): o[v] = art(v, n)
-    try: o['liens'] = re.findall('href="([^"]+)"', texte(telecharger('https://presseetcampagneelectorale.github.io/', essais=1, delai=40)))[:60]
-    except Exception as e: o['liens'] = repr(e)[:80]
+    import subprocess, tempfile, urllib.request, shutil
+    o = {'pdftotext': shutil.which('pdftotext')}
+    B = 'banquedesterritoires.fr/sites/default/files/ra/'
+    for u in ('https://' + B + 'Le%20rapport%20du%20CSA%20sur%20les%20%C3%A9lections%20de%202017%20(14%20Mo)..pdf', 'https://www.' + B + 'Le%20rapport%20du%20CSA%20sur%20les%20%C3%A9lections%20de%202017%20(14%20Mo)..pdf', 'https://www.' + B + 'Le%20rapport%20du%20CSA%20sur%20les%20e%CC%81lections%20de%202017%20(14%20Mo)..pdf', 'https://' + B + 'Le%20rapport%20du%20CSA%20sur%20les%20e%CC%81lections%20de%202017%20(14%20Mo)..pdf', 'https://www.arcom.fr/nos-ressources/etudes-et-donnees/mediatheque/rapport-sur-les-campagnes-electorales-election-presidentielle-23-avril-7-mai-2017-elections-legislatives-11-18-juin-2017', 'https://www.vie-publique.fr/rapport/37158-rapport-sur-les-campagnes-electorales-2017'):
+        try:
+            if not permis(u): o[u] = 'robots'; continue
+            b = telecharger(u, essais=1, delai=180); o[u] = [len(b), b[:8].decode('latin1')]
+            if b'%PDF' in b[:20]:
+                f = tempfile.mktemp('.pdf'); open(f, 'wb').write(b)
+                t = subprocess.run(['pdftotext', '-layout', '-l', '45', f, '-'], capture_output=True, text=True).stdout
+                o['n'] = len(t); o['t'] = re.sub(' {3,}', '   ', t)[:90000]; break
+        except Exception as e: o[u] = repr(e)[:150]
     return o
 
 
@@ -109,4 +110,4 @@ def lancer(g):
 with ThreadPoolExecutor(7) as x: list(x.map(lancer, P))
 open('sonde.json', 'w').write('{}'); print(json.dumps(S, ensure_ascii=False, indent=1, default=str))
 #
-# envoi 126 1798364382
+# envoi 127 1798364486

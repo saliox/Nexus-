@@ -82,63 +82,57 @@ def art(h, n=6500):
 
 
 
-def notice_pdf(u):
-    import tempfile, subprocess
-    from pathlib import Path
-    with tempfile.TemporaryDirectory() as d:
-        p = Path(d) / 'n.pdf'; p.write_bytes(telecharger(u, essais=2, delai=90))
-        return subprocess.run(['pdftotext', '-layout', '-enc', 'UTF-8', str(p), '-'], capture_output=True, timeout=60).stdout.decode('utf-8', 'replace')
+import zipfile, io, csv, tempfile, subprocess
+from pathlib import Path
 
 
 @essai
 def notices():
-    o = {}; B = 'https://www.commission-des-sondages.fr'
-    t = texte(telecharger(B + '/notices/', delai=60))
-    L = [(i, propre(html.unescape(re.sub('<[^>]+>', ' ', x)))) for i, x in re.findall(r'<a href="/medias/fichiers/add/(\d+)"[^>]*>(.*?)</a>', t, re.S)]
-    o['ifop'] = [x for x in L if re.search('ifop', x[1], re.I)][:60]
-    for n in ('2431', '2450', '2454', '2467', '2416', '2376'):
-        x = next((x for x in L if x[1].startswith(n)), None)
-        if not x: o[n] = 'absente'; continue
-        try: s = re.sub(r'[ \t]+', ' ', notice_pdf(f'{B}/medias/fichiers/add/{x[0]}')); o[n] = [x, len(s), re.sub(r'\n\s*\n+', '\n', s)[:14000]]
-        except Exception as e: o[n] = [x, repr(e)[:120]]
+    o = {}
+    for n in ('2431', '2454', '2467', '2416'):
+        try:
+            with tempfile.TemporaryDirectory() as d:
+                p = Path(d) / 'n.pdf'; p.write_bytes(telecharger('https://www.commission-des-sondages.fr/medias/fichiers/add/' + n, essais=2, delai=90))
+                s = subprocess.run(['pdftotext', '-layout', '-enc', 'UTF-8', str(p), '-'], capture_output=True, timeout=60).stdout.decode('utf-8', 'replace')
+            o[n] = [len(s), re.sub(r'\n\s*\n+', '\n', re.sub(r'[ \t]+', ' ', s))[:22000]]
+        except Exception as e: o[n] = repr(e)[:120]
+    return o
+
+
+@essai
+def pauvrete():
+    o = {}
+    PAGES = {2021: '7756855?sommaire=7756859', 2020: '6692220', 2019: '6036902', 2018: '5009236', 2017: '4507225', 2016: '4190006', 2015: '3560118', 2014: '3126432', 2013: '2388572', 2012: '1895078'}
+    for u in ('https://www.insee.fr/fr/statistiques/fichier/8984748/Note_accompagnement_Filosofi_2023.pdf',):
+        o['note'] = art(u, 16000)
+    vus = {}
+    for a, p in PAGES.items():
+        try: t = texte(telecharger('https://www.insee.fr/fr/statistiques/' + p, essais=1, delai=60))
+        except Exception as e: o[f'page{a}'] = repr(e)[:90]; continue
+        L = [h for h in dict.fromkeys(re.findall(r'href="([^"]+\.(?:zip|xls|xlsx))"', t))]; o[f'page{a}'] = [(re.search(r'<title>(.*?)</title>', t, re.S) or ['', '?'])[1].strip()[:140], L[:10]]
+    for h in ('/fr/statistiques/tableaux/8986545/COM/06029/dossier_complet_filosofi.csv',):
+        try: o['cannes2023'] = texte(telecharger('https://www.insee.fr' + h))[:3000]
+        except Exception as e: o['cannes2023'] = repr(e)[:90]
     return o
 
 
 @essai
 def presse():
-    U = ['https://www.franceinfo.fr/elections/un-premier-sondage-donne-david-lisnard-au-second-tour-de-l-election-presidentielle-s-il-est-le-candidat-unique-de-la-droite-et-du-centre_8310714.html',
-         'https://www.sudradio.fr/linvite-politique/gouvernement-la-pire-des-erreurs-serait-de-faire-du-en-meme-temps-affirme-david-lisnard',
-         'https://www.lejdd.fr/politique/presidentielle-lancien-ministre-macroniste-guillaume-kasbarian-rallie-david-lisnard-190623',
-         'https://actu.orange.fr/politique/presidentielle-2027-deux-deputes-macronistes-rallient-david-lisnard-un-camouflet-pour-gabriel-attal-l-express-via-6medias-CNT000002ue76D.html',
-         'https://www.economiematin.fr/david-lisnard-bruno-le-maire-salue-candidature-presidentielle',
-         'https://bonpote.com/instituts-de-sondage-opinion-manipulation/',
-         'https://fr.news.yahoo.com/attaqu%C3%A9-rn-centre-lisnard-ne-200646549.html',
-         'https://actu.orange.fr/france/cannes-vitrine-de-la-quot-rigueur-benefique-quot-de-david-lisnard-CNT000002u1OsJ.html',
-         'https://www.sudradio.fr/societe/cannes-vitrine-de-la-rigueur-benefique-de-david-lisnard',
-         'https://www.unenouvelleenergie.fr/questions/que-reproche-t-on-a-david-lisnard/',
-         'https://entrevue.fr/entrevue/bfmtv-cnews-lci-franceinfo-qui-beneficie-du-plus-de-temps-de-parole/',
-         'https://www.acrimed.org/Voter-Melenchon-c-est-elire-Le-Pen-les-medias-en',
-         'https://www.middleeasteye.net/news/leading-french-presidential-candidate-criticised-over-israel-ties']
-    return tenter({u: (lambda u=u: art(u, 9000)) for u in U})
-
-
-@essai
-def temps():
-    o = {}
-    for u in ('https://tempsdeparole.org/', 'https://tempsdeparole.org/methode/', 'https://tempsdeparole.org/personnalites/', 'https://www.arcom.fr/se-documenter/espace-juridique/textes-juridiques/recommandation-election-presidentielle-2027', 'https://www.arcom.fr/nos-missions/garantir-le-pluralisme-et-la-cohesion-sociale/pluralisme-et-elections', 'https://www.arcom.fr/recherche?search_api_fulltext=pr%C3%A9sidentielle+2027'):
-        try: t = texte(telecharger(u, essais=1, delai=40)); o[u] = [propre(html.unescape(re.sub('<[^>]+>', ' ', re.sub(r'(?s)<(script|style).*?</\\1>', ' ', t))))[:5000], [h for h in dict.fromkeys(re.findall(r'href="([^"]+)"', t)) if re.search('2027|presidentielle|lisnard|bfm|methode|api|json|csv', h, re.I)][:40]]
-        except Exception as e: o[u] = repr(e)[:100]
-    return o
-
-
-@essai
-def filosofi():
-    o = {}
-    K = {d['identifier']: d for d in json.loads(telecharger('https://api.insee.fr/melodi/catalog/all', delai=90))}
-    o['melodi'] = {k: [d.get('title', [{}])[0].get('content'), [p.get('accessURL') for p in d.get('product', [])][:3], d.get('temporal')] for k, d in K.items() if 'FILO' in k.upper() or 'pauvret' in json.dumps(d, ensure_ascii=False).lower()}
-    for u in ('https://www.insee.fr/fr/statistiques/8986545?geo=COM-06029', 'https://www.insee.fr/fr/statistiques/8986545', 'https://www.insee.fr/fr/statistiques/7756855?sommaire=7756859', 'https://www.insee.fr/fr/statistiques/6692212', 'https://www.insee.fr/fr/statistiques/6036907', 'https://www.insee.fr/fr/statistiques/5009236', 'https://www.insee.fr/fr/statistiques/4507225', 'https://www.insee.fr/fr/statistiques/4190006', 'https://www.insee.fr/fr/statistiques/3560121', 'https://www.insee.fr/fr/statistiques/3126151', 'https://www.insee.fr/fr/statistiques/2388572', 'https://www.insee.fr/fr/statistiques/1895078', 'https://www.insee.fr/fr/statistiques/2011101?geo=COM-06029'):
-        try: t = texte(telecharger(u, essais=1, delai=60)); x = propre(html.unescape(re.sub('<[^>]+>', ' ', re.sub(r'(?s)<(script|style).*?</\\1>', ' ', t)))); i = x.find('pauvret'); o[u] = [(re.search(r'<title>(.*?)</title>', t, re.S) or ['', '?'])[1].strip()[:160], [h for h in dict.fromkeys(re.findall(r'href="([^"]+)"', t)) if re.search(r'\.(zip|xls|xlsx|csv)$|filosofi', h, re.I)][:12], x[max(0, i - 200):i + 1500]]
-        except Exception as e: o[u] = repr(e)[:100]
+    U = ['https://www.monde-diplomatique.fr/2017/05/BENILDE/57494',
+         'https://www.humanite.fr/recherche?q=lisnard+elnet',
+         'https://www.blast-info.fr/articles/2026/deadmocratie-3-comment-larcom-restreint-la-democratie-au-nom-du-pluralisme-HqOhf_baRUKMKDeIfloT6w',
+         'https://tempsdeparole.org/methode/', 'https://tempsdeparole.org/politiques/', 'https://tempsdeparole.org/politiques/david-lisnard/', 'https://tempsdeparole.org/personnes/david-lisnard/', 'https://tempsdeparole.org/chaines/bfmtv/',
+         'https://www.lejdd.fr/politique/sondage-lisnard-qualifie-au-second-tour-face-a-le-pen-si-ses-rivaux-se-retirent-190227',
+         'https://www.cnews.fr/france/2026-12-01/presidentielle-2027-david-lisnard-qualifie-au-second-tour-en-cas-de-candidature',
+         'https://www.franceinfo.fr/elections/chaque-jour-qui-passe-rend-la-primaire-de-la-droite-et-du-centre-moins-probable-estime-david-lisnard_8327472.html']
+    o = tenter({u: (lambda u=u: art(u, 9000)) for u in U})
+    for q in ('Lisnard ELNET', 'Lisnard Barnier gouvernement 2024 prêt', 'Lisnard ralliement Kasbarian', 'Lisnard Metzdorf Portier soutien', 'Lisnard vrai ou faux', 'sondage Lisnard second tour vrai ou faux'):
+        time.sleep(1)
+        try: t = texte(telecharger('https://www.franceinfo.fr/recherche/?request=%s' % Q(q), delai=40)); o['fi:' + q] = [[h, propre(html.unescape(re.sub('<[^>]+>', ' ', x)))[:160]] for h, x in re.findall(r'(?s)<a[^>]+href="([^"#]+_\d+\.html)"[^>]*>(.*?)</a>', t)][:16]
+        except Exception as e: o['fi:' + q] = repr(e)[:80]
+    for u in ('https://www.bfmtv.com/recherche/?q=lisnard+elnet', 'https://www.bfmtv.com/rss/tech/', 'https://www.bfmtv.com/tech/actualites/reseaux-sociaux/', 'https://tempsdeparole.org/sitemap.xml', 'https://tempsdeparole.org/sitemap-index.xml'):
+        try: t = texte(telecharger(u, essais=1, delai=40)); o['l:' + u] = [h for h in dict.fromkeys(re.findall(r'(?:href="|<loc>|<link>)([^"<]+)', t)) if re.search('lisnard|elnet|ingerence', h, re.I)][:30]
+        except Exception as e: o['l:' + u] = repr(e)[:80]
     return o
 
 
@@ -153,4 +147,4 @@ def lancer(g):
 with ThreadPoolExecutor(7) as x: list(x.map(lancer, P))
 open('sonde.json', 'w').write('{}'); print(json.dumps(S, ensure_ascii=False, indent=1, default=str))
 #
-# envoi 120 1798362758
+# envoi 121 1798363098

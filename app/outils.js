@@ -17,7 +17,8 @@ export const formeG = (t, x, y, e = 1) => { const k = TYPES[t]?.[0] || 'or'; ret
 export const ligne = (id, type, nom, s, d = '', url) => `<li><a class="ligne" href="${url || '#/fiche/' + encodeURIComponent(id)}">${forme(type)}<span><b>${esc(nom)}</b>${s ? `<span class="s">${esc(s)}</span>` : ''}</span><span class="d">${esc(d)}</span></a></li>`;
 // étape de procédure : symbole sans couleur, toujours doublé d'un libellé
 export const symbole = e => {
-  const n = /^(relaxe( définitive)?|acquittement|non-lieu|classement sans suite|prescription)$|annulée/i.test(e) ? 'barre' : /^(mise en examen|enquête|information judiciaire)/i.test(e) ? 'vide' : /non définitive|contestée|en cours|recours possible/.test(e) ? 'demi' : /définitive|convention|terminée|homologué/.test(e) ? 'plein' : /en appel/.test(e) ? 'demi' : /relaxe|non-lieu|annulée|classement|prescription/.test(e) ? 'barre' : 'vide';
+  const n = /^(relaxes?|acquittements?|non-lieux?|classement|prescription)(?=$|[ ,;])(?!.*condamn)|annulée/i.test(e) ? 'barre' : /^(mises? en examen|(deux )?enquêtes?|informations? judiciaires?|instruction|plainte|renvoi)(?=$|[ ,;])/i.test(e) ? 'vide'
+    : /retiré son appel|^sanction définitive|, sans (appel|recours)|reconnaissance de culpabilité|^peine acceptée/i.test(e) ? 'plein' : /non définitive|contestée|en cours|recours possible|première instance|(appel|recours) annoncé/i.test(e) ? 'demi' : /définiti[fv]|convention|terminée|homologué|plaider-coupable|^accord |^règlement /i.test(e) ? 'plein' : /en appel|pourvoi/i.test(e) ? 'demi' : 'vide';
   return `<svg class="gl" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7" fill="${n === 'plein' ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"/>${n === 'demi' ? '<path d="M9 2a7 7 0 010 14z" fill="currentColor"/>' : n === 'barre' ? '<path d="M4 14L14 4" stroke="currentColor" stroke-width="2"/>' : ''}</svg>`;
 };
 // [titre vu depuis l'origine, titre vu depuis la cible, phrase]

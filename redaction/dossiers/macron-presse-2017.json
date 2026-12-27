@@ -1,0 +1,242 @@
+{
+ "verifie_le": "2026-12-27",
+ "relu": false,
+ "accord_editeur": "2026-12-27",
+ "titre": "Emmanuel Macron et la presse avant 2017 : ce que montrent les comptages",
+ "domaine": "Vie politique",
+ "date": "2017-05-01",
+ "accroche": "Des magazines lui ont consacré de nombreuses unes. Mais il n’était pas partout le plus cité pendant la campagne.",
+ "procedure": "Aucune procédure connue",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "Avant son élection en mai 2017, Emmanuel Macron a été très présent dans la presse. Plusieurs magazines, dont certains appartiennent à des milliardaires, lui ont consacré des unes répétées.",
+   "s": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "t": "Dire que toute la presse le mettait en avant va plus loin que les documents lus. Début 2017, François Fillon est le candidat le plus cité par six grands titres, et celui que le CSA juge trop présent à l’antenne.",
+   "s": [
+    4,
+    5
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Le Monde diplomatique relève des couvertures de L’Express, L’Obs, Le Point, Challenges et Paris Match entre 2014 et 2017.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Le site Le Vent se lève compte plus de 8 000 articles qui le citent dans Libération, L’Obs, Le Monde et L’Express, de janvier 2015 à janvier 2017. Jean-Luc Mélenchon, Arnaud Montebourg et Benoît Hamon en totalisent 7 400 à eux trois.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "t": "Le 21 février 2017, Marianne calcule que BFM TV a diffusé 426 minutes de ses meetings en quatre mois. Ses quatre principaux adversaires en ont eu 440 ensemble.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Pierre Bergé, l’un des propriétaires du Monde et de L’Obs, annonce publiquement son soutien en janvier 2017.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "À Challenges, la société des journalistes demande plus de retenue au magazine le 16 mars 2017.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Une étude publiée sur un site lié à l’école de statistique Ensae porte sur six journaux depuis début 2017. François Fillon arrive largement en tête, au moment de l’affaire qui le vise. Emmanuel Macron est deuxième, et sa présence augmente en mars dans plusieurs titres.",
+   "s": [
+    4
+   ]
+  },
+  {
+   "t": "Le 8 mars 2017, le CSA, alors gendarme de l’audiovisuel, demande aux chaînes de rééquilibrer. Le candidat visé est François Fillon, pas Emmanuel Macron.",
+   "s": [
+    5
+   ]
+  },
+  {
+   "t": "Tous les propriétaires de presse ne penchaient pas du même côté : Le Monde diplomatique présente Le Figaro comme favorable à François Fillon.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2014-09",
+   "t": "L’Express titre « La bombe Macron ».",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2016-03",
+   "t": "L’Express et L’Obs l’affichent en couverture, avant la création de son mouvement.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2016-04",
+   "t": "Paris Match met le couple Macron en une.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2017-03-08",
+   "t": "Le CSA juge François Fillon trop présent à l’antenne.",
+   "s": [
+    5
+   ]
+  },
+  {
+   "d": "2017-03-10",
+   "t": "Le Monde répond aux lecteurs qui l’accusent de favoriser Emmanuel Macron.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2017-05",
+   "t": "Le Monde diplomatique publie son enquête.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA702992",
+   "nom": "Emmanuel Macron",
+   "role": "Candidat dont la présence dans la presse est étudiée.",
+   "etape": "aucune procédure",
+   "type": "personne"
+  },
+  {
+   "id": "media-l-express",
+   "nom": "L’Express",
+   "role": "Magazine cité pour ses unes.",
+   "etape": "aucune procédure",
+   "type": "organisation"
+  },
+  {
+   "id": "media-l-obs",
+   "nom": "L’Obs",
+   "role": "Magazine cité pour ses unes.",
+   "etape": "aucune procédure",
+   "type": "organisation"
+  },
+  {
+   "id": "media-challenges",
+   "nom": "Challenges",
+   "role": "Magazine cité pour ses unes.",
+   "etape": "aucune procédure",
+   "type": "organisation"
+  },
+  {
+   "id": "media-le-monde",
+   "nom": "Le Monde",
+   "role": "Journal cité dans les comptages.",
+   "etape": "aucune procédure",
+   "type": "organisation"
+  },
+  {
+   "id": "media-bfm-tv",
+   "nom": "BFM TV",
+   "role": "Chaîne citée pour la diffusion des meetings.",
+   "etape": "aucune procédure",
+   "type": "organisation"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Le Monde",
+   "t": "Son médiateur répond que le journal ne roule pas pour Emmanuel Macron et que ses chroniqueurs sont libres de leur avis.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "de": "Challenges",
+   "t": "Son éditorialiste Maurice Szafran écrit qu’Emmanuel Macron n’est pas le candidat des médias.",
+   "s": [
+    3
+   ]
+  }
+ ],
+ "limites": [
+  "Compter des articles ne dit pas s’ils sont favorables : un article critique compte comme un article élogieux.",
+  "Le Monde diplomatique, Le Vent se lève et Acrimed critiquent ouvertement les grands médias. Leurs chiffres n’ont pas été refaits par Nexus.",
+  "Aucun document lu ne mesure l’effet de cette présence sur le vote.",
+  "Nexus n’a pas pu ouvrir le rapport complet du CSA sur la campagne de 2017.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Le candidat des médias",
+   "editeur": "Le Monde diplomatique",
+   "url": "https://www.monde-diplomatique.fr/2017/05/BENILDE/57494",
+   "date": "2017-05-01",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 2,
+   "titre": "Comment les médias ont fabriqué le candidat Macron",
+   "editeur": "Le Vent se lève",
+   "url": "https://lvsl.fr/medias-ont-fabrique-candidat-macron/",
+   "date": "2017-02-02",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 3,
+   "titre": "Retour sur le traitement médiatique de l’élection présidentielle de 2017",
+   "editeur": "Acrimed",
+   "url": "https://www.acrimed.org/Retour-sur-le-traitement-mediatique-de-l-election",
+   "date": "2017-09-11",
+   "primaire": false,
+   "lecture": "lu en partie",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 4,
+   "titre": "Couverture médiatique de la campagne électorale présidentielle 2017",
+   "editeur": "Étude en ligne, site lié à l’Ensae",
+   "url": "https://presseetcampagneelectorale.github.io/",
+   "date": null,
+   "primaire": false,
+   "lecture": "lu en partie",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 5,
+   "titre": "Temps de parole : le CSA pointe un déséquilibre en faveur de François Fillon",
+   "editeur": "Public Sénat",
+   "url": "https://www.publicsenat.fr/actualites/politique/temps-de-parole-le-csa-pointe-un-desequilibre-en-faveur-de-francois-fillon-56826",
+   "date": "2017-03-08",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  }
+ ]
+}

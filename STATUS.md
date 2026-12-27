@@ -19,7 +19,7 @@
 - Autorités : concurrence avec les recours, AMF, CNIL, conventions judiciaires. Comptes de campagne par élu.
 - Sondages : tous les commanditaires nommés dans la notice, chaque hypothèse et chaque duel, personnes sans réponse, noms ajoutés ou retirés entre deux vagues, mises au point officielles. Lecture automatique, version 3 : les notices d'avant 2026 sont relues par paquets de 400 par jour.
 - Pauvreté par commune avant le changement de méthode de l'Insee : `pauvrete.py`, série close (2014, 2017, 2021).
-- 251 dossiers rédigés, dont tous les ministres jugés par la Cour de justice de la République (`collection: cjr`). Les affaires sont en haut de la fiche de chaque personne, parti ou entreprise, avec l'étape exacte et la réponse.
+- 252 dossiers rédigés, dont tous les ministres jugés par la Cour de justice de la République (`collection: cjr`). Les affaires sont en haut de la fiche de chaque personne, parti ou entreprise, avec l'étape exacte et la réponse.
 - Contenu des déclarations d'intérêts (892 élus et ministres reconnus), actions déclarées dans 36 grandes sociétés.
 - Élus locaux : 34 845 maires, 4 049 conseillers départementaux, 1 749 conseillers régionaux, 1 224 responsables d'intercommunalité.
 - Réserve parlementaire de 2013 à 2017, bénéficiaire par bénéficiaire. Questions des députés depuis 2022 (43 455) et textes identiques. Présence en commission depuis 2022.

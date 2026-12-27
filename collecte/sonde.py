@@ -86,20 +86,17 @@ def cherche(q, c):
     time.sleep(.8)
     try: t = texte(telecharger('https://www.franceinfo.fr/recherche/?request=%s' % Q(q), delai=40))
     except Exception as e: return repr(e)[:80]
-    return [h for h in dict.fromkeys(x for x in re.findall(r'href="([^"#]+)"', t) if re.search(c, x) and 'recherche' not in x and '.html' in x)][:9]
+    return [h if h.startswith('http') else 'https://www.franceinfo.fr' + h for h in dict.fromkeys(x for x in re.findall(r'href="([^"#]+)"', t) if re.search(c, x) and 'recherche' not in x and '.html' in x)][:8]
 
 
 @essai
-def src():
-    U = ['https://www.franceinfo.fr/faits-divers/justice-proces/caisse-des-depots-les-hauts-fonctionnaires-jean-pierre-jouyet-et-augustin-de-romanet-condamnes-pour-des-contrats-de-complaisance-avec-le-criminologue-alain-bauer_7111860.html', 'https://france3-regions.franceinfo.fr/occitanie/hautes-pyrenees/tarbes/le-maire-de-tarbes-condamne-a-2-ans-de-prison-avec-sursis-75-000-euros-d-amende-et-2-ans-d-ineligibilite-3262625.html', 'https://france3-regions.franceinfo.fr/occitanie/hautes-pyrenees/tarbes/condamne-par-la-justice-le-maire-de-tarbes-demis-de-ses-fonctions-par-le-prefet-3266867.html', 'https://france3-regions.franceinfo.fr/normandie/eure/justice-sebastien-lecornu-a-t-il-favorise-un-ancien-journaliste-de-tf1-lors-de-la-commande-d-une-exposition-photo-dans-l-eure-3168216.html', 'https://www.franceinfo.fr/sports/foot/nasser-al-khelaifi/affaire-lagardere-le-president-du-psg-nasser-al-khelaifi-mis-en-examen-pour-complicite-d-abus-de-pouvoir_7072548.html', 'https://france3-regions.franceinfo.fr/centre-val-de-loire/loiret/orleans/charnier-d-oiseaux-proteges-liste-d-especes-a-eliminer-systeme-de-primes-l-accablante-enquete-sur-le-domaine-d-olivier-bouygues-en-sologne-3185991.html', 'https://www.franceinfo.fr/faits-divers/info-franceinfo-elle-etait-en-train-de-secouer-mon-fils-en-pleurs-le-groupe-people-baby-a-nouveau-face-a-des-soupcons-de-maltraitance-dans-une-de-ses-creches_5250568.html', 'https://france3-regions.francetvinfo.fr/provence-alpes-cote-d-azur/alpes-maritimes/je-ne-vois-pas-ce-qu-on-pourrait-me-reprocher-en-2022-philippe-tabarot-s-expliquait-deja-sur-ces-accusations-de-detournement-de-fonds-publics-3090352.html']
-    with ThreadPoolExecutor(4) as x: return dict(zip(U, x.map(lambda u: art(u, 4600), U)))
-
-
-@essai
-def fi():
-    o = {}
-    for q, c in (('ancien ministre trafic influence décharge Orne', 'lambert|nonant|orne|decharge'), ('EDF ancien PDG favoritisme relaxe', 'proglio|edf'), ('EDF consultants favoritisme condamné', 'proglio|edf'), ('Ehpad inondations Biot condamnés', 'biot|ehpad'), ('inondations Biot maison de retraite procès', 'biot|ehpad|orpea'), ('PSG barbouzeries député mis en examen', 'renson|psg'), ('milliardaire Stérin commission enquête jugé', 'sterin'), ('Andy Kerbrat', 'kerbrat'), ('IHU Marseille information judiciaire', 'ihu|raoult'), ('Orpea ex-dirigeants jugés', 'orpea'), ('sous-marins Malaisie Thales procès', 'malaisie|sous-marins'), ('Kering accord fisc', 'kering'), ('maire condamné favoritisme 2026', 'maire'), ('sénateur mis en examen 2026', 'senat'), ('Parti socialiste maire condamné détournement 2026', 'socialiste|ps-|maire'), ('écologiste élu condamné 2026', 'ecolo|eelv')):
-        o[q] = cherche(q, c)
+def tout():
+    o = {}; U = []
+    for q, c, k in (('AZF Cour de cassation 2019', 'azf', 3), ('AZF condamnation définitive', 'azf', 2), ('Wildenstein Cour de cassation', 'wildenstein', 3), ('Affaire Elf procès condamnés', 'elf', 2), ('frégates de Taïwan Thales amende', 'fregates|taiwan', 3), ('essais nucléaires Polynésie loi indemnisation adoptée', 'nucleaire', 3), ('Androcur État condamné tribunal administratif', 'androcur|meningiome|progesta', 3), ('écoutes de l Elysée condamnés', 'ecoutes', 2), ('Rainbow Warrior', 'rainbow', 2), ('Orpea information judiciaire maltraitance', 'orpea', 2), ('Vinci Qatar mise en examen', 'vinci', 3), ('Lafarge', 'xxxx', 0), ('Serge Letchimy condamné concussion', 'letchimy', 2), ('Boutonnat relaxé', 'boutonnat', 2), ('Aurore Bergé non-lieu crèches', 'berge', 2), ('Fabrice Leggeri', 'leggeri', 2)):
+        L = cherche(q, c); o[q] = L; U += L[:k] if isinstance(L, list) else []
+    U += ['https://www.franceinfo.fr/societe/justice/pierre-edouard-sterin-milliardaire-proche-de-l-extreme-droite-sera-juge-en-janvier-pour-son-refus-de-venir-devant-les-deputes_8280011.html', 'https://france3-regions.francetvinfo.fr/pays-de-la-loire/loire-atlantique/nantes/affaire-andy-kerbrat-ce-que-l-on-sait-de-la-plainte-pour-detournement-de-fonds-visant-le-depute-3062512.html', 'https://www.franceinfo.fr/sante/maladie/coronavirus/ihu-de-marseille-une-information-judiciaire-ouverte-apres-des-signalements-de-l-agence-nationale-de-securite-du-medicament_5345518.html']
+    U = list(dict.fromkeys(U))
+    with ThreadPoolExecutor(4) as x: o['src'] = dict(zip(U, x.map(lambda u: art(u, 3000), U)))
     return o
 
 
@@ -114,4 +111,4 @@ def lancer(g):
 with ThreadPoolExecutor(7) as x: list(x.map(lancer, P))
 open('sonde.json', 'w').write('{}'); print(json.dumps(S, ensure_ascii=False, indent=1, default=str))
 #
-# envoi 141 1798398155
+# envoi 142 1798398333

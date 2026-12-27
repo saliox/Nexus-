@@ -82,57 +82,57 @@ def art(h, n=6500):
 
 
 
-import zipfile, io, csv, tempfile, subprocess
+import zipfile, io, csv, tempfile, subprocess, zlib, base64
 from pathlib import Path
+Z = lambda s: base64.b64encode(zlib.compress(s.encode(), 9)).decode()
 
 
 @essai
-def notices():
+def brutes():
     o = {}
-    for n in ('2431', '2454', '2467', '2416'):
-        try:
-            with tempfile.TemporaryDirectory() as d:
-                p = Path(d) / 'n.pdf'; p.write_bytes(telecharger('https://www.commission-des-sondages.fr/medias/fichiers/add/' + n, essais=2, delai=90))
-                s = subprocess.run(['pdftotext', '-layout', '-enc', 'UTF-8', str(p), '-'], capture_output=True, timeout=60).stdout.decode('utf-8', 'replace')
-            o[n] = [len(s), re.sub(r'\n\s*\n+', '\n', re.sub(r'[ \t]+', ' ', s))[:22000]]
+    def un(n):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / 'n.pdf'; p.write_bytes(telecharger('https://www.commission-des-sondages.fr/medias/fichiers/add/' + n, essais=2, delai=90))
+            return subprocess.run(['pdftotext', '-enc', 'UTF-8', str(p), '-'], capture_output=True, timeout=60).stdout.decode('utf-8', 'replace')
+    for n in ('2431', '2454', '2467', '2416', '2459', '2470', '2471', '2472', '2462', '2452', '2464', '2457', '2430', '2432', '2376', '2409'):
+        try: s = un(n); o[n] = [len(s), Z(s[:45000])]
         except Exception as e: o[n] = repr(e)[:120]
     return o
 
 
 @essai
-def pauvrete():
+def filo():
     o = {}
-    PAGES = {2021: '7756855?sommaire=7756859', 2020: '6692220', 2019: '6036902', 2018: '5009236', 2017: '4507225', 2016: '4190006', 2015: '3560118', 2014: '3126432', 2013: '2388572', 2012: '1895078'}
-    for u in ('https://www.insee.fr/fr/statistiques/fichier/8984748/Note_accompagnement_Filosofi_2023.pdf',):
-        o['note'] = art(u, 16000)
-    vus = {}
-    for a, p in PAGES.items():
-        try: t = texte(telecharger('https://www.insee.fr/fr/statistiques/' + p, essais=1, delai=60))
-        except Exception as e: o[f'page{a}'] = repr(e)[:90]; continue
-        L = [h for h in dict.fromkeys(re.findall(r'href="([^"]+\.(?:zip|xls|xlsx))"', t))]; o[f'page{a}'] = [(re.search(r'<title>(.*?)</title>', t, re.S) or ['', '?'])[1].strip()[:140], L[:10]]
-    for h in ('/fr/statistiques/tableaux/8986545/COM/06029/dossier_complet_filosofi.csv',):
-        try: o['cannes2023'] = texte(telecharger('https://www.insee.fr' + h))[:3000]
-        except Exception as e: o['cannes2023'] = repr(e)[:90]
+    B = 'https://www.insee.fr/fr/statistiques/fichier/'
+    F = {'2021c': '7756855/indic-struct-distrib-revenu-2021-COMMUNES_csv.zip', '2021s': '7756855/indic-struct-distrib-revenu-2021-SUPRA_csv.zip', '2019h': '6036902/base-cc-filosofi-2019_CSV_histo.zip', '2019': '6036902/base-cc-filosofi-2019_CSV.zip', '2018': '5009236/base-cc-filosofi-2018_CSV_geo2021.zip', '2017': '4507225/base-filosofi-2017_CSV.zip', '2020c': '6692220/indic-struct-distrib-revenu-2020-COMMUNES_csv.zip', '2016c': '4190006/indic-struct-distrib-revenu-2016-COMMUNES.zip', '2014': '3126432/filo-revenu-pauvrete-menage-2014.zip', '2013': '2388572/filo-revenu-pauvrete-menage-2013.zip', '2014c': '3126151/indic-struct-distrib-revenu-2014-COMMUNES.zip', '2012': '1895078/revenu-pauvrete-menage-2012.zip'}
+    for k, h in F.items():
+        try:
+            b = telecharger(B + h, essais=2, delai=200); z = zipfile.ZipFile(io.BytesIO(b)); N = [[i.filename, i.file_size] for i in z.infolist()]; o[k] = {'taille': len(b), 'fichiers': N[:40]}
+            for n, s in N:
+                if not n.lower().endswith('.csv') or 'meta' in n.lower(): continue
+                t = z.read(n).decode('utf-8-sig', 'replace').splitlines(); e = t[0][:900]
+                li = [l[:700] for l in t[1:] if l.replace('"', '').startswith(('06029', '06;', 'FM;', 'FE;', 'F;', 'METRO', '14258;'))][:6]
+                if li: o[k][n] = [e, li]
+        except Exception as e: o[k] = repr(e)[:120]
+    try:
+        import openpyxl; o['openpyxl'] = openpyxl.__version__
+    except Exception as e: o['openpyxl'] = repr(e)[:60]
+    try:
+        import xlrd; o['xlrd'] = xlrd.__VERSION__
+    except Exception as e: o['xlrd'] = repr(e)[:60]
     return o
 
 
 @essai
 def presse():
-    U = ['https://www.monde-diplomatique.fr/2017/05/BENILDE/57494',
-         'https://www.humanite.fr/recherche?q=lisnard+elnet',
-         'https://www.blast-info.fr/articles/2026/deadmocratie-3-comment-larcom-restreint-la-democratie-au-nom-du-pluralisme-HqOhf_baRUKMKDeIfloT6w',
-         'https://tempsdeparole.org/methode/', 'https://tempsdeparole.org/politiques/', 'https://tempsdeparole.org/politiques/david-lisnard/', 'https://tempsdeparole.org/personnes/david-lisnard/', 'https://tempsdeparole.org/chaines/bfmtv/',
-         'https://www.lejdd.fr/politique/sondage-lisnard-qualifie-au-second-tour-face-a-le-pen-si-ses-rivaux-se-retirent-190227',
-         'https://www.cnews.fr/france/2026-12-01/presidentielle-2027-david-lisnard-qualifie-au-second-tour-en-cas-de-candidature',
-         'https://www.franceinfo.fr/elections/chaque-jour-qui-passe-rend-la-primaire-de-la-droite-et-du-centre-moins-probable-estime-david-lisnard_8327472.html']
-    o = tenter({u: (lambda u=u: art(u, 9000)) for u in U})
-    for q in ('Lisnard ELNET', 'Lisnard Barnier gouvernement 2024 prêt', 'Lisnard ralliement Kasbarian', 'Lisnard Metzdorf Portier soutien', 'Lisnard vrai ou faux', 'sondage Lisnard second tour vrai ou faux'):
-        time.sleep(1)
-        try: t = texte(telecharger('https://www.franceinfo.fr/recherche/?request=%s' % Q(q), delai=40)); o['fi:' + q] = [[h, propre(html.unescape(re.sub('<[^>]+>', ' ', x)))[:160]] for h, x in re.findall(r'(?s)<a[^>]+href="([^"#]+_\d+\.html)"[^>]*>(.*?)</a>', t)][:16]
-        except Exception as e: o['fi:' + q] = repr(e)[:80]
-    for u in ('https://www.bfmtv.com/recherche/?q=lisnard+elnet', 'https://www.bfmtv.com/rss/tech/', 'https://www.bfmtv.com/tech/actualites/reseaux-sociaux/', 'https://tempsdeparole.org/sitemap.xml', 'https://tempsdeparole.org/sitemap-index.xml'):
-        try: t = texte(telecharger(u, essais=1, delai=40)); o['l:' + u] = [h for h in dict.fromkeys(re.findall(r'(?:href="|<loc>|<link>)([^"<]+)', t)) if re.search('lisnard|elnet|ingerence', h, re.I)][:30]
-        except Exception as e: o['l:' + u] = repr(e)[:80]
+    U = ['https://www.france24.com/fr/info-en-continu/20261122-le-pen-attaque-lisnard-et-son-projet-de-broyer-le-code-du-travail', 'https://lessentieldeleco.fr/9804-marine-le-pen-ouvre-le-feu-sur-david-lisnard/', 'https://www.boursorama.com/actualite-economique/actualites/le-pen-attaque-lisnard-et-son-projet-de-broyer-le-code-du-travail-82f4a4e233a69643e4e88bd4476ff5c9']
+    o = tenter({u: (lambda u=u: art(u, 7000)) for u in U})
+    for u, m in (('https://bonpote.com/instituts-de-sondage-opinion-manipulation/', 'Elnet|Dabi'), ('https://www.monde-diplomatique.fr/2017/05/BENILDE/57494', 'milliard|articles|couvertures|unes |Drahi|sondage')):
+        try: x = art(u, 90000); o[u] = [len(x), [x[max(0, i - 260):i + 420] for i in dict.fromkeys(m2.start() // 500 * 500 for m2 in re.finditer(m, x))][:14]]
+        except Exception as e: o[u] = repr(e)[:90]
+    for u in ('https://elnetwork.fr/chronique/le-rassemblement-pour-la-justice-et-la-verite/', 'https://elnetwork.fr/chronique/fermons-lambassade-des-mollahs-fam/', 'https://elnetwork.fr/?s=lisnard', 'https://elnetwork.fr/?s=dabi'):
+        try: x = art(u, 5000); o[u] = x
+        except Exception as e: o[u] = repr(e)[:90]
     return o
 
 
@@ -147,4 +147,4 @@ def lancer(g):
 with ThreadPoolExecutor(7) as x: list(x.map(lancer, P))
 open('sonde.json', 'w').write('{}'); print(json.dumps(S, ensure_ascii=False, indent=1, default=str))
 #
-# envoi 121 1798363098
+# envoi 122 1798363255

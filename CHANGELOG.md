@@ -1,5 +1,13 @@
 # Versions
 
+## 27 décembre 2026
+
+- Trois dossiers sur des affirmations très partagées à propos de David Lisnard : la notice du sondage du 1er décembre, l'enquête de Blast sur ELNET, ses déclarations sur le gouvernement Barnier. Chacun donne les éléments contraires et ce qui n'a pas pu être vérifié.
+- Un dossier sur Emmanuel Macron et la presse avant l'élection de 2017 : les comptages d'articles, ceux qui vont dans l'autre sens et les réponses des journaux.
+- Sondages : tous les commanditaires, chaque hypothèse de premier tour, les seconds tours testés, le nombre de personnes qui ne se prononcent pas, et une alerte quand cette réponse n'a pas été proposée à la demande du commanditaire.
+- Ma commune : la pauvreté en 2014, 2017 et 2021, à côté du département et de la France, pour plus de 4 000 communes. L'Insee déconseille de comparer ces années avec 2023 : la page le dit.
+- Dette publique, président par président : aussi en euros.
+
 ## 26 décembre 2026, audit complet
 
 - Contrôle de tout le site : 116 rubriques et 652 fiches ouvertes en trois largeurs, 5 608 liens internes, 676 liens vers les sources, 248 dossiers. Corrections détaillées sur la page « Corrections ».

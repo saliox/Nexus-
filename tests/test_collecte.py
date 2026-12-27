@@ -126,6 +126,88 @@ NSP = 3 %'''
         self.assertEqual([q[1] for q in a['questions']], [['Nathalie Arthaud', 'Jean-Luc Mélenchon', 'Marine Le Pen'], ['Jean-Luc Mélenchon', 'Bruno Retailleau', 'Marine Le Pen']])
         self.assertTrue(all(q[2] for q in a['questions'])); self.assertEqual([a['n'], a['terrain'], a['sans_avis'], a['pour']], [1534, '24 au 26 novembre 2026', 1, 'Le Journal'])
 
+    def test_sondage_hypotheses(self):
+        t = '''Etude réalisée par Ifop-Fiducial pour LCI, Le Figaro et Sud
+Radio
+Echantillon
+
+L’enquête a été menée auprès d’un échantillon de 1 694 personnes
+inscrites sur les listes électorales
+
+A la demande du commanditaire du projet, nous n’avons pas proposé d’item « Ne se prononce pas »
+
+Hypothèse avec quatre candidats
+Question :
+
+Si dimanche prochain se déroulait le premier tour, pour lequel des candidats suivants y aurait-il le plus de
+chances que vous votiez ?
+
+Jean-Luc Mélenchon
+Édouard Philippe
+David Lisnard
+Marine Le Pen
+
+Nsp N=232
+Abstention N=42
+
+Hypothèse sans Edouard Philippe
+Question :
+
+Si dimanche prochain se déroulait le premier tour, pour lequel des candidats suivants y aurait-il le plus de
+chances que vous votiez ?
+
+Jean-Luc Mélenchon
+David Lisnard
+Marine Le Pen
+
+Nsp N=263
+Abstention N=56
+
+Question :
+
+Si dimanche prochain se déroulait le second tour, pour lequel des candidats suivants y aurait-il le plus de
+chances que vous votiez ?
+
+David Lisnard
+Marine Le Pen
+
+Nsp N=169
+
+Selon vous, quel candidat remportera l’élection présidentielle 2027 ?
+
+Jean-Luc Mélenchon
+David Lisnard
+Marine Le Pen'''
+        a = sondages.analyser(t); self.assertEqual(a['pour'], 'LCI, Le Figaro et Sud Radio'); self.assertEqual(a['sans_case'], 1)
+        self.assertEqual([q[1:] for q in a['questions'] if q[2]], [[['Jean-Luc Mélenchon', 'Édouard Philippe', 'David Lisnard', 'Marine Le Pen'], 1, [232, 'n']], [['Jean-Luc Mélenchon', 'David Lisnard', 'Marine Le Pen'], 1, [263, 'n']], [['David Lisnard', 'Marine Le Pen'], 2, [169, 'n']]])  # même question, deux listes de noms : deux hypothèses ; un pronostic n'est pas une intention de vote
+        for x, y in (('Nom du/des commanditaire(s) :\nBFMTV, La Tribune Dimanche\nNombre de personnes interrogées :', 'BFMTV, La Tribune Dimanche'), ('Nom et qualité du/des commanditaire(s) du\nsondage :\nCNews\nNom et qualité', 'CNews'), ('Etude réalisée pour M6, RTL et L’Express\n21 décembre', 'M6, RTL et L’Express'), ('« Enquête Verian pour Le Monde »', 'Le Monde'), ('Aucun nom ici', None)): self.assertEqual(sondages.commanditaires(x), y)
+
+    def test_pauvrete(self):
+        import io, zipfile, pauvrete as M
+        def z(F):
+            b = io.BytesIO()
+            with zipfile.ZipFile(b, 'w') as f:
+                for n, t in F.items(): f.writestr(n, t)
+            return b.getvalue()
+        X = M.annee('2021', [z({'FILO2021_DISP_PAUVRES_COM.csv': 'CODGEO;TP5021;TP6021\n06029;12;21\n01001;s;s\n2A004;5;16,0\n', 'FILO2021_DISP_COM.csv': 'CODGEO;TP6021\n06029;99\n', 'meta_FILO2021_DISP_PAUVRES_COM.csv': 'CODGEO;TP6021\n06029;99\n'}), z({'FILO2021_DISP_PAUVRES_METROPOLE.csv': 'CODGEO;TP6021\nFM;14,9\n', 'FILO2021_DISP_PAUVRES_DEP.csv': 'CODGEO;TP6021\n06;16,4\n2A;15,8\n'})])
+        self.assertEqual(X, {'com:06029': 21.0, 'com:2A004': 16.0, 'fr': 14.9, 'dep:06': 16.4, 'dep:2a': 15.8})  # secret statistique et dictionnaires écartés
+        self.assertEqual(M.taux([['Titre'], [], ['CODGEO', 'LIBGEO', 'TP6014'], ['06029', 'Cannes', 19.0]], '2014'), {'06029': 19.0})
+
+    def test_classeur_xls(self):
+        import struct, xls
+        r = lambda c, d: struct.pack('<HH', c, len(d)) + d
+        txt = lambda s, large=0: struct.pack('<HB', len(s), large) + s.encode('utf-16-le' if large else 'latin-1')
+        def classeur(debut):
+            tete = r(0x809, b'\0' * 16) + r(0x85, struct.pack('<IH', debut, 0) + bytes([3, 0]) + b'COM') + r(0xFC, struct.pack('<II', 3, 3) + txt('CODGEO') + struct.pack('<HB', 7, 0) + b'Can') + r(0x3C, b'\x01' + 'nesé'.encode('utf-16-le') + txt('ŒUVRE', 1)) + r(0x0A, b'')
+            return tete, tete + r(0x809, b'\0' * 16) + b''.join(r(0xFD, struct.pack('<HHHI', 0, k, 0, k)) for k in range(3)) + r(0x203, struct.pack('<HHHd', 1, 0, 0, 14.7)) + r(0xBD, struct.pack('<HHHIHIH', 1, 1, 0, 1901 << 2 | 3, 0, (-7 & 0x3FFFFFFF) << 2 | 2, 2)) + r(0x0A, b'')
+        w = classeur(len(classeur(0)[0]))[1].ljust(4096, b'\0'); n = len(w) // 512; vide = 0xFFFFFFFF
+        fat = struct.pack('<128I', 0xFFFFFFFD, 0xFFFFFFFE, *range(3, 2 + n), 0xFFFFFFFE, *[vide] * (126 - n))
+        dossier = lambda nom, genre, d, t: (nom.encode('utf-16-le')).ljust(64, b'\0') + struct.pack('<HBB', len(nom) * 2 + 2, genre, 1) + b'\xff' * 12 + b'\0' * 36 + struct.pack('<III', d, t, 0)
+        tete = b'\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1' + b'\0' * 16 + struct.pack('<HHHHH', 62, 3, 0xFFFE, 9, 6) + b'\0' * 10 + struct.pack('<IIIIIIII', 1, 1, 0, 4096, 0xFFFFFFFE, 0, 0xFFFFFFFE, 0) + struct.pack('<109I', 0, *[vide] * 108)
+        b = tete + fat + (dossier('Root Entry', 5, 0xFFFFFFFE, 0) + dossier('Workbook', 2, 2, len(w))).ljust(512, b'\0') + w
+        self.assertEqual(xls.feuilles(b), {'COM': {0: {0: 'CODGEO', 1: 'Cannesé', 2: 'ŒUVRE'}, 1: {0: 14.7, 1: 19.01, 2: -7.0}}})  # un texte coupé en deux enregistrements garde ses lettres
+        with self.assertRaises(ValueError): xls.feuilles(b'PK\x03\x04' + b'\0' * 600)
+
     def test_presidentielles_anciennes(self):
         import presidentielles as P
         T = 'Code département,département,circonscription,Inscrits,Votants,Exprimés,Blancs et nuls,POMPIDOU (UDR),POHER (CD)\n'

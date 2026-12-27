@@ -13,15 +13,15 @@ ville = lambda c: '75056' if '75101' <= c <= '75120' else '69123' if '69381' <= 
 
 # ---------- communes : habitants, niveau de vie, services, prix, écoles ----------
 def vie(rec, ecrire):
-    V, E = annexe(rec, 'vie_locale') or {}, annexe(rec, 'ecoles') or {}
+    V, E, P = annexe(rec, 'vie_locale') or {}, annexe(rec, 'ecoles') or {}, annexe(rec, 'pauvrete') or {'L': {}, 'ans': []}
     if not V: return
     L, X, D = V['L'], defaultdict(list), defaultdict(dict)
     for c, T in E.get('X', {}).items(): X[ville(c)] += T
     for T in X.values(): T.sort(key=lambda t: (t[0], norm(t[1])))
     for g, v in L.items():
-        if g.startswith('com:'): D[dep(g[4:])][g[4:]] = [v[0], v[1], v[2], v[3], v[4], X.get(g[4:], [])]
+        if g.startswith('com:'): D[dep(g[4:])][g[4:]] = [v[0], v[1], v[2], v[3], v[4], X.get(g[4:], []), *([P['L'][g]] if g in P['L'] else [])]
     for d, x in D.items(): ecrire(f'communes/vie/{d}.json', x)
-    ecrire('communes-vie.json', {'services': V['services'], 'ans': V['ans'], 'france': L.get('fr'), 'deps': {g[4:]: v for g, v in L.items() if g.startswith('dep:')}, 'ecoles': {k: E.get(k) for k in ('ans', 'ips', 'n')} if E else None})
+    ecrire('communes-vie.json', {'services': V['services'], 'ans': V['ans'], 'france': L.get('fr'), 'deps': {g[4:]: v for g, v in L.items() if g.startswith('dep:')}, 'ecoles': {k: E.get(k) for k in ('ans', 'ips', 'n')} if E else None, 'pauvrete': {'ans': P['ans'], 'fr': P['L'].get('fr'), 'deps': {g[4:]: v for g, v in P['L'].items() if g.startswith('dep:')}} if P['ans'] else None})
     print('vie locale :', sum(map(len, D.values())), 'communes,', sum(map(len, X.values())), 'écoles, collèges et lycées')
 
 

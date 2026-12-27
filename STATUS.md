@@ -1,4 +1,4 @@
-# État au 26 décembre 2026
+# État au 27 décembre 2026
 
 ## En ligne
 
@@ -6,7 +6,7 @@
 - Cinq vues : réseau, affaires, dates, carte des élus, synthèse. La fiche s'ouvre par-dessus le réseau.
 - Collecte quotidienne : Assemblée nationale (2002 à aujourd'hui), Sénat et gouvernements (1959), Parlement européen (1979), HATVP lobbying et déclarations d'intérêts, Autorité de la concurrence (2009), parrainages 2017 et 2022, propriétaires de médias (édition de décembre 2024), sondages électoraux depuis 2016, votes nominatifs à l'Assemblée depuis 2012, comptes des partis (CNCCFP), candidatures 2027 (Hémicycle), résultats 2022, affirmations vérifiées (franceinfo).
 - Pages : votes des lois par groupe et par député, présidentielle 2027 et comparateur, violences policières et usage de la force, affirmations vérifiées, dossiers, sondages, médias, chiffres, chemins.
-- Tests : 104 sur la collecte, une attaque simulée du site (`tests/securite.mjs`), environ 100 par moteur sur le site, accessibilité automatique (axe), stabilité du chargement.
+- Tests : 118 sur la collecte, une attaque simulée du site (`tests/securite.mjs`), environ 100 par moteur sur le site, accessibilité automatique (axe), stabilité du chargement.
 
 - Fonctions de direction d'entreprise (418) et marchés publics par entreprise (3 637 entreprises), sans total en euros.
 - Contrôle mensuel (`controle.yml`) : liens morts, dossiers à revérifier, sources silencieuses, un ticket par problème.
@@ -17,8 +17,9 @@
 - Médias : propriétaires, décisions de l'Arcom, temps de parole par antenne.
 - Enquêtes et fuites de documents : `redaction/fuites.json`, six fiches.
 - Autorités : concurrence avec les recours, AMF, CNIL, conventions judiciaires. Comptes de campagne par élu.
-- Sondages : commanditaire, noms ajoutés ou retirés entre deux vagues, mises au point officielles.
-- 248 dossiers rédigés, dont tous les ministres jugés par la Cour de justice de la République (`collection: cjr`). Les affaires sont en haut de la fiche de chaque personne, parti ou entreprise, avec l'étape exacte et la réponse.
+- Sondages : tous les commanditaires nommés dans la notice, chaque hypothèse et chaque duel, personnes sans réponse, noms ajoutés ou retirés entre deux vagues, mises au point officielles. Lecture automatique, version 3 : les notices d'avant 2026 sont relues par paquets de 400 par jour.
+- Pauvreté par commune avant le changement de méthode de l'Insee : `pauvrete.py`, série close (2014, 2017, 2021).
+- 252 dossiers rédigés, dont tous les ministres jugés par la Cour de justice de la République (`collection: cjr`). Les affaires sont en haut de la fiche de chaque personne, parti ou entreprise, avec l'étape exacte et la réponse.
 - Contenu des déclarations d'intérêts (892 élus et ministres reconnus), actions déclarées dans 36 grandes sociétés.
 - Élus locaux : 34 845 maires, 4 049 conseillers départementaux, 1 749 conseillers régionaux, 1 224 responsables d'intercommunalité.
 - Réserve parlementaire de 2013 à 2017, bénéficiaire par bénéficiaire. Questions des députés depuis 2022 (43 455) et textes identiques. Présence en commission depuis 2022.

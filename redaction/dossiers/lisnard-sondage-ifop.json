@@ -1,0 +1,259 @@
+{
+ "verifie_le": "2026-12-27",
+ "relu": false,
+ "accord_editeur": "2026-12-27",
+ "titre": "David Lisnard au second tour : ce que dit la notice du sondage",
+ "domaine": "Vie politique",
+ "date": "2026-12-01",
+ "accroche": "Des messages parlent de trucage. Le document officiel donne la méthode, les sans-opinion et les autres candidats testés.",
+ "procedure": "Aucune procédure connue",
+ "preuve": "Source primaire consultée",
+ "resume": [
+  {
+   "t": "Le 1er décembre 2026, un sondage Ifop place David Lisnard au second tour, à une condition : être le seul candidat de la droite et du centre. Il obtient alors 22 %, contre 20 % pour Jean-Luc Mélenchon et 34 % pour Marine Le Pen.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Des vidéos et des messages parlent d’un sondage truqué, où la réponse « Ne se prononce pas » et les autres candidats auraient été retirés. La notice officielle dit autre chose : ces personnes sont comptées, et les autres candidats ont été testés de la même façon.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "L’Ifop a testé sept premiers tours. Quand les quatre candidats de la droite et du centre se présentent, David Lisnard est troisième, avec 15 %.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Gabriel Attal, Édouard Philippe et Bruno Retailleau ont eux aussi été testés comme candidat unique. Ils obtiennent 13 %, 19 % et 13 %. Aucun n’atteint alors le second tour.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Sur 1 694 personnes inscrites, 263 ne se prononcent pas quand David Lisnard est seul. Elles apparaissent à part, car les pourcentages portent seulement sur les votes exprimés.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "La réponse « Ne se prononce pas » manque bien sur deux autres questions, à la demande du commanditaire. Elles portent sur l’intention d’aller voter, pas sur le choix du candidat.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "La marge d’erreur va de 1,4 à 2,8 points. David Lisnard et Jean-Luc Mélenchon sont séparés de 2 points : leur ordre n’est donc pas certain.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "LCI, Le Figaro et Sud Radio ont commandé le sondage. Ces médias appartiennent au groupe TF1, contrôlé par Bouygues, à la famille Dassault et au groupe Fiducial de Christian Latouche. Aucun document lu ne montre que ces propriétaires soient intervenus.",
+   "s": [
+    1,
+    3
+   ]
+  },
+  {
+   "t": "Un autre institut trouve un résultat proche. Elabe, pour BFMTV et La Tribune Dimanche, donne 21 % à David Lisnard seul candidat de son camp et 19 % à Jean-Luc Mélenchon. L’Ifop donne ensuite 23 % contre 21,5 % à la mi-décembre.",
+   "s": [
+    4,
+    5
+   ]
+  },
+  {
+   "t": "Le temps passé à l’antenne dépend de la façon de compter. Le compte French Report estime que BFMTV a parlé de David Lisnard pendant 13 h 28 du 29 novembre au 12 décembre, contre 4 h 23 pour Marine Le Pen et 2 h 40 pour Jean-Luc Mélenchon.",
+   "s": [
+    6
+   ]
+  },
+  {
+   "t": "Le site Temps de parole suit treize chaînes et radios depuis le 27 octobre. David Lisnard y est le candidat qui parle le plus lui-même, avec 11 heures. Quand on ajoute les soutiens, Marine Le Pen passe devant, avec 69 heures.",
+   "s": [
+    7
+   ]
+  },
+  {
+   "t": "Ces deux comptages ne viennent pas de l’Arcom, le gendarme de l’audiovisuel. Ils sont faits par des programmes, qui peuvent se tromper. Les règles propres à la présidentielle commencent le 4 janvier 2027.",
+   "s": [
+    6
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2026-12-01",
+   "t": "Publication du sondage par LCI, Le Figaro et Sud Radio.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "d": "2026-12-12",
+   "t": "Elabe trouve un résultat proche.",
+   "s": [
+    4
+   ]
+  },
+  {
+   "d": "2026-12-15",
+   "t": "Le débat porte sur le temps d’antenne de BFMTV.",
+   "s": [
+    6
+   ]
+  },
+  {
+   "d": "2026-12-16",
+   "t": "Nouvelle vague de l’Ifop.",
+   "s": [
+    5
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "cand-david-lisnard",
+   "nom": "David Lisnard",
+   "role": "Candidat testé dans le sondage.",
+   "etape": "aucune procédure",
+   "type": "personne"
+  },
+  {
+   "id": "institut-ifop",
+   "nom": "Ifop",
+   "role": "A réalisé le sondage.",
+   "etape": "aucune procédure",
+   "type": "organisation"
+  },
+  {
+   "id": "media-lci",
+   "nom": "LCI",
+   "role": "A commandé le sondage.",
+   "etape": "aucune procédure",
+   "type": "organisation"
+  },
+  {
+   "id": "media-le-figaro",
+   "nom": "Le Figaro",
+   "role": "A commandé le sondage.",
+   "etape": "aucune procédure",
+   "type": "organisation"
+  },
+  {
+   "id": "media-sud-radio",
+   "nom": "Sud Radio",
+   "role": "A commandé le sondage.",
+   "etape": "aucune procédure",
+   "type": "organisation"
+  },
+  {
+   "id": "media-bfm-tv",
+   "nom": "BFM TV",
+   "role": "Chaîne dont le temps d’antenne est discuté.",
+   "etape": "aucune procédure",
+   "type": "organisation"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Ifop",
+   "t": "La notice rappelle qu’un sondage reflète l’opinion au moment où il est fait et qu’il ne prédit rien.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "de": "BFM TV",
+   "t": "Parle d’une « fausse information » à propos de l’estimation de 13 h 28.",
+   "s": [
+    6
+   ]
+  }
+ ],
+ "limites": [
+  "La notice donne la méthode et les résultats, pas les réponses de chaque personne : personne d’extérieur ne peut refaire le calcul.",
+  "Une vidéo parle de 19 heures d’antenne en un mois sur BFMTV. Nexus n’a pas retrouvé ce chiffre dans une source vérifiable.",
+  "Un sondage peut être bien fait et influencer quand même le débat, par le choix des questions et des hypothèses. La notice ne permet pas de mesurer cet effet.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Notice du sondage n° 10405, intentions de vote, 27 au 30 novembre 2026",
+   "editeur": "Commission des sondages, notice déposée par l’institut",
+   "url": "https://www.commission-des-sondages.fr/medias/fichiers/add/2431",
+   "date": "2026-12-01",
+   "primaire": true,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 2,
+   "titre": "Un sondage place pour la première fois David Lisnard en position de se qualifier au second tour",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/elections/un-premier-sondage-donne-david-lisnard-au-second-tour-de-l-election-presidentielle-s-il-est-le-candidat-unique-de-la-droite-et-du-centre_8310714.html",
+   "date": "2026-12-02",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 3,
+   "titre": "Médias français, qui possède quoi ?",
+   "editeur": "Le Monde diplomatique et Acrimed",
+   "url": "https://www.acrimed.org/Medias-francais-qui-possede-quoi",
+   "date": "2026-01-21",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 4,
+   "titre": "Notice du sondage Elabe pour BFMTV et La Tribune Dimanche, 10 et 11 décembre 2026",
+   "editeur": "Commission des sondages, notice déposée par l’institut",
+   "url": "https://www.commission-des-sondages.fr/medias/fichiers/add/2459",
+   "date": "2026-12-12",
+   "primaire": true,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 5,
+   "titre": "Notice du sondage n° 10434, intentions de vote, 14 au 16 décembre 2026",
+   "editeur": "Commission des sondages, notice déposée par l’institut",
+   "url": "https://www.commission-des-sondages.fr/medias/fichiers/add/2467",
+   "date": "2026-12-16",
+   "primaire": true,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 6,
+   "titre": "BFMTV, CNews, LCI, franceinfo : qui bénéficie du plus de temps de parole avant la présidentielle ?",
+   "editeur": "Entrevue",
+   "url": "https://entrevue.fr/entrevue/bfmtv-cnews-lci-franceinfo-qui-beneficie-du-plus-de-temps-de-parole/",
+   "date": "2026-12-15",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 7,
+   "titre": "Responsables politiques : le temps des candidats",
+   "editeur": "Temps de parole",
+   "url": "https://tempsdeparole.org/politiques/",
+   "date": "2026-12-27",
+   "primaire": false,
+   "lecture": "chiffres relevés le 27 décembre, ils changent chaque jour",
+   "consulte_le": "2026-12-27"
+  }
+ ]
+}

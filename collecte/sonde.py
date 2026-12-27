@@ -81,20 +81,21 @@ def art(h, n=6500):
     except Exception as e: return repr(e)[:120]
 
 
-U = ['https://france3-regions.franceinfo.fr/paris-ile-de-france/yvelines/tres-difficile-pour-la-famille-le-policier-condamne-en-appel-pour-le-meurtre-d-olivio-gomes-se-pourvoit-en-cassation-3460583.html', 'https://france3-regions.francetvinfo.fr/bretagne/ille-et-vilaine/rennes/mort-de-steve-maia-canico-la-question-n-est-pas-celle-de-la-responsabilite-mais-de-la-culpabilite-analyse-l-avocate-de-la-famille-3035474.html', 'https://france3-regions.francetvinfo.fr/paris-ile-de-france/hauts-de-seine/violences-policieres-un-bicot-comme-ca-ca-nage-pas-des-policiers-relaxes-de-faits-de-violence-lors-d-une-interpellation-2873423.html', 'https://france3-regions.francetvinfo.fr/pays-de-la-loire/loire-atlantique/nantes/mort-de-steve-a-nantes-il-n-y-aura-pas-de-proces-en-appel-3038060.html', 'https://france3-regions.francetvinfo.fr/pays-de-la-loire/mayenne/affaire-du-lait-contamine-lactalis-reclame-plus-d-un-milliard-d-euros-au-laboratoire-eurofins-2876294.html', 'https://france3-regions.francetvinfo.fr/provence-alpes-cote-d-azur/bouches-du-rhone/marseille/mort-de-zineb-redouane-le-crs-auteur-du-tir-de-grenade-lacrymogene-mis-en-examen-pour-homicide-involontaire-3067927.html', 'https://lessentieldeleco.fr/9718-prisma-media-touche-106-millions-et-prevoit-de-supprimer-40-de-ses-postes/', 'https://www.acrimed.org/Medias-francais-qui-possede-quoi', 'https://www.cbnews.fr/medias/bauer-media-group-nouveau-proprietaire-tele-7-jours', 'https://www.cbnews.fr/medias/clap-fin-c8-nrj-12-tnt-maintenant', 'https://www.cbnews.fr/medias/unify-group-finalise-rachat-sciences-avenir-recherche', 'https://www.cbnews.fr/medias/vente-valeurs-actuelles-trio-investisseurs-dont-pierre-edouard-sterin-finalisee', 'https://www.cours-appel.justice.fr/sites/default/files/2026-03/20260305_CP_Affaire_NAHEL.pdf', 'https://www.franceinfo.fr/faits-divers/adama-traore/dix-ans-apres-la-mort-d-adama-traore-la-cour-europeenne-des-droits-de-l-homme-va-reexaminer-le-dossier_8341478.html', 'https://www.franceinfo.fr/faits-divers/adolescent-tue-par-un-policier-a-nanterre/mort-de-nahel-merzouk-en-2023-la-cour-d-appel-de-versailles-confirme-le-renvoi-du-policier-devant-les-assises-pour-meurtre_8295785.html', 'https://www.franceinfo.fr/faits-divers/arrestation-violente-a-aulnay-sous-bois/affaire-theo-luhaka-les-trois-policiers-condamnes-a-des-peines-de-trois-a-douze-mois-de-prison-avec-sursis-pour-la-violente-interpellation-du-jeune-homme_6313650.html', 'https://www.franceinfo.fr/faits-divers/justice-proces/le-proces-de-trois-policiers-juges-pour-la-mort-de-cedric-chouviat-renvoye-au-mois-de-juin-2027_8254462.html', 'https://www.franceinfo.fr/faits-divers/police/violences-policieres/un-policier-condamne-en-appel-a-huit-ans-de-prison-pour-le-meurtre-d-olivio-gomes-en-2020_8288852.html', 'https://www.franceinfo.fr/internet/reseaux-sociaux/auditions-de-pavel-dourov-devant-la-justice-le-patron-de-telegram-assure-que-le-reseau-n-a-pas-ete-cree-pour-les-criminels_7020596.html', 'https://www.franceinfo.fr/internet/reseaux-sociaux/telegram-la-justice-allege-le-controle-judiciaire-de-pavel-durov-fondateur-de-la-messagerie-chiffree-a-partir-du-10-juillet_7324476.html', 'https://www.franceinfo.fr/politique/affaire/affaire-alexis-kohler/affaire-alexis-kohler-le-parquet-national-financier-requiert-un-non-lieu-en-faveur-de-l-ancien-secretaire-general-de-l-elysee-mis-en-examen-pour-prise-illegale-d-interets_8206445.html', 'https://www.franceinfo.fr/politique/gouvernement-d-edouard-philippe/abandon-de-l-aeroport-evacuation-de-la-zad-ce-qu-il-faut-retenir-des-annonces-d-edouard-philippe-sur-notre-dame-des-landes_2566121.html', 'https://www.franceinfo.fr/politique/les-republicains/la-metropole-de-nice-dirigee-par-eric-ciotti-a-ete-perquisitionnee_6909293.html', 'https://www.lagazettefrance.fr/article/le-fondateur-de-telegram-pavel-durov-a-quitte-temporairement-la-france-pour-dubai', 'https://www.letemps.ch/economie/les-magazines-challenges-sciences-et-avenir-et-la-recherche-passent-aux-mains-de-lvmh', 'https://www.louishachettegroup.com/en/press-releases-lhg/louis-hachette-group-announces-the-sale-of-prisma-medias-luxury-division-and-vivendis-acquisition-of-a-stake-in-prisma-group/', 'https://www.lvmh.com/fr/publications/lvmh-acquires-les-editions-croque-futur', 'https://www.lyonmag.com/article/132686/grenoble-eric-piolle-mal-a-l-aise-face-a-son-opposition-qui-reclame-sa-demission', 'https://www.publicsenat.fr/actualites/politique/soumission-chimique-lancien-senateur-joel-guerriau-condamne-a-4-ans-de-prison-va-faire-appel']
-
 
 @essai
-def adresses():
-    from urllib.request import Request, urlopen
-    from commun import UA
-    o = {}
-    for u in U:
-        time.sleep(.5)
+def csa():
+    import subprocess, tempfile, urllib.request, shutil
+    o = {'pdftotext': shutil.which('pdftotext')}
+    B = 'banquedesterritoires.fr/sites/default/files/ra/'
+    for u in ('https://' + B + 'Le%20rapport%20du%20CSA%20sur%20les%20%C3%A9lections%20de%202017%20(14%20Mo)..pdf', 'https://www.' + B + 'Le%20rapport%20du%20CSA%20sur%20les%20%C3%A9lections%20de%202017%20(14%20Mo)..pdf', 'https://www.' + B + 'Le%20rapport%20du%20CSA%20sur%20les%20e%CC%81lections%20de%202017%20(14%20Mo)..pdf', 'https://' + B + 'Le%20rapport%20du%20CSA%20sur%20les%20e%CC%81lections%20de%202017%20(14%20Mo)..pdf', 'https://www.arcom.fr/nos-ressources/etudes-et-donnees/mediatheque/rapport-sur-les-campagnes-electorales-election-presidentielle-23-avril-7-mai-2017-elections-legislatives-11-18-juin-2017', 'https://www.vie-publique.fr/rapport/37158-rapport-sur-les-campagnes-electorales-2017'):
         try:
-            with urlopen(Request(u, headers=UA), timeout=40) as r:
-                b = r.read(900000).decode('utf-8', 'replace'); c = re.search(r'rel="canonical"[^>]*href="([^"]+)"|href="([^"]+)"[^>]*rel="canonical"', b); o[u] = [r.status, r.geturl() if r.geturl() != u else '=', (c.group(1) or c.group(2)) if c else None]
-        except Exception as e: o[u] = repr(e)[:90]
+            if not permis(u): o[u] = 'robots'; continue
+            b = telecharger(u, essais=1, delai=180); o[u] = [len(b), b[:8].decode('latin1')]
+            if b'%PDF' in b[:20]:
+                f = tempfile.mktemp('.pdf'); open(f, 'wb').write(b)
+                t = subprocess.run(['pdftotext', '-layout', '-l', '45', f, '-'], capture_output=True, text=True).stdout
+                o['n'] = len(t); o['t'] = re.sub(' {3,}', '   ', t)[:90000]; break
+        except Exception as e: o[u] = repr(e)[:150]
     return o
 
 
@@ -109,4 +110,4 @@ def lancer(g):
 with ThreadPoolExecutor(7) as x: list(x.map(lancer, P))
 open('sonde.json', 'w').write('{}'); print(json.dumps(S, ensure_ascii=False, indent=1, default=str))
 #
-# envoi 119 1798293686
+# envoi 127 1798364486

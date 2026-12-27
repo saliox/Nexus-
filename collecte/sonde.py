@@ -82,32 +82,43 @@ def art(h, n=6500):
 
 
 
-NON = 'lemonde.fr|lefigaro.fr|mediapart.fr|liberation.fr|archive|wikipedia|youtube|google|leparisien.fr|doi.org|twitter|x.com|facebook'
 @essai
-def refs():
-    P = {'azf': ("Explosion de l'usine AZF de Toulouse", 'cassation|condamn|définiti|procès|2019'), 'bretigny': ('Accident ferroviaire de Brétigny-sur-Orge', 'condamn|coupable|appel|amende|jugement'), 'xynthia': ('Tempête Xynthia', 'condamn|procès|appel|Marratier|La Faute|prison|cassation'), 'rainbow': ('Affaire du Rainbow Warrior', 'Rainbow|Mitterrand|Greenpeace|DGSE'), 'elf': ('Affaire Elf', 'Elf|Dumas|Prigent|Sirven'), 'taiwan': ('Affaire des frégates de Taïwan', 'fr[ée]gate|Taïwan|Taiwan|Thales'), 'helvet': ('Affaire Helvet Immo', 'Helvet|BNP'), 'helvet2': ('BNP Paribas Personal Finance', 'Helvet|condamn'), 'castel': ('Groupe Castel', 'Centrafri|milice|crimes|PNAT|antiterror'), 'mam': ('Michèle Alliot-Marie', 'prise ill|condamn|appel|relax'), 'solere': ('Thierry Solère', 'jug|proc|renvo|tribunal|examen'), 'squarcini': ('Bernard Squarcini', 'LVMH|condamn|appel|Ruffin'), 'kerbrat': ('Andy Kerbrat', 'Kerbrat'), 'lecornu': ('Sébastien Lecornu', 'Narcy|enquête|favorit|PNF|classé'), 'ubisoft': ('Ubisoft', 'harc|condamn|proc[èe]s'), 'apollonia': ('Affaire Apollonia', 'Apollonia'), 'wild': ('Guy Wildenstein', 'fraude|cassation|condamn|fisc'), 'rugy': ('François de Rugy', 'homard|dîner|Mediapart|diffam|rembours'), 'pierre': ('Abbé Pierre', 'témoignage|réparation|accus|indemnis|commission'), 'raoult': ('Didier Raoult', 'interdi|Conseil|rétract|enquête|essai|justice'), 'sterin': ('Projet Périclès', 'Périclès|Stérin'), 'ppb': ('People & Baby', 'People|crèche'), 'orpea': ('Emeis', 'Orpea|Emeis|Fossoyeurs'), 'doctolib': ('Doctolib', 'concurrence|amende|abus'), 'ft': ('France Travail', 'CNIL|Cnil|fuite|pirat'), 'lactalis': ('Lactalis', 'fisc|fraude|PNF|impôt'), 'vinci': ('Vinci (entreprise)', 'Qatar|travail forcé'), 'androcur': ('Acétate de cyprotérone', 'Androcur|méningiome|condamn|justice'), 'bisesero': ('Opération Turquoise', 'Bisesero|non-lieu|plainte|justice'), 'montblanc': ('Tunnel du Mont-Blanc', 'condamn|procès|incendie'), 'auchan': ('Auchan', 'Rana|Ouïghour|plainte|condamn|fraude'), 'casino': ('Groupe Casino', 'Amazon|déforest'), 'nucl': ('Essais nucléaires français', 'indemnis|Civen|commission|Polynésie|reconnaiss'), 'boeing': ('Vol EgyptAir 804', 'non-lieu|enquête'), 'pastel': ("Affaire de l'hormone de croissance", 'hormone'), 'letchimy': ('Serge Letchimy', 'condamn|retraite|appel'), 'lelay': ('Affaire Pérol', 'Pérol'), 'fff': ('Noël Le Graët', 'classé|démission|rapport'), 'ina': ("Affaire des écoutes de l'Élysée", 'écoutes|condamn'), 'cresson': ('Édith Cresson', 'condamn|Cour'), 'karachi2': ('Affaire des sous-marins malaisiens', 'sous-marin|Malaisie|non-lieu|examen'), 'brasil': ('Affaire Alstom', 'Alstom')}
-    def f(v):
-        page, motif = v
-        try: t = j('https://fr.wikipedia.org/w/api.php?action=parse&prop=wikitext&redirects=1&format=json&page=' + Q(page))['parse']['wikitext']['*']
-        except Exception as e: return repr(e)[:60]
-        R = []
-        for r in re.findall(r'\{\{\s*(?:lien web|article|lien brisé|ouvrage|cite web|lien vidéo|communiqué)[^{}]*(?:\{\{[^{}]*\}\}[^{}]*)*\}\}', t, re.I):
-            u = re.search(r'(?:url|lire en ligne|url texte)\s*=\s*(https?://[^\s|}]+)', r); ti = re.search(r'titre\s*=\s*([^|}]+)', r); d = re.search(r'(?:date|année|en ligne le)\s*=\s*([^|}]+)', r)
-            if u and ti and re.search(motif, ti.group(1), re.I) and not re.search(NON, u.group(1)): R.append([ti.group(1).strip()[:120], u.group(1).replace('http://', 'https://'), (d.group(1).strip() if d else '')[:20]])
-        an = lambda x: max([int(y) for y in re.findall(r'(?:19|20)\d\d', x[2] + ' ' + x[1])] or [0])
-        R = sorted({x[1]: x for x in R}.values(), key=an, reverse=True); o = {'liste': [x[0][:80] + ' @ ' + x[1][:120] for x in R[:12]], 'lus': {}}
-        for x in R[:9]:
-            a = art(x[1], 2900)
-            if len(a) > 700: o['lus'][x[1]] = a
-            if len(o['lus']) >= 4: break
-        return o
-    with ThreadPoolExecutor(8) as x: return dict(zip(P, x.map(f, P.values())))
+def src():
+    with ThreadPoolExecutor(6) as x: return dict(zip(['https://lcp.fr/actualites/le-milliardaire-pierre-edouard-sterin-juge-en-janvier-pour-avoir-seche-plusieurs', 'https://www.publicsenat.fr/actualites/parlementaire/audition-de-pierre-edouard-sterin-nous-navons-pas-obtenu-de-reponses-sur-la-transparence-de-ses-financements-constate-la-rapporteure-du-senat', 'https://rsf.org/fr/proces-squarcini-rsf-salue-la-condamnation-des-personnes-impliquees-dans-la-surveillance-et-l', 'https://www.politis.fr/articles/2025/03/barbouzerie-bernard-squarcini-ou-la-condamnation-inedite-dun-grand-flic/', 'https://www.justice.gov/opa/pr/alstom-pleads-guilty-and-agrees-pay-772-million-criminal-penalty-resolve-foreign-bribery', 'https://www.justice.gov/opa/pr/bnp-paribas-agrees-plead-guilty-and-pay-89-billion-illegally-processing-financial', 'https://www.justice.gov/opa/pr/soci-t-g-n-rale-sa-agrees-pay-860-million-criminal-penalties-bribing-gaddafi-era-libyan', 'https://www.lanouvellerepublique.fr/poitiers/androcur-une-poitevine-fait-condamner-les-laboratoires-a-poitiers', 'https://www.radio1.pf/toujours-pas-condamnee-definitivement-pascale-haiti-menera-bien-sa-liste-a-papeete/', 'https://www.radio1.pf/affaire-du-faux-bail-la-cour-de-cassation-annule-les-peines-prononcees-contre-le-couple-flosse/', 'https://thesentry.org/reports/cultivating-atrocity/', 'https://www.businesswire.com/news/home/20221221005486/fr', 'https://www.lequotidiendumedecin.fr/sante-societe/politique-de-sante/trois-ans-apres-le-scandale-des-ehpad-55-etablissements-ont-ecope-de-sanctions-graves', 'https://www.lequotidiendumedecin.fr/sante-societe/politique-de-sante/scandale-orpea-letat-saisit-la-justice-et-demande-la-restitution-des-dotations', 'https://www.capital.fr/immobilier/proces-apollonia-une-victime-temoigne-de-ses-galeres-1511366', 'https://www.lalibre.be/international/europe/2022/02/14/lancien-dg-dorpea-vise-par-une-enquete-pour-delit-dinitie-D74OQSEEGVB73PJE77BRLWM4U4/', 'https://www.assemblee-nationale.fr/dyn/17/rapports/ceseapf/l17b1558_rapport-enquete', 'https://www.lagazettefrance.fr/recherche?q=orpea', 'https://www.senat.fr/leg/ppl25-307.html'], x.map(lambda u: art(u, 5200), ['https://lcp.fr/actualites/le-milliardaire-pierre-edouard-sterin-juge-en-janvier-pour-avoir-seche-plusieurs', 'https://www.publicsenat.fr/actualites/parlementaire/audition-de-pierre-edouard-sterin-nous-navons-pas-obtenu-de-reponses-sur-la-transparence-de-ses-financements-constate-la-rapporteure-du-senat', 'https://rsf.org/fr/proces-squarcini-rsf-salue-la-condamnation-des-personnes-impliquees-dans-la-surveillance-et-l', 'https://www.politis.fr/articles/2025/03/barbouzerie-bernard-squarcini-ou-la-condamnation-inedite-dun-grand-flic/', 'https://www.justice.gov/opa/pr/alstom-pleads-guilty-and-agrees-pay-772-million-criminal-penalty-resolve-foreign-bribery', 'https://www.justice.gov/opa/pr/bnp-paribas-agrees-plead-guilty-and-pay-89-billion-illegally-processing-financial', 'https://www.justice.gov/opa/pr/soci-t-g-n-rale-sa-agrees-pay-860-million-criminal-penalties-bribing-gaddafi-era-libyan', 'https://www.lanouvellerepublique.fr/poitiers/androcur-une-poitevine-fait-condamner-les-laboratoires-a-poitiers', 'https://www.radio1.pf/toujours-pas-condamnee-definitivement-pascale-haiti-menera-bien-sa-liste-a-papeete/', 'https://www.radio1.pf/affaire-du-faux-bail-la-cour-de-cassation-annule-les-peines-prononcees-contre-le-couple-flosse/', 'https://thesentry.org/reports/cultivating-atrocity/', 'https://www.businesswire.com/news/home/20221221005486/fr', 'https://www.lequotidiendumedecin.fr/sante-societe/politique-de-sante/trois-ans-apres-le-scandale-des-ehpad-55-etablissements-ont-ecope-de-sanctions-graves', 'https://www.lequotidiendumedecin.fr/sante-societe/politique-de-sante/scandale-orpea-letat-saisit-la-justice-et-demande-la-restitution-des-dotations', 'https://www.capital.fr/immobilier/proces-apollonia-une-victime-temoigne-de-ses-galeres-1511366', 'https://www.lalibre.be/international/europe/2022/02/14/lancien-dg-dorpea-vise-par-une-enquete-pour-delit-dinitie-D74OQSEEGVB73PJE77BRLWM4U4/', 'https://www.assemblee-nationale.fr/dyn/17/rapports/ceseapf/l17b1558_rapport-enquete', 'https://www.lagazettefrance.fr/recherche?q=orpea', 'https://www.senat.fr/leg/ppl25-307.html'])))
 
 
 @essai
-def plus():
-    U = ['https://thesentry.org/reports/cultivating-atrocity/', 'https://www.asso-sherpa.org/vinci-au-qatar-victoire-et-etape-decisive-pour-les-anciens-travailleurs', 'https://www.boursorama.com/actualite-economique/actualites/deux-anciens-dirigeants-d-orpea-places-en-detention-provisoire-9825f1bab9f23ce0e2cd8f34f368f035', 'https://www.politis.fr/articles/2026/03/fabrice-leggeri-lex-directeur-de-frontex-poursuivi/', 'https://www.24matins.fr/certains-membres-du-gouvernement-lecornu-ii-deja-sous-le-feu-des-revelations-1396892', 'https://www.labase-lextenso.fr/gazette-du-palais/2026-n12/le-droit-a-reparation-de-l-etat-en-matiere-de-delit-de-blanchiment-de-fraude-fiscale-de-l-art-du-non-chiffrement-GPL489g1', 'https://www.europe1.fr/node/239079', 'https://www.lnc.nc/article/nouvelle-caledonie/france/justice/soupcons-de-prise-illegale-d-interets-le-ministre-sebastien-lecornu-interroge-par-les-enqueteurs', 'https://www.yahoo.com/lifestyle/paris-court-rebuffs-appeal-lvmh-171121518.html', 'https://www.wealthmanagement.com/high-net-worth/wildenstein-family-once-again-faces-fraud-and-money-laundering-charges']
-    with ThreadPoolExecutor(6) as x: return dict(zip(U, x.map(lambda u: art(u, 5200), U)))
+def tags():
+    def f(u):
+        try:
+            if not permis(u): return 'robots'
+            t = texte(telecharger(u, essais=1, delai=50)); return [[h[-170:], propre(html.unescape(re.sub('<[^>]+>', ' ', x)))[:110]] for h, x in re.findall(r'(?s)<a\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>', t) if len(re.sub('<[^>]+>|\\s', '', x)) > 28][:45]
+        except Exception as e: return repr(e)[:80]
+    with ThreadPoolExecutor(6) as x: return dict(zip(['https://www.francetvinfo.fr/faits-divers/accident/deraillement-d-un-train-a-bretigny-sur-orge/', 'https://www.francetvinfo.fr/faits-divers/justice-proces/affaire-orpea/', 'https://www.francetvinfo.fr/sante/ehpad/orpea/', 'https://www.francetvinfo.fr/meteo/climat/tempete-xynthia/', 'https://www.francetvinfo.fr/faits-divers/explosion-de-l-usine-azf/', 'https://www.francetvinfo.fr/societe/essais-nucleaires/', 'https://www.franceinfo.fr/politique/sebastien-lecornu/', 'https://www.franceinfo.fr/politique/la-france-insoumise/andy-kerbrat/', 'https://www.franceinfo.fr/societe/abbe-pierre/', 'https://www.franceinfo.fr/societe/religion/abbe-pierre/', 'https://emmaus-france.org/presses/', 'https://www.autoritedelaconcurrence.fr/fr/liste-des-actualites', 'https://www.autoritedelaconcurrence.fr/fr/communiques-de-presse', 'https://www.asso-sherpa.org/category/communique-de-presse', 'https://www.asso-sherpa.org/vinci-qatar', 'https://la1ere.franceinfo.fr/essais-nucleaires/', 'https://www.asdevilm.org/'], x.map(f, ['https://www.francetvinfo.fr/faits-divers/accident/deraillement-d-un-train-a-bretigny-sur-orge/', 'https://www.francetvinfo.fr/faits-divers/justice-proces/affaire-orpea/', 'https://www.francetvinfo.fr/sante/ehpad/orpea/', 'https://www.francetvinfo.fr/meteo/climat/tempete-xynthia/', 'https://www.francetvinfo.fr/faits-divers/explosion-de-l-usine-azf/', 'https://www.francetvinfo.fr/societe/essais-nucleaires/', 'https://www.franceinfo.fr/politique/sebastien-lecornu/', 'https://www.franceinfo.fr/politique/la-france-insoumise/andy-kerbrat/', 'https://www.franceinfo.fr/societe/abbe-pierre/', 'https://www.franceinfo.fr/societe/religion/abbe-pierre/', 'https://emmaus-france.org/presses/', 'https://www.autoritedelaconcurrence.fr/fr/liste-des-actualites', 'https://www.autoritedelaconcurrence.fr/fr/communiques-de-presse', 'https://www.asso-sherpa.org/category/communique-de-presse', 'https://www.asso-sherpa.org/vinci-qatar', 'https://la1ere.franceinfo.fr/essais-nucleaires/', 'https://www.asdevilm.org/'])))
+
+
+@essai
+def brut():
+    W = {'azf': ("Explosion de l'usine AZF de Toulouse", '2019'), 'kerbrat': ('Andy Kerbrat', 'amende|tribunal|rembours'), 'nucl': ('Essais nucléaires français', '2025|2026'), 'pierre': ('Abbé Pierre', '2026|réparation|indemnis'), 'mam': ('Michèle Alliot-Marie', 'Luz'), 'solere': ('Thierry Solère', '202[2-6]'), 'boc': ('Fabrice Leggeri', '2026|instruction|plainte'), 'tabarot': ('Philippe Tabarot', '2026|PNF|parquet'), 'lecornu': ('Sébastien Lecornu', 'favoritisme|Narcy|PNF'), 'bretigny': ('Accident ferroviaire de Brétigny-sur-Orge', 'octobre 2022|appel|définitiv|300'), 'orpea': ('Emeis', '2025|2026'), 'raoult': ('Didier Raoult', 'mis en examen|information judiciaire|2026'), 'habib': ('Meyer Habib', 'enquête|perquisition|PNF|assistant|emploi')}; o = {}
+    for k, (p, m) in W.items():
+        try:
+            t = j('https://fr.wikipedia.org/w/api.php?action=parse&prop=wikitext&redirects=1&format=json&page=' + Q(p))['parse']['wikitext']['*']
+            o[k] = [x[:1500] for x in t.split('\n') if re.search(m, x, re.I) and len(x) > 100 and re.search('justice|tribunal|condamn|enqu|cassation|loi|commission|parquet|rembours|répar|amende', x, re.I)][-5:]
+        except Exception as e: o[k] = repr(e)[:80]
+    return o
+
+
+@essai
+def onu():
+    t = lu('https://legal.un.org/riaa/cases/vol_XIX/199-221.pdf'); i = t.find('7 million'); return [len(t), t[max(0, i - 2500):i + 900], [t[m.start() - 200:m.start() + 400] for m in re.finditer('apolog', t)][:3]]
+
+
+@essai
+def cass():
+    o = {}
+    for u in ('https://www.courdecassation.fr/recherche-judilibre?search_api_fulltext=trusts+blanchiment+fraude+fiscale+tableaux&date_du=2025-01-01', 'https://www.courdecassation.fr/decision/60794d439ba5988459c49a71'):
+        o[u] = art(u, 4000)
+    return o
 
 
 def lancer(g):
@@ -121,4 +132,4 @@ def lancer(g):
 with ThreadPoolExecutor(7) as x: list(x.map(lancer, P))
 open('sonde.json', 'w').write('{}'); print(json.dumps(S, ensure_ascii=False, indent=1, default=str))
 #
-# envoi 131 1798396507
+# envoi 132 1798396698

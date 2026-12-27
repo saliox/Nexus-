@@ -1,0 +1,123 @@
+{
+ "verifie_le": "2026-12-27",
+ "relu": false,
+ "accord_editeur": "2026-12-27",
+ "formations": [
+  "La République en marche et Renaissance",
+  "Gouvernements d’Emmanuel Macron"
+ ],
+ "titre": "Jetons de présence dans une société d’autoroutes : l’enquête sur Sébastien Lecornu classée",
+ "domaine": "Corruption et probité",
+ "date": "2023-06-30",
+ "accroche": "Classement sans suite, après remboursement de 7 874 euros.",
+ "procedure": "Classement sans suite",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "En 2016 et 2017, Sébastien Lecornu présidait le département de l’Eure et siégeait à la Société des autoroutes Paris-Normandie, qui le payait pour ses réunions.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Le parquet national financier a classé l’enquête sans suite en 2023. Il avait remboursé la somme.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "L’enquête, ouverte en 2019, portait sur une prise illégale d’intérêts.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "La somme en cause était de 7 874 euros.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2019",
+   "t": "Ouverture de l’enquête.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2021-04-15",
+   "t": "Sébastien Lecornu est entendu par la police.",
+   "s": [
+    3
+   ]
+  },
+  {
+   "d": "2023-06-30",
+   "t": "Classement sans suite.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA643210",
+   "nom": "Sébastien Lecornu",
+   "role": "Ancien président du département de l’Eure, devenu Premier ministre.",
+   "etape": "classement sans suite",
+   "type": "personne"
+  },
+  {
+   "id": "siren-632054029",
+   "nom": "Société des autoroutes Paris-Normandie",
+   "role": "Société où il siégeait.",
+   "etape": "aucune procédure",
+   "type": "organisation"
+  }
+ ],
+ "reponses": [],
+ "limites": [
+  "Un classement sans suite n’est ni une condamnation, ni un jugement.",
+  "Une autre enquête, sur des expositions, fait l’objet d’un dossier séparé.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "L’enquête visant Sébastien Lecornu classée sans suite",
+   "editeur": "franceinfo",
+   "url": "https://www.francetvinfo.fr/politique/gouvernement-d-elisabeth-borne/l-enquete-pour-prise-illegale-d-interets-visant-le-ministre-sebastien-lecornu-classee-sans-suite_5922413.html",
+   "date": "2023-06-30",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 2,
+   "titre": "Sébastien Lecornu a-t-il favorisé un ancien journaliste de TF1 ?",
+   "editeur": "France 3 Régions",
+   "url": "https://france3-regions.franceinfo.fr/normandie/eure/justice-sebastien-lecornu-a-t-il-favorise-un-ancien-journaliste-de-tf1-lors-de-la-commande-d-une-exposition-photo-dans-l-eure-3168216.html",
+   "date": "2025-06-10",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 3,
+   "titre": "Le ministre Sébastien Lecornu interrogé par les enquêteurs",
+   "editeur": "Les Nouvelles calédoniennes (AFP)",
+   "url": "https://www.lnc.nc/article/nouvelle-caledonie/france/justice/soupcons-de-prise-illegale-d-interets-le-ministre-sebastien-lecornu-interroge-par-les-enqueteurs",
+   "date": "2021-04-21",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  }
+ ]
+}

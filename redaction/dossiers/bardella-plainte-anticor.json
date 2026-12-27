@@ -1,0 +1,119 @@
+{
+ "verifie_le": "2026-12-27",
+ "relu": false,
+ "accord_editeur": "2026-12-27",
+ "formations": [
+  "Rassemblement national"
+ ],
+ "titre": "Jordan Bardella : Anticor porte plainte sur son emploi d’assistant en 2015",
+ "domaine": "Corruption et probité",
+ "date": "2026-06-30",
+ "accroche": "L’association veut qu’un juge enquête. Il n’a jamais été poursuivi dans ce dossier.",
+ "procedure": "Plainte déposée, aucune poursuite connue",
+ "preuve": "Allégation attribuée",
+ "resume": [
+  {
+   "t": "L’association Anticor a déposé plainte en janvier 2026. Elle soupçonne Jordan Bardella d’avoir occupé un emploi fictif d’assistant au Parlement européen en 2015.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Le Rassemblement national répond qu’il n’a rien à se reprocher et qu’il n’a pas été inquiété dans l’affaire des assistants.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "L’emploi a duré quatre mois et demi, auprès d’un député européen de son parti.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Anticor pense qu’un agenda et une revue de presse, présentés comme preuves de travail, ont été fabriqués au moins deux ans plus tard.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "La plainte vise sept personnes. Le parquet de Paris l’a reçue.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "L’association s’appuie notamment sur l’enquête d’un journaliste passé par Libération et Le Canard enchaîné.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2015",
+   "t": "Contrat d’assistant parlementaire.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-01",
+   "t": "Première plainte d’Anticor.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-06-30",
+   "t": "Anticor annonce qu’elle va demander un juge d’instruction.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "pe-131580",
+   "nom": "Jordan Bardella",
+   "role": "Président du Rassemblement national, visé par la plainte.",
+   "etape": "aucune procédure",
+   "type": "personne"
+  },
+  {
+   "id": "nom-anticor",
+   "nom": "Anticor",
+   "role": "Association qui porte plainte.",
+   "etape": "partie plaignante",
+   "type": "organisation"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Rassemblement national",
+   "t": "Il dénonce une « manipulation » avant les élections.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Une plainte n’est pas une preuve. Nexus ne sait pas si un juge a été nommé depuis.",
+  "L’affaire des assistants du Front national, jugée, fait l’objet d’un dossier séparé.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Anticor va demander qu’un juge d’instruction enquête contre Jordan Bardella",
+   "editeur": "La Gazette France (AFP)",
+   "url": "https://www.lagazettefrance.fr/article/anticor-va-demander-qu-un-juge-d-instruction-enquete-pour-detournement-de-fonds-publics-contre-bardella",
+   "date": "2026-06-30",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  }
+ ]
+}

@@ -1,0 +1,136 @@
+{
+ "verifie_le": "2026-12-27",
+ "relu": false,
+ "accord_editeur": "2026-12-27",
+ "formations": [
+  "UMP et Les Républicains",
+  "Gouvernements d’Emmanuel Macron"
+ ],
+ "titre": "Philippe Tabarot : une enquête sur ses anciens postes au Cannet",
+ "domaine": "Corruption et probité",
+ "date": "2025-01-13",
+ "accroche": "Le ministre des Transports dit avoir réellement travaillé.",
+ "procedure": "Enquête préliminaire, suite inconnue",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "Le parquet national financier enquête sur des postes occupés par Philippe Tabarot au Cannet entre 2018 et 2020. Il a été nommé ministre des Transports en décembre 2024.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "L’enquête a été ouverte après un signalement de la Haute Autorité pour la transparence de la vie publique, en juillet 2021. Il n’est pas poursuivi.",
+   "s": [
+    1,
+    3
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Il dirigeait un organisme public de tourisme et de culture, et s’occupait aussi de la communication de la commune.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Il a déclaré 137 872 euros de revenus pour 2019, en comptant ses fonctions de conseiller régional.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Les enquêteurs cherchent à savoir si le travail justifiait ces salaires, et si l’organisme a été créé par sa sœur, alors maire, pour l’y placer.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Sa sœur, la députée Michèle Tabarot, n’était plus maire quand il a pris le poste, en avril 2018.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2018-04",
+   "t": "Philippe Tabarot devient directeur de l’organisme.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2021-07",
+   "t": "Signalement de la Haute Autorité.",
+   "s": [
+    1,
+    3
+   ]
+  },
+  {
+   "d": "2025-01-13",
+   "t": "L’enquête est confirmée par une source judiciaire.",
+   "s": [
+    1,
+    3
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA775292",
+   "nom": "Philippe Tabarot",
+   "role": "Ministre des Transports, visé par une enquête préliminaire.",
+   "etape": "enquête",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Philippe Tabarot",
+   "t": "Il affirme que des documents ont démontré la réalité de son travail et qu’il n’a jamais été entendu.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "limites": [
+  "La dernière information lue date de janvier 2025. L’enquête a pu avancer ou se terminer depuis.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Le ministre des Transports Philippe Tabarot visé par une enquête",
+   "editeur": "franceinfo",
+   "url": "https://www.francetvinfo.fr/enquetes-franceinfo/le-ministre-des-transports-philippe-tabarot-vise-par-une-enquete-pour-detournement-de-fonds-publics-et-prise-illegale-d-interets_7011494.html",
+   "date": "2025-01-13",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 2,
+   "titre": "Quand Philippe Tabarot s’expliquait sur les accusations",
+   "editeur": "France 3 Régions",
+   "url": "https://france3-regions.francetvinfo.fr/provence-alpes-cote-d-azur/alpes-maritimes/je-ne-vois-pas-ce-qu-on-pourrait-me-reprocher-en-2022-philippe-tabarot-s-expliquait-deja-sur-ces-accusations-de-detournement-de-fonds-publics-3090352.html",
+   "date": "2025-01-13",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 3,
+   "titre": "Le ministre des Transports visé par une enquête pour détournement de fonds publics",
+   "editeur": "Europe 1",
+   "url": "https://www.europe1.fr/police-justice/le-ministre-des-transports-philippe-tabarot-vise-par-une-enquete-pour-detournement-de-fonds-publics-239455",
+   "date": "2025-01-13",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  }
+ ]
+}

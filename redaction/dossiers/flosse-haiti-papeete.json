@@ -1,0 +1,170 @@
+{
+ "verifie_le": "2026-12-27",
+ "relu": false,
+ "accord_editeur": "2026-12-27",
+ "formations": [
+  "Divers droite"
+ ],
+ "titre": "Listes électorales de Papeete : Gaston Flosse et Pascale Haiti condamnés en appel",
+ "domaine": "Vie politique",
+ "date": "2026-02-19",
+ "accroche": "Ils s’étaient déclarés locataires d’un studio pour voter et se présenter à Papeete.",
+ "procedure": "Condamnation en appel, pourvoi annoncé",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "L’ancien président de la Polynésie française et son épouse, élue, ont été condamnés pour une inscription frauduleuse sur la liste électorale de Papeete.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "En 2025, la Cour de cassation a maintenu la culpabilité mais annulé les peines, trop peu expliquées. La cour d’appel les a fixées à nouveau en février 2026.",
+   "s": [
+    1,
+    2,
+    3
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Le studio de 15 m² se trouvait dans les locaux de leur ancien parti. Le bail avait été signé par une personne qui n’en avait pas le droit.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Gaston Flosse : neuf mois de prison avec sursis, un million de francs Pacifique d’amende (environ 8 400 euros) et cinq ans d’inéligibilité.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Pascale Haiti : six mois avec sursis, une amende et un an d’inéligibilité, contre trois ans en 2024.",
+   "s": [
+    1,
+    4
+   ]
+  },
+  {
+   "t": "Les peines ne s’appliquent pas tout de suite : un recours les suspend.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2020",
+   "t": "Demande d’inscription refusée par la mairie.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2022-09-27",
+   "t": "Première condamnation.",
+   "s": [
+    2,
+    3
+   ]
+  },
+  {
+   "d": "2024-04-18",
+   "t": "Condamnation en appel, plus lourde pour Pascale Haiti.",
+   "s": [
+    2,
+    3
+   ]
+  },
+  {
+   "d": "2025-05-28",
+   "t": "La Cour de cassation annule les peines, pas la culpabilité.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2026-02-19",
+   "t": "Nouvelles peines en appel.",
+   "s": [
+    1,
+    4
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "senat-98052V",
+   "nom": "Gaston Flosse",
+   "role": "Ancien président de la Polynésie française et ancien sénateur.",
+   "etape": "condamnation non définitive",
+   "type": "personne"
+  },
+  {
+   "id": "nom-pascale-haiti",
+   "nom": "Pascale Haiti",
+   "role": "Élue de l’assemblée de la Polynésie française.",
+   "etape": "condamnation non définitive",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "L’avocat de Pascale Haiti",
+   "t": "Il annonce un nouveau pourvoi en cassation.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "La suite du pourvoi n’a pas été retrouvée.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Malgré sa condamnation, Pascale Haiti reste en selle pour les municipales",
+   "editeur": "Radio 1 Tahiti",
+   "url": "https://www.radio1.pf/toujours-pas-condamnee-definitivement-pascale-haiti-menera-bien-sa-liste-a-papeete/",
+   "date": "2026-02-20",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 2,
+   "titre": "Affaire du faux bail : la Cour de cassation annule les peines",
+   "editeur": "Radio 1 Tahiti",
+   "url": "https://www.radio1.pf/affaire-du-faux-bail-la-cour-de-cassation-annule-les-peines-prononcees-contre-le-couple-flosse/",
+   "date": "2025-06-13",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 3,
+   "titre": "Affaire du studio : peines partiellement annulées",
+   "editeur": "Polynésie La 1ère",
+   "url": "https://la1ere.franceinfo.fr/polynesie/tahiti/polynesie-francaise/affaire-du-studio-peines-partiellement-annulees-par-la-cour-de-cassation-pour-gaston-flosse-et-pascale-haiti-1595118.html",
+   "date": "2025-06-12",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 4,
+   "titre": "Affaire du studio : Pascale Haiti condamnée à un an d’inéligibilité en appel",
+   "editeur": "Polynésie La 1ère",
+   "url": "https://la1ere.franceinfo.fr/polynesie/affaire-du-studio-pascale-haiti-flosse-condamnee-a-un-an-d-ineligibilite-en-appel-1673415.html",
+   "date": "2026-02-19",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  }
+ ]
+}

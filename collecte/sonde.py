@@ -82,20 +82,21 @@ def art(h, n=6500):
 
 
 
+def cherche(q, c):
+    time.sleep(.8)
+    try: t = texte(telecharger('https://www.franceinfo.fr/recherche/?request=%s' % Q(q), delai=40))
+    except Exception as e: return repr(e)[:80]
+    return [h if h.startswith('http') else 'https://www.franceinfo.fr' + h for h in dict.fromkeys(x for x in re.findall(r'href="([^"#]+)"', t) if re.search(c, x) and 'recherche' not in x and '.html' in x)][:8]
+
+
 @essai
-def csa():
-    import subprocess, tempfile, urllib.request, shutil
-    o = {'pdftotext': shutil.which('pdftotext')}
-    B = 'banquedesterritoires.fr/sites/default/files/ra/'
-    for u in ('https://' + B + 'Le%20rapport%20du%20CSA%20sur%20les%20%C3%A9lections%20de%202017%20(14%20Mo)..pdf', 'https://www.' + B + 'Le%20rapport%20du%20CSA%20sur%20les%20%C3%A9lections%20de%202017%20(14%20Mo)..pdf', 'https://www.' + B + 'Le%20rapport%20du%20CSA%20sur%20les%20e%CC%81lections%20de%202017%20(14%20Mo)..pdf', 'https://' + B + 'Le%20rapport%20du%20CSA%20sur%20les%20e%CC%81lections%20de%202017%20(14%20Mo)..pdf', 'https://www.arcom.fr/nos-ressources/etudes-et-donnees/mediatheque/rapport-sur-les-campagnes-electorales-election-presidentielle-23-avril-7-mai-2017-elections-legislatives-11-18-juin-2017', 'https://www.vie-publique.fr/rapport/37158-rapport-sur-les-campagnes-electorales-2017'):
-        try:
-            if not permis(u): o[u] = 'robots'; continue
-            b = telecharger(u, essais=1, delai=180); o[u] = [len(b), b[:8].decode('latin1')]
-            if b'%PDF' in b[:20]:
-                f = tempfile.mktemp('.pdf'); open(f, 'wb').write(b)
-                t = subprocess.run(['pdftotext', '-layout', '-l', '45', f, '-'], capture_output=True, text=True).stdout
-                o['n'] = len(t); o['t'] = re.sub(' {3,}', '   ', t)[:90000]; break
-        except Exception as e: o[u] = repr(e)[:150]
+def tout():
+    o = {}; U = []
+    for q, c, k in (('AZF Cour de cassation 2019', 'azf', 3), ('AZF condamnation définitive', 'azf', 2), ('Wildenstein Cour de cassation', 'wildenstein', 3), ('Affaire Elf procès condamnés', 'elf', 2), ('frégates de Taïwan Thales amende', 'fregates|taiwan', 3), ('essais nucléaires Polynésie loi indemnisation adoptée', 'nucleaire', 3), ('Androcur État condamné tribunal administratif', 'androcur|meningiome|progesta', 3), ('écoutes de l Elysée condamnés', 'ecoutes', 2), ('Rainbow Warrior', 'rainbow', 2), ('Orpea information judiciaire maltraitance', 'orpea', 2), ('Vinci Qatar mise en examen', 'vinci', 3), ('Lafarge', 'xxxx', 0), ('Serge Letchimy condamné concussion', 'letchimy', 2), ('Boutonnat relaxé', 'boutonnat', 2), ('Aurore Bergé non-lieu crèches', 'berge', 2), ('Fabrice Leggeri', 'leggeri', 2)):
+        L = cherche(q, c); o[q] = L; U += L[:k] if isinstance(L, list) else []
+    U += ['https://www.franceinfo.fr/societe/justice/pierre-edouard-sterin-milliardaire-proche-de-l-extreme-droite-sera-juge-en-janvier-pour-son-refus-de-venir-devant-les-deputes_8280011.html', 'https://france3-regions.francetvinfo.fr/pays-de-la-loire/loire-atlantique/nantes/affaire-andy-kerbrat-ce-que-l-on-sait-de-la-plainte-pour-detournement-de-fonds-visant-le-depute-3062512.html', 'https://www.franceinfo.fr/sante/maladie/coronavirus/ihu-de-marseille-une-information-judiciaire-ouverte-apres-des-signalements-de-l-agence-nationale-de-securite-du-medicament_5345518.html']
+    U = list(dict.fromkeys(U))
+    with ThreadPoolExecutor(4) as x: o['src'] = dict(zip(U, x.map(lambda u: art(u, 3000), U)))
     return o
 
 
@@ -110,4 +111,4 @@ def lancer(g):
 with ThreadPoolExecutor(7) as x: list(x.map(lancer, P))
 open('sonde.json', 'w').write('{}'); print(json.dumps(S, ensure_ascii=False, indent=1, default=str))
 #
-# envoi 127 1798364486
+# envoi 142 1798398333

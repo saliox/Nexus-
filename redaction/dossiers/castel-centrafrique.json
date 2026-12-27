@@ -1,0 +1,134 @@
+{
+ "verifie_le": "2026-12-27",
+ "relu": false,
+ "titre": "Groupe Castel : une enquête sur l’argent versé à des milices en Centrafrique",
+ "domaine": "Corruption et probité",
+ "date": "2023-05-26",
+ "accroche": "Sa filiale sucrière aurait payé des groupes armés. Le groupe conteste.",
+ "procedure": "Enquête du parquet antiterroriste, suite inconnue",
+ "preuve": "Allégation attribuée",
+ "resume": [
+  {
+   "t": "En août 2021, l’ONG The Sentry accuse une sucrerie liée au groupe français Castel d’avoir payé des milices pour protéger ses activités en Centrafrique.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Le parquet antiterroriste français enquête pour complicité de crimes de guerre et de crimes contre l’humanité.",
+   "s": [
+    3
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "La sucrerie Sucaf RCA dépend de Somdiaa, une société contrôlée par Castel.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Selon l’ONG, un des groupes armés concernés est l’Unité pour la paix en Centrafrique, accusée de massacres.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Le groupe Castel, connu pour ses vins et ses bières vendues en Afrique, a annoncé sa propre enquête.",
+   "s": [
+    1,
+    3
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2021-08-18",
+   "t": "Rapport de l’ONG The Sentry.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2023",
+   "t": "L’enquête du parquet antiterroriste est connue.",
+   "s": [
+    3
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-castel",
+   "nom": "Groupe Castel",
+   "role": "Groupe français de boissons, actionnaire de la société mère de la sucrerie.",
+   "etape": "enquête",
+   "type": "organisation"
+  },
+  {
+   "id": "nom-sucaf-rca",
+   "nom": "Sucaf RCA",
+   "role": "Sucrerie centrafricaine accusée d’avoir payé des milices.",
+   "etape": "enquête",
+   "type": "organisation"
+  },
+  {
+   "id": "nom-the-sentry",
+   "nom": "The Sentry",
+   "role": "ONG qui a publié l’enquête.",
+   "etape": "aucune procédure",
+   "type": "organisation"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Groupe Castel",
+   "t": "Il réfute les accusations. En 2021, il avait saisi son comité d’éthique.",
+   "s": [
+    1,
+    3
+   ]
+  }
+ ],
+ "limites": [
+  "Nexus n’a pas pu ouvrir le rapport complet de l’ONG.",
+  "L’état actuel de l’enquête n’a pas été retrouvé.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Une filiale du groupe Castel accusée de financer des groupes armés",
+   "editeur": "Challenges",
+   "url": "https://www.challenges.fr/politique/une-filiale-du-groupe-castel-accusee-de-financer-des-groupes-armes-en-centrafrique_777460",
+   "date": "2021-08-19",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 2,
+   "titre": "Centrafrique : le groupe Castel accusé de liens avec des milices",
+   "editeur": "franceinfo",
+   "url": "https://www.francetvinfo.fr/monde/afrique/centrafrique/centrafrique-le-groupe-castel-accuse-d-avoir-entretenu-des-liens-avec-des-milices-armees_4741139.html",
+   "date": "2021-08-20",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 3,
+   "titre": "Le groupe Castel visé par une enquête du parquet antiterroriste",
+   "editeur": "franceinfo",
+   "url": "https://www.francetvinfo.fr/monde/afrique/centrafrique/enquete-le-groupe-castel-geant-francais-de-la-boisson-soupconne-d-avoir-finance-des-milices-en-centrafrique-vise-par-une-enquete-du-parquet-antiterroriste_5847941.html",
+   "date": "2023-05-26",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  }
+ ]
+}

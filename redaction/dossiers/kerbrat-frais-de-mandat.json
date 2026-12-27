@@ -1,0 +1,143 @@
+{
+ "verifie_le": "2026-12-27",
+ "relu": false,
+ "accord_editeur": "2026-12-27",
+ "formations": [
+  "La France insoumise"
+ ],
+ "titre": "Frais de mandat : le député Andy Kerbrat reconnaît des dépenses personnelles",
+ "domaine": "Corruption et probité",
+ "date": "2024-11-18",
+ "accroche": "Il dit avoir remboursé. Une association a porté plainte.",
+ "procedure": "Plainte déposée, suite inconnue",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "En novembre 2024, Mediapart révèle qu’Andy Kerbrat a utilisé pour lui-même une partie de l’argent versé par l’Assemblée nationale pour son mandat.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Le député insoumis le reconnaît et dit avoir remboursé. Il conteste que cet argent ait servi à acheter de la drogue.",
+   "s": [
+    1,
+    3
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "L’Assemblée verse environ 4 700 euros par mois à chaque député pour ses frais. Un usage personnel est interdit.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "L’enquête de Mediapart suit son contrôle par la police, le 17 octobre 2024, lors d’un achat de stupéfiants. Il a été convoqué pour une ordonnance pénale, une procédure sans procès.",
+   "s": [
+    3
+   ]
+  },
+  {
+   "t": "La présidente de l’Assemblée a saisi le déontologue, chargé de contrôler ces dépenses.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "t": "L’association AC!! a porté plainte pour détournement de fonds publics. La plainte est contre X.",
+   "s": [
+    3
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2024-10-17",
+   "t": "Contrôle par la police à Paris.",
+   "s": [
+    3
+   ]
+  },
+  {
+   "d": "2024-11-15",
+   "t": "Révélations sur ses frais ; le déontologue est saisi.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "d": "2024-11-18",
+   "t": "Plainte de l’association AC!!.",
+   "s": [
+    3
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA794130",
+   "nom": "Andy Kerbrat",
+   "role": "Député de Loire-Atlantique.",
+   "etape": "suite inconnue",
+   "type": "personne"
+  },
+  {
+   "id": "nom-ac-anti-corruption",
+   "nom": "AC !! Anti-Corruption",
+   "role": "Association qui a porté plainte.",
+   "etape": "partie plaignante",
+   "type": "organisation"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Andy Kerbrat",
+   "t": "Il reconnaît avoir « fait n’importe quoi » avec ces frais et affirme avoir remboursé.",
+   "s": [
+    1,
+    3
+   ]
+  }
+ ],
+ "limites": [
+  "Nexus n’a pas trouvé les conclusions du déontologue, ni la suite donnée à la plainte.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Le député Andy Kerbrat reconnaît un mauvais usage de ses frais de mandat",
+   "editeur": "franceinfo",
+   "url": "https://www.francetvinfo.fr/sante/drogue-addictions/le-depute-lfi-andy-kerbrat-interpelle-en-possession-de-drogue-reconnait-avoir-fait-n-importe-quoi-avec-ses-frais-de-mandat_6899522.html",
+   "date": "2024-11-15",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 2,
+   "titre": "Yaël Braun-Pivet saisit le déontologue du cas d’Andy Kerbrat",
+   "editeur": "La Gazette France (AFP)",
+   "url": "https://www.lagazettefrance.fr/article/drogue-et-frais-de-mandat-braun-pivet-saisit-le-deontologue-du-cas-du-depute-lfi-andy-kerbrat",
+   "date": "2024-11-15",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 3,
+   "titre": "Affaire Andy Kerbrat : ce que l’on sait de la plainte",
+   "editeur": "France 3 Régions",
+   "url": "https://france3-regions.francetvinfo.fr/pays-de-la-loire/loire-atlantique/nantes/affaire-andy-kerbrat-ce-que-l-on-sait-de-la-plainte-pour-detournement-de-fonds-visant-le-depute-3062512.html",
+   "date": "2024-11-18",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  }
+ ]
+}

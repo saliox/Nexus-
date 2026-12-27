@@ -1,0 +1,129 @@
+{
+ "verifie_le": "2026-12-27",
+ "relu": false,
+ "accord_editeur": "2026-12-27",
+ "titre": "Marchands d’art : Guy Wildenstein condamné en appel pour fraude fiscale",
+ "domaine": "Fiscalité",
+ "date": "2024-03-05",
+ "accroche": "Des tableaux et des biens cachés dans des trusts, après deux relaxes.",
+ "procedure": "Condamnation en appel, suite inconnue",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "La famille Wildenstein vend des tableaux de maîtres depuis plus d’un siècle. La justice lui reproche d’avoir caché une grande partie de deux héritages.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Relaxés deux fois, les héritiers ont été rejugés après une décision de la Cour de cassation. Ils ont été condamnés le 5 mars 2024.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Guy Wildenstein : quatre ans de prison dont deux ferme, et un million d’euros d’amende.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Un autre héritier : deux ans avec sursis et 37 500 euros d’amende. Trois conseillers et une parente sont aussi condamnés.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Les biens étaient logés dans des trusts, des structures étrangères qui séparent le propriétaire officiel du vrai bénéficiaire. Les tableaux sont estimés à un milliard d’euros.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2017-01",
+   "t": "Relaxe en première instance.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "d": "2018-06",
+   "t": "Relaxe en appel.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "d": "2021-01-06",
+   "t": "La Cour de cassation annule la relaxe.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "d": "2024-03-05",
+   "t": "Condamnation par la cour d’appel de Paris.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-guy-wildenstein",
+   "nom": "Guy Wildenstein",
+   "role": "Marchand d’art et héritier.",
+   "etape": "condamnation non définitive",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Guy Wildenstein",
+   "t": "Ses avocats avaient obtenu deux relaxes : avant 2011, la loi n’obligeait pas clairement à déclarer ces trusts.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "limites": [
+  "La suite devant la Cour de cassation n’a pas été retrouvée.",
+  "Les autres condamnés ne sont pas nommés.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Les Wildenstein condamnés en appel",
+   "editeur": "Europe 1",
+   "url": "https://www.europe1.fr/node/9111",
+   "date": "2024-03-05",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 2,
+   "titre": "Les Wildenstein condamnés en appel pour fraude fiscale",
+   "editeur": "The Art Newspaper France",
+   "url": "https://artnewspaper.fr/2024/03/05/les-wildenstein-condamnes-en-appel-pour-fraude-fiscale",
+   "date": "2024-03-05",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  }
+ ]
+}

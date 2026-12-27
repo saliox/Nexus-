@@ -1,0 +1,126 @@
+{
+ "verifie_le": "2026-12-27",
+ "relu": false,
+ "titre": "Doctolib : 4,665 millions d’euros d’amende pour avoir écarté ses concurrents",
+ "domaine": "Concurrence",
+ "date": "2025-11-06",
+ "accroche": "Exclusivité imposée aux médecins et rachat d’un rival. L’entreprise fait appel.",
+ "procedure": "Sanction contestée en appel",
+ "preuve": "Source primaire consultée",
+ "resume": [
+  {
+   "t": "Le 6 novembre 2025, l’Autorité de la concurrence sanctionne Doctolib pour abus de position dominante.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "L’entreprise obligeait les soignants à n’utiliser que son service. Elle a aussi racheté son concurrent MonDocteur en 2018 pour verrouiller le marché.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Pour utiliser la téléconsultation, il fallait aussi payer l’agenda de Doctolib.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "t": "L’amende est de 4,665 millions d’euros. En 2024, l’entreprise a réalisé 348 millions d’euros de ventes.",
+   "s": [
+    1,
+    2,
+    3
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2018",
+   "t": "Rachat de MonDocteur.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2019",
+   "t": "Plainte à l’origine de la décision.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2025-11-06",
+   "t": "Sanction, appel annoncé.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "siren-794598813",
+   "nom": "Doctolib",
+   "role": "Entreprise sanctionnée.",
+   "etape": "sanction administrative contestée",
+   "type": "organisation"
+  },
+  {
+   "id": "nom-autorite-de-la-concurrence",
+   "nom": "Autorité de la concurrence",
+   "role": "Autorité qui a prononcé la sanction.",
+   "etape": "autorité",
+   "type": "institution"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Doctolib",
+   "t": "L’entreprise conteste être en position dominante et dit équiper 30 % des soignants français.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "limites": [
+  "Le résultat de l’appel n’est pas connu.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Décision 25-D-06 du 6 novembre 2025",
+   "editeur": "Autorité de la concurrence",
+   "url": "https://www.autoritedelaconcurrence.fr/fr/decision/relative-des-pratiques-mises-en-oeuvre-dans-le-secteur-de-la-prise-de-rendez-vous-medicaux",
+   "date": "2025-11-06",
+   "primaire": true,
+   "lecture": "résumé lu",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 2,
+   "titre": "Doctolib condamné pour abus de position dominante",
+   "editeur": "La Gazette France (AFP)",
+   "url": "https://www.lagazettefrance.fr/article/doctolib-condamne-a-4-6-millions-d-euros-d-amende-pour-abus-de-position-dominante",
+   "date": "2025-11-06",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 3,
+   "titre": "Doctolib : de la success story à l’amende record",
+   "editeur": "La Dépêche",
+   "url": "https://www.ladepeche.fr/2025/12/06/decryptage-doctolib-de-la-success-story-a-lamende-record-comment-le-champion-francais-est-devenu-incontournable-13091413.php",
+   "date": "2025-12-06",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  }
+ ]
+}

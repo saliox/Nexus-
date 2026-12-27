@@ -1,0 +1,138 @@
+{
+ "verifie_le": "2026-12-27",
+ "relu": false,
+ "titre": "Prêts Helvet Immo : une filiale de BNP Paribas condamnée en appel pour tromperie",
+ "domaine": "Banque et finance",
+ "date": "2023-11-28",
+ "accroche": "Des milliers d’emprunteurs ont vu leur dette grimper avec le franc suisse.",
+ "procedure": "Condamnation en appel, suivie d’un accord d’indemnisation",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "En 2008 et 2009, BNP Paribas Personal Finance a vendu 4 655 prêts immobiliers liés au franc suisse. Quand cette monnaie a monté, la dette des clients a gonflé.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Condamnée en 2020 et en 2023 pour pratique commerciale trompeuse, la banque a ensuite accepté un accord avec les clients.",
+   "s": [
+    1,
+    2,
+    3
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "La justice reproche à la banque d’avoir caché le risque aux emprunteurs.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "L’amende est de 187 500 euros. Les dommages à payer aux clients approchent 200 millions d’euros.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "t": "L’accord de janvier 2024 pourrait coûter 400 à 600 millions d’euros à la banque.",
+   "s": [
+    3,
+    4
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2020-02-26",
+   "t": "Condamnation par le tribunal de Paris.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2023-11-28",
+   "t": "Condamnation confirmée en appel.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2024-01-02",
+   "t": "Annonce d’un accord avec les emprunteurs.",
+   "s": [
+    3,
+    4
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "siren-542097902",
+   "nom": "BNP Paribas Personal Finance",
+   "role": "Filiale de crédit de BNP Paribas.",
+   "etape": "condamnation non définitive",
+   "type": "organisation"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "BNP Paribas Personal Finance",
+   "t": "Elle a contesté sa première condamnation devant la cour d’appel, puis proposé un règlement amiable.",
+   "s": [
+    1,
+    3
+   ]
+  }
+ ],
+ "limites": [
+  "Nexus n’a pas vérifié si un pourvoi en cassation a été maintenu après l’accord.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Helvet Immo : condamnation record pour BNP Paribas",
+   "editeur": "UFC-Que Choisir",
+   "url": "https://www.quechoisir.org/actualite-prets-toxiques-en-francs-suisses-helvet-immo-condamnation-record-pour-bnp-paribas-n76327/",
+   "date": "2020-02-26",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 2,
+   "titre": "Helvet Immo : condamnation confirmée en appel",
+   "editeur": "UFC-Que Choisir",
+   "url": "https://www.quechoisir.org/actualite-prets-en-francs-suisses-helvet-immo-condamnation-confirmee-en-appel-pour-une-filiale-de-bnp-paribas-n114170/",
+   "date": "2023-11-28",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 3,
+   "titre": "La BNP trouve une solution à l’amiable",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/economie/entreprises/amende-de-la-bnp/pour-cloturer-l-affaire-helvet-immo-la-bnp-trouve-une-solution-a-l-amiable-qui-pourrait-lui-couter-jusqu-a-600-millions-d-euros_6278604.html",
+   "date": "2024-01-02",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 4,
+   "titre": "Helvet Immo : BNP Paribas accepte un chèque de plus de 400 millions",
+   "editeur": "L’Agefi",
+   "url": "https://www.agefi.fr/news/banque-assurance/helvet-immo-bnp-paribas-accepte-de-faire-un-cheque-de-plus-de-400-millions-deuros",
+   "date": "2024-01",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  }
+ ]
+}

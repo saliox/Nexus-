@@ -1,0 +1,147 @@
+{
+ "verifie_le": "2026-12-27",
+ "relu": false,
+ "accord_editeur": "2026-12-27",
+ "formations": [
+  "Divers gauche"
+ ],
+ "titre": "Serge Letchimy condamné en première instance pour les conditions de sa retraite",
+ "domaine": "Corruption et probité",
+ "date": "2026-02-19",
+ "accroche": "Le président de la collectivité de Martinique et le parquet ont fait appel.",
+ "procedure": "Condamnation en première instance, appels en cours",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "Le 19 février 2026, le tribunal de Paris condamne Serge Letchimy pour concussion : avoir perçu de l’argent public qui ne lui était pas dû.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Les trois autres personnes jugées sont relaxées. Un procès en appel doit encore avoir lieu.",
+   "s": [
+    1,
+    3
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "La peine : 18 mois de prison avec sursis, 150 000 euros d’amende et cinq ans d’inéligibilité. L’inéligibilité ne s’applique pas pendant l’appel.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "L’affaire porte sur son retour en 2016 dans les effectifs de la mairie de Fort-de-France, avant son départ à la retraite. Il était alors député.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Le tribunal retient 23 465 euros de salaires et une prime de départ de 67 552 euros. Il a écarté le détournement de fonds publics et l’emploi fictif.",
+   "s": [
+    4
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2016",
+   "t": "Retour dans les effectifs de la mairie, puis retraite.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2025-11-17",
+   "t": "Ouverture du procès à Paris.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2026-02-19",
+   "t": "Condamnation de Serge Letchimy, relaxe des trois autres prévenus. Il fait appel.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "d": "2026-02-26",
+   "t": "Le parquet national financier fait appel à son tour.",
+   "s": [
+    3
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA337483",
+   "nom": "Serge Letchimy",
+   "role": "Président du conseil exécutif de Martinique, condamné pour concussion.",
+   "etape": "condamnation non définitive",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Serge Letchimy",
+   "t": "Il juge la décision infondée et parle d’« acharnement judiciaire ».",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "La date du procès en appel n’a pas été trouvée.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Condamné à 18 mois de prison avec sursis, Serge Letchimy fait appel",
+   "editeur": "Martinique La 1ère",
+   "url": "https://la1ere.franceinfo.fr/martinique/je-denonce-avec-force-cette-decision-infondee-condamne-a-18-mois-de-prison-avec-sursis-et-cinq-ans-d-ineligibilite-serge-letchimy-fait-appel-1673310.html",
+   "date": "2026-02-19",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 2,
+   "titre": "Le chef de l’exécutif martiniquais condamné à 18 mois de prison avec sursis pour concussion",
+   "editeur": "La Gazette France (AFP)",
+   "url": "https://www.lagazettefrance.fr/article/le-chef-de-l-executif-martiniquais-serge-letchimy-condamne-a-18-mois-de-prison-avec-sursis-pour-concussion",
+   "date": "2026-02-19",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 3,
+   "titre": "Retraite de Serge Letchimy : réaction de Didier Laguerre après l’appel du parquet",
+   "editeur": "RCI",
+   "url": "https://rci.fm/martinique/infos/Justice/Retraite-de-Serge-Letchimy-Je-suis-serein-reagit-Didier-Laguerre-apres-lappel-du",
+   "date": "2026-02-26",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 4,
+   "titre": "Serge Letchimy reconnu coupable par le tribunal correctionnel de Paris",
+   "editeur": "Outre-mer La 1ère",
+   "url": "https://la1ere.franceinfo.fr/18-mois-de-prison-avec-sursis-et-cinq-ans-d-ineligibilite-serge-letchimy-est-reconnu-coupable-par-le-tribunal-correctionnel-de-paris-1673196.html",
+   "date": "2026-02-19",
+   "primaire": false,
+   "lecture": "lu en partie",
+   "consulte_le": "2026-12-27"
+  }
+ ]
+}

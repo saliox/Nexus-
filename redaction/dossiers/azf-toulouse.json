@@ -1,0 +1,122 @@
+{
+ "verifie_le": "2026-12-27",
+ "relu": false,
+ "titre": "AZF : 31 morts à Toulouse, l’exploitant condamné en 2017, Total mis hors de cause",
+ "domaine": "Environnement",
+ "date": "2017-10-31",
+ "accroche": "Seize ans de procédure après l’explosion du 21 septembre 2001.",
+ "procedure": "Condamnation en appel, suite inconnue",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "Le 21 septembre 2001, l’usine chimique AZF explose à Toulouse. Trente et une personnes meurent et des milliers sont blessées.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "En 2017, la cour d’appel de Paris condamne l’exploitant, Grande Paroisse, à 225 000 euros d’amende. L’ancien directeur du site est aussi condamné.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "La justice retient un accident chimique : deux produits incompatibles ont été mélangés par négligence.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Grande Paroisse appartenait au groupe Total. Total a été mis hors de cause en 2012.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "L’arrêt de 2012 avait été annulé. L’affaire a donc été rejugée.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2001-09-21",
+   "t": "Explosion de l’usine.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "d": "2012-09-24",
+   "t": "Première condamnation en appel, à Toulouse.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2017-10-31",
+   "t": "Nouvelle condamnation en appel, à Paris.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-grande-paroisse",
+   "nom": "Grande Paroisse",
+   "role": "Exploitant de l’usine, filiale de Total.",
+   "etape": "suite inconnue",
+   "type": "organisation"
+  },
+  {
+   "id": "siren-542051180",
+   "nom": "TotalEnergies (alors Total)",
+   "role": "Maison mère, mise hors de cause en 2012.",
+   "etape": "relaxe",
+   "type": "organisation"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "L’exploitant et l’ancien directeur",
+   "t": "Ils ont contesté leur condamnation de 2012 en cassation.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Nexus n’a pas pu lire la dernière décision de la Cour de cassation sur cette affaire.",
+  "L’ancien directeur n’est pas nommé.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Procès AZF : Grande Paroisse condamnée, Total mis hors de cause",
+   "editeur": "L’Express",
+   "url": "https://www.lexpress.fr/actualite/societe/justice/proxes-azf-grande-paroisse-condamnee-total-mis-hors-de-cause_1165279.html",
+   "date": "2012-09-24",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 2,
+   "titre": "Catastrophe d’AZF : l’ex-directeur du site condamné",
+   "editeur": "L’Express (AFP)",
+   "url": "https://www.lexpress.fr/actualite/societe/justice/catastrophe-d-azf-l-ex-directeur-du-site-condamne-a-de-la-prison-avec-sursis_1956627.html",
+   "date": "2017-10-31",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  }
+ ]
+}

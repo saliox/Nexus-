@@ -1,0 +1,164 @@
+{
+ "verifie_le": "2026-12-27",
+ "relu": false,
+ "titre": "Chantiers au Qatar : une filiale de Vinci mise en examen pour travail forcé",
+ "domaine": "Travail",
+ "date": "2025-10-02",
+ "accroche": "Des ouvriers migrants dénoncent leurs conditions de travail. Vinci réfute.",
+ "procedure": "Information judiciaire en cours",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "Une filiale de Vinci est accusée d’avoir fait travailler des ouvriers migrants dans des conditions indignes sur des chantiers au Qatar.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Elle est mise en examen depuis le 9 novembre 2022. La Cour de cassation a confirmé cette décision en mai 2025.",
+   "s": [
+    1,
+    3
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "L’association Sherpa évoque des passeports confisqués et 66 à 77 heures de travail par semaine.",
+   "s": [
+    4
+   ]
+  },
+  {
+   "t": "Sept anciens ouvriers, indiens et népalais, ont porté plainte avec deux associations.",
+   "s": [
+    2,
+    4
+   ]
+  },
+  {
+   "t": "Un ancien dirigeant a été mis en examen à son tour en 2025.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2015-03-23",
+   "t": "Première plainte de Sherpa.",
+   "s": [
+    3
+   ]
+  },
+  {
+   "d": "2019-11",
+   "t": "Un juge d’instruction est saisi.",
+   "s": [
+    4
+   ]
+  },
+  {
+   "d": "2022-11-09",
+   "t": "Mise en examen de la filiale.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2025-05-06",
+   "t": "La Cour de cassation confirme la mise en examen.",
+   "s": [
+    1,
+    3
+   ]
+  },
+  {
+   "d": "2025-10-02",
+   "t": "La mise en examen d’un ancien dirigeant est connue.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-vinci-construction-grands-projets",
+   "nom": "Vinci Construction Grands Projets",
+   "role": "Filiale de Vinci, mise en examen.",
+   "etape": "mise en examen",
+   "type": "organisation"
+  },
+  {
+   "id": "siren-552037806",
+   "nom": "Vinci",
+   "role": "Maison mère. Les articles lus ne signalent pas de mise en examen du groupe.",
+   "etape": "aucune procédure",
+   "type": "organisation"
+  },
+  {
+   "id": "nom-sherpa",
+   "nom": "Sherpa",
+   "role": "Association qui a porté plainte.",
+   "etape": "partie plaignante",
+   "type": "organisation"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Vinci",
+   "t": "Le groupe réfute toutes les accusations. Il affirme que ses chantiers n’étaient pas liés à la Coupe du monde.",
+   "s": [
+    2,
+    4
+   ]
+  }
+ ],
+ "limites": [
+  "L’ancien dirigeant n’est pas nommé.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Chantiers Vinci au Qatar : un ex-dirigeant mis en examen",
+   "editeur": "Batiweb (AFP)",
+   "url": "https://www.batiweb.com/actualites/justice/chantiers-vinci-au-qatar-un-ex-dirigeant-mis-en-examen-47389",
+   "date": "2025-10-02",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 2,
+   "titre": "Coupe du monde au Qatar : une filiale de Vinci mise en examen",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/monde/qatar/chantiers-au-qatar-une-filiale-de-vinci-mise-en-examen_5467030.html",
+   "date": "2022-11-09",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 3,
+   "titre": "Vinci au Qatar",
+   "editeur": "Sherpa",
+   "url": "https://www.asso-sherpa.org/vinci-au-qatar",
+   "date": null,
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 4,
+   "titre": "Chantiers au Qatar : Vinci convoqué par la justice",
+   "editeur": "HuffPost (AFP)",
+   "url": "https://www.huffingtonpost.fr/international/article/chantiers-au-qatar-vinci-convoque-par-la-justice-pour-travail-force-et-traite-d-etres-humains_209916.html",
+   "date": "2022-11-07",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  }
+ ]
+}

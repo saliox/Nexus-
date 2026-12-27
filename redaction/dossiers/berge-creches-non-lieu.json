@@ -1,0 +1,165 @@
+{
+ "verifie_le": "2026-12-27",
+ "relu": false,
+ "accord_editeur": "2026-12-27",
+ "formations": [
+  "La République en marche et Renaissance",
+  "Gouvernements d’Emmanuel Macron"
+ ],
+ "titre": "Crèches privées : non-lieu pour Aurore Bergé, accusée de faux témoignage",
+ "domaine": "Vie politique",
+ "date": "2026-07-02",
+ "accroche": "La justice n’a pas établi qu’elle avait menti devant les députés.",
+ "procedure": "Non-lieu",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "Le 2 juillet 2026, la Cour de justice de la République prononce un non-lieu en faveur d’Aurore Bergé.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Elle était soupçonnée d’avoir caché, sous serment, un lien personnel avec la représentante des crèches privées. Ce lien n’a pas été établi.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "L’accusation vient du livre « Les Ogres », du journaliste Victor Castanet, publié en septembre 2024.",
+   "s": [
+    2,
+    3
+   ]
+  },
+  {
+   "t": "En avril 2024, Aurore Bergé avait répondu à une commission d’enquête de l’Assemblée nationale sur les crèches.",
+   "s": [
+    3
+   ]
+  },
+  {
+   "t": "Le bureau de l’Assemblée a saisi la justice par dix voix contre neuf.",
+   "s": [
+    3
+   ]
+  },
+  {
+   "t": "Entendue deux fois, elle avait le statut de témoin assisté. Le parquet demandait lui aussi un non-lieu.",
+   "s": [
+    5
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2024-04-30",
+   "t": "Audition devant la commission d’enquête.",
+   "s": [
+    3
+   ]
+  },
+  {
+   "d": "2024-10-09",
+   "t": "Le bureau de l’Assemblée signale les faits à la justice.",
+   "s": [
+    3
+   ]
+  },
+  {
+   "d": "2025-01",
+   "t": "Une enquête est ouverte à la Cour de justice de la République.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "d": "2026-07-02",
+   "t": "Non-lieu.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA722046",
+   "nom": "Aurore Bergé",
+   "role": "Ministre, accusée puis mise hors de cause.",
+   "etape": "non-lieu",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Aurore Bergé",
+   "t": "« J’ai toujours dit la vérité », a-t-elle réagi. Elle dénonce des mois de diffamation.",
+   "s": [
+    4
+   ]
+  }
+ ],
+ "limites": [
+  "Nexus n’a pas lu la décision elle-même.",
+  "Le non-lieu porte sur le faux témoignage. Il ne juge pas la politique menée pour les crèches.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Crèches : non-lieu pour Aurore Bergé",
+   "editeur": "Europe 1",
+   "url": "https://www.europe1.fr/node/964860",
+   "date": "2026-07-02",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 2,
+   "titre": "Soupçons de faux témoignage sur les crèches : non-lieu en faveur d’Aurore Bergé",
+   "editeur": "La Gazette France (AFP)",
+   "url": "https://www.lagazettefrance.fr/article/soupcons-de-faux-temoignage-sur-les-creches-non-lieu-en-faveur-d-aurore-berge",
+   "date": "2026-07-02",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 3,
+   "titre": "Crèches : le bureau de l’Assemblée saisit la justice",
+   "editeur": "LCP",
+   "url": "https://lcp.fr/actualites/creches-le-bureau-de-l-assemblee-saisit-la-justice-a-propos-d-une-accusation-de-faux",
+   "date": "2024-10-09",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 4,
+   "titre": "La justice prononce un non-lieu en faveur de la ministre Aurore Bergé",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/politique/la-justice-prononce-un-non-lieu-en-faveur-de-la-ministre-aurore-berge-apres-l-enquete-sur-les-soupcons-de-faux-temoignage-sur-les-creches_8089769.html",
+   "date": "2026-07-02",
+   "primaire": false,
+   "lecture": "lu en partie",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 5,
+   "titre": "Le parquet général requiert un non-lieu pour Aurore Bergé",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/societe/enfance-et-adolescence/soupcon-de-faux-temoignage-sur-les-creches-le-parquet-general-requiert-un-non-lieu-pour-aurore-berge_8016122.html",
+   "date": "2026-05-20",
+   "primaire": false,
+   "lecture": "lu en partie",
+   "consulte_le": "2026-12-27"
+  }
+ ]
+}

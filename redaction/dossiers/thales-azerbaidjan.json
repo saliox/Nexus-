@@ -1,0 +1,109 @@
+{
+ "verifie_le": "2026-12-27",
+ "relu": false,
+ "titre": "Thales : une enquête pour corruption sur des ventes en Azerbaïdjan",
+ "domaine": "Corruption et probité",
+ "date": "2026-10-09",
+ "accroche": "Des locaux ont été perquisitionnés dans plusieurs pays.",
+ "procedure": "Enquête en cours",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "Le parquet national financier enquête depuis juin 2023 sur des ventes de matériel militaire et civil de Thales à l’étranger, notamment en Azerbaïdjan.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Des perquisitions ont eu lieu en juin 2024. Le groupe ne commente pas l’enquête.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Un ancien responsable de Thales dans ce pays y est emprisonné depuis 2022. Il a été condamné à dix ans de prison pour avoir détourné de l’argent du groupe.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Il conteste et se dit puni pour s’être intéressé à des circuits de corruption.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Le ministère des Affaires étrangères dit suivre sa situation.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2023-06",
+   "t": "Ouverture de l’enquête française.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2024-06",
+   "t": "Perquisitions.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-04",
+   "t": "Condamnation définitive de l’ancien responsable en Azerbaïdjan.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2026-10-09",
+   "t": "L’enquête est rendue publique.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "siren-552059024",
+   "nom": "Thales",
+   "role": "Groupe français d’armement et d’électronique.",
+   "etape": "enquête",
+   "type": "organisation"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Thales",
+   "t": "Le groupe se dit victime de son ancien salarié et affirme ne tolérer aucun acte illégal.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Une enquête ne dit pas que les faits sont établis.",
+  "L’ancien salarié n’est pas nommé.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Soupçons de corruption : le parquet financier enquête sur Thales en Azerbaïdjan",
+   "editeur": "La Gazette France (AFP)",
+   "url": "https://www.lagazettefrance.fr/article/soupcons-de-corruption-le-parquet-national-financier-enquete-sur-les-activites-de-thales-en-azerbaidjan",
+   "date": "2026-10-09",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  }
+ ]
+}

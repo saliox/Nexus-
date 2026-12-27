@@ -1,0 +1,99 @@
+{
+ "verifie_le": "2026-12-27",
+ "relu": false,
+ "accord_editeur": "2026-12-27",
+ "formations": [
+  "La France insoumise"
+ ],
+ "titre": "Conduite en état d’ivresse : le député Jean-Hugues Ratenon condamné en première instance",
+ "domaine": "Vie politique",
+ "date": "2025-02-13",
+ "accroche": "Il nie avoir été ivre. Ses avocats avaient plaidé la relaxe.",
+ "procedure": "Condamnation en première instance, suite inconnue",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "Le 13 février 2025, le tribunal de Saint-Denis de La Réunion condamne le député insoumis à six mois de prison avec sursis.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Il est aussi condamné pour avoir refusé les contrôles d’alcool et de stupéfiants.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "La peine comprend 2 300 euros d’amende et neuf mois de suspension du permis.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Dans la nuit du 24 au 25 août 2024, sa voiture arrêtée sans lumière sur une route à quatre voies a été heurtée par une conductrice.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2024-08-25",
+   "t": "Accident dans la nuit.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2025-01-28",
+   "t": "Audience au tribunal.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2025-02-13",
+   "t": "Condamnation.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA721062",
+   "nom": "Jean-Hugues Ratenon",
+   "role": "Député de La Réunion.",
+   "etape": "condamnation non définitive",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Jean-Hugues Ratenon",
+   "t": "Il conteste avoir été en état d’ivresse et dit ne garder aucun souvenir de l’échange avec les gendarmes.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "L’article lu ne dit pas s’il a fait appel.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "La Réunion : un député LFI condamné pour conduite en état d’ivresse",
+   "editeur": "La Gazette France (AFP)",
+   "url": "https://www.lagazettefrance.fr/article/la-reunion-un-depute-lfi-condamne-a-six-mois-de-prison-avec-sursis-pour-conduite-en-etat-d-ivresse",
+   "date": "2025-02-13",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  }
+ ]
+}

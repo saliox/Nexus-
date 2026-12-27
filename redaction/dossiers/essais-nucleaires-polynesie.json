@@ -1,0 +1,167 @@
+{
+ "verifie_le": "2026-12-27",
+ "relu": false,
+ "titre": "Essais nucléaires en Polynésie : trente ans de tirs et des victimes mieux indemnisées",
+ "domaine": "Environnement",
+ "date": "2026-12-01",
+ "accroche": "Le Parlement a élargi l’indemnisation le 1er décembre 2026.",
+ "procedure": "Loi définitivement adoptée le 1er décembre 2026",
+ "preuve": "Source primaire consultée",
+ "resume": [
+  {
+   "t": "La France a réalisé 193 essais nucléaires en Polynésie entre 1966 et 1996, dont 46 dans l’atmosphère, et 17 au Sahara.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "La nouvelle loi facilite l’indemnisation des malades : avoir vécu six mois sur place pendant les tirs à l’air libre suffit à être présumé exposé.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Une enquête de journalistes et de chercheurs, « Toxique », estime que plus de 90 % de la population a pu être touchée.",
+   "s": [
+    2,
+    3
+   ]
+  },
+  {
+   "t": "Le Commissariat à l’énergie atomique conteste ce calcul. Il a dépensé près de 90 000 euros pour y répondre.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "t": "La loi a été votée par 203 voix, sans vote contre. Les 99 abstentions viennent surtout du Rassemblement national et de ses alliés.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Le gouvernement évalue le coût à 2,3 milliards d’euros en dix ans.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "1966",
+   "t": "Premier essai en Polynésie.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "1996",
+   "t": "Dernier essai.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2010",
+   "t": "Première loi d’indemnisation.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2025-05-27",
+   "t": "Les dépenses du CEA contre l’enquête « Toxique » sont révélées.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2026-12-01",
+   "t": "Vote définitif de la nouvelle loi.",
+   "s": [
+    1,
+    4
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-etat-francais",
+   "nom": "État français",
+   "role": "A mené les essais et indemnise les victimes.",
+   "etape": "aucune procédure",
+   "type": "institution"
+  },
+  {
+   "id": "nom-cea",
+   "nom": "Commissariat à l’énergie atomique",
+   "role": "Organisme public chargé des essais.",
+   "etape": "aucune procédure",
+   "type": "institution"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Commissariat à l’énergie atomique",
+   "t": "Il conteste les calculs de l’enquête « Toxique ».",
+   "s": [
+    2
+   ]
+  },
+  {
+   "de": "Gouvernement",
+   "t": "La ministre des Armées voulait modifier le texte, qu’elle jugeait trop coûteux.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Le nombre de malades causés par les essais n’est pas établi avec certitude.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Le Parlement élargit l’indemnisation des victimes des essais nucléaires",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/societe/armee-securite-defense/nucleaire-militaire/le-parlement-adopte-definitivement-une-loi-elargissant-l-indemnisation-des-victimes-des-essais-nucleaires-francais-en-algerie-et-en-polynesie-francaise_8310519.html",
+   "date": "2026-12-02",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 2,
+   "titre": "Près de 90 000 euros dépensés par l’État pour se défendre d’une enquête",
+   "editeur": "Outre-mer La 1ère",
+   "url": "https://la1ere.franceinfo.fr/essais-nucleaires-en-polynesie-pres-de-90-000-euros-depenses-par-l-etat-pour-se-defendre-d-une-enquete-journalistique-et-scientifique-1590381.html",
+   "date": "2025-05-27",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 3,
+   "titre": "Trente ans après les derniers essais, un héritage toxique",
+   "editeur": "The Conversation",
+   "url": "https://theconversation.com/trente-ans-apres-les-derniers-essais-nucleaires-francais-en-polynesie-un-heritage-toxique-258994",
+   "date": "2025-06-16",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 4,
+   "titre": "Proposition de loi adoptée, T.A. n° 382",
+   "editeur": "Assemblée nationale",
+   "url": "https://www.assemblee-nationale.fr/dyn/17/textes/l17t0382_texte-adopte-seance",
+   "date": "2026-12-01",
+   "primaire": true,
+   "lecture": "résumé lu",
+   "consulte_le": "2026-12-27"
+  }
+ ]
+}

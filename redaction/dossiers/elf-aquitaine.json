@@ -1,0 +1,113 @@
+{
+ "verifie_le": "2026-12-27",
+ "relu": false,
+ "formations": [
+  "Présidence de François Mitterrand"
+ ],
+ "titre": "Affaire Elf : plus de 300 millions d’euros détournés d’un groupe public",
+ "domaine": "Corruption et probité",
+ "date": "2003",
+ "accroche": "Commissions, enrichissement personnel et réseaux en Afrique.",
+ "procedure": "Condamnations en première instance en 2003, suite non vérifiée",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "Entre 1989 et 1993, plus de 300 millions d’euros ont été détournés d’Elf Aquitaine, alors compagnie pétrolière publique.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "En 2003, trente-sept personnes sont jugées. La plupart sont condamnées à de la prison ferme, dont d’anciens dirigeants du groupe.",
+   "s": [
+    2,
+    3
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Des caisses noires existaient dans le groupe. Des valises de billets partaient vers des comptes en Suisse.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "L’enquête a aussi mis au jour un financement de partis politiques.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "1989",
+   "t": "Début des détournements examinés par la justice.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "1993",
+   "t": "Fin de la période examinée.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2003",
+   "t": "Procès à Paris.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-elf-aquitaine",
+   "nom": "Elf Aquitaine",
+   "role": "Ancien groupe pétrolier public, victime des détournements.",
+   "etape": "partie plaignante",
+   "type": "organisation"
+  }
+ ],
+ "reponses": [],
+ "limites": [
+  "Nexus s’appuie ici sur des émissions documentaires et une dépêche. Le jugement n’a pas été lu.",
+  "Les personnes condamnées ne sont pas nommées : les faits ont plus de trente ans.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Elf, première partie : le pillage du siècle",
+   "editeur": "France Inter, Affaires sensibles",
+   "url": "https://www.radiofrance.fr/franceinter/podcasts/affaires-sensibles/elf-premiere-partie-le-pillage-du-siecle-3092295",
+   "date": null,
+   "primaire": false,
+   "lecture": "résumé lu",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 2,
+   "titre": "L’affaire Elf, second volet",
+   "editeur": "France Inter, Affaires sensibles",
+   "url": "https://www.radiofrance.fr/franceinter/podcasts/affaires-sensibles/l-affaire-elf-second-volet-quand-l-instruction-eclabousse-la-classe-politique-4184814",
+   "date": null,
+   "primaire": false,
+   "lecture": "résumé lu",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 3,
+   "titre": "Deux ans de prison avec sursis requis contre l’ex-PDG d’EDF (rappel d’une condamnation de 2003)",
+   "editeur": "La Gazette France (AFP)",
+   "url": "https://www.lagazettefrance.fr/article/soupcons-de-favoritisme-deux-ans-de-prison-avec-sursis-requis-contre-l-ex-pdg-d-edf-henri-proglio",
+   "date": "2024-06-18",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  }
+ ]
+}

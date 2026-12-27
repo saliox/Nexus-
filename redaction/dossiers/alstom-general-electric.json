@@ -1,0 +1,136 @@
+{
+ "verifie_le": "2026-12-27",
+ "relu": false,
+ "titre": "Alstom vendu à General Electric : corruption, amende américaine et soupçons",
+ "domaine": "Corruption et probité",
+ "date": "2018-04-25",
+ "accroche": "Les députés n’ont pas trouvé de preuve que l’amende explique la vente.",
+ "procedure": "Accord avec la justice américaine en 2014",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "En 2014, Alstom vend sa branche énergie à l’américain General Electric pour environ 12 milliards. Au même moment, le groupe est poursuivi aux États-Unis pour corruption.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Alstom a payé 772 millions de dollars d’amende. Une commission d’enquête a conclu, à l’unanimité, qu’aucun fait ne prouve un chantage à la vente.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "La corruption concernait notamment un contrat en Indonésie.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Un cadre a été arrêté aux États-Unis en 2013, puis condamné à trente mois de prison.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Les députés notent que la perspective de l’amende exerçait bien une forme de pression.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Ils estiment aussi qu’Alstom n’avait plus la taille suffisante pour rester seul.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2013-04-14",
+   "t": "Arrestation d’un cadre aux États-Unis.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2014",
+   "t": "Vente de la branche énergie et amende américaine.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2018-04-04",
+   "t": "L’ancien PDG est interrogé par les députés.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "d": "2018-04",
+   "t": "Rapport de la commission d’enquête.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-alstom",
+   "nom": "Alstom",
+   "role": "Groupe industriel, sanctionné aux États-Unis.",
+   "etape": "accord homologué par un juge",
+   "type": "organisation"
+  },
+  {
+   "id": "nom-general-electric",
+   "nom": "General Electric",
+   "role": "Acheteur de la branche énergie.",
+   "etape": "aucune procédure",
+   "type": "organisation"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Patrick Kron, ancien PDG",
+   "t": "Il nie toute pression et parle d’« obscénité absurde ». La commission relève qu’aucun élément ne permettait de le poursuivre.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Des livres et des élus défendent la thèse d’une vente sous pression. Elle n’est pas prouvée par les documents lus.",
+  "Le cadre condamné n’est pas nommé.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Pour les députés, Alstom n’a pas été bradé pour échapper à la justice",
+   "editeur": "Challenges",
+   "url": "https://www.challenges.fr/entreprise/industrie/pour-les-deputes-kron-n-a-pas-brade-alstom-aux-americains-afin-d-echapper-a-la-justice_583125",
+   "date": "2018-04-25",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 2,
+   "titre": "Affaire Alstom-GE : l’audition de Patrick Kron",
+   "editeur": "Challenges",
+   "url": "https://www.challenges.fr/entreprise/energie/malmene-par-les-deputes-sur-l-affaire-alstom-ge-patrick-kron-plaide-non-coupable_578688",
+   "date": "2018-04-05",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  }
+ ]
+}

@@ -1,0 +1,186 @@
+{
+ "verifie_le": "2026-12-27",
+ "relu": false,
+ "accord_editeur": "2026-12-27",
+ "titre": "IHU de Marseille : Didier Raoult interdit d’exercer deux ans, une enquête en cours",
+ "domaine": "Santé",
+ "date": "2025-10-14",
+ "accroche": "Essais jugés irréguliers, étude sur l’hydroxychloroquine retirée.",
+ "procedure": "Sanction de l’Ordre définitive ; information judiciaire ouverte en 2022",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "Didier Raoult a défendu l’hydroxychloroquine contre le Covid-19. L’Ordre des médecins lui a interdit d’exercer pendant deux ans.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Une enquête judiciaire porte sur des recherches menées à l’institut qu’il dirigeait. Aucune mise en examen n’a été trouvée.",
+   "s": [
+    3,
+    4
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "En avril 2022, l’Agence du médicament relève de graves manquements aux règles des recherches sur des patients.",
+   "s": [
+    5
+   ]
+  },
+  {
+   "t": "Le parquet de Marseille a ouvert une enquête pour faux et pour recherches sans autorisation.",
+   "s": [
+    3
+   ]
+  },
+  {
+   "t": "L’étude de mars 2020 qui a lancé l’hydroxychloroquine a été retirée par son éditeur en décembre 2024, pour des problèmes d’éthique et de méthode.",
+   "s": [
+    4
+   ]
+  },
+  {
+   "t": "De grands essais ont montré que ce traitement ne soigne pas et ne prévient pas le Covid-19.",
+   "s": [
+    4
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2020-03",
+   "t": "Publication de l’étude sur l’hydroxychloroquine.",
+   "s": [
+    4
+   ]
+  },
+  {
+   "d": "2021-12",
+   "t": "Premier blâme de l’Ordre des médecins.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2022-07",
+   "t": "Ouverture d’une information judiciaire à Marseille.",
+   "s": [
+    3
+   ]
+  },
+  {
+   "d": "2024-10",
+   "t": "L’interdiction d’exercer est prononcée en appel par l’Ordre.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2024-12-17",
+   "t": "L’étude de 2020 est retirée.",
+   "s": [
+    4
+   ]
+  },
+  {
+   "d": "2025-02-01",
+   "t": "Début de l’interdiction d’exercer.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2025-10-14",
+   "t": "Le Conseil d’État refuse d’examiner son recours.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-didier-raoult",
+   "nom": "Didier Raoult",
+   "role": "Ancien directeur de l’institut, sanctionné par l’Ordre des médecins.",
+   "etape": "sanction administrative définitive",
+   "type": "personne"
+  },
+  {
+   "id": "nom-ihu-mediterranee-infection",
+   "nom": "IHU Méditerranée Infection",
+   "role": "Institut de Marseille où les recherches ont eu lieu.",
+   "etape": "information judiciaire",
+   "type": "organisation"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Didier Raoult",
+   "t": "Il maintient que le traitement était utile et reproche aux inspecteurs de ne pas avoir tenu compte de ses réponses.",
+   "s": [
+    3,
+    4
+   ]
+  }
+ ],
+ "limites": [
+  "L’état de l’enquête judiciaire après 2024 n’a pas été retrouvé.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Le Conseil d’État refuse le recours de Didier Raoult",
+   "editeur": "BFMTV",
+   "url": "https://www.bfmtv.com/sante/le-conseil-d-etat-refuse-le-recours-du-professeur-didier-raoult-contre-son-interdiction-temporaire-d-exercer-la-medecine_AV-202510150473.html",
+   "date": "2025-10-15",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 2,
+   "titre": "L’Ordre des médecins alourdit la sanction contre Didier Raoult",
+   "editeur": "Le Quotidien du médecin",
+   "url": "https://www.lequotidiendumedecin.fr/liberal-soins-de-ville/exercice/lordre-des-medecins-alourdit-la-sanction-contre-raoult-interdiction-dexercer-pendant-deux-ans",
+   "date": "2024-10-03",
+   "primaire": false,
+   "lecture": "début de l’article, le reste est payant",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 3,
+   "titre": "IHU de Marseille : une information judiciaire ouverte",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/sante/maladie/coronavirus/ihu-de-marseille-une-information-judiciaire-ouverte-apres-des-signalements-de-l-agence-nationale-de-securite-du-medicament_5345518.html",
+   "date": "2022-09-06",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 4,
+   "titre": "Hydroxychloroquine contre le Covid : une étude fondatrice rétractée",
+   "editeur": "La Gazette France (AFP)",
+   "url": "https://www.lagazettefrance.fr/article/hydroxychloroquine-contre-le-covid-une-etude-fondatrice-de-l-ere-raoult-retractee",
+   "date": "2024-12-17",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-27"
+  },
+  {
+   "n": 5,
+   "titre": "L’IHU épinglé par l’ANSM pour de graves manquements",
+   "editeur": "Le Quotidien du médecin",
+   "url": "https://www.lequotidiendumedecin.fr/actus-medicales/sante-publique/lihu-du-pr-didier-raoult-epingle-par-lansm-pour-de-graves-manquements-aux-regles-ethiques-de-la",
+   "date": "2022-04-27",
+   "primaire": false,
+   "lecture": "début de l’article, le reste est payant",
+   "consulte_le": "2026-12-27"
+  }
+ ]
+}

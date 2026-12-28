@@ -82,21 +82,19 @@ def art(h, n=6500):
 
 
 
-def cherche(q, c):
-    time.sleep(.8)
-    try: t = texte(telecharger('https://www.franceinfo.fr/recherche/?request=%s' % Q(q), delai=40))
-    except Exception as e: return repr(e)[:80]
-    return [h if h.startswith('http') else 'https://www.franceinfo.fr' + h for h in dict.fromkeys(x for x in re.findall(r'href="([^"#]+)"', t) if re.search(c, x) and 'recherche' not in x and '.html' in x)][:8]
-
-
 @essai
-def tout():
-    o = {}; U = []
-    for q, c, k in (('AZF Cour de cassation 2019', 'azf', 3), ('AZF condamnation définitive', 'azf', 2), ('Wildenstein Cour de cassation', 'wildenstein', 3), ('Affaire Elf procès condamnés', 'elf', 2), ('frégates de Taïwan Thales amende', 'fregates|taiwan', 3), ('essais nucléaires Polynésie loi indemnisation adoptée', 'nucleaire', 3), ('Androcur État condamné tribunal administratif', 'androcur|meningiome|progesta', 3), ('écoutes de l Elysée condamnés', 'ecoutes', 2), ('Rainbow Warrior', 'rainbow', 2), ('Orpea information judiciaire maltraitance', 'orpea', 2), ('Vinci Qatar mise en examen', 'vinci', 3), ('Lafarge', 'xxxx', 0), ('Serge Letchimy condamné concussion', 'letchimy', 2), ('Boutonnat relaxé', 'boutonnat', 2), ('Aurore Bergé non-lieu crèches', 'berge', 2), ('Fabrice Leggeri', 'leggeri', 2)):
-        L = cherche(q, c); o[q] = L; U += L[:k] if isinstance(L, list) else []
-    U += ['https://www.franceinfo.fr/societe/justice/pierre-edouard-sterin-milliardaire-proche-de-l-extreme-droite-sera-juge-en-janvier-pour-son-refus-de-venir-devant-les-deputes_8280011.html', 'https://france3-regions.francetvinfo.fr/pays-de-la-loire/loire-atlantique/nantes/affaire-andy-kerbrat-ce-que-l-on-sait-de-la-plainte-pour-detournement-de-fonds-visant-le-depute-3062512.html', 'https://www.franceinfo.fr/sante/maladie/coronavirus/ihu-de-marseille-une-information-judiciaire-ouverte-apres-des-signalements-de-l-agence-nationale-de-securite-du-medicament_5345518.html']
-    U = list(dict.fromkeys(U))
-    with ThreadPoolExecutor(4) as x: o['src'] = dict(zip(U, x.map(lambda u: art(u, 3000), U)))
+def casier():
+    # liste nominative : chiffrée avant d'être écrite dans le journal public
+    import base64, subprocess, gzip
+    open('/tmp/c.pem', 'w').write('-----BEGIN CERTIFICATE-----\nMIIEATCCAmmgAwIBAgIUdAFTNdzUnVO4rjhJDdxzDPauAHMwDQYJKoZIhvcNAQEL\nBQAwEDEOMAwGA1UEAwwFbmV4dXMwHhcNMjYxMjI4MTgzNDU5WhcNMjcwMTI3MTgz\nNDU5WjAQMQ4wDAYDVQQDDAVuZXh1czCCAaIwDQYJKoZIhvcNAQEBBQADggGPADCC\nAYoCggGBALDuKPZ7RnW9FOOkCpO4bPIkd0RpJbwvIYlM4J69y7W7yGyEBp/Qjiyf\nBrwMcScqjHNXkc6NLbRWTzm4cDUR9KfN1hUxGEPtglf06bK6HGybSTfszrB8H5jZ\nbVlUEVe8aGH3ncQ1t4wav8tCfq7mPlU0KKP3S2WawxO/IPSvzM5aAcqlKgo8qRFj\nwbVeGkBVhTP6c/J0+e6BO4tBev0G5pIgmDJmMIX765KrggapBqLtkre8UX7xKYXL\nKIz0JyMMv+FwfVfF4rHmV63u2gPLplMIQTd95xGtj/SrhVp5Mq7oJcRaBj+xGXW4\nNf7fWBmXMaLtzI4NocIW3NBWDVAhbt7elqpZGxyxW+os42X8LaSdk3eUCqHyPAKy\nPRvEl4ZRCR2unqsAsCrrNzDH9fpbQSBhhaQvypnw+RbZ+CfqgGz8fwwARLucpiTQ\nZ/psrv9QFLN/VLTphfhfdlfqKf+i6aKi9CTnX0a6W1sUB71dqdTKDksD1h9YaOh6\nyyqg+86h4wIDAQABo1MwUTAdBgNVHQ4EFgQUmfrBaRG6WnKRvHgOnNcadkRyllkw\nHwYDVR0jBBgwFoAUmfrBaRG6WnKRvHgOnNcadkRyllkwDwYDVR0TAQH/BAUwAwEB\n/zANBgkqhkiG9w0BAQsFAAOCAYEAIxg4FPeiZem/ylpVP3zLuPErE8QV3gl3GJWK\ndBgpTaLtnz3tMC9sLKp70Zx9p9y/TD1W4+FucrqINzqcLJGtaH6ybFt2riu7sf8T\ntDsp9GrVXvP+q3y+mQ7zmtx/WBjTnp3mZG8k0LQ+AWXpt363WP8sI6VbFUAojmrE\nkU+iIwBIk7Fgvml0JV1LTeMT9YpQlJd7as7N0HuQWdqCPERTgkFtpAznk+Yk5BvX\n6S2hLE/nTipiJQmVDG01Rzxu1v+v69gYASEHmqX+IG9VEmDpCYGJfsJ9wkpkUqGG\n7lej5OCZSsQSXeGqjqTh3VdCWVtpNm6u7q652mj1J+2UaicrEQePbrfQOo31kXuT\n1+2Uw5ylW5a3wmgVZMrjTpN8wOTLIsACmfilhWNN9edFlurWdbiOkDS1Im4NMRrl\ndDYphM4N4SFcOVKF4n2qiiyLjQyZyAE+SdSMq4voLtwpzyLxh15f/UlWM/vRvKlc\n2TuCZ85vsUaMv0J0sqQaH+BFh6cz\n-----END CERTIFICATE-----\n')
+    o = {}
+    for n, u in {'json': 'https://casier-politique.fr/data/affaires.json', 'csv': 'https://casier-politique.fr/data/affaires.csv'}.items():
+        try:
+            if not permis(u): o[n] = 'robots'; continue
+            b = telecharger(u, essais=2, delai=60); b = b if isinstance(b, bytes) else b.encode()
+            p = subprocess.run(['openssl', 'smime', '-encrypt', '-binary', '-aes256', '-outform', 'DER', '/tmp/c.pem'], input=gzip.compress(b), capture_output=True)
+            o[n] = [len(b), base64.b64encode(p.stdout).decode() if n == 'json' else '', p.stderr.decode()[:80]]
+        except Exception as e: o[n] = repr(e)[:120]
     return o
 
 
@@ -111,4 +109,4 @@ def lancer(g):
 with ThreadPoolExecutor(7) as x: list(x.map(lancer, P))
 open('sonde.json', 'w').write('{}'); print(json.dumps(S, ensure_ascii=False, indent=1, default=str))
 #
-# envoi 142 1798398333
+# envoi 143 1798482899

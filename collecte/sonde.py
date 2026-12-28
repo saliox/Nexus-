@@ -93,7 +93,7 @@ def casier():
             if not permis(u): o[n] = 'robots'; continue
             b = telecharger(u, essais=2, delai=60); b = b if isinstance(b, bytes) else b.encode()
             p = subprocess.run(['openssl', 'smime', '-encrypt', '-binary', '-aes256', '-outform', 'DER', '/tmp/c.pem'], input=gzip.compress(b), capture_output=True)
-            o[n] = [len(b), base64.b64encode(p.stdout).decode() if n == 'json' else '', p.stderr.decode()[:80]]
+            o[n] = [len(b), (lambda z: [z[i:i + 3000] for i in range(0, len(z), 3000)])(base64.b64encode(p.stdout).decode()) if n == 'json' else '', p.stderr.decode()[:80]]
         except Exception as e: o[n] = repr(e)[:120]
     return o
 
@@ -109,4 +109,4 @@ def lancer(g):
 with ThreadPoolExecutor(7) as x: list(x.map(lancer, P))
 open('sonde.json', 'w').write('{}'); print(json.dumps(S, ensure_ascii=False, indent=1, default=str))
 #
-# envoi 143 1798482899
+# envoi 144 1798483242

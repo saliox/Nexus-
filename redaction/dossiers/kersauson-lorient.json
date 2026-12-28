@@ -1,0 +1,108 @@
+{
+ "verifie_le": "2026-12-28",
+ "relu": false,
+ "accord_editeur": "2026-12-28",
+ "formations": [
+  "Rassemblement national"
+ ],
+ "titre": "Morbihan : l’élu RN Florent de Kersauson condamné en première instance pour des délits financiers",
+ "domaine": "Banque et finance",
+ "date": "2025-09-10",
+ "accroche": "Les faits datent de l’époque où il dirigeait un fonds d’investissement.",
+ "procedure": "Condamnation en première instance, suite inconnue",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "Le 10 septembre 2025, le tribunal de Lorient condamne le conseiller régional à deux ans de prison avec sursis pour abus de confiance et délits financiers.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Il avait illégalement renfloué une société qui ne pouvait plus payer ses dettes, avec le fonds qu’il dirigeait entre 2016 et 2020.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "La peine comprend aussi 50 000 euros d’amende, cinq ans d’inéligibilité et cinq ans d’interdiction de gérer une société.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Une première condamnation est définitive : 50 000 euros d’amende, dont 30 000 avec sursis, pour des délits financiers commis entre 2015 et 2017.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "t": "En décembre 2024, il a aussi reçu trois mois de prison avec sursis pour avoir conduit alors que son permis n’avait plus de points.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2022",
+   "t": "Première condamnation pour des délits financiers, confirmée en appel en janvier 2024.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2024-12-03",
+   "t": "Condamnation pour conduite malgré la perte de son permis.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2025-09-10",
+   "t": "Nouvelle condamnation financière.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-florent-de-kersauson",
+   "nom": "Florent de Kersauson",
+   "role": "Conseiller régional de Bretagne, Rassemblement national.",
+   "etape": "condamnation non définitive",
+   "type": "personne"
+  }
+ ],
+ "reponses": [],
+ "limites": [
+  "Les articles lus ne donnent pas la position de Florent de Kersauson, et ne disent pas s’il a fait appel.",
+  "Les articles lus viennent tous de France Télévisions et de Radio France : ils comptent pour une seule source.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Florent de Kersauson à nouveau condamné",
+   "editeur": "France 3 Bretagne",
+   "url": "https://france3-regions.franceinfo.fr/bretagne/morbihan/lorient/le-conseiller-regional-rn-florent-de-kersauson-a-nouveau-condamne-3214832.html",
+   "date": "2025-09-10",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-28"
+  },
+  {
+   "n": 2,
+   "titre": "Il roulait sans permis, Florent de Kersauson condamné",
+   "editeur": "France 3 Bretagne",
+   "url": "https://france3-regions.francetvinfo.fr/bretagne/morbihan/il-roulait-sans-permis-l-elu-rassemblement-national-florent-de-kersauson-condamne-3070996.html",
+   "date": "2024-12-04",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-28"
+  }
+ ]
+}

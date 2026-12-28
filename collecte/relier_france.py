@@ -15,6 +15,7 @@ def france(rec, ecrire):
     if X := annexe(rec, 'insee').get('X'): ecrire('economie.json', {'series': X, 'presidents': PRESIDENTS})
     c = annexe(rec, 'probite')
     if c.get('J'): ecrire('probite.json', {'J': c['J'], 'P': c['P']})
+    if X := annexe(rec, 'casier').get('X'): ecrire('casier.json', X)
     c = annexe(rec, 'collectivites').get('X')
     if not c: return
     out = {'postes': AGREGATS}

@@ -1,0 +1,123 @@
+{
+ "verifie_le": "2026-12-28",
+ "relu": false,
+ "accord_editeur": "2026-12-28",
+ "formations": [
+  "Divers droite"
+ ],
+ "titre": "Roubaix : Guillaume Delbar définitivement condamné pour de faux dons à des micropartis",
+ "domaine": "Fiscalité",
+ "date": "2025-11-26",
+ "accroche": "La Cour de cassation a confirmé sa peine. Il a perdu son mandat de maire.",
+ "procedure": "Condamnation définitive",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "Le 26 novembre 2025, la Cour de cassation confirme la condamnation du maire de Roubaix pour escroquerie en bande organisée.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Des dons à de petits partis ouvraient droit à une baisse d’impôt. Une grande partie de l’argent était ensuite rendue aux donateurs.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "La peine : six mois de prison avec sursis, 3 000 euros d’amende et deux ans d’inéligibilité.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Les faits vont de 2015 à 2020. L’administration fiscale estime son préjudice à près de 40 000 euros dans le cas de Guillaume Delbar.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Il est présenté comme un bénéficiaire du système. Son ancien premier adjoint, présenté comme l’organisateur, a été condamné plus lourdement.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "t": "La Cour de cassation a réduit la portée de l’un des délits, sans changer la peine.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2021-12",
+   "t": "Condamnation en première instance.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2024-05",
+   "t": "La cour d’appel de Douai confirme la peine.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2025-11-26",
+   "t": "La Cour de cassation rejette son recours. La condamnation est définitive.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-guillaume-delbar",
+   "nom": "Guillaume Delbar",
+   "role": "Maire divers droite de Roubaix de 2014 à 2025.",
+   "etape": "condamnation définitive",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "La défense de Guillaume Delbar",
+   "t": "Son avocat a demandé la relaxe avant le procès en appel.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "limites": [
+  "Les articles lus viennent tous de France Télévisions et de Radio France : ils comptent pour une seule source.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Fraude fiscale : le maire de Roubaix définitivement condamné",
+   "editeur": "France 3 Régions",
+   "url": "https://france3-regions.franceinfo.fr/hauts-de-france/nord-0/roubaix/fraude-fiscale-le-maire-de-roubaix-definitivement-condamne-guillaume-delbar-va-devoir-demissionner-et-ne-pourra-pas-se-representer-en-2026-3256288.html",
+   "date": "2025-11-26",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-28"
+  },
+  {
+   "n": 2,
+   "titre": "Fraude fiscale : le maire de Roubaix jugé en appel",
+   "editeur": "France 3 Régions",
+   "url": "https://france3-regions.francetvinfo.fr/hauts-de-france/nord-0/roubaix/fraude-fiscale-condamne-en-premiere-instance-le-maire-de-roubaix-guillaume-delbar-juge-en-appel-2917776.html",
+   "date": "2024-02-04",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-28"
+  }
+ ]
+}

@@ -1,0 +1,97 @@
+{
+ "verifie_le": "2026-12-28",
+ "relu": false,
+ "accord_editeur": "2026-12-28",
+ "titre": "Annick Girardin déclarée inéligible un an pour son compte de campagne",
+ "domaine": "Financement politique",
+ "date": "2024-09-13",
+ "accroche": "Le Conseil constitutionnel lui a aussi retiré son siège de sénatrice.",
+ "procedure": "Décision définitive du Conseil constitutionnel",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "Le 13 septembre 2024, le Conseil constitutionnel déclare Annick Girardin inéligible pour un an. Elle perd le siège de sénatrice gagné en 2023.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Elle n’avait pas ouvert à temps le compte bancaire que la loi impose pour une campagne.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Le compte bancaire a été ouvert en mars 2024, après la fin de la campagne.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Les trois candidats de Saint-Pierre-et-Miquelon avaient été signalés par la commission qui contrôle les comptes de campagne.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2023-09",
+   "t": "Élection au Sénat.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2024-03",
+   "t": "Ouverture tardive du compte bancaire.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2024-09-13",
+   "t": "Décision du Conseil constitutionnel.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA337633",
+   "nom": "Annick Girardin",
+   "role": "Ancienne ministre, élue sénatrice de Saint-Pierre-et-Miquelon en 2023.",
+   "etape": "irrégularité constatée",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Annick Girardin",
+   "t": "Elle a fait valoir la particularité du scrutin dans l’archipel, et dit n’avoir engagé aucune dépense ni reçu aucune recette.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Une inéligibilité prononcée par le Conseil constitutionnel n’est pas une condamnation pénale.",
+  "Aucun recours n’est possible contre cette décision.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Annick Girardin déclarée inéligible pour un an",
+   "editeur": "Saint-Pierre et Miquelon La 1ère",
+   "url": "https://la1ere.francetvinfo.fr/saintpierremiquelon/la-senatrice-de-saint-pierre-et-miquelon-annick-girardin-declaree-ineligible-pour-un-an-1521314.html",
+   "date": "2024-09-13",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-28"
+  }
+ ]
+}

@@ -1,0 +1,153 @@
+{
+ "verifie_le": "2026-12-28",
+ "relu": false,
+ "accord_editeur": "2026-12-28",
+ "formations": [
+  "UDI"
+ ],
+ "titre": "Nouvelle-Calédonie : deux dirigeants de Calédonie ensemble condamnés en première instance pour emplois fictifs",
+ "domaine": "Corruption et probité",
+ "date": "2025-07-01",
+ "accroche": "Philippe Gomès et Philippe Michel ont fait appel.",
+ "procedure": "Condamnation en première instance, appel en cours",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "Le 1er juillet 2025, le tribunal de Nouméa condamne Philippe Gomès et Philippe Michel pour détournement de fonds publics.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Des personnes payées par la province Sud et le Congrès travaillaient en réalité pour leur parti, selon le tribunal, entre 2014 et 2018.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Philippe Gomès : quatre ans de prison dont deux avec sursis, et 5 millions de francs Pacifique d’amende, soit environ 42 000 euros.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Philippe Michel : trois ans de prison dont deux avec sursis, et 4 millions de francs d’amende, soit environ 34 000 euros.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Tous deux sont inéligibles cinq ans, avec effet immédiat. Ils doivent rembourser 116 millions de francs à la province Sud, environ 970 000 euros.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Deux autres personnes sont condamnées pour complicité. Deux sont relaxées.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Dans une autre affaire, Philippe Gomès a été condamné en appel en 2023 pour avoir voté des textes favorables à une société qu’il présidait. Il avait annoncé un recours.",
+   "s": [
+    2,
+    3
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2023-09-05",
+   "t": "Autre affaire : deux ans d’inéligibilité et 2 millions de francs d’amende en appel.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2025-05-15",
+   "t": "Procès des emplois fictifs.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2025-07-01",
+   "t": "Condamnations. Les quatre condamnés font appel.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA610775",
+   "nom": "Philippe Gomès",
+   "role": "Dirigeant de Calédonie ensemble, député de 2012 à 2022.",
+   "etape": "condamnation non définitive",
+   "type": "personne"
+  },
+  {
+   "id": "nom-philippe-michel-caledonie",
+   "nom": "Philippe Michel",
+   "role": "Ancien président de la province Sud, Calédonie ensemble.",
+   "etape": "condamnation non définitive",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Les condamnés",
+   "t": "Ils demandaient la relaxe et ont fait appel. Leur parti a annoncé des recours contre l’inéligibilité immédiate.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "de": "Philippe Gomès, sur l’affaire de 2023",
+   "t": "Il se dit abasourdi et affirme n’avoir tiré aucun avantage personnel.",
+   "s": [
+    3
+   ]
+  }
+ ],
+ "limites": [
+  "Le résultat de l’appel et celui du recours annoncé en 2023 n’ont pas été trouvés.",
+  "Les montants en euros sont calculés avec la parité fixe du franc Pacifique.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Emplois fictifs : Philippe Gomès et Philippe Michel condamnés",
+   "editeur": "Nouvelle-Calédonie La 1ère",
+   "url": "https://la1ere.franceinfo.fr/nouvellecaledonie/affaire-des-emplois-fictifs-philippe-gomes-et-philippe-michel-condamnes-a-de-la-prison-et-cinq-ans-d-ineligibilite-1600596.html",
+   "date": "2025-07-01",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-28"
+  },
+  {
+   "n": 2,
+   "titre": "Philippe Gomès condamné en appel à une amende et deux ans d’inéligibilité",
+   "editeur": "Nouvelle-Calédonie La 1ère",
+   "url": "https://la1ere.francetvinfo.fr/nouvellecaledonie/nouvelle-caledonie-energie-philippe-gomes-condamne-en-appel-a-une-amende-et-deux-ans-d-ineligibilite-1426106.html",
+   "date": "2023-09-05",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-28"
+  },
+  {
+   "n": 3,
+   "titre": "Philippe Gomès « abasourdi » par sa condamnation en appel",
+   "editeur": "Nouvelle-Calédonie La 1ère",
+   "url": "https://la1ere.francetvinfo.fr/nouvellecaledonie/nouvelle-caledonie-energie-philippe-gomes-abasourdi-par-sa-condamnation-en-appel-1426304.html",
+   "date": "2023-09-05",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-28"
+  }
+ ]
+}

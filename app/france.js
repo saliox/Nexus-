@@ -1,5 +1,5 @@
-// Grands chiffres publics : dette, chômage, croissance ; corruption jugée ; budgets des départements et des régions. Chargé à la demande.
-import { esc, nb, euros, barres } from './outils.js';
+// Grands chiffres publics : dette, chômage, croissance ; corruption jugée ; condamnations par parti ; budgets des départements et des régions. Chargé à la demande.
+import { esc, nb, euros, barres, ISSUES } from './outils.js';
 import { norm } from './donnees.js';
 const debut = (o, t) => { o.poser(`<h1 tabindex="-1">${t}</h1><p class="squelette">Chargement…</p>`); return o.actuel(); }, somme = L => L.reduce((s, x) => s + (x || 0), 0), dec = (v, n = 1) => v.toLocaleString('fr-FR', { maximumFractionDigits: n, minimumFractionDigits: n });
 const choix = (nm, titre, L, v) => `<label>${titre}<select name="${nm}">${L.map(([k, t]) => `<option value="${esc(k)}"${k === v ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select></label>`;
@@ -35,7 +35,31 @@ export async function probite(o) {
     <h2>Les peines</h2><ul class="liste"><li class="act"><p class="gp"><span>Affaires avec de la prison ferme</span><b>${nb(prison(/^ferme/i))}</b></p></li><li class="act"><p class="gp"><span>Affaires avec de la prison avec sursis</span><b>${nb(prison(/sursis/i))}</b></p></li>${ineg ? `<li class="act"><p class="gp"><span>Affaires avec une inéligibilité</span><b>${nb(ineg)}</b></p></li>` : ''}</ul><p class="note">Total des cinq années. Une peine mélangeant ferme et sursis peut être comptée des deux côtés.</p>
     <h2>De quoi s’agit-il ?</h2><ul class="liste">${L.map(([t, n]) => `<li class="act"><p class="gp"><span><b>${esc(joli(t))}</b></span><b>${M[t] ? 'au moins ' : ''}${nb(n)}</b></p>${TYPE[t] ? `<p class="etiq">${TYPE[t][1]}</p>` : ''}</li>`).join('')}</ul><p class="note">Affaires jugées par type. Quand un nombre est inférieur à cinq, la source le cache : le total est alors un minimum.</p>
     ${F.length ? `<h2>Avant le procès : ce que la police enregistre</h2><p>Infractions enregistrées par la police et la gendarmerie, chaque année.</p>${F.map(([k, v]) => `<details><summary><b>${esc(joli(k))}</b> <span class="note">${nb(v.at(-1)[1])} en ${v.at(-1)[0]}</span></summary>${barres(v, nb, 'Année')}</details>`).join('')}` : ''}
-    <p class="actions"><a class="bouton" href="#/dossiers">Lire les affaires, une par une</a></p><p class="src">Source : ${src}. Le jeu de données ne contient aucun nom.</p>`);
+    <p class="actions"><a class="bouton" href="#/dossiers">Lire les affaires, une par une</a><a class="bouton creux" href="#/condamnations">Les condamnations par parti</a></p><p class="src">Source : ${src}. Le jeu de données ne contient aucun nom.</p>`);
+}
+
+/* ---------- condamnations par parti, d'après Casier Politique : des totaux, aucun nom ---------- */
+const FAIT = { 'Atteinte à la probité': ['Argent public et probité', 'Détournement, favoritisme, corruption, prise illégale d’intérêts.'], 'Fraude et affaires': ['Fraude et affaires', 'Abus de confiance, escroquerie, fraude fiscale.'], 'Atteintes à l\'État': ['Atteintes à l’État et à ses agents', 'Outrage, rébellion, manifestation interdite.'] };
+export async function condamnations(o) {
+  const encore = debut(o, 'Les condamnations par parti'), X = await o.lire('casier.json'), D = await o.lire('dossiers.json').catch(() => []), src = await o.releve(['casier']); if (!encore()) return;
+  const A = Object.entries(X.ans).sort(), an = A.at(-1)[0], n = k => D.filter(d => (d.e || []).some(y => ISSUES[k][1].test(y))).length;
+  o.poser(`<h1 tabindex="-1">Les condamnations par parti</h1><p class="intro">Le site Casier Politique recense les condamnations de responsables politiques. Voici ses totaux depuis 2000, et ce qu’ils ne disent pas.</p>
+    <p class="avert">Ce n’est pas un classement des partis. Ces nombres ne tiennent pas compte du nombre d’élus : un parti ancien, avec beaucoup de maires et de parlementaires, a plus de chances d’en avoir de condamnés.</p>
+    <p>La source compte <b>${nb(X.total)} condamnations</b> pour <b>${nb(X.personnes)} personnes</b>. Une même personne peut en avoir plusieurs.</p>
+    <h2>Par parti</h2>${barres(X.partis.map(l => [l[0], l[1]]), nb, 'Parti')}<p class="note">Ordre alphabétique. Parti attribué par la source, sous son nom actuel : le RPR et l’UMP sont avec Les Républicains, le Front national avec le Rassemblement national, La République en marche avec Renaissance. ${nb(X.autres[1])} condamnations concernent ${nb(X.autres[0])} autres partis ou étiquettes, trop peu cités pour être montrés un par un.</p>
+    <details><summary><b>Nombre de personnes concernées</b></summary>${barres(X.partis.map(l => [l[0], l[2]]), nb, 'Parti')}</details>
+    <h2>Par année</h2>${barres(A, nb, 'Année')}<p class="note">La hausse récente ne prouve pas qu’il y a plus de délits. Les affaires récentes sont mieux racontées sur Wikipédia, d’où viennent ces données. L’année ${an} peut être incomplète.</p>
+    <h2>Par type de faits</h2><ul class="liste">${X.types.map(([k, v]) => `<li class="act"><p class="gp"><span><b>${esc(FAIT[k]?.[0] || k)}</b></span><b>${nb(v)}</b></p>${FAIT[k] ? `<p class="etiq">${FAIT[k][1]}</p>` : ''}</li>`).join('')}</ul><p class="note">Une condamnation peut compter dans plusieurs types. ${nb(X.penal)} viennent d’un tribunal pénal. Les ${nb(X.autre)} autres sont des décisions de juges financiers, administratifs ou du travail, ou ne sont pas précisées.</p>
+    <h2>Pourquoi rester prudent</h2><ul>
+      <li>La liste vient de Wikipédia. Une intelligence artificielle en a tiré les peines et les partis. L’auteur du site prévient qu’il peut y avoir des erreurs.</li>
+      <li>Il signale aussi un biais possible : Wikipédia relèverait plus vite les condamnations à droite.</li>
+      <li>Nexus a comparé une vingtaine de cas à des articles de presse. Ces décisions existent bien, mais des détails diffèrent parfois : une peine, un montant, ou un appel oublié. La source range aussi le Parti communiste français sous le nom d’un autre parti : Nexus l’a corrigé.</li>
+      <li>Certaines condamnations ne sont pas définitives. Les personnes concernées sont alors présumées innocentes.</li>
+      <li>Les relaxes et les non-lieux ne sont pas comptés.</li></ul>
+    <h2>Et dans Nexus ?</h2><p>Nexus ne copie pas cette liste de noms. Chaque affaire est vérifiée, puis racontée avec ses sources et la réponse des personnes citées. Les issues favorables y sont aussi.</p>
+    <ul class="liste">${['favorable', 'definitive', 'provisoire', 'cours'].map(k => `<li class="act"><p class="gp"><a href="#/dossiers?e=${k}">${ISSUES[k][0]}</a><b>${nb(n(k))}</b></p></li>`).join('')}</ul><p class="note">Affaires racontées dans Nexus, entreprises comprises. Une affaire peut compter dans plusieurs lignes.</p>
+    <p class="actions"><a class="bouton" href="#/dossiers">Lire les affaires, une par une</a><a class="bouton creux" href="#/probite">La corruption en chiffres officiels</a></p>
+    <p class="src">Source : ${src}, données du ${esc(X.maj.split('-').reverse().join('/'))}. Totaux calculés par Nexus, à partager aux mêmes conditions (CC BY-NC-SA 4.0). Aucun nom n’est gardé.</p>`);
 }
 
 /* ---------- départements et régions ---------- */

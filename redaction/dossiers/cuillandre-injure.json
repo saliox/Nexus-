@@ -1,0 +1,100 @@
+{
+ "verifie_le": "2026-12-28",
+ "relu": false,
+ "accord_editeur": "2026-12-28",
+ "formations": [
+  "Parti socialiste"
+ ],
+ "titre": "Brest : François Cuillandre condamné en appel pour injure envers un habitant",
+ "domaine": "Vie politique",
+ "date": "2025-09-10",
+ "accroche": "Le maire s’est pourvu en cassation.",
+ "procedure": "Condamnation en appel, recours en cassation annoncé",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "Le 10 septembre 2025, la cour d’appel de Rennes confirme la condamnation du maire de Brest pour injure publique en raison de l’origine.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "En plein conseil municipal, il avait rattaché un habitant à l’extrême droite turque la plus violente.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "La peine : 1 000 euros d’amende. Il doit aussi payer 800 euros de frais de justice.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "La scène date du 6 février 2024. L’homme avait franchi une barrière pour distribuer des tracts, après que le maire lui avait refusé la parole.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2024-02-06",
+   "t": "Échange au conseil municipal, diffusé en direct.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2025-06-25",
+   "t": "Procès en appel.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2025-09-10",
+   "t": "La condamnation est confirmée. Il annonce un recours en cassation.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-francois-cuillandre",
+   "nom": "François Cuillandre",
+   "role": "Maire socialiste de Brest au moment des faits.",
+   "etape": "condamnation non définitive",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "François Cuillandre",
+   "t": "Il reconnaît une réponse brutale, « dans un contexte brutal », et dit subir une violence permanente de cet homme envers les institutions.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Le résultat du recours en cassation n’a pas été trouvé.",
+  "Le titre de l’article parle d’une condamnation définitive, mais son texte annonce un recours : Nexus la présente comme non définitive.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Le maire de Brest condamné en appel pour injure publique",
+   "editeur": "France 3 Régions",
+   "url": "https://france3-regions.franceinfo.fr/bretagne/finistere/brest/le-maire-de-brest-francois-cuillandre-definitivement-condamne-3214841.html",
+   "date": "2025-09-10",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-28"
+  }
+ ]
+}

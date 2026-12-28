@@ -59,6 +59,7 @@ const QUESTIONS = [
   ['La justice', [
     ['Quelles affaires concernent un parti ?', '#/dossiers', 'Choisis le parti dans la liste. Les relaxes y sont aussi.'],
     ['La France respecte-t-elle les droits de l’homme ?', '#/cedh', 'Les arrêts de la Cour européenne, droit par droit.'],
+    ['Combien de condamnations par parti ?', '#/condamnations', 'Des totaux depuis 2000, et pourquoi ils ne suffisent pas.'],
     ['La corruption est-elle souvent jugée ?', '#/probite', 'Les chiffres officiels, et les peines.'],
     ['Qui a payé après une pollution ?', '#/autorites?a=cjipe', 'Les accords signés avec la justice, et ce qui s’est passé.'],
     ['Qui est en prison, et pourquoi ?', '#/prisons', 'Nombre de détenus, faits, durée des peines, et chaque prison.'],

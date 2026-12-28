@@ -1,0 +1,105 @@
+{
+ "verifie_le": "2026-12-28",
+ "relu": false,
+ "accord_editeur": "2026-12-28",
+ "formations": [
+  "Parti socialiste"
+ ],
+ "titre": "Brest : François Cuillandre condamné dans l’affaire « Vivre à Brest »",
+ "domaine": "Financement politique",
+ "date": "2023-11-16",
+ "accroche": "Le maire a reconnu avoir profité d’une caisse commune des élus socialistes.",
+ "procedure": "Condamnation après plaider-coupable",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "Le 16 novembre 2023, le maire socialiste de Brest est condamné pour recel d’abus de confiance. Il a reconnu les faits.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "L’association « Vivre à Brest » recevait les indemnités des élus socialistes, puis leur en reversait une partie.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "La peine : 10 000 euros d’amende, dont 7 000 avec sursis.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Il avait touché 46 000 euros entre 2007 et 2016, notamment pour des frais de campagne et des cotisations au parti. Il avait aussi reçu 9 000 euros d’avances ou de prêts.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "L’affaire a été réglée par un plaider-coupable, sans procès public. L’avocat d’Anticor, partie civile, l’a regretté.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2007-01",
+   "t": "Début de la période examinée.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2019-10",
+   "t": "Mise en examen.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2023-11-16",
+   "t": "Un juge valide la peine.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-francois-cuillandre",
+   "nom": "François Cuillandre",
+   "role": "Maire de Brest au moment du jugement.",
+   "etape": "condamnation définitive",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "François Cuillandre",
+   "t": "Il a longtemps contesté. Il expliquait avoir beaucoup versé à l’association et trouvait normal d’être remboursé. À l’audience, il a reconnu les faits.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Aucun appel n’a été signalé dans l’article lu.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Affaire « Vivre à Brest » : le maire condamné pour recel d’abus de confiance",
+   "editeur": "France 3 Régions",
+   "url": "https://france3-regions.francetvinfo.fr/bretagne/finistere/brest/affaire-vivre-a-brest-francois-cuillandre-condamne-pour-recel-d-abus-de-confiance-2874002.html",
+   "date": "2023-11-16",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-28"
+  }
+ ]
+}

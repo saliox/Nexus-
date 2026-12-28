@@ -1,0 +1,143 @@
+{
+ "verifie_le": "2026-12-28",
+ "relu": false,
+ "accord_editeur": "2026-12-28",
+ "titre": "Guadeloupe : le député Max Mathiasin condamné en première instance pour abus de confiance",
+ "domaine": "Corruption et probité",
+ "date": "2024-11-19",
+ "accroche": "Les faits datent d’avant son mandat, quand il dirigeait une caisse des écoles.",
+ "procedure": "Condamnation en première instance, suite inconnue",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "Le 19 novembre 2024, le tribunal de Pointe-à-Pitre condamne Max Mathiasin à un an de prison avec sursis et 5 000 euros d’amende.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Il dirigeait la caisse des écoles de la ville en 2014. L’affaire porte sur une carte de carburant et la vente de deux véhicules.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "Les véhicules étaient loués : ils appartenaient à une société de crédit, qui évoque un peu plus de 7 000 euros de préjudice.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "La carte de carburant aurait servi pour un peu plus de 6 000 euros.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Le tribunal n’a pas prononcé l’inéligibilité demandée par le parquet. Deux autres hommes jugés avec lui sont relaxés.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2014-08",
+   "t": "Début des faits, qui durent moins d’un mois.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2020-09-23",
+   "t": "Mise en examen.",
+   "s": [
+    4
+   ]
+  },
+  {
+   "d": "2024-10-22",
+   "t": "Procès.",
+   "s": [
+    1,
+    3
+   ]
+  },
+  {
+   "d": "2024-11-19",
+   "t": "Condamnation.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA720976",
+   "nom": "Max Mathiasin",
+   "role": "Député de Guadeloupe depuis 2017, directeur de la caisse des écoles au moment des faits.",
+   "etape": "condamnation non définitive",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "La défense de Max Mathiasin",
+   "t": "Son avocat a demandé la relaxe et estimait que l’abus de confiance n’était pas constitué.",
+   "s": [
+    3
+   ]
+  }
+ ],
+ "limites": [
+  "Nexus n’a pas trouvé s’il a fait appel.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Le député Max Mathiasin condamné à douze mois de prison avec sursis",
+   "editeur": "Guadeloupe La 1ère",
+   "url": "https://la1ere.francetvinfo.fr/guadeloupe/le-depute-de-guadeloupe-max-mathiasin-condamne-a-12-mois-de-prison-avec-sursis-1538029.html",
+   "date": "2024-11-19",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-28"
+  },
+  {
+   "n": 2,
+   "titre": "Max Mathiasin condamné à 12 mois de prison avec sursis",
+   "editeur": "RCI",
+   "url": "https://rci.fm/guadeloupe/infos/Justice/Max-Mathiasin-condamne-12-mois-de-prison-avec-sursis",
+   "date": "2024-11-19",
+   "primaire": false,
+   "lecture": "extrait lu",
+   "consulte_le": "2026-12-28"
+  },
+  {
+   "n": 3,
+   "titre": "18 mois de prison et de l’inéligibilité requis contre Max Mathiasin",
+   "editeur": "RCI",
+   "url": "https://rci.fm/guadeloupe/infos/Justice/18-mois-de-prison-et-de-lineligibilite-requis-contre-Max-Mathiasin",
+   "date": "2024-10-22",
+   "primaire": false,
+   "lecture": "extrait lu",
+   "consulte_le": "2026-12-28"
+  },
+  {
+   "n": 4,
+   "titre": "Le député Max Mathiasin auditionné par un magistrat",
+   "editeur": "RCI",
+   "url": "https://rci.fm/guadeloupe/infos/Politique/Le-depute-Max-Mathiasin-auditionne-par-un-magistrat",
+   "date": "2020-09-23",
+   "primaire": false,
+   "lecture": "extrait lu",
+   "consulte_le": "2026-12-28"
+  }
+ ]
+}

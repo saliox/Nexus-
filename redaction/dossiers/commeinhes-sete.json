@@ -1,0 +1,127 @@
+{
+ "verifie_le": "2026-12-28",
+ "relu": false,
+ "accord_editeur": "2026-12-28",
+ "formations": [
+  "Divers droite"
+ ],
+ "titre": "Sète : François Commeinhes définitivement condamné pour des salaires irréguliers",
+ "domaine": "Corruption et probité",
+ "date": "2025-04-30",
+ "accroche": "Relaxé au premier procès, puis condamné en appel, il a démissionné de la mairie.",
+ "procedure": "Condamnation définitive",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "Le 30 avril 2025, la Cour de cassation confirme la condamnation du maire de Sète pour détournement de fonds publics.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Il avait signé des hausses de salaire jugées irrégulières pour deux responsables de la mairie.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "La peine : un an de prison avec sursis, cinq ans d’inéligibilité et 15 000 euros d’amende.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Les hausses, signées entre 2016 et 2019, atteignent 99 000 euros pour l’ancien directeur général des services et 44 000 euros pour une autre responsable.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Le tribunal l’avait d’abord relaxé. La cour d’appel l’a déclaré coupable en octobre 2023.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2023-10",
+   "t": "Condamnation en appel, après une relaxe en première instance.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2025-04-30",
+   "t": "La Cour de cassation confirme. Il annonce sa démission.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "d": "2025-05-13",
+   "t": "Un nouveau président est élu à l’agglomération.",
+   "s": [
+    3
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "senat-14209N",
+   "nom": "François Commeinhes",
+   "role": "Maire de Sète de 2001 à 2025, ancien sénateur.",
+   "etape": "condamnation définitive",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "François Commeinhes",
+   "t": "Il dit respecter la décision, qu’il trouve disproportionnée. Il parle d’une erreur administrative commise par une personne en qui il avait confiance.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Les articles lus viennent tous de France Télévisions et de Radio France : ils comptent pour une seule source.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Condamné à cinq ans d’inéligibilité, François Commeinhes démissionne",
+   "editeur": "France 3 Régions",
+   "url": "https://france3-regions.franceinfo.fr/occitanie/herault/sete/condamne-a-5-ans-d-ineligibilite-pour-detournement-de-fonds-publics-francois-commeinhes-demissionne-le-maire-de-sete-l-annonce-dans-une-video-3146414.html",
+   "date": "2025-04-30",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-28"
+  },
+  {
+   "n": 2,
+   "titre": "Les réactions à la démission du maire de Sète",
+   "editeur": "France 3 Régions",
+   "url": "https://france3-regions.franceinfo.fr/occitanie/herault/sete/c-est-la-fin-d-un-regne-les-reactions-a-la-demission-du-maire-de-sete-francois-commeinhes-suite-a-sa-condamnation-pour-detournement-de-fonds-3146510.html",
+   "date": "2025-04-30",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-28"
+  },
+  {
+   "n": 3,
+   "titre": "Loïc Linarès élu président de l’agglomération de Sète",
+   "editeur": "France 3 Régions",
+   "url": "https://france3-regions.franceinfo.fr/occitanie/herault/sete/l-agglomeration-de-sete-passe-a-gauche-loic-linares-elu-president-apres-la-demission-de-francois-commeinhes-3153452.html",
+   "date": "2025-05-14",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-28"
+  }
+ ]
+}

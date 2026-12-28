@@ -1,0 +1,117 @@
+{
+ "verifie_le": "2026-12-28",
+ "relu": false,
+ "accord_editeur": "2026-12-28",
+ "formations": [
+  "Divers droite"
+ ],
+ "titre": "Somme : l’ancien président du département condamné en appel pour ses remboursements",
+ "domaine": "Corruption et probité",
+ "date": "2026-03-11",
+ "accroche": "Stéphane Haussoulier affirme son innocence et saisit la Cour de cassation.",
+ "procedure": "Condamnation en appel, recours en cassation annoncé",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "Le 11 mars 2026, la cour d’appel d’Amiens condamne Stéphane Haussoulier à quatre ans de prison, dont un ferme sous bracelet électronique.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Il est accusé de s’être fait rembourser deux ou trois fois les mêmes frais entre 2016 et 2023.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "La cour a aussi prononcé cinq ans d’inéligibilité. C’est plus sévère que la première décision.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Les faits reprochés représentent 367 991 euros. Ils comprennent des repas, des déplacements et l’usage d’une voiture de fonction.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "En première instance, il avait reçu trois ans de prison avec sursis, 30 000 euros d’amende et trois ans d’inéligibilité.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2024-12-03",
+   "t": "Condamnation en première instance à Beauvais.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2024-12-06",
+   "t": "Il quitte la présidence du département.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2026-03-11",
+   "t": "Peine alourdie en appel. Il annonce un recours en cassation.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "nom-stephane-haussoulier",
+   "nom": "Stéphane Haussoulier",
+   "role": "Ancien président du conseil départemental de la Somme.",
+   "etape": "condamnation non définitive",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Stéphane Haussoulier",
+   "t": "Il parle de négligences, pas de fraude, et se dit déterminé à prouver son innocence.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Le résultat du recours en cassation n’a pas été trouvé.",
+  "Les articles lus viennent tous de France Télévisions et de Radio France : ils comptent pour une seule source.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "L’ancien président de la Somme condamné en appel à quatre ans de prison, dont un ferme",
+   "editeur": "France 3 Régions",
+   "url": "https://france3-regions.franceinfo.fr/hauts-de-france/somme/l-ancien-president-du-departement-de-la-somme-stephane-haussoulier-condamne-en-appel-a-4-ans-de-prison-dont-un-ferme-et-5-ans-d-inegibilite-3313644.html",
+   "date": "2026-03-11",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-28"
+  },
+  {
+   "n": 2,
+   "titre": "Stéphane Haussoulier se retire de la présidence du département",
+   "editeur": "France 3 Régions",
+   "url": "https://france3-regions.francetvinfo.fr/hauts-de-france/somme/condamne-en-premiere-instance-stephane-haussoulier-se-retire-de-la-presidence-du-conseil-departemental-de-la-somme-3072511.html",
+   "date": "2024-12-06",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-28"
+  }
+ ]
+}

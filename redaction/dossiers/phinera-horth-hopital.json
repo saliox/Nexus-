@@ -1,0 +1,129 @@
+{
+ "verifie_le": "2026-12-28",
+ "relu": false,
+ "accord_editeur": "2026-12-28",
+ "titre": "Guyane : Marie-Laure Phinéra-Horth condamnée en première instance pour un emploi à l’hôpital",
+ "domaine": "Corruption et probité",
+ "date": "2025-12-04",
+ "accroche": "L’ancienne sénatrice a fait appel. Elle est présumée innocente.",
+ "procedure": "Condamnation en première instance, appel en cours",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "Le 4 décembre 2025, le tribunal de Cayenne la condamne pour recel de détournement de fonds publics.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Elle aurait continué à toucher son salaire d’orthophoniste à l’hôpital de Cayenne de 2013 à 2016, alors qu’elle était maire, sans réellement exercer.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "La peine : deux ans de prison avec sursis, deux ans d’inéligibilité et 30 000 euros d’amende.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Elle doit verser environ 159 000 euros à l’hôpital, avec l’ancien directeur des ressources humaines, condamné lui aussi.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Le procès en appel, prévu le 22 mai 2026, a été reporté à octobre 2026.",
+   "s": [
+    1,
+    3
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2025-12-04",
+   "t": "Condamnation en première instance.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "d": "2026-05-22",
+   "t": "Première date du procès en appel, reportée.",
+   "s": [
+    1,
+    3
+   ]
+  },
+  {
+   "d": "2026-07-28",
+   "t": "Elle annonce qu’elle ne se représentera pas au Sénat.",
+   "s": [
+    3
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "senat-20146D",
+   "nom": "Marie-Laure Phinéra-Horth",
+   "role": "Sénatrice de Guyane de 2020 à 2026, groupe RDPI, ancienne maire de Cayenne.",
+   "etape": "condamnation non définitive",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "La défense de Marie-Laure Phinéra-Horth",
+   "t": "Son avocat estime que l’enquête a ignoré des éléments montrant qu’elle travaillait vraiment à l’hôpital.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Le résultat du procès en appel n’a pas été trouvé.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Le procès en appel de Marie-Laure Phinéra-Horth fixé au 22 mai",
+   "editeur": "Guyane La 1ère",
+   "url": "https://la1ere.franceinfo.fr/guyane/soupcons-d-emploi-fictif-a-l-hopital-le-proces-en-appel-de-marie-laure-phinera-horth-aura-lieu-le-22-mai-1681308.html",
+   "date": "2026-03-20",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-28"
+  },
+  {
+   "n": 2,
+   "titre": "La sénatrice de Guyane condamnée à deux ans de prison avec sursis",
+   "editeur": "Outremers 360",
+   "url": "https://outremers360.com/bassin-atlantique-appli/guyane-la-senatrice-marie-laure-phinera-horth-condamnee-a-deux-ans-ans-de-prison-avec-sursis-et-deux-ans-dineligibilite",
+   "date": "2025-12-05",
+   "primaire": false,
+   "lecture": "extrait lu",
+   "consulte_le": "2026-12-28"
+  },
+  {
+   "n": 3,
+   "titre": "La sénatrice de Guyane ne sera pas candidate en 2026",
+   "editeur": "Outremers 360",
+   "url": "https://outremers360.com/bassin-atlantique-appli/senatoriales-2026-la-senatrice-de-guyane-marie-laure-phinera-horth-ne-sera-pas-candidate",
+   "date": "2026-07-28",
+   "primaire": false,
+   "lecture": "extrait lu",
+   "consulte_le": "2026-12-28"
+  }
+ ]
+}

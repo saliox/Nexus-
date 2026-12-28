@@ -1,0 +1,120 @@
+{
+ "verifie_le": "2026-12-28",
+ "relu": false,
+ "accord_editeur": "2026-12-28",
+ "formations": [
+  "La République en marche et Renaissance"
+ ],
+ "titre": "Sira Sylla condamnée en première instance pour diffamation d’un ancien collaborateur",
+ "domaine": "Travail",
+ "date": "2025-12-02",
+ "accroche": "L’ancienne députée avait déjà dû l’indemniser pour harcèlement moral.",
+ "procedure": "Condamnation en première instance, suite inconnue",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "Le 2 décembre 2025, le tribunal de Rouen condamne l’ancienne députée Sira Sylla pour diffamation, à cause de messages publiés en 2023.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "En 2022, les prud’hommes lui avaient déjà donné tort face au même collaborateur, pour harcèlement moral et licenciement abusif.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "La peine : 1 500 euros d’amende avec sursis, et 4 000 euros à verser à l’ancien collaborateur.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Les prud’hommes avaient fixé environ 80 000 euros d’indemnités. L’article de 2025 indique que cette décision a été confirmée en appel.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "D’autres collaborateurs l’ont mise en cause. L’une des plaignantes a perdu son procès en 2021.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2022-09-06",
+   "t": "La décision des prud’hommes de Rouen est rendue publique.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2023",
+   "t": "Messages publiés sur le réseau X.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2025-12-02",
+   "t": "Condamnation pour diffamation.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA722118",
+   "nom": "Sira Sylla",
+   "role": "Députée La République en marche de Seine-Maritime de 2017 à 2022.",
+   "etape": "condamnation non définitive",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Sira Sylla",
+   "t": "Ni elle ni son avocat n’avaient répondu à la presse en 2022. Elle était absente au procès de 2025.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "limites": [
+  "Nexus ne sait pas si elle a fait appel de la condamnation pour diffamation.",
+  "Une décision des prud’hommes règle un conflit de travail : ce n’est pas une condamnation pénale.",
+  "Les articles lus viennent tous de France Télévisions et de Radio France : ils comptent pour une seule source.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Pourquoi Sira Sylla a été condamnée pour diffamation",
+   "editeur": "France 3 Régions",
+   "url": "https://france3-regions.franceinfo.fr/normandie/seine-maritime/pourquoi-sira-sylla-ancienne-deputee-de-seine-maritime-a-ete-condamnee-pour-diffamation-3259979.html",
+   "date": "2025-12-03",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-28"
+  },
+  {
+   "n": 2,
+   "titre": "Sira Sylla condamnée pour harcèlement moral et licenciement abusif",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/politique/l-ex-deputee-lrem-sira-sylla-condamnee-pour-harcelement-moral-et-licenciement-abusif_5345830.html",
+   "date": "2022-09-06",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-28"
+  }
+ ]
+}

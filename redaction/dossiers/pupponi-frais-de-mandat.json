@@ -1,0 +1,125 @@
+{
+ "verifie_le": "2026-12-28",
+ "relu": false,
+ "accord_editeur": "2026-12-28",
+ "formations": [
+  "Parti socialiste",
+  "MoDem et UDF"
+ ],
+ "titre": "Frais de mandat : François Pupponi condamné après avoir reconnu les faits",
+ "domaine": "Corruption et probité",
+ "date": "2025-12-09",
+ "accroche": "L’ancien député a remboursé plus de 122 000 euros.",
+ "procedure": "Condamnation après plaider-coupable",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "Le 9 décembre 2025, l’ancien député et maire de Sarcelles est condamné pour détournement de fonds publics. Il a reconnu les faits.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Il avait utilisé 122 459 euros de frais de mandat pour des dépenses personnelles entre 2015 et 2018. Il les a remboursés.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "La peine : dix mois de prison avec sursis, 80 000 euros d’amende dont la moitié avec sursis, et cinq ans d’inéligibilité.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "L’enquête, ouverte en décembre 2020, vient d’un signalement de la Haute Autorité pour la transparence de la vie publique.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Dans une autre affaire, il a été reconnu coupable d’avoir utilisé la carte bancaire d’une société publique de chauffage entre 2004 et 2006. La cour d’appel a retenu 20 000 euros et écarté le faux. Il a saisi la Cour de cassation.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2020-12",
+   "t": "Ouverture de l’enquête sur ses frais de mandat.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2022-01-05",
+   "t": "Autre affaire : 5 000 euros d’amende en première instance.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2024-11",
+   "t": "Autre affaire : culpabilité confirmée en partie en appel.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2025-12-09",
+   "t": "Un juge valide la peine pour les frais de mandat.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA405480",
+   "nom": "François Pupponi",
+   "role": "Député de 2007 à 2022, socialiste puis MoDem, maire de Sarcelles jusqu’en 2017.",
+   "etape": "condamnation définitive",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "François Pupponi",
+   "t": "Il a accepté la peine proposée. Il n’a pas souhaité réagir après l’audience.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "La décision de la Cour de cassation dans l’affaire de la société de chauffage n’a pas été trouvée.",
+  "Les articles lus viennent tous de France Télévisions et de Radio France : ils comptent pour une seule source.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "François Pupponi condamné à dix mois de prison avec sursis",
+   "editeur": "France 3 Corse",
+   "url": "https://france3-regions.franceinfo.fr/corse/corse-du-sud/ajaccio/l-ancien-depute-francois-pupponi-originaire-de-corse-condamne-a-10-mois-de-prison-avec-sursis-pour-detournement-de-fonds-publics-3263876.html",
+   "date": "2025-12-10",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-28"
+  },
+  {
+   "n": 2,
+   "titre": "Le député François Pupponi condamné pour des dépenses abusives",
+   "editeur": "franceinfo",
+   "url": "https://www.franceinfo.fr/politique/modem/le-depute-modem-francois-pupponi-condamne-pour-des-depenses-abusives_4906609.html",
+   "date": "2022-01-06",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-28"
+  }
+ ]
+}

@@ -743,6 +743,15 @@ class Deuxieme(unittest.TestCase):
         self.assertEqual((J['ans'], J['total'], J['types']), ({'2025': 10}, 50, [['Corruption', '2025', None]]))  # un nombre masqué par la source reste masqué
         self.assertEqual(M.police([{'famille_natinf': 'Corruption', 'annee': '2024', 'nombre_infraction': 3}, {'famille_natinf': 'Corruption', 'annee': '2023', 'nombre_infraction': None}]), {'Corruption': {'2024': 3}})
 
+    def test_casier(self):
+        import casier as M
+        c = lambda a, parti='Grand parti', j='Délit', t=('Fraude et affaires',): {'annee': a, 'parti': parti, 'juridiction': j, 'categories': list(t)}
+        P = [{'nom': f'Personne {i}', 'condamnations': [c(2001 + i)]} for i in range(5)] + [{'nom': 'Nom à ne pas garder', 'condamnations': [c(2010, 'Petit parti')] * 9}, {'nom': 'Ancien', 'condamnations': [c(1995)]}, {'nom': 'Autre', 'condamnations': [c(2003, None, None)]}]
+        X = M.compter(P); self.assertEqual((X['total'], X['personnes'], X['partis'], X['autres'], X['penal']), (15, 7, [['Grand parti', 5, 5]], [2, 10], 14))
+        self.assertEqual((X['ans']['2000'], X['ans']['2010'], len(X['ans'])), (0, 9, 11))
+        t = json.dumps(X, ensure_ascii=False)
+        self.assertFalse(any(p['nom'] in t for p in P) or 'Petit parti' in t)  # neuf condamnations d'une seule personne : on pourrait la reconnaître
+
     def test_collectivites(self):
         import collectivites as M, relier_france
         l = lambda a, m, x=2025: {'exer': str(x), 'dep_code': '14', 'dep_name': 'Calvados', 'siren': '1', 'agregat': a, 'montant': m, 'ptot': 100}

@@ -1,0 +1,126 @@
+{
+ "verifie_le": "2026-12-28",
+ "relu": false,
+ "accord_editeur": "2026-12-28",
+ "formations": [
+  "Parti socialiste"
+ ],
+ "titre": "Bruno Le Roux condamné en première instance pour l’emploi de ses filles à l’Assemblée",
+ "domaine": "Corruption et probité",
+ "date": "2026-02-19",
+ "accroche": "L’ancien ministre de l’Intérieur a annoncé qu’il ferait appel.",
+ "procedure": "Condamnation en première instance, appel annoncé",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "Le 19 février 2026, le tribunal de Paris condamne l’ancien député socialiste pour détournement de fonds publics.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Il avait employé ses deux filles, alors lycéennes puis étudiantes, comme collaboratrices parlementaires. Le tribunal juge ces emplois totalement fictifs.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "La peine : deux ans de prison avec sursis, 70 000 euros d’amende et cinq ans d’inéligibilité.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Il doit verser environ 159 900 euros à l’Assemblée nationale.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Le tribunal retient aussi un mauvais usage de ses frais de mandat.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "L’affaire avait provoqué sa démission du ministère de l’Intérieur, en mars 2017.",
+   "s": [
+    3
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2017-03-21",
+   "t": "Ouverture de l’enquête, et démission du gouvernement.",
+   "s": [
+    2,
+    3
+   ]
+  },
+  {
+   "d": "2026-02-19",
+   "t": "Condamnation en première instance.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA1886",
+   "nom": "Bruno Le Roux",
+   "role": "Député de Seine-Saint-Denis au moment des faits, ministre de l’Intérieur de décembre 2016 à mars 2017.",
+   "etape": "condamnation non définitive",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Bruno Le Roux",
+   "t": "Il a annoncé à la sortie du tribunal qu’il comptait faire appel.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Un seul article a été lu sur le jugement, et il ne cite pas sa source. D’autres titres, non lus, donnent les mêmes peines.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Bruno Le Roux condamné à deux ans de prison avec sursis",
+   "editeur": "Entrevue",
+   "url": "https://entrevue.fr/justice-et-scandales/bruno-le-roux-condamne-a-deux-ans-de-prison-avec-sursis-pour-detournement-de-fonds-publics/",
+   "date": "2026-02-20",
+   "primaire": false,
+   "lecture": "extrait lu",
+   "consulte_le": "2026-12-28"
+  },
+  {
+   "n": 2,
+   "titre": "Emploi des filles de Le Roux à l’Assemblée : le parquet financier ouvre une enquête",
+   "editeur": "Public Sénat",
+   "url": "https://www.publicsenat.fr/actualites/politique/emploi-des-filles-de-le-roux-a-l-assemblee-le-parquet-financier-ouvre-une-enquete",
+   "date": "2017-03-21",
+   "primaire": false,
+   "lecture": "extrait lu",
+   "consulte_le": "2026-12-28"
+  },
+  {
+   "n": 3,
+   "titre": "L’ex-député Alain Marsaud condamné pour l’emploi fictif de sa fille",
+   "editeur": "Public Sénat",
+   "url": "https://www.publicsenat.fr/actualites/politique/l-ex-depute-alain-marsaud-condamne-pour-l-emploi-fictif-de-sa-fille-136451",
+   "date": "2018-12-18",
+   "primaire": false,
+   "lecture": "extrait lu",
+   "consulte_le": "2026-12-28"
+  }
+ ]
+}

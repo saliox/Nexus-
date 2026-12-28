@@ -1,5 +1,10 @@
 # Versions
 
+## 28 décembre 2026
+
+- Nouvelle page « Les condamnations par parti », d'après le site Casier Politique, tiré de Wikipédia : totaux par parti, par année et par type de faits depuis 2000. Aucun nom n'est gardé. La page dit pourquoi ces nombres ne classent pas les partis.
+- 19 dossiers ajoutés après vérification dans d'autres sources. Condamnations définitives : Guillaume Delbar, François Commeinhes, Alfred Marie-Jeanne, François Pupponi, François Cuillandre (« Vivre à Brest »), Nicolas Sansu. Condamnations avec recours possible : Stéphane Haussoulier, Pierre-André Périssol, François Cuillandre (injure), Bruno Le Roux, Philippe Cochet, Michèle Alliot-Marie, Marie-Laure Phinéra-Horth, Max Mathiasin, Philippe Gomès et Philippe Michel, Florent de Kersauson, François Grosdidier, Sira Sylla. Inéligibilité pour un compte de campagne : Annick Girardin.
+
 ## 27 décembre 2026, nouvelles affaires
 
 - 44 dossiers ajoutés, avec les mêmes règles pour tous : l'étape exacte de la procédure, la réponse des intéressés, ce qui n'a pas pu être vérifié.

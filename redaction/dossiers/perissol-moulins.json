@@ -1,0 +1,110 @@
+{
+ "verifie_le": "2026-12-28",
+ "relu": false,
+ "accord_editeur": "2026-12-28",
+ "formations": [
+  "UMP et Les Républicains"
+ ],
+ "titre": "Moulins : Pierre-André Périssol condamné en appel pour prise illégale d’intérêts",
+ "domaine": "Corruption et probité",
+ "date": "2026-02-25",
+ "accroche": "La cour n’a pas prononcé d’inéligibilité. Il annonce un recours.",
+ "procedure": "Condamnation en appel, recours en cassation annoncé",
+ "preuve": "Une seule source",
+ "resume": [
+  {
+   "t": "Le 25 février 2026, la cour d’appel de Riom condamne le maire de Moulins à 3 000 euros d’amende.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "t": "Il avait suivi la fusion de deux organismes HLM avec une société liée à un groupe qu’il avait fondé.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "La fusion, menée entre 2017 et 2021, associait deux offices HLM à France Loire, une filiale du groupe Arcade.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "t": "Le tribunal l’avait relaxé pour l’accusation de faux dans un document administratif.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "t": "Le parquet avait demandé une peine d’inéligibilité. Ni le tribunal ni la cour d’appel ne l’ont prononcée.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2024-02-01",
+   "t": "Le tribunal de Cusset le condamne à 3 000 euros d’amende.",
+   "s": [
+    2
+   ]
+  },
+  {
+   "d": "2026-02-25",
+   "t": "La cour d’appel confirme cette peine.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA2367",
+   "nom": "Pierre-André Périssol",
+   "role": "Maire Les Républicains de Moulins au moment du jugement, ancien ministre du Logement.",
+   "etape": "condamnation non définitive",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Pierre-André Périssol",
+   "t": "Il souligne que la cour lui reconnaît l’absence d’intérêt financier et juge le projet conforme à l’intérêt général. Il veut faire reconnaître son innocence.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "limites": [
+  "Le résultat du recours en cassation n’a pas été trouvé.",
+  "Les articles lus viennent tous de France Télévisions et de Radio France : ils comptent pour une seule source.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Le maire de Moulins condamné en appel à 3 000 euros d’amende",
+   "editeur": "France 3 Régions",
+   "url": "https://france3-regions.franceinfo.fr/auvergne-rhone-alpes/allier/moulins/le-maire-de-moulins-pierre-andre-perissol-condamne-a-3000-euros-d-amende-pour-prise-illegale-d-interets-3305520.html",
+   "date": "2026-02-25",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-28"
+  },
+  {
+   "n": 2,
+   "titre": "Pierre-André Périssol condamné à 3 000 euros d’amende",
+   "editeur": "France 3 Régions",
+   "url": "https://france3-regions.francetvinfo.fr/auvergne-rhone-alpes/allier/moulins/pierre-andre-perissol-maire-de-moulins-condamne-a-3-000-euros-d-amende-pour-prise-illegale-d-interets-2917209.html",
+   "date": "2024-02-01",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-28"
+  }
+ ]
+}

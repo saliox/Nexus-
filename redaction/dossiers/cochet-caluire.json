@@ -1,0 +1,130 @@
+{
+ "verifie_le": "2026-12-28",
+ "relu": false,
+ "accord_editeur": "2026-12-28",
+ "formations": [
+  "UMP et Les Républicains"
+ ],
+ "titre": "Caluire : Philippe Cochet condamné en première instance pour l’emploi de son épouse",
+ "domaine": "Corruption et probité",
+ "date": "2024-12-11",
+ "accroche": "Le tribunal a jugé cet emploi d’assistante fictif. Il a fait appel.",
+ "procedure": "Condamnation en première instance, appel en cours",
+ "preuve": "Recoupé par des sources indépendantes",
+ "resume": [
+  {
+   "t": "Le 11 décembre 2024, le tribunal de Paris condamne le maire de Caluire-et-Cuire, ancien député, pour détournement de fonds publics.",
+   "s": [
+    1,
+    3
+   ]
+  },
+  {
+   "t": "Il payait son épouse comme assistante parlementaire. Le tribunal estime qu’elle n’a pas réellement travaillé.",
+   "s": [
+    1,
+    2
+   ]
+  }
+ ],
+ "faits": [
+  {
+   "t": "La peine : trois ans de prison dont deux avec sursis, et cinq ans d’inéligibilité avec effet immédiat.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Les faits vont d’octobre 2009 à août 2017. Les salaires en cause approchent 750 000 euros.",
+   "s": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Il est resté maire pendant ses recours contre l’arrêté du préfet qui mettait fin à ses mandats.",
+   "s": [
+    1
+   ]
+  }
+ ],
+ "chronologie": [
+  {
+   "d": "2024-12-11",
+   "t": "Condamnation. Il annonce un appel.",
+   "s": [
+    1,
+    3
+   ]
+  },
+  {
+   "d": "2025-01-09",
+   "t": "Le préfet met fin à ses mandats locaux. Il conteste cette décision.",
+   "s": [
+    1
+   ]
+  },
+  {
+   "d": "2025-03-28",
+   "t": "Le Conseil constitutionnel valide l’inéligibilité immédiate des élus locaux, dans une autre affaire.",
+   "s": [
+    2
+   ]
+  }
+ ],
+ "acteurs": [
+  {
+   "id": "an-PA267775",
+   "nom": "Philippe Cochet",
+   "role": "Député de 2002 à 2017, maire Les Républicains de Caluire-et-Cuire au moment du jugement.",
+   "etape": "condamnation non définitive",
+   "type": "personne"
+  }
+ ],
+ "reponses": [
+  {
+   "de": "Philippe Cochet",
+   "t": "Il juge la décision profondément injuste et démesurée.",
+   "s": [
+    3
+   ]
+  }
+ ],
+ "limites": [
+  "La décision de la cour d’appel n’a pas été trouvée.",
+  "Dossier rédigé avec l’aide d’une intelligence artificielle à partir des documents cités. Aucune personne ne l’a encore relu."
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "titre": "Philippe Cochet reste maire de Caluire malgré sa condamnation : explications",
+   "editeur": "France 3 Régions",
+   "url": "https://france3-regions.francetvinfo.fr/auvergne-rhone-alpes/rhone/lyon/philippe-cochet-reste-maire-de-caluire-malgre-sa-condamnation-on-vous-explique-pourquoi-3092515.html",
+   "date": "2025-01-17",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-28"
+  },
+  {
+   "n": 2,
+   "titre": "Inéligibilité des élus : quelles conséquences pour Philippe Cochet ?",
+   "editeur": "France 3 Régions",
+   "url": "https://france3-regions.francetvinfo.fr/auvergne-rhone-alpes/rhone/lyon/le-conseil-constitutionnel-valide-l-ineligibilite-de-philippe-cochet-maire-de-caluire-3130426.html",
+   "date": "2025-03-29",
+   "primaire": false,
+   "lecture": "lu en entier",
+   "consulte_le": "2026-12-28"
+  },
+  {
+   "n": 3,
+   "titre": "Condamné pour détournement de fonds publics, Philippe Cochet fait appel",
+   "editeur": "Lyon Capitale",
+   "url": "https://www.lyoncapitale.fr/actualite/metropole-de-lyon-condamne-pour-detournements-de-fonds-publics-philippe-cochet-fait-appel",
+   "date": "2024-12-11",
+   "primaire": false,
+   "lecture": "extrait lu",
+   "consulte_le": "2026-12-28"
+  }
+ ]
+}
